@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "minimum_independent_source_families": 3,
+    "minimum_full_documents": 2,
+    "minimum_question_tree_depth": 2,
+    "minimum_positive_evidence_gain_rounds": 1,
+    "minimum_falsifiable_hypotheses": 3,
+    "minimum_grounded_operator_contributions": 2,
+    "minimum_materialized_research_actions": 1,
+    "minimum_measured_experiments": 1,
+    "minimum_forecasts_with_falsifier": 1,
+    "minimum_paper_atlas_evidence_coverage": 0.95,
+    "minimum_paper_atlas_resolved_nodes": 2,
+    "minimum_paper_atlas_resolved_edges": 1,
+    "minimum_formal_review_rounds": 2,
+    "required_model_stages": ["critic", "synthesis"],
+    "requires_neutral_baseline": true,
+    "required_output_views": ["dashboard", "html", "markdown", "studyos"]
+  },
+  "cases": [
+    {
+      "id": "formal_reasoning_proof",
+      "title": "Formal mathematics proof development and reasoning research",
+      "paper_centered": true
+    },
+    {
+      "id": "world_labs_trajectory",
+      "title": "World Labs world-model trajectory and reproducible directions",
+      "paper_centered": true
+    },
+    {
+      "id": "kernel_design_autoresearch",
+      "title": "Kernel Design Agent, Humanize, and AutoResearch methodology",
+      "paper_centered": true
+    },
+    {
+      "id": "coding_agent_resource_allocation",
+      "title": "Codex and Claude capability changes as lab strategy evidence",
+      "paper_centered": false,
+      "minimum_paper_atlas_evidence_coverage": 0.0,
+      "minimum_paper_atlas_resolved_nodes": 0,
+      "minimum_paper_atlas_resolved_edges": 0
+    },
+    {
+      "id": "ai_layoffs_macro_policy",
+      "title": "AI layoffs across technology, tax, rates, and capital allocation",
+      "paper_centered": false,
+      "minimum_paper_atlas_evidence_coverage": 0.0,
+      "minimum_paper_atlas_resolved_nodes": 0,
+      "minimum_paper_atlas_resolved_edges": 0
+    }
+  ]
+}

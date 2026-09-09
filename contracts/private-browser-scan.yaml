@@ -1,0 +1,79 @@
+{
+  "id": "private_browser_scan",
+  "description": "Collect high-value private X/Zhihu browser-profile signals into a local private capsule, then import and render private report products.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {
+      "id": "collect_private_browser_feeds",
+      "type": "collector.private_browser_feeds",
+      "requires_capabilities": ["private_browser_sources", "headless_browser"],
+      "allowed_profiles": ["local_dev"],
+      "db_path": "artifacts/personal-feeds/personal-feeds.sqlite",
+      "headless": true,
+      "sources": [
+        {
+          "id": "src_zhihu_collection_747285069",
+          "platform": "zhihu",
+          "source_kind": "collection",
+          "profile": "zhihu",
+          "profile_dir": ".secrets/browser-profiles/zhihu",
+          "url": "https://www.zhihu.com/collection/747285069",
+          "limit": 20,
+          "detail_limit": 8,
+          "scrolls": 6
+        },
+        {
+          "id": "src_x_private_following",
+          "platform": "x",
+          "source_kind": "following_timeline",
+          "profile": "x",
+          "profile_dir": ".secrets/browser-profiles/x",
+          "url": "https://x.com/home",
+          "limit": 20,
+          "detail_limit": 8,
+          "scrolls": 6
+        },
+        {
+          "id": "src_x_private_bookmarks",
+          "platform": "x",
+          "source_kind": "bookmarks",
+          "profile": "x",
+          "profile_dir": ".secrets/browser-profiles/x",
+          "url": "https://x.com/i/bookmarks",
+          "limit": 20,
+          "detail_limit": 8,
+          "scrolls": 6
+        }
+      ]
+    },
+    {
+      "id": "import_private_personal_feeds",
+      "type": "collector.personal_feeds",
+      "requires_capabilities": ["private_browser_sources"],
+      "allowed_profiles": ["local_dev"],
+      "db_path": "artifacts/personal-feeds/personal-feeds.sqlite",
+      "source_ids": ["src_zhihu_collection_747285069", "src_x_private_following", "src_x_private_bookmarks"],
+      "min_value_score": 25,
+      "min_text_length": 100,
+      "limit": 60
+    },
+    {"id": "build_private_candidate_queue", "type": "candidate_queue.build", "source_types": ["personal_collection", "personal_x_private"]},
+    {"id": "score_private_candidates", "type": "ranker.score", "limit": 300},
+    {"id": "ground_private_documents", "type": "document_grounding.ensure", "max_documents": 80},
+    {
+      "id": "generate_private_report_family",
+      "type": "report.generate",
+      "products_path": "config/output-products.yaml",
+      "product_ids": ["ai_daily_brief_obsidian_private", "research_brief", "ai_daily_brief_en"]
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

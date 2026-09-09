@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "id": "us_indices",
+      "topic_ids": ["topic_ai_capital"],
+      "symbols": [
+        {"symbol": "^GSPC", "label": "S&P 500", "priority": "p1"},
+        {"symbol": "^IXIC", "label": "NASDAQ Composite", "priority": "p1"},
+        {"symbol": "^SOX", "label": "PHLX Semiconductor", "priority": "p1"}
+      ]
+    },
+    {
+      "id": "ai_equities",
+      "topic_ids": ["topic_ai_capital", "topic_ai_infra"],
+      "symbols": [
+        {"symbol": "NVDA", "label": "NVIDIA", "priority": "p0"},
+        {"symbol": "AMD", "label": "AMD", "priority": "p1"},
+        {"symbol": "MSFT", "label": "Microsoft", "priority": "p1"},
+        {"symbol": "GOOGL", "label": "Alphabet", "priority": "p1"},
+        {"symbol": "META", "label": "Meta", "priority": "p1"},
+        {"symbol": "AMZN", "label": "Amazon", "priority": "p1"},
+        {"symbol": "ORCL", "label": "Oracle", "priority": "p1"},
+        {"symbol": "AVGO", "label": "Broadcom", "priority": "p1"},
+        {"symbol": "TSM", "label": "TSMC", "priority": "p1"},
+        {"symbol": "ASML", "label": "ASML", "priority": "p1"}
+      ]
+    },
+    {
+      "id": "crypto",
+      "topic_ids": ["topic_ai_capital"],
+      "symbols": [
+        {"symbol": "BTC-USD", "label": "Bitcoin", "priority": "p1"},
+        {"symbol": "ETH-USD", "label": "Ethereum", "priority": "p1"}
+      ]
+    }
+  ]
+}

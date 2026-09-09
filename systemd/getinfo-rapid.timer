@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation rapid radar scan
+
+[Timer]
+OnBootSec=2m
+OnUnitActiveSec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

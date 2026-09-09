@@ -1,0 +1,31 @@
+{
+  "profile_id": "mengqingliu_private_research",
+  "facts": {
+    "student_status": true,
+    "education_level": "undergraduate",
+    "fields": [
+      "computer_science",
+      "artificial_intelligence"
+    ],
+    "location_country": "CN"
+  },
+  "interests": [
+    "AI research",
+    "agent systems",
+    "systems and databases",
+    "developer tooling",
+    "research competitions",
+    "finance"
+  ],
+  "unknowns": [
+    "citizenship_eligibility",
+    "travel_availability",
+    "weekly_time_budget",
+    "program_specific_age_or_graduation_rules"
+  ],
+  "policy": {
+    "unknown_hard_eligibility_is_not_eligible": true,
+    "external_calendar_requires_approval": true,
+    "do_not_infer_gpa_or_skill_level": true
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "production_coverage_canary",
+  "description": "Bounded VPS production canary across primary lab, paper, seminar, developer, community, career, and student-opportunity sources. It validates concrete entry discovery and evidence persistence without running AI research writers.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_ids": [
+        "src_openai_news",
+        "src_anthropic_news",
+        "src_google_deepmind_blog",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_hn_algolia",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_github_student_developer_pack",
+        "src_openai_release_notes",
+        "src_kaiming_he_papers",
+        "src_lecun_homepage",
+        "src_karpathy_github",
+        "src_karpathy_github_autoresearch",
+        "src_microsoft_autogen",
+        "src_microsoft_semantic_kernel",
+        "src_openai_agents_sdk_github",
+        "src_openai_evals",
+        "src_arxiv_cs_ai",
+        "src_arxiv_cs_lg"
+      ],
+      "context_limits": {
+        "topic_evidence_per_topic": 40,
+        "topic_timeline_per_topic": 30,
+        "entity_edges_total": 500,
+        "source_documents_per_event": 2,
+        "artifacts_per_raw_event": 2,
+        "exploration_tasks_per_topic": 8
+      }
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "require_storage_guard": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {
+      "id": "plan_canary_source_universe",
+      "type": "source_universe.plan",
+      "config_path": "config/source-universe.yaml",
+      "limit_per_family": 1
+    },
+    {
+      "id": "scan_heterogeneous_primary_sources",
+      "type": "collector.source_coverage",
+      "source_ids": [
+        "src_openai_news",
+        "src_anthropic_news",
+        "src_google_deepmind_blog",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_hn_algolia",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_github_student_developer_pack"
+      ],
+      "limit_per_source": 2
+    },
+    {
+      "id": "scan_repaired_source_transports",
+      "type": "collector.source_coverage",
+      "source_ids": [
+        "src_openai_release_notes",
+        "src_kaiming_he_papers",
+        "src_lecun_homepage",
+        "src_karpathy_github",
+        "src_karpathy_github_autoresearch",
+        "src_microsoft_autogen",
+        "src_microsoft_semantic_kernel",
+        "src_openai_agents_sdk_github",
+        "src_openai_evals"
+      ],
+      "limit_per_source": 2
+    },
+    {
+      "id": "scan_primary_paper_indexes",
+      "type": "collector.papers",
+      "source_types": ["paper_index"],
+      "source_ids": ["src_arxiv_cs_ai", "src_arxiv_cs_lg"],
+      "max_results": 4
+    },
+    {
+      "id": "ground_canary_documents",
+      "type": "document_grounding.ensure",
+      "max_documents": 60
+    },
+    {
+      "id": "build_canary_candidates",
+      "type": "candidate_queue.build",
+      "source_ids": [
+        "src_openai_news",
+        "src_anthropic_news",
+        "src_google_deepmind_blog",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_hn_algolia",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_github_student_developer_pack",
+        "src_openai_release_notes",
+        "src_kaiming_he_papers",
+        "src_lecun_homepage",
+        "src_karpathy_github",
+        "src_karpathy_github_autoresearch",
+        "src_microsoft_autogen",
+        "src_microsoft_semantic_kernel",
+        "src_openai_agents_sdk_github",
+        "src_openai_evals",
+        "src_arxiv_cs_ai",
+        "src_arxiv_cs_lg"
+      ],
+      "candidate_types": ["event"]
+    },
+    {
+      "id": "score_canary_candidates",
+      "type": "ranker.score",
+      "source_ids": [
+        "src_openai_news",
+        "src_anthropic_news",
+        "src_google_deepmind_blog",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_hn_algolia",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_github_student_developer_pack",
+        "src_openai_release_notes",
+        "src_kaiming_he_papers",
+        "src_lecun_homepage",
+        "src_karpathy_github",
+        "src_karpathy_github_autoresearch",
+        "src_microsoft_autogen",
+        "src_microsoft_semantic_kernel",
+        "src_openai_agents_sdk_github",
+        "src_openai_evals",
+        "src_arxiv_cs_ai",
+        "src_arxiv_cs_lg"
+      ],
+      "candidate_types": ["event"],
+      "limit": 120
+    },
+    {
+      "id": "assign_canary_topics",
+      "type": "topic.assign_backfill",
+      "source_ids": [
+        "src_openai_news",
+        "src_anthropic_news",
+        "src_google_deepmind_blog",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_hn_algolia",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_github_student_developer_pack",
+        "src_openai_release_notes",
+        "src_kaiming_he_papers",
+        "src_lecun_homepage",
+        "src_karpathy_github",
+        "src_karpathy_github_autoresearch",
+        "src_microsoft_autogen",
+        "src_microsoft_semantic_kernel",
+        "src_openai_agents_sdk_github",
+        "src_openai_evals",
+        "src_arxiv_cs_ai",
+        "src_arxiv_cs_lg"
+      ],
+      "main_window_days": 30,
+      "deep_window_days": 90,
+      "extended_window_days": 150,
+      "max_events": 180
+    },
+    {
+      "id": "summarize_canary_source_health",
+      "type": "source_health.summary"
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

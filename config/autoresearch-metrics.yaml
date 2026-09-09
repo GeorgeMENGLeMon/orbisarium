@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "registry_id": "getinformation_domain_autoresearch_metrics_v1",
+  "scope": "proposal_first_domain_autoresearch",
+  "domains": {
+    "collector": {
+      "description": "Improve source coverage, extraction reliability, document grounding, and fallback behavior.",
+      "default_mutation_types": [
+        "collector_parser_patch",
+        "collector_fallback_change",
+        "source_registry_proposal",
+        "dedupe_canonicalization_rule"
+      ],
+      "metrics": [
+        {
+          "metric_id": "collector_success_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.70,
+          "calculation_method": "source_health successes divided by total source runs",
+          "mutation_type": "collector_fallback_change",
+          "required_acceptance": [
+            "collector fixture passes",
+            "failed source does not block unrelated sources",
+            "source_health improves over baseline"
+          ]
+        },
+        {
+          "metric_id": "document_chunk_quality",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.60,
+          "calculation_method": "share of source_documents with useful chunks and sufficient text",
+          "mutation_type": "collector_parser_patch",
+          "required_acceptance": [
+            "source_documents are created",
+            "document_chunks include readable body text",
+            "Top analysis items can cite chunks"
+          ]
+        },
+        {
+          "metric_id": "duplicate_rate",
+          "direction": "lower_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.03,
+          "blocking_threshold": 0.25,
+          "calculation_method": "duplicate normalized fingerprints divided by total normalized events",
+          "mutation_type": "dedupe_canonicalization_rule",
+          "required_acceptance": [
+            "same URL/paper/post collapses to one fingerprint",
+            "no evidence provenance is lost"
+          ]
+        }
+      ]
+    },
+    "report": {
+      "description": "Improve deep-card usefulness, source link coverage, and prevent shallow/template rendering.",
+      "default_mutation_types": [
+        "report_renderer_prompt_patch",
+        "report_rubric_patch",
+        "watchlist_downgrade_rule"
+      ],
+      "metrics": [
+        {
+          "metric_id": "source_link_coverage",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.90,
+          "calculation_method": "share of rendered reports with non-empty source_event_ids",
+          "mutation_type": "report_renderer_prompt_patch",
+          "required_acceptance": [
+            "every Top item has source links",
+            "Source Index covers body links"
+          ]
+        },
+        {
+          "metric_id": "report_quality_pass_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.75,
+          "calculation_method": "quality_reports pass divided by total quality reports",
+          "mutation_type": "report_rubric_patch",
+          "required_acceptance": [
+            "shallow fixtures fail",
+            "deep fixtures pass",
+            "dashboard metadata does not leak into reading report"
+          ]
+        }
+      ]
+    },
+    "research_invention": {
+      "description": "Improve hypothesis quality, experiment specificity, method transfer, and personal research fit.",
+      "default_mutation_types": [
+        "research_invention_lane_patch",
+        "research_invention_rubric_patch",
+        "experiment_blueprint_template_patch"
+      ],
+      "metrics": [
+        {
+          "metric_id": "experiment_blueprint_completeness",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.08,
+          "blocking_threshold": 0.70,
+          "calculation_method": "share of experiment_blueprints with dataset, code_plan, metric, and falsification criteria",
+          "mutation_type": "experiment_blueprint_template_patch",
+          "required_acceptance": [
+            "blueprints include dataset/code/metric/compute/falsification",
+            "compiled experiment runs preserve those fields"
+          ]
+        },
+        {
+          "metric_id": "research_idea_innovation_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.55,
+          "calculation_method": "share of research_ideas with innovation_score >= 0.75",
+          "mutation_type": "research_invention_lane_patch",
+          "required_acceptance": [
+            "Top item has research_problem_reframe",
+            "Top item has invention_hypotheses",
+            "Top item has method_transfer_candidates"
+          ]
+        }
+      ]
+    },
+    "research_action": {
+      "description": "Improve whether research ideas become materialized actions and whether discoveries continue across bounded cycles.",
+      "default_mutation_types": [
+        "research_action_planner_patch",
+        "research_action_context_patch",
+        "research_action_worker_rubric_patch"
+      ],
+      "metrics": [
+        {
+          "metric_id": "research_action_materialization_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.70,
+          "calculation_method": "share of unique research action candidates that produce a validated artifact or delegated executable task",
+          "mutation_type": "research_action_worker_rubric_patch",
+          "required_acceptance": [
+            "selected actions produce validated artifacts or executable task receipts",
+            "fallback or shallow AI output cannot claim completion",
+            "action artifacts retain source evidence ids"
+          ]
+        },
+        {
+          "metric_id": "recursive_action_followthrough_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.75,
+          "calculation_method": "share of unique depth-greater-than-zero action candidates that are completed or delegated after central validation",
+          "mutation_type": "research_action_planner_patch",
+          "required_acceptance": [
+            "worker next actions are centrally validated",
+            "round-budget overflow is persisted as queued_next_cycle",
+            "next cycle resumes queued actions without duplicate execution"
+          ]
+        }
+      ]
+    },
+    "expert_lens": {
+      "description": "Improve evidence-backed expert lens retrieval, debate distinctiveness, and combined experiment generation.",
+      "default_mutation_types": [
+        "expert_lens_retrieval_config_patch",
+        "expert_lens_debate_prompt_patch",
+        "expert_corpus_backfill_task"
+      ],
+      "metrics": [
+        {
+          "metric_id": "expert_lens_depth_pass_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "14d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.65,
+          "calculation_method": "analysis artifacts without expert_lens_depth_below_9_5 blocker divided by artifacts requiring expert lens depth",
+          "mutation_type": "expert_lens_retrieval_config_patch",
+          "required_acceptance": [
+            "lens output cites expert corpus chunks",
+            "cross-lens debate has disagreement/blind spots/combined experiments",
+            "hat-swapping output is rejected"
+          ]
+        }
+      ]
+    },
+    "skill_factory": {
+      "description": "Improve reusable skill discovery, evaluation, and proposal quality without automatic risky promotion.",
+      "default_mutation_types": [
+        "skill_instruction_patch",
+        "skill_eval_fixture_patch",
+        "skill_promotion_rubric_patch"
+      ],
+      "metrics": [
+        {
+          "metric_id": "skill_eval_probation_ready_rate",
+          "direction": "higher_is_better",
+          "baseline_window": "30d",
+          "minimum_delta": 0.05,
+          "blocking_threshold": 0.50,
+          "calculation_method": "skill_evaluations probation_ready divided by total skill evaluations",
+          "mutation_type": "skill_eval_fixture_patch",
+          "required_acceptance": [
+            "candidate skill has evaluation summary",
+            "promotion proposal requires human approval",
+            "active skill is not changed automatically"
+          ]
+        }
+      ]
+    },
+    "ops_runtime": {
+      "description": "Improve VPS/runtime autopilot, systemd schedule wiring, health checks, repair proposals, and WebUI ops visibility.",
+      "default_mutation_types": [
+        "runtime_repair_patch_plan",
+        "autopilot_schedule_patch",
+        "health_monitor_guardrail_patch"
+      ],
+      "metrics": [
+        {
+          "metric_id": "runtime_repair_proposal_backlog",
+          "direction": "lower_is_better",
+          "baseline_window": "7d",
+          "minimum_delta": 1.0,
+          "blocking_threshold": 0.0,
+          "calculation_method": "open proposal notes for runtime_health_repair, autopilot_repair, and runtime_ops_repair",
+          "mutation_type": "runtime_repair_patch_plan",
+          "required_acceptance": [
+            "runtime health targeted tests pass",
+            "autopilot readiness passes",
+            "runtime repair proposal generator remains proposal-first",
+            "WebUI ops feed shows repair proposal state"
+          ]
+        }
+      ]
+    }
+  }
+}

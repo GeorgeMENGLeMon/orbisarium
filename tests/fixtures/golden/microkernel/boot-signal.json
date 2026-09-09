@@ -1,0 +1,48 @@
+{
+  "signal_id": "signal_microkernel_boot_1",
+  "title": "Agent runtime method reports a measurable evaluation gain",
+  "dossier_id": "dossier_microkernel_boot",
+  "evidence_ids": [
+    "evidence_boot_primary",
+    "evidence_boot_baseline"
+  ],
+  "questions": [
+    "Is the gain measured against the preserved baseline?",
+    "Which mechanism could explain the gain?",
+    "Can a one-command smoke experiment falsify the claim?"
+  ],
+  "simulation_only": true,
+  "experiment": {
+    "baseline_id": "retrieval_exact_claim_v1",
+    "candidate_id": "retrieval_question_expansion_v2",
+    "query": "measurable evaluation gain preserved baseline mechanism smoke experiment",
+    "relevant_evidence_ids": [
+      "evidence_boot_primary",
+      "evidence_boot_baseline",
+      "evidence_boot_mechanism"
+    ],
+    "raw_observations": [
+      {
+        "evidence_id": "evidence_boot_primary",
+        "observation_id": "observation_boot_primary",
+        "chunk_id": "chunk_boot_primary",
+        "source_ref": "fixture:boot/primary",
+        "text": "The agent runtime method reports a measurable evaluation gain on the held-out task set."
+      },
+      {
+        "evidence_id": "evidence_boot_baseline",
+        "observation_id": "observation_boot_baseline",
+        "chunk_id": "chunk_boot_baseline",
+        "source_ref": "fixture:boot/baseline",
+        "text": "The preserved baseline uses exact claim retrieval and records 6 relevant hits out of 10 expected items."
+      },
+      {
+        "evidence_id": "evidence_boot_mechanism",
+        "observation_id": "observation_boot_mechanism",
+        "chunk_id": "chunk_boot_mechanism",
+        "source_ref": "fixture:boot/mechanism",
+        "text": "Question expansion retrieves the mechanism note and exposes a one-command smoke experiment that can falsify the claim."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "autoresearch_daily",
+  "description": "Daily proposal-first domain AutoResearch loop: observe metrics, recommend optimization tasks, compile mutation proposals, and create validation experiment blueprints.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "observe_domain_autoresearch_metrics", "type": "autoresearch.observe", "metrics_path": "config/autoresearch-metrics.yaml"},
+    {"id": "recommend_domain_autoresearch_tasks", "type": "autoresearch.recommend", "metrics_path": "config/autoresearch-metrics.yaml", "limit": 20},
+    {"id": "propose_domain_autoresearch_mutations", "type": "autoresearch.propose_mutations", "limit": 10},
+    {"id": "plan_domain_autoresearch_patches", "type": "autoresearch.plan_patches", "limit": 10},
+    {"id": "bundle_domain_autoresearch_patches", "type": "autoresearch.bundle_patches", "limit": 10},
+    {"id": "dispatch_domain_autoresearch_patch_executions", "type": "autoresearch.dispatch_patch_executions", "limit": 10, "execution_mode": "proposal_only"},
+    {"id": "preflight_domain_autoresearch_patch_executions", "type": "autoresearch.preflight_patch_executions", "limit": 10},
+    {"id": "prepare_domain_autoresearch_candidate_patches", "type": "autoresearch.prepare_candidate_patches", "limit": 10},
+    {"id": "evaluate_domain_autoresearch_candidate_patches", "type": "autoresearch.evaluate_candidate_patches", "limit": 10},
+    {"id": "execute_domain_autoresearch_candidate_patches", "type": "autoresearch.execute_candidate_patches", "limit": 10, "allow_execution": false},
+    {"id": "compile_autoresearch_validation_experiments", "type": "experiment.compile", "limit": 12, "budget_points": 8},
+    {"id": "execute_guarded_autoresearch_experiments", "type": "experiment.execute", "limit": 4, "budget_points": 4},
+    {"id": "decide_autoresearch_keep_revert_or_proposal", "type": "experiment.decide", "limit": 8}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "autoresearch_metrics": true,
+    "mutation_proposals": true
+  }
+}

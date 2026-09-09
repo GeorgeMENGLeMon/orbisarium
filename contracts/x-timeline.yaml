@@ -1,0 +1,26 @@
+{
+  "id": "x_timeline",
+  "description": "Collect known X timeline sources through low-cost chain.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_types": ["personal_x", "x_official"]
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "collect_known_x_timelines", "type": "collector.x_sources", "source_types": ["personal_x", "x_official"], "limit_per_source": 4},
+    {"id": "build_x_candidate_queue", "type": "candidate_queue.build", "source_types": ["personal_x", "x_official"], "candidate_types": ["event"]},
+    {"id": "score_x_candidates", "type": "ranker.score", "limit": 300, "candidate_types": ["event"]},
+    {"id": "extract_people_edges", "type": "quality.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

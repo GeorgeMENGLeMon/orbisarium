@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh GetInformation opportunity events and reminders
+
+[Timer]
+OnBootSec=25m
+OnUnitActiveSec=4h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

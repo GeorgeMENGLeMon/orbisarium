@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "registry_id": "actual_research_methodology_registry_v1",
+  "source_access_policy": {
+    "store_full_text_when_allowed": true,
+    "store_citation_metadata_for_restricted_sources": true,
+    "store_public_url_and_summary_for_copyrighted_or_paywalled_sources": true,
+    "do_not_treat_persona_as_methodology": true
+  },
+  "entries": [
+    {
+      "id": "karpathy_autoresearch",
+      "person_or_team": "Andrej Karpathy",
+      "actual_role": "AI researcher-engineer, educator, and research-systems builder",
+      "institution_or_project": "karpathy/autoresearch, Eureka Labs, OpenAI, Tesla",
+      "primary_methodology": "Minimal executable autoresearch loop",
+      "primary_sources": [
+        {"title": "karpathy/autoresearch", "url": "https://github.com/karpathy/autoresearch", "source_type": "github_repo"},
+        {"title": "Andrej Karpathy personal site", "url": "https://karpathy.ai/", "source_type": "official_profile"},
+        {"title": "Software Is Changing Again", "url": "https://www.youtube.com/watch?v=LCEmiRjPEtQ", "source_type": "talk"}
+      ],
+      "core_loop": ["mutate code", "run bounded experiment", "read metric", "keep or discard", "repeat overnight"],
+      "evaluation_metric": "single explicit validation metric such as val_bpb or speed/quality delta",
+      "transfer_to_getinformation": ["experiment blueprint compiler", "guarded experiment executor", "metric decision loop", "keep/revert/proposal artifact"],
+      "implementation_tasks": ["define domain metrics", "create candidate mutations", "run guarded comparison", "record decision and follow-up task"]
+    },
+    {
+      "id": "sutton_bitter_lesson",
+      "person_or_team": "Richard Sutton",
+      "actual_role": "reinforcement learning pioneer and AI researcher",
+      "institution_or_project": "University of Alberta / Incomplete Ideas",
+      "primary_methodology": "The Bitter Lesson",
+      "primary_sources": [
+        {"title": "The Bitter Lesson", "url": "https://www.incompleteideas.net/IncIdeas/BitterLesson.html", "source_type": "essay"}
+      ],
+      "core_loop": ["prefer scalable search and learning", "avoid overfitting human knowledge into the method", "exploit compute growth"],
+      "evaluation_metric": "long-run scaling behavior and general performance under more compute/data/search",
+      "transfer_to_getinformation": ["prefer general feedback loops over hand-written heuristics", "measure whether modules improve with more evidence/search"],
+      "implementation_tasks": ["add scaling-oriented metrics", "compare heuristic-heavy and search-heavy variants"]
+    },
+    {
+      "id": "silver_reward_is_enough",
+      "person_or_team": "David Silver, Satinder Singh, Doina Precup, Richard Sutton",
+      "actual_role": "reinforcement learning researchers",
+      "institution_or_project": "DeepMind / University of Alberta / McGill",
+      "primary_methodology": "Reward is Enough",
+      "primary_sources": [
+        {"title": "Reward is Enough", "url": "https://www.sciencedirect.com/science/article/pii/S0004370221000862", "source_type": "paper"},
+        {"title": "David Silver publications", "url": "https://davidstarsilver.wordpress.com/publications/", "source_type": "profile"}
+      ],
+      "core_loop": ["define reward", "interact with environment", "learn policies", "scale experience and search"],
+      "evaluation_metric": "reward return and transfer under broader environments",
+      "transfer_to_getinformation": ["define module rewards", "turn report/collector quality into reward signals", "drive repeated trial-and-error improvement"],
+      "implementation_tasks": ["map each AutoResearch domain to a reward function", "log reward deltas across runs"]
+    },
+    {
+      "id": "chollet_measure_intelligence_arc",
+      "person_or_team": "Francois Chollet",
+      "actual_role": "software engineer, Keras creator, AGI evaluation researcher",
+      "institution_or_project": "ARC Prize / Keras",
+      "primary_methodology": "Measure intelligence by skill-acquisition efficiency and abstraction/generalization",
+      "primary_sources": [
+        {"title": "On the Measure of Intelligence", "url": "https://arxiv.org/abs/1911.01547", "source_type": "paper"},
+        {"title": "ARC Prize", "url": "https://arcprize.org/", "source_type": "project"}
+      ],
+      "core_loop": ["test adaptation to novel tasks", "control prior knowledge and experience", "measure abstraction efficiency"],
+      "evaluation_metric": "skill-acquisition efficiency, generalization to novel tasks",
+      "transfer_to_getinformation": ["penalize memorized templates", "evaluate whether insights transfer across topics"],
+      "implementation_tasks": ["add novelty/generalization score", "test report/research ideas on unseen topic fixtures"]
+    },
+    {
+      "id": "shunyu_yao_react_tot",
+      "person_or_team": "Shunyu Yao and collaborators",
+      "actual_role": "AI agent reasoning and tool-use researcher",
+      "institution_or_project": "Princeton / ReAct / Tree of Thoughts",
+      "primary_methodology": "Reasoning-action trajectories and deliberate search over thoughts",
+      "primary_sources": [
+        {"title": "ReAct", "url": "https://arxiv.org/abs/2210.03629", "source_type": "paper"},
+        {"title": "Tree of Thoughts", "url": "https://arxiv.org/abs/2305.10601", "source_type": "paper"},
+        {"title": "Shunyu Yao homepage", "url": "https://ysymyth.github.io/", "source_type": "official_profile"}
+      ],
+      "core_loop": ["reason", "act with tools", "observe", "branch candidate thoughts", "evaluate and backtrack"],
+      "evaluation_metric": "task success rate, trajectory correctness, search efficiency",
+      "transfer_to_getinformation": ["record research trajectories", "allow multi-round re-search", "evaluate exploration traces"],
+      "implementation_tasks": ["add trajectory-quality metrics", "store thought/action/evidence transitions as artifacts"]
+    },
+    {
+      "id": "khattab_dspy",
+      "person_or_team": "Omar Khattab and DSPy contributors",
+      "actual_role": "NLP systems researcher focused on programming and optimizing LM pipelines",
+      "institution_or_project": "Stanford / DSPy",
+      "primary_methodology": "Programming language models with metric-driven compilation",
+      "primary_sources": [
+        {"title": "DSPy paper", "url": "https://arxiv.org/abs/2310.03714", "source_type": "paper"},
+        {"title": "Omar Khattab homepage", "url": "https://omarkhattab.com/", "source_type": "official_profile"},
+        {"title": "DSPy docs", "url": "https://dspy.ai/", "source_type": "docs"}
+      ],
+      "core_loop": ["declare LM pipeline", "define metric", "compile/optimize prompts and modules", "evaluate on examples"],
+      "evaluation_metric": "task-specific metric over validation examples",
+      "transfer_to_getinformation": ["treat prompts/rubrics/renderers as optimizable programs", "add fixture sets for reports and research invention"],
+      "implementation_tasks": ["create report fixture evals", "mutate prompt/rubric configs", "keep only metric-improving variants"]
+    },
+    {
+      "id": "stanley_clune_open_endedness",
+      "person_or_team": "Kenneth Stanley, Jeff Clune, and open-endedness collaborators",
+      "actual_role": "open-ended AI, novelty search, and evolutionary computation researchers",
+      "institution_or_project": "Novelty Search, POET, OMNI / Uber AI Labs and successors",
+      "primary_methodology": "Open-ended discovery and novelty search",
+      "primary_sources": [
+        {"title": "POET open-ended deep learning", "url": "https://www.uber.com/blog/poet-open-ended-deep-learning/", "source_type": "project_blog"},
+        {"title": "OMNI: Open-endedness via Models of human Notions of Interestingness", "url": "https://arxiv.org/abs/2306.01711", "source_type": "paper"}
+      ],
+      "core_loop": ["generate new challenges", "search for novelty", "archive stepping stones", "reuse discoveries"],
+      "evaluation_metric": "novelty, diversity, stepping-stone value, downstream capability gain",
+      "transfer_to_getinformation": ["do not over-optimize only daily score", "preserve weak signals and unusual hypotheses"],
+      "implementation_tasks": ["add novelty/diversity metrics", "create open-ended exploration backlog"]
+    },
+    {
+      "id": "sakana_ai_scientist",
+      "person_or_team": "Sakana AI Scientist team",
+      "actual_role": "automated scientific discovery research team",
+      "institution_or_project": "Sakana AI / The AI Scientist",
+      "primary_methodology": "End-to-end automated scientific discovery loop",
+      "primary_sources": [
+        {"title": "The AI Scientist paper", "url": "https://arxiv.org/abs/2408.06292", "source_type": "paper"},
+        {"title": "Sakana AI Scientist", "url": "https://sakana.ai/ai-scientist/", "source_type": "project_blog"}
+      ],
+      "core_loop": ["generate ideas", "literature search", "write code", "run experiments", "analyze results", "write paper", "review"],
+      "evaluation_metric": "experiment result quality, novelty, paper review score",
+      "transfer_to_getinformation": ["topic to literature to experiment to report loop", "critic/review gate before final artifact"],
+      "implementation_tasks": ["connect research ideas to executable experiments", "add automated reviewer artifacts"]
+    },
+    {
+      "id": "agent_laboratory",
+      "person_or_team": "Agent Laboratory authors",
+      "actual_role": "LLM research automation system researchers",
+      "institution_or_project": "Agent Laboratory",
+      "primary_methodology": "Human-in-the-loop LLM research assistant pipeline",
+      "primary_sources": [
+        {"title": "Agent Laboratory paper", "url": "https://arxiv.org/abs/2501.04227", "source_type": "paper"},
+        {"title": "Agent Laboratory repository", "url": "https://github.com/SamuelSchmidgall/AgentLaboratory", "source_type": "github_repo"}
+      ],
+      "core_loop": ["human idea", "literature review", "experiment plan", "implementation", "report writing", "human feedback"],
+      "evaluation_metric": "research workflow completion quality and human feedback",
+      "transfer_to_getinformation": ["keep user in approval loop", "separate autonomous draft from accepted StudyOS knowledge"],
+      "implementation_tasks": ["add human approval queue", "track research workflow stage completion"]
+    },
+    {
+      "id": "voyager_skill_library",
+      "person_or_team": "Voyager team",
+      "actual_role": "embodied agent and lifelong learning researchers",
+      "institution_or_project": "Voyager / Minecraft open-ended agent",
+      "primary_methodology": "Automatic curriculum and executable skill library",
+      "primary_sources": [
+        {"title": "Voyager paper", "url": "https://arxiv.org/abs/2305.16291", "source_type": "paper"},
+        {"title": "Voyager project", "url": "https://voyager.minedojo.org/", "source_type": "project"}
+      ],
+      "core_loop": ["discover task", "write executable skill", "test skill", "store skill", "reuse skill"],
+      "evaluation_metric": "new skills acquired, task completion, reuse rate",
+      "transfer_to_getinformation": ["skill factory should promote only tested reusable workflows", "track skill reuse and repair impact"],
+      "implementation_tasks": ["add skill reuse metrics", "create skill eval fixtures"]
+    },
+    {
+      "id": "eureka_reward_design",
+      "person_or_team": "Eureka / NVIDIA Research team",
+      "actual_role": "LLM-guided reward design and robotics/RL researchers",
+      "institution_or_project": "Eureka",
+      "primary_methodology": "LLM-generated reward code with evolutionary improvement",
+      "primary_sources": [
+        {"title": "Eureka paper", "url": "https://arxiv.org/abs/2310.12931", "source_type": "paper"},
+        {"title": "Eureka project", "url": "https://eureka-research.github.io/", "source_type": "project"}
+      ],
+      "core_loop": ["generate reward code", "train/evaluate policy", "reflect on result", "mutate reward", "repeat"],
+      "evaluation_metric": "task reward/performance over environment rollouts",
+      "transfer_to_getinformation": ["generate scoring functions for report/collector quality", "mutate scoring functions under evaluation"],
+      "implementation_tasks": ["make quality rubrics executable", "compare rubric mutations by downstream decisions"]
+    },
+    {
+      "id": "funsearch_program_search",
+      "person_or_team": "Google DeepMind FunSearch team",
+      "actual_role": "AI for mathematical discovery and program search researchers",
+      "institution_or_project": "FunSearch / Google DeepMind",
+      "primary_methodology": "LLM proposes programs, evaluator selects discoveries",
+      "primary_sources": [
+        {"title": "FunSearch Nature paper", "url": "https://www.nature.com/articles/s41586-023-06924-6", "source_type": "paper"},
+        {"title": "DeepMind FunSearch blog", "url": "https://deepmind.google/discover/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/", "source_type": "official_blog"}
+      ],
+      "core_loop": ["generate candidate program", "run evaluator", "keep best programs", "condition next generation on winners"],
+      "evaluation_metric": "objective score from executable evaluator",
+      "transfer_to_getinformation": ["candidate parser/scorer/report code must face executable evaluator", "store winners as reusable patterns"],
+      "implementation_tasks": ["build evaluator fixtures", "generate code/config mutation proposals"]
+    },
+    {
+      "id": "alphaevolve_algorithm_discovery",
+      "person_or_team": "Google DeepMind AlphaEvolve team",
+      "actual_role": "algorithm discovery and coding-agent research team",
+      "institution_or_project": "AlphaEvolve / Google DeepMind",
+      "primary_methodology": "Gemini-powered coding agent for algorithm design",
+      "primary_sources": [
+        {"title": "AlphaEvolve blog", "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/", "source_type": "official_blog"}
+      ],
+      "core_loop": ["generate algorithm/code", "evaluate with automated judge", "retain improvements", "iterate at scale"],
+      "evaluation_metric": "automated algorithmic performance score",
+      "transfer_to_getinformation": ["use coding agents to generate safe module mutations", "evaluate with module-specific acceptance scripts"],
+      "implementation_tasks": ["add patch bundle format", "compare candidate patches against baselines"]
+    },
+    {
+      "id": "andrew_ng_data_centric_ai",
+      "person_or_team": "Andrew Ng",
+      "actual_role": "AI educator, entrepreneur, researcher, and data-centric AI advocate",
+      "institution_or_project": "DeepLearning.AI / Landing AI",
+      "primary_methodology": "Data-centric AI",
+      "primary_sources": [
+        {"title": "MIT Sloan: Data-centric AI", "url": "https://mitsloan.mit.edu/ideas-made-to-matter/why-its-time-data-centric-artificial-intelligence", "source_type": "article"},
+        {"title": "Data-centric AI resource hub", "url": "https://datacentricai.org/", "source_type": "project"}
+      ],
+      "core_loop": ["inspect data", "improve labels/examples", "standardize quality", "evaluate model/system again"],
+      "evaluation_metric": "system performance from data quality improvements",
+      "transfer_to_getinformation": ["collector quality and source document quality are first-class", "improve evidence before prompt tuning"],
+      "implementation_tasks": ["add document quality metrics", "source cleanup proposals", "dedupe and provenance tests"]
+    },
+    {
+      "id": "openai_harness_engineering",
+      "person_or_team": "OpenAI",
+      "actual_role": "AI lab publishing agent engineering practice",
+      "institution_or_project": "OpenAI Codex / Harness Engineering",
+      "primary_methodology": "Harness engineering with repo-local artifacts and feedback loops",
+      "primary_sources": [
+        {"title": "OpenAI Harness Engineering", "url": "https://openai.com/index/harness-engineering/", "source_type": "official_blog"},
+        {"title": "Codex Skills", "url": "https://developers.openai.com/codex/skills", "source_type": "docs"},
+        {"title": "Codex AGENTS.md", "url": "https://developers.openai.com/codex/guides/agents-md", "source_type": "docs"}
+      ],
+      "core_loop": ["encode local knowledge", "run agent in repo", "capture artifacts", "evaluate", "update harness"],
+      "evaluation_metric": "task success, regression tests, artifact quality",
+      "transfer_to_getinformation": ["skills and docs should be repo-local and test-backed", "quality gates should be executable"],
+      "implementation_tasks": ["turn methodology into skills", "add acceptance checks for each harness module"]
+    },
+    {
+      "id": "anthropic_agent_context_engineering",
+      "person_or_team": "Anthropic",
+      "actual_role": "AI lab publishing agent design and context engineering practice",
+      "institution_or_project": "Anthropic Engineering",
+      "primary_methodology": "Effective agents and context engineering",
+      "primary_sources": [
+        {"title": "Building Effective Agents", "url": "https://www.anthropic.com/engineering/building-effective-agents", "source_type": "official_blog"},
+        {"title": "Effective Context Engineering for AI Agents", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "source_type": "official_blog"}
+      ],
+      "core_loop": ["route task", "orchestrate workers", "evaluate output", "optimize context", "iterate"],
+      "evaluation_metric": "agent task success and context efficiency",
+      "transfer_to_getinformation": ["shared context packs", "critic-orchestrator loops", "worker scope control"],
+      "implementation_tasks": ["context allocation policies", "semantic critic gates", "bounded dispatch workflows"]
+    }
+  ]
+}

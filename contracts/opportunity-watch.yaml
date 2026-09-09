@@ -1,0 +1,134 @@
+{
+  "id": "opportunity_watch",
+  "description": "Refresh concrete competitions, grants, student programs, deadlines, personal fit, preparation routes, and reminder state.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_types": [
+        "developer_events",
+        "developer_platform",
+        "official_docs",
+        "official_blog",
+        "university_lab_news"
+      ],
+      "active_topic_limit": 4,
+      "queued_exploration_topic_limit": 6,
+      "context_limits": {
+        "topic_evidence_per_topic": 60,
+        "topic_timeline_per_topic": 40,
+        "dossier_evidence_per_dossier": 40,
+        "entity_edges_total": 400,
+        "source_documents_per_event": 2,
+        "artifacts_per_raw_event": 2,
+        "dossier_snapshots_per_dossier": 1,
+        "exploration_tasks_per_topic": 40,
+        "exploration_runs_per_topic": 8,
+        "analysis_artifacts_per_topic": 1
+      }
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_storage_guard": true,
+    "require_model_routes": [
+      {
+        "agent_id": "opportunity_event_extractor_agent",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "plan_opportunity_sources",
+      "type": "source_universe.plan",
+      "config_path": "config/source-universe.yaml",
+      "domain_ids": ["domain_developer_opportunities"],
+      "limit_per_family": 4
+    },
+    {
+      "id": "claim_due_opportunity_sources",
+      "type": "source_dispatch.claim_due",
+      "source_types": [
+        "developer_events",
+        "developer_platform",
+        "official_docs",
+        "official_blog",
+        "university_lab_news"
+      ],
+      "max_sources": 12,
+      "max_requests": 48,
+      "max_wall_seconds": 240,
+      "max_per_host": 2,
+      "lease_seconds": 900
+    },
+    {
+      "id": "scan_opportunity_sources",
+      "type": "collector.source_coverage",
+      "dispatch_from": "claim_due_opportunity_sources",
+      "limit_per_source": 4
+    },
+    {
+      "id": "ground_opportunity_sources",
+      "type": "document_grounding.ensure",
+      "max_documents": 100
+    },
+    {
+      "id": "expand_opportunity_events",
+      "type": "opportunity_events.expand",
+      "limit": 60,
+      "profile_path": "config/personal-opportunity-profile.yaml",
+      "ai_mode": "dynamic",
+      "due_only": true,
+      "required_result_statuses": ["pass", "no_candidates", "partial"]
+    },
+    {
+      "id": "schedule_opportunity_verification",
+      "type": "exploration.schedule",
+      "limit": 24,
+      "budget_points": 8,
+      "execute_private": false,
+      "generated_by": "opportunity_events.expand"
+    },
+    {
+      "id": "execute_opportunity_verification",
+      "type": "exploration.execute",
+      "limit": 6,
+      "execute_private": false,
+      "require_queued": true,
+      "max_rounds": 2,
+      "max_results_per_provider": 3,
+      "max_wall_seconds": 360,
+      "policy_path": "config/exploration-depth-policy.yaml",
+      "ai_mode": "dynamic",
+      "generated_by": "opportunity_events.expand"
+    },
+    {
+      "id": "ground_verified_opportunity_sources",
+      "type": "document_grounding.ensure",
+      "max_documents": 140
+    },
+    {
+      "id": "refresh_verified_opportunity_events",
+      "type": "opportunity_events.expand",
+      "limit": 80,
+      "profile_path": "config/personal-opportunity-profile.yaml",
+      "ai_mode": "dynamic",
+      "due_only": false,
+      "required_result_statuses": ["pass", "no_candidates", "partial"]
+    },
+    {
+      "id": "opportunity_watch_quality_gate",
+      "type": "opportunity_events.quality_gate",
+      "min_verified_events": 1,
+      "required_result_statuses": ["pass", "no_candidates"]
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

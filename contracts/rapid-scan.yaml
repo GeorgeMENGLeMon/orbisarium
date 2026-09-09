@@ -1,0 +1,41 @@
+{
+  "id": "rapid_scan",
+  "description": "High-frequency, low-cost triage loop for newly collected signals. Public pages, papers, and X are collected by their single adaptive or dedicated entry points; this loop only refreshes market context and ranks the event lane.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_types": [
+        "personal_x",
+        "x_official",
+        "official_blog",
+        "university_lab_news",
+        "developer_platform",
+        "paper_index",
+        "github_repo",
+        "github_org",
+        "market_data"
+      ]
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "scan_market_snapshot", "type": "collector.market_data", "config_path": "config/market-symbols.yaml"},
+    {
+      "id": "build_candidate_queue",
+      "type": "candidate_queue.build",
+      "candidate_types": ["event"],
+      "source_types": ["personal_x", "x_official", "official_blog", "university_lab_news", "developer_platform", "paper_index", "github_repo", "github_org", "market_data"]
+    },
+    {"id": "score_candidates", "type": "ranker.score", "limit": 500, "candidate_types": ["event"]},
+    {"id": "rapid_dedupe_quality_gate", "type": "quality.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

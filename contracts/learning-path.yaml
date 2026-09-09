@@ -1,0 +1,18 @@
+{
+  "id": "learning_path",
+  "description": "Generate a private learning path from recent high-value signals.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": true,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "select_learning_signals", "type": "quality.noop"},
+    {"id": "learning_path_writer", "type": "codex.exec", "prompt": "Create a source-backed Chinese learning path from recent GetInformation signals. Produce Markdown and an HTML-friendly structure. Do not publish."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

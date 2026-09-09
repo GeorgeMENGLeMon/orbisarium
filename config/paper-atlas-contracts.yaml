@@ -1,0 +1,58 @@
+schema_version: 2
+
+operations:
+  paper_walkthrough:
+    contract_version: "2"
+    instruction: >-
+      Walk through the focal paper's problem, prerequisites, method components,
+      evaluation, and limitations using only evidence-bound objects.
+  nearest_neighbor_search:
+    contract_version: "2"
+    instruction: >-
+      Assess canonical neighboring papers through authority-resolved relation
+      evidence and leave unresolved candidates explicit.
+  ancestry_analysis:
+    contract_version: "2"
+    instruction: >-
+      Trace only repository-resolved lineage paths, factual edges, candidates,
+      and conflicts.
+  competing_route_analysis:
+    contract_version: "2"
+    instruction: >-
+      Compare at least two evidence-bound technical routes and explicit
+      dimensions.
+  missing_evidence_search:
+    contract_version: "2"
+    instruction: >-
+      Audit every critical accepted claim and issue only bounded investigation
+      requests for typed gaps.
+  novelty_analysis:
+    contract_version: "2"
+    instruction: >-
+      Analyze repository-resolved novelty objects and keep unsupported novelty
+      as evidence-bound questions.
+  skeptical_critique:
+    contract_version: "2"
+    instruction: >-
+      Apply a skeptical monotonic gate: accept, require research for exact
+      gaps, or reject.
+  targeted_research:
+    contract_version: "2"
+    instruction: >-
+      Report evidence-bound semantic changes for one state-supplied research
+      round; model IDs and change booleans are advisory.
+  opportunity_analysis:
+    contract_version: "2"
+    instruction: >-
+      Reference only accepted authority-resolved opportunities and retain
+      rejected candidates separately.
+  experiment_compilation:
+    contract_version: "2"
+    instruction: >-
+      Bind accepted opportunities to exact repository-loaded experiment
+      blueprints.
+  synthesis:
+    contract_version: "2"
+    instruction: >-
+      Synthesize accepted claims and objects without changing any critic,
+      evidence, budget, or convergence gate.

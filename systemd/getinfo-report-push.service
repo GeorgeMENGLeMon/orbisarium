@@ -1,0 +1,10 @@
+[Unit]
+Description=GetInformation latest report notification
+After=getinfo-daily-heavy.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/notify_latest_report.py --profile vps_public --repo-root /opt/getinformation/repo

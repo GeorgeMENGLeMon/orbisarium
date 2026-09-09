@@ -1,0 +1,151 @@
+{
+  "chunks": [
+    {
+      "id": "chunk-focus-objective",
+      "paper_id": "paper-focus",
+      "component_type": "objective",
+      "text": "We introduce verifier feedback into proof-search scoring.",
+      "author_claim": "We introduce verifier feedback.",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true,
+      "paper_ids": ["paper-focus"],
+      "predicate": "cross_field_method_transfer",
+      "content": {
+        "paper_id": "paper-focus",
+        "feature": "cross_field_method_transfer",
+        "values": ["verifier feedback"]
+      },
+      "content_sha256": "73af28e131d4b4c7bedb4d7bfd0acadb85fd1a9aba4bbfa24c4b4fd0861a3598"
+    },
+    {
+      "id": "chunk-neighbor-objective",
+      "paper_id": "paper-neighbor",
+      "component_type": "objective",
+      "text": "The prior system scores proof candidates only by model likelihood.",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true,
+      "paper_ids": ["paper-neighbor"],
+      "predicate": "cross_field_method_transfer",
+      "content": {
+        "paper_id": "paper-neighbor",
+        "feature": "cross_field_method_transfer",
+        "values": ["likelihood-only scoring"]
+      },
+      "content_sha256": "725b438eab289cc50cba006e3c3b260d90341cf30175b7843f772a8ac63ca3ec"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "opportunity-focus-evidence",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true,
+      "paper_ids": ["paper-focus"],
+      "predicate": "cross_field_method_transfer",
+      "content": {
+        "schema": "paper-opportunity-source-assertion.v1",
+        "source_kind": "cross_field_method_transfer",
+        "gap": "verifier feedback has not been isolated at equal search budget"
+      },
+      "content_sha256": "a50ad3a32fe179321005be8acab620354eae07e8e436f199c2b3ddf51870eb12"
+    },
+    {
+      "id": "opportunity-neighbor-evidence",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true,
+      "paper_ids": ["paper-neighbor"],
+      "predicate": "cross_field_method_transfer",
+      "content": {
+        "schema": "paper-opportunity-source-assertion.v1",
+        "source_kind": "cross_field_method_transfer",
+        "gap": "verifier feedback has not been isolated at equal search budget"
+      },
+      "content_sha256": "a50ad3a32fe179321005be8acab620354eae07e8e436f199c2b3ddf51870eb12"
+    }
+  ],
+  "opportunity": {
+    "opportunity_id": "opportunity-verifier-transfer",
+    "source_kind": "cross_field_method_transfer",
+    "research_problem_reframe": "Can verifier-guided proof search transfer to constrained program optimization?",
+    "falsifiable_hypothesis": "Verifier-guided search improves valid optimized programs by at least 10% on a held-out task suite.",
+    "mechanistic_rationale": "The verifier rejects invalid trajectories while search recombines reusable optimization tactics.",
+    "minimum_experiment": {
+      "duration": "1 day",
+        "steps": [
+        "sample 50 held-out constrained optimization tasks",
+        "run an identical generator budget with and without verifier feedback",
+          "compare validity, objective value, latency, and verifier failures"
+        ],
+        "controls": ["same tasks, model, token budget, and decoding parameters"],
+        "seeds": [1, 2, 3, 4, 5],
+      "evaluation_protocol": "paired bootstrap confidence interval",
+      "decision_threshold": "at least 10%",
+      "metric_id": "valid_solution_rate",
+      "outcome_predicates": {
+        "expected": {
+          "metric_id": "valid_solution_rate",
+          "operator": ">=",
+          "value": 10,
+          "unit": "percent",
+          "population": "50 public constrained optimization tasks with deterministic validators",
+          "evaluation_window": "one fixed five-seed evaluation"
+        },
+        "disconfirming": {
+          "metric_id": "valid_solution_rate",
+          "operator": "<",
+          "value": 10,
+          "unit": "percent",
+          "population": "50 public constrained optimization tasks with deterministic validators",
+          "evaluation_window": "one fixed five-seed evaluation"
+        }
+      },
+      "mechanism_probe": {
+        "mechanism_id": "verifier_invalid_trajectory_pruning",
+        "mediator_metric_id": "pre_repair_rejection_rate",
+        "treatment": "best-of-N generation with verifier feedback and repair",
+        "control": "best-of-N generation without verifier feedback",
+        "population": "50 public constrained optimization tasks with deterministic validators",
+        "evaluation_window": "one fixed five-seed evaluation",
+        "expected_contrast": {
+          "operator": ">",
+          "value": 0,
+          "unit": "percentage_points"
+        },
+        "disconfirming_contrast": {
+          "operator": "<=",
+          "value": 0,
+          "unit": "percentage_points"
+        }
+      }
+    },
+    "gap": "verifier feedback has not been isolated at equal search budget",
+    "baseline": "best-of-N generation without verifier feedback",
+    "candidate": "best-of-N generation with verifier feedback and repair",
+    "metric": "valid-solution rate and median objective improvement at equal token budget",
+    "metric_id": "valid_solution_rate",
+    "mechanism_id": "verifier_invalid_trajectory_pruning",
+    "expected_observation": "valid-solution rate increases by at least 10% without worse median latency",
+    "disconfirming_observation": "validity does not improve or objective quality regresses at equal budget",
+    "data": "50 public constrained optimization tasks with deterministic validators",
+    "code": "sandboxed Python evaluation harness with seeded candidate generation",
+    "compute_estimate": "CPU plus fewer than 5 GPU-hours",
+    "evidence_ids": [
+      "opportunity-focus-evidence",
+      "opportunity-neighbor-evidence"
+    ],
+    "uncertainty": 0.42,
+    "expires_at": "2027-01-01T00:00:00Z",
+    "failure_modes": [
+      "benchmark too small",
+      "verifier leakage"
+    ],
+    "stop_rule": "stop if validity drops in two consecutive seeded runs"
+  }
+}

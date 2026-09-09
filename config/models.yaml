@@ -1,0 +1,239 @@
+{
+  "providers": {
+    "codex_chatgpt_account": {
+      "status": "active",
+      "auth_mode": "chatgpt_account",
+      "purpose": ["writer", "maintainer", "repair", "review", "deep_analysis"],
+      "default_ai_mode": "codex"
+    },
+    "codex_chatgpt_high": {
+      "status": "preferred_when_available",
+      "auth_mode": "chatgpt_account",
+      "purpose": ["daily_heavy_analysis", "research_expansion", "synthesis", "critique"],
+      "default_ai_mode": "codex_high",
+      "model_env": "GETINFO_CODEX_MODEL",
+      "recommended_model_label": "GPT-5.6 Sol when available in Codex",
+      "notes": "Model availability is account and rollout dependent. The runtime passes GETINFO_CODEX_MODEL to `codex exec --model` only when set."
+    },
+    "openai_api": {
+      "status": "disabled",
+      "disabled_reason": "fallback_only_until_key_configured",
+      "auth_mode": "api_key",
+      "model_env": "GETINFO_AI_MODEL",
+      "default_model": "gpt-5-mini",
+      "purpose": ["api_fallback", "structured_json_agent"]
+    },
+    "cpa_chatgpt_api": {
+      "status": "available_when_env_configured",
+      "auth_mode": "api_key",
+      "api_key_env": "CPA_API_KEY",
+      "base_url_env": "CPA_BASE_URL",
+      "model_env": "GETINFO_CPA_MODEL",
+      "api_style_env": "GETINFO_CPA_API_STYLE",
+      "default_model": "gpt-5.6-sol",
+      "default_ai_mode": "dynamic",
+      "purpose": ["dynamic_research_agents", "deep_analysis", "critique", "synthesis", "research_invention"],
+      "notes": "OpenAI-compatible CPA endpoint. API keys are read from environment variables only and must not be committed or archived."
+    },
+    "vertex_gemini": {
+      "status": "available_when_vertex_auth_passes",
+      "auth_mode": "gcloud_application_default_credentials",
+      "default_ai_mode": "vertex_gemini",
+      "project_env": "GCP_PROJECT_ID",
+      "location_env": "GCP_LOCATION",
+      "model_env": "GETINFO_VERTEX_GEMINI_MODEL",
+      "fallback_model_env": "GEMINI_VERTEX_MODEL",
+      "default_model": "gemini-3.5-flash",
+      "purpose": ["external_advisor", "parallel_review", "multimodal_understanding", "structured_json_agent"],
+      "notes": "Current local smoke test failed with Vertex PERMISSION_DENIED, so this provider should be considered configured but not verified until GCP billing/permissions are fixed."
+    },
+    "vertex_gemini_media": {
+      "status": "catalog_only_until_media_adapters_exist",
+      "auth_mode": "gcloud_application_default_credentials",
+      "purpose": ["visual_summary", "image_generation", "tts", "live_audio", "video_generation"],
+      "notes": "Image, audio, Live, and video models need dedicated adapters; they are not routed through the text generateContent adapter by default."
+    },
+    "gemini": {
+      "status": "disabled",
+      "disabled_reason": "legacy_api_key_invalid_2026-05-02_use_vertex_gemini_instead"
+    },
+    "siliconflow": {
+      "status": "disabled",
+      "disabled_reason": "invalid_api_key_2026-05-02"
+    },
+    "grok_xai": {
+      "status": "disabled",
+      "disabled_reason": "invalid_api_key_2026-05-02"
+    }
+  },
+  "model_routing": {
+    "chatgpt_deep_analysis": {
+      "provider": "codex_chatgpt_high",
+      "ai_mode": "codex_high",
+      "model_env": "GETINFO_CODEX_MODEL",
+      "recommended_model_label": "GPT-5.6 Sol in Codex when available"
+    },
+    "dynamic_research_agents": {
+      "provider": "cpa_chatgpt_api",
+      "ai_mode": "dynamic",
+      "config_path": "config/research-agents.yaml",
+      "model_env": "GETINFO_CPA_MODEL",
+      "default_model": "gpt-5.6-sol"
+    },
+    "external_gemini_review": {
+      "provider": "vertex_gemini",
+      "ai_mode": "vertex_gemini",
+      "model_env": "GETINFO_VERTEX_GEMINI_MODEL",
+      "default_model": "gemini-3.5-flash"
+    },
+    "cheap_gemini_scan": {
+      "provider": "vertex_gemini",
+      "ai_mode": "vertex_gemini",
+      "model_env": "GETINFO_VERTEX_GEMINI_MODEL",
+      "default_model": "gemini-3.1-flash-lite"
+    },
+    "gemini_reasoning_review": {
+      "provider": "vertex_gemini",
+      "ai_mode": "vertex_gemini",
+      "model_env": "GETINFO_VERTEX_GEMINI_MODEL",
+      "default_model": "gemini-3.1-pro-preview"
+    },
+    "visual_summary": {
+      "provider": "vertex_gemini_media",
+      "adapter_status": "pending",
+      "preferred_models": ["gemini-3.1-flash-image", "gemini-3-pro-image", "nano-banana-pro", "imagen-4"]
+    },
+    "audio_summary": {
+      "provider": "vertex_gemini_media",
+      "adapter_status": "pending",
+      "preferred_models": ["gemini-3.1-flash-tts-preview", "gemini-2.5-pro-tts-preview"]
+    }
+  },
+  "sub2api_openai_oauth_catalog": {
+    "discovered_at": "2026-07-11",
+    "endpoint": "GETINFO_CPA_BASE_URL",
+    "discovery_rule": "Treat /models as discovery only. A model becomes routable only after a real no-private-content generation probe succeeds.",
+    "text_generation": [
+      {
+        "model": "gpt-5.6-sol",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["critic_orchestration", "deep_research", "research_invention", "final_synthesis"]
+      },
+      {
+        "model": "gpt-5.6",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["general_frontier_reasoning"]
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["structured_extraction", "mechanical_normalization", "cost_balanced_workers"]
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["fast_scan", "triage"]
+      },
+      {
+        "model": "gpt-5.5",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["compatibility_fallback"]
+      },
+      {
+        "model": "gpt-5.4",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["compatibility_fallback", "role_experiments"]
+      },
+      {
+        "model": "gpt-5.4-2026-03-05",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["reproducible_snapshot_runs"]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["high_volume_extraction", "cheap_review"]
+      },
+      {
+        "model": "gpt-5.3-codex-spark",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["runtime_debugging", "collector_failure_debugging", "test_failure_triage", "trace_debugging"],
+        "routing_constraint": "debug_only_never_research_synthesis_invention_debate_or_critic"
+      },
+      {
+        "model": "codex-auto-review",
+        "probe_status": "live_generation_passed",
+        "preferred_for": ["code_review_second_opinion"]
+      }
+    ],
+    "image_generation": [
+      {
+        "model": "gpt-image-2",
+        "discovery_status": "listed_by_models_endpoint",
+        "probe_status": "blocked_group_capability",
+        "blocker": "Image generation is not enabled for this group",
+        "routing_rule": "Do not advertise or route image generation until a live image payload probe succeeds."
+      }
+    ]
+  },
+  "gemini_model_catalog": {
+    "text_reasoning_generate_content": [
+      {
+        "model": "gemini-3.5-flash",
+        "status": "stable",
+        "best_for": ["agentic_workflows", "coding_review", "external_research_review"]
+      },
+      {
+        "model": "gemini-3.1-pro-preview",
+        "status": "preview",
+        "best_for": ["complex_reasoning", "long_context_review"]
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "status": "preview",
+        "best_for": ["multimodal_understanding", "agentic_tasks"]
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "status": "stable_or_region_dependent",
+        "best_for": ["cheap_high_volume_scan", "summarization", "routing"]
+      },
+      {
+        "model": "gemini-2.5-pro",
+        "status": "ga",
+        "best_for": ["complex_reasoning", "coding", "multimodal"]
+      },
+      {
+        "model": "gemini-2.5-flash",
+        "status": "ga",
+        "best_for": ["price_performance", "general_multimodal"]
+      },
+      {
+        "model": "gemini-2.5-flash-lite",
+        "status": "ga",
+        "best_for": ["lowest_cost", "high_throughput"]
+      }
+    ],
+    "image_generation_or_editing": [
+      {"model": "gemini-3.1-flash-image", "status": "verify_model_id_before_use", "adapter": "pending"},
+      {"model": "gemini-3-pro-image", "status": "verify_model_id_before_use", "adapter": "pending"},
+      {"model": "nano-banana-pro", "status": "verify_model_id_before_use", "adapter": "pending"},
+      {"model": "nano-banana", "status": "verify_model_id_before_use", "adapter": "pending"},
+      {"model": "imagen-4", "status": "verify_model_id_before_use", "adapter": "pending"}
+    ],
+    "audio_and_speech": [
+      {"model": "gemini-3.1-flash-live-preview", "status": "preview", "adapter": "pending_live_api"},
+      {"model": "gemini-3.1-flash-tts-preview", "status": "preview", "adapter": "pending_tts"},
+      {"model": "gemini-2.5-flash-native-audio-preview-12-2025", "status": "preview", "adapter": "pending_live_api"},
+      {"model": "gemini-2.5-flash-tts-preview", "status": "preview", "adapter": "pending_tts"},
+      {"model": "gemini-2.5-pro-tts-preview", "status": "preview", "adapter": "pending_tts"}
+    ],
+    "video_music_and_agentic_specialists": [
+      {"model": "veo-3.1", "status": "media_adapter_pending"},
+      {"model": "veo-3.1-fast", "status": "media_adapter_pending"},
+      {"model": "lyria-3-pro-preview", "status": "music_adapter_pending"},
+      {"model": "gemini-deep-research-preview", "status": "managed_agent_adapter_pending"},
+      {"model": "gemini-deep-research-max-preview", "status": "managed_agent_adapter_pending"}
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=GetInformation daily heavy intelligence contract
+
+[Service]
+Type=oneshot
+TimeoutStartSec=2h
+Restart=on-failure
+RestartSec=2m
+SuccessExitStatus=75
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+EnvironmentFile=/opt/getinformation/repo/config/storage-policy.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/run_contract.py --contract contracts/daily-heavy-intelligence.yaml --resume-key daily-heavy --max-resume-attempts 12

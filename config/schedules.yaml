@@ -1,0 +1,26 @@
+{
+  "schedules": [
+    {"id": "rapid_scan", "contract": "contracts/rapid-scan.yaml", "systemd_timer": "getinfo-rapid.timer", "cadence": "15m"},
+    {"id": "x_timeline", "contract": "contracts/x-timeline.yaml", "systemd_timer": "getinfo-x.timer", "cadence": "15m"},
+    {"id": "daily_light", "contract": "contracts/daily.yaml", "systemd_timer": "getinfo-daily.timer", "cadence": "daily_light_smoke"},
+    {"id": "daily_heavy_intelligence", "contract": "contracts/daily-heavy-intelligence.yaml", "systemd_timer": "getinfo-daily-heavy.timer", "cadence": "daily_heavy_private_brief"},
+    {"id": "source_discovery", "contract": "contracts/source-discovery.yaml", "systemd_timer": "getinfo-discovery.timer", "cadence": "4h"},
+    {"id": "adaptive_public_source_refresh", "contract": "contracts/public-source-coverage.yaml", "systemd_timer": "getinfo-public-source-coverage.timer", "cadence": "15m_due_sources_only"},
+    {"id": "opportunity_watch", "contract": "contracts/opportunity-watch.yaml", "systemd_timer": "getinfo-opportunity-watch.timer", "cadence": "4h"},
+    {"id": "exploration_backlog", "contract": "contracts/exploration-backlog.yaml", "systemd_timer": "getinfo-exploration.timer", "cadence": "1h"},
+    {"id": "experiment_workbench", "contract": "contracts/experiment-workbench.yaml", "systemd_timer": "getinfo-experiments.timer", "cadence": "4h"},
+    {"id": "runtime_backup", "contract": "scripts/backup_runtime.py", "systemd_timer": "getinfo-backup.timer", "cadence": "daily_backup"},
+    {"id": "latest_report_push", "contract": "scripts/notify_latest_report.py", "systemd_timer": "getinfo-report-push.timer", "cadence": "daily_after_report"},
+    {"id": "learning_path", "contract": "contracts/learning-path.yaml", "systemd_timer": "manual_or_weekly", "cadence": "weekly_or_topic_triggered"},
+    {"id": "social_draft", "contract": "contracts/social-draft.yaml", "systemd_timer": "manual_or_daily", "cadence": "daily_draft_review"},
+    {"id": "lab_survey", "contract": "contracts/lab-survey.yaml", "systemd_timer": "manual_or_monthly", "cadence": "monthly_or_on_demand"},
+    {"id": "weekly_curator", "contract": "contracts/weekly-curator.yaml", "systemd_timer": "getinfo-weekly.timer", "cadence": "weekly"},
+    {"id": "runtime_health_monitor", "contract": "scripts/runtime_health_monitor.py", "systemd_timer": "getinfo-health.timer", "cadence": "hourly"},
+    {"id": "goal_loop_autopilot", "contract": "scripts/goal_loop_autopilot.py", "systemd_timer": "getinfo-goal-autopilot.timer", "cadence": "2h_safe_goal_progress"},
+    {"id": "ai_provider_activation_watcher", "contract": "scripts/ai_provider_activation_watcher.py", "systemd_timer": "getinfo-ai-provider-watcher.timer", "cadence": "30m_resume_after_manual_auth"},
+    {"id": "ai_provider_blocker_push", "contract": "scripts/notify_provider_blocker.py", "systemd_timer": "getinfo-provider-blocker-push.timer", "cadence": "1h_until_provider_ready"},
+    {"id": "expert_lens_backlog_bridge", "contract": "scripts/expert_lens_backlog_bridge.py", "systemd_timer": "getinfo-expert-lens-backlog-bridge.timer", "cadence": "2h_provider_waiting_progress"},
+    {"id": "expert_lens_backlog_executor", "contract": "scripts/expert_lens_backlog_executor.py", "systemd_timer": "getinfo-expert-lens-backlog-executor.timer", "cadence": "2h_provider_waiting_progress"},
+    {"id": "source_registry_curator", "contract": "contracts/source-registry-curator.yaml", "systemd_timer": "getinfo-source-registry-curator.timer", "cadence": "6h_safe_source_expansion_preview"}
+  ]
+}

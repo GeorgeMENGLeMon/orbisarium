@@ -1,0 +1,82 @@
+{
+  "id": "daily",
+  "description": "Daily deterministic pipeline dry-run capable contract.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_types": [
+        "official_blog",
+        "official_docs",
+        "research_page",
+        "university_lab_news",
+        "research_seminar",
+        "jobs_page",
+        "developer_events",
+        "developer_platform",
+        "personal_blog"
+      ],
+      "active_topic_limit": 8,
+      "context_limits": {
+        "topic_evidence_per_topic": 100,
+        "topic_timeline_per_topic": 80,
+        "dossier_evidence_per_dossier": 120,
+        "entity_edges_total": 1500,
+        "source_documents_per_event": 1,
+        "artifacts_per_raw_event": 2,
+        "dossier_snapshots_per_dossier": 1,
+        "exploration_tasks_per_topic": 30,
+        "exploration_runs_per_topic": 5,
+        "analysis_artifacts_per_topic": 2
+      }
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {
+      "id": "plan_source_universe_coverage",
+      "type": "source_universe.plan",
+      "config_path": "config/source-universe.yaml",
+      "limit_per_family": 3
+    },
+    {
+      "id": "claim_due_daily_sources",
+      "type": "source_dispatch.claim_due",
+      "source_types": [
+        "official_blog",
+        "official_docs",
+        "research_page",
+        "university_lab_news",
+        "research_seminar",
+        "jobs_page",
+        "developer_events",
+        "developer_platform",
+        "personal_blog"
+      ],
+      "max_sources": 18,
+      "max_requests": 54,
+      "max_wall_seconds": 240,
+      "max_per_host": 2,
+      "lease_seconds": 720
+    },
+    {
+      "id": "collect_official_sources",
+      "type": "collector.source_coverage",
+      "dispatch_from": "claim_due_daily_sources",
+      "limit_per_source": 3
+    },
+    {"id": "ground_daily_source_documents", "type": "document_grounding.ensure", "max_documents": 120},
+    {"id": "build_daily_candidate_queue", "type": "candidate_queue.build", "candidate_types": ["event"]},
+    {"id": "score_daily_candidates", "type": "ranker.score", "limit": 1000, "candidate_types": ["event"]},
+    {"id": "quality_gate", "type": "quality.noop"},
+    {"id": "daily_writer", "type": "codex.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

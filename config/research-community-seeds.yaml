@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "description": "High-trust research community and person seeds discovered from private-source discussion. These are not active facts until verified by public sources, but they should guide people graph expansion and source discovery.",
+  "seeds": [
+    {
+      "id": "community_fai_seminar",
+      "type": "research_seminar",
+      "name": "FAI-Seminar",
+      "full_name": "International Seminar on Foundational Artificial Intelligence",
+      "priority": "p0",
+      "status": "candidate_verified_public_homepage",
+      "topics": ["foundational_ai", "machine_learning_theory", "online_learning", "reinforcement_learning", "algorithmic_reasoning"],
+      "channels": [
+        {"platform": "homepage", "url": "https://www.fai-seminar.ac.cn/"},
+        {"platform": "previous_talks", "url": "https://www.fai-seminar.ac.cn/FAI/previous.html"},
+        {"platform": "bilibili", "handle": "FAI-Seminar", "verification_status": "needs_url_check"},
+        {"platform": "wechat", "handle": "人工智能基础研究", "verification_status": "manual_only"}
+      ],
+      "tracking_policy": "Track speakers, topics, slides, recordings, and cited papers. Promote speaker profiles only after official/scholar/homepage verification.",
+      "why_track": "FAI-Seminar is a concentrated source of Chinese-language foundational AI talks by active researchers; it can surface high-signal people and paper lineages earlier than generic feeds."
+    },
+    {
+      "id": "person_yan_dai",
+      "type": "person",
+      "display_name": "Yan Dai / 戴言",
+      "priority": "p0",
+      "status": "candidate_verified_public_homepage",
+      "topics": ["online_learning", "mechanism_design", "learning_theory", "bandits", "markov_decision_processes", "resource_allocation"],
+      "channels": [
+        {"platform": "homepage", "url": "https://yandaichn.github.io/"},
+        {"platform": "publications", "url": "https://yandaichn.github.io/publications/"},
+        {"platform": "google_scholar", "url": "https://scholar.google.com/citations?hl=en&user=gkG4z3IAAAAJ"},
+        {"platform": "fai_seminar_previous_talks", "url": "https://www.fai-seminar.ac.cn/FAI/previous.html"}
+      ],
+      "tracking_policy": "Track papers, blog posts, talks, coauthors, and seminar appearances. Connect to EconCS, online learning, bandits, and RL theory topics.",
+      "why_track": "This is an example of a high-value person surfaced by private discussion: research-active, public homepage, Scholar profile, seminar traces, and strong topic relevance."
+    },
+    {
+      "id": "community_tsinghua_yao_class_network",
+      "type": "education_research_network",
+      "name": "Tsinghua Yao Class / IIIS network",
+      "priority": "p1",
+      "status": "candidate",
+      "channels": [
+        {"platform": "official_page", "url": "https://iiis.tsinghua.edu.cn/en/Yao_Class/About_Yao_Class.htm"}
+      ],
+      "tracking_policy": "Use as a network clue, not a prestige shortcut. Track only people with public research/code/paper evidence.",
+      "why_track": "Yao Class/IIIS appears frequently in high-signal Chinese AI/theory networks; useful for graph expansion but must be filtered against credential-only or marketing content."
+    },
+    {
+      "id": "community_princeton_ai_lab",
+      "type": "research_lab",
+      "name": "Princeton AI Lab",
+      "priority": "p1",
+      "status": "candidate",
+      "channels": [
+        {"platform": "events", "url": "https://ai.princeton.edu/events"},
+        {"platform": "news", "url": "https://ai.princeton.edu/news"}
+      ],
+      "tracking_policy": "Track events, speaker lists, talks, research collaboration signals, and student/researcher unconference outputs.",
+      "why_track": "Useful as a lab/community-level source for frontier research direction and people graph discovery."
+    }
+  ],
+  "anti_noise_policy": [
+    "Do not promote a person based on school/company prestige alone.",
+    "Require public artifacts: papers, code, homepage, talks, course notes, seminar pages, or verified lab affiliation.",
+    "Reject pure influencer/marketing accounts even when they mention high-status institutions.",
+    "Use private Zhihu/X mentions only as discovery triggers; verify through official/scholar/public sources."
+  ]
+}

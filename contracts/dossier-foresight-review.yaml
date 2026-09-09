@@ -1,0 +1,27 @@
+{
+  "id": "dossier_foresight_review",
+  "description": "Promote evidence-bound forecast candidates through high-reasoning plan authoring, governed critique, the forecast ledger, and bounded public actions.",
+  "preflight": {
+    "require_harness_integrity_key": true,
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_storage_guard": true
+  },
+  "steps": [
+    {
+      "id": "promote_governed_foresight_candidates",
+      "type": "foresight.promote_candidates",
+      "config_path": "config/research-agents.yaml",
+      "limit": 20
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "governed_invocation_journal": true,
+    "forecast_ledger": true,
+    "bounded_action_queue": true
+  }
+}

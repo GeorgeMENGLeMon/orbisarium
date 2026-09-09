@@ -1,0 +1,113 @@
+{
+  "id": "research_institute_cycle",
+  "description": "Continuous private research institute loop: refresh evidence context, rebuild topic neurons, compile hypothesis portfolio, generate action queue, and turn promising hypotheses into experiment backlog.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "active_topic_limit": 10,
+      "queued_exploration_topic_limit": 14,
+      "experiment_topic_limit": 8,
+      "lens_ids": [
+        "abstraction_generalization_lens",
+        "agent_system_survey_lens",
+        "agent_trajectory_react_lens",
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "rl_experience_search_lens",
+        "spatial_intelligence_human_lens",
+        "world_model_causal_lens"
+      ],
+      "context_limits": {
+        "topic_evidence_per_topic": 240,
+        "topic_timeline_per_topic": 180,
+        "dossier_evidence_per_dossier": 400,
+        "entity_edges_total": 6000,
+        "source_documents_per_event": 2,
+        "artifacts_per_raw_event": 3,
+        "dossier_snapshots_per_dossier": 2,
+        "exploration_tasks_per_topic": 80,
+        "exploration_runs_per_topic": 20,
+        "analysis_artifacts_per_topic": 3
+      }
+    }
+  },
+  "preflight": {
+    "require_harness_integrity_key": true,
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_storage_guard": true,
+    "require_model_routes": [
+      {
+        "agent_id": "source_coverage_agent",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "exploration_critic",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "synthesis_forecast_agent",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      }
+    ]
+  },
+  "steps": [
+    {"id": "activate_expert_lens_corpus", "type": "expert_corpus.activate"},
+    {"id": "execute_expert_corpus_backfill", "type": "exploration.execute", "limit": 8, "execute_private": false, "require_queued": true, "max_rounds": 2, "max_results_per_provider": 3, "max_wall_seconds": 180, "policy_path": "config/exploration-depth-policy.yaml", "ai_mode": "dynamic", "generated_by": "expert_corpus.activate"},
+    {"id": "plan_source_universe_coverage", "type": "source_universe.plan", "config_path": "config/source-universe.yaml", "limit_per_family": 3},
+    {"id": "schedule_public_exploration_backlog", "type": "exploration.schedule", "limit": 40, "budget_points": 14, "execute_private": false, "generated_by": "source_universe.plan"},
+    {"id": "execute_public_exploration_tasks", "type": "exploration.execute", "limit": 12, "execute_private": false, "require_queued": true, "max_rounds": 3, "max_results_per_provider": 4, "max_wall_seconds": 300, "policy_path": "config/exploration-depth-policy.yaml", "ai_mode": "dynamic", "generated_by": "source_universe.plan"},
+    {"id": "ground_latest_evidence", "type": "document_grounding.ensure", "max_documents": 120},
+    {"id": "refresh_topics_after_exploration", "type": "topic.assign_backfill", "main_window_days": 30, "deep_window_days": 90, "extended_window_days": 150, "max_events": 1000},
+    {"id": "refresh_research_expansion", "type": "research_expansion.mine", "top_clusters": 6, "ai_mode": "dynamic"},
+    {"id": "refresh_research_invention", "type": "research_invention.mine", "top_clusters": 6, "ai_mode": "dynamic"},
+    {"id": "refresh_information_neurons", "type": "information_neurons.build", "topic_limit": 40},
+    {"id": "schedule_neuron_source_gap_expansion", "type": "exploration.schedule", "limit": 20, "budget_points": 12, "execute_private": false, "generated_by": "information_neurons.source_coverage_gap"},
+    {"id": "execute_neuron_source_gap_expansion", "type": "exploration.execute", "limit": 8, "execute_private": false, "require_queued": true, "max_rounds": 4, "max_results_per_provider": 4, "max_wall_seconds": 240, "policy_path": "config/exploration-depth-policy.yaml", "ai_mode": "dynamic", "generated_by": "information_neurons.source_coverage_gap"},
+    {"id": "ground_neuron_source_gap_evidence", "type": "document_grounding.ensure", "max_documents": 120},
+    {"id": "refresh_topics_after_neuron_source_gap", "type": "topic.assign_backfill", "main_window_days": 30, "deep_window_days": 90, "extended_window_days": 150, "max_events": 1000},
+    {"id": "compile_institute_portfolio", "type": "research_institute.loop", "topic_limit": 6, "min_portfolio_score": 35},
+    {"id": "execute_research_actions", "type": "research_actions.execute", "topic_limit": 6, "action_limit": 24, "max_rounds": 3, "ai_mode": "dynamic"},
+    {"id": "execute_research_action_exploration", "type": "exploration.execute", "limit": 8, "execute_private": false, "require_queued": true, "max_rounds": 3, "max_results_per_provider": 4, "max_wall_seconds": 240, "policy_path": "config/exploration-depth-policy.yaml", "ai_mode": "dynamic", "generated_by": "research_action_loop"},
+    {"id": "ground_research_action_evidence", "type": "document_grounding.ensure", "max_documents": 80},
+    {"id": "refresh_topics_after_research_actions", "type": "topic.assign_backfill", "main_window_days": 30, "deep_window_days": 90, "extended_window_days": 150, "max_events": 1000},
+    {"id": "refresh_research_expansion_after_actions", "type": "research_expansion.mine", "top_clusters": 6, "ai_mode": "dynamic"},
+    {"id": "refresh_research_invention_after_actions", "type": "research_invention.mine", "top_clusters": 6, "ai_mode": "dynamic"},
+    {"id": "execute_research_actions_after_evidence_gain", "type": "research_actions.execute", "topic_limit": 6, "action_limit": 12, "max_rounds": 2, "ai_mode": "dynamic"},
+    {"id": "compile_research_blackboard", "type": "research_blackboard.compile", "topic_limit": 24},
+    {"id": "schedule_research_blackboard_followups", "type": "research_blackboard.schedule", "topic_limit": 24, "limit": 40},
+    {"id": "promote_analysis_ready_signals", "type": "signal.promote_analysis_ready", "min_score": 65, "min_analysis_score": 0.75, "limit": 50},
+    {
+      "id": "sync_quality_passed_topics_to_dossiers",
+      "type": "dossier.sync_active_topics",
+      "limit": 6,
+      "required_result_statuses": ["pass", "partial", "no_candidates"]
+    },
+    {
+      "id": "promote_governed_foresight_candidates",
+      "type": "foresight.promote_candidates",
+      "limit": 20,
+      "required_result_statuses": ["pass", "no_candidates", "planned"]
+    },
+    {"id": "compile_experiment_backlog", "type": "experiment.compile", "limit": 24, "budget_points": 16},
+    {"id": "execute_guarded_institute_experiments", "type": "experiment.execute", "limit": 6, "budget_points": 6},
+    {"id": "decide_institute_experiment_outcomes", "type": "experiment.decide", "limit": 12},
+    {"id": "export_institute_dossiers_to_studyos", "type": "studyos.export_dossiers", "limit": 8},
+    {"id": "export_institute_papers_to_zotero", "type": "zotero.export_dossier_papers", "limit": 8},
+    {"id": "mine_evolution_candidates", "type": "skill_factory.mine"},
+    {"id": "research_institute_quality_gate", "type": "quality.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "research_blackboard": true,
+    "research_institute_cycle": true,
+    "hypothesis_portfolio": true,
+    "action_queue": true
+  }
+}

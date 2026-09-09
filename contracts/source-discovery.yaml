@@ -1,0 +1,42 @@
+{
+  "id": "source_discovery",
+  "description": "Discover new people, labs, sources, and relationship edges from high-quality content.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_statuses": ["active", "probation", "candidate"],
+      "active_topic_limit": 8,
+      "context_limits": {
+        "topic_evidence_per_topic": 80,
+        "topic_timeline_per_topic": 60,
+        "dossier_evidence_per_dossier": 100,
+        "entity_edges_total": 1500,
+        "source_documents_per_event": 1,
+        "artifacts_per_raw_event": 2,
+        "dossier_snapshots_per_dossier": 1,
+        "exploration_tasks_per_topic": 30,
+        "exploration_runs_per_topic": 5,
+        "analysis_artifacts_per_topic": 2
+      }
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": true,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "plan_source_universe_coverage", "type": "source_universe.plan", "config_path": "config/source-universe.yaml", "limit_per_family": 4},
+    {"id": "scan_researcher_graph", "type": "collector.people_graph"},
+    {"id": "scan_paper_code_ecosystem", "type": "collector.papers", "source_types": ["paper_index"], "max_results": 6},
+    {"id": "build_discovery_candidate_queue", "type": "candidate_queue.build", "candidate_types": ["source", "entity", "edge"]},
+    {"id": "score_discovery_candidates", "type": "ranker.score", "limit": 1000, "candidate_types": ["source", "person", "organization", "publication", "project", "topic", "edge"]},
+    {"id": "codex_light_rerank", "type": "codex.rerank", "limit": 50},
+    {"id": "codex_candidate_curator", "type": "codex.exec", "prompt": "Review recent high-quality posts, papers, repos, and official AI lab updates. Propose candidate people, labs, sources, and graph edges. Do not promote anything to active."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

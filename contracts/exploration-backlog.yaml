@@ -1,0 +1,65 @@
+{
+  "id": "exploration_backlog",
+  "description": "Budgeted active exploration loop: schedule queued public exploration tasks, execute them, ground new evidence, and refresh topic/neuron state.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "active_topic_limit": 4,
+      "queued_exploration_topic_limit": 10,
+      "context_limits": {
+        "topic_evidence_per_topic": 80,
+        "topic_timeline_per_topic": 80,
+        "dossier_evidence_per_dossier": 160,
+        "entity_edges_total": 2000,
+        "source_documents_per_event": 1,
+        "artifacts_per_raw_event": 2,
+        "dossier_snapshots_per_dossier": 1,
+        "exploration_tasks_per_topic": 40,
+        "exploration_runs_per_topic": 4,
+        "analysis_artifacts_per_topic": 1
+      }
+    }
+  },
+  "preflight": {
+    "require_harness_integrity_key": true,
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_storage_guard": true,
+    "require_model_routes": [
+      {
+        "agent_id": "exploration_evidence_intake",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "exploration_critic",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "exploration_synthesizer",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      }
+    ]
+  },
+  "steps": [
+    {"id": "normalize_exploration_task_queries", "type": "exploration.normalize_queries", "limit": 2000},
+    {"id": "schedule_research_blackboard_followups", "type": "research_blackboard.schedule", "topic_limit": 24, "limit": 40},
+    {"id": "schedule_source_universe_exploration", "type": "exploration.schedule", "limit": 30, "budget_points": 16, "execute_private": false, "generated_by": "source_universe.plan"},
+    {"id": "execute_source_universe_exploration", "type": "exploration.execute", "limit": 6, "execute_private": false, "require_queued": true, "max_rounds": 3, "max_results_per_provider": 4, "max_wall_seconds": 300, "ai_mode": "dynamic", "generated_by": "source_universe.plan"},
+    {"id": "schedule_public_exploration_backlog", "type": "exploration.schedule", "limit": 30, "budget_points": 8, "execute_private": false},
+    {"id": "execute_queued_public_exploration", "type": "exploration.execute", "limit": 4, "execute_private": false, "require_queued": true, "max_rounds": 3, "max_results_per_provider": 4, "max_wall_seconds": 180, "ai_mode": "dynamic"},
+    {"id": "ground_exploration_documents", "type": "document_grounding.ensure", "max_documents": 80},
+    {"id": "refresh_topics_after_exploration", "type": "topic.assign_backfill", "main_window_days": 30, "deep_window_days": 90, "extended_window_days": 150, "max_events": 500},
+    {"id": "refresh_information_neurons_after_exploration", "type": "information_neurons.build", "topic_limit": 20},
+    {"id": "exploration_quality_gate", "type": "quality.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "exploration_schedule": true
+  }
+}

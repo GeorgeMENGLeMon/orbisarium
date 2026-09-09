@@ -1,0 +1,92 @@
+:root {
+  --font-ui: "Harding Text Web", "Avenir Next", "SF Pro Text", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-reading: "CMU Serif", "Source Han Serif CN", "Source Han Serif SC",
+    "Noto Serif CJK SC", Georgia, serif;
+  --font-mono: "CMU Typewriter Text", "JetBrains Mono", "SF Mono",
+    ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+blockquote,
+dd,
+td,
+.title,
+.edition h1,
+.edition .sub,
+.hero h1,
+.brief-grid h3,
+.row strong,
+.dochead h2,
+.lead,
+.story strong,
+.noteitem,
+.maincol,
+.sheet-body,
+.side-body,
+.block-body,
+.body,
+.detail-head h2,
+.detail-section p,
+.detail-kv dd {
+  font-family: var(--font-reading);
+}
+
+th,
+.muted,
+.meta,
+.nav a,
+.tabs,
+.head,
+.detail-kicker,
+.detail-section h3,
+.detail-kv dt,
+.detail-meter-label,
+.detail-meter-value,
+.tag,
+.stamp,
+.rail nav a,
+.rail .foot,
+.commandbar,
+.band span,
+.strip span,
+.topline,
+.actionline,
+.actions,
+.links a,
+.telemetry,
+.cmd,
+.sheet-head,
+.side-head,
+.block-head,
+.indexcol strong,
+.notecol strong {
+  font-family: var(--font-ui);
+}
+
+.mono,
+.score,
+.log,
+.mark,
+.rail .mark,
+.detail-score,
+code,
+pre,
+kbd {
+  font-family: var(--font-mono) !important;
+}

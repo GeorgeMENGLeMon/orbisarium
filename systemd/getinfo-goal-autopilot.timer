@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation safe goal-loop autopilot
+
+[Timer]
+OnBootSec=10m
+OnUnitActiveSec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

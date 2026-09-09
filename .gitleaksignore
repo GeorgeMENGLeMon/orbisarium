@@ -1,0 +1,2 @@
+# Reviewed bibliography citekey in a Zotero test fixture, not a credential.
+tests/integrations/test_zotero.py:generic-api-key:125

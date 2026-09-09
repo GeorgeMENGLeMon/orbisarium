@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "updated_at": "2026-05-26",
+  "runtime_modes": {
+    "logged_in_fulltext": {
+      "preferred": "dedicated_playwright_profile",
+      "local_mac": {
+        "profile_dir": ".secrets/browser-profiles/<source>",
+        "extraction_order": [
+          "dom_readability",
+          "browser_text_snapshot",
+          "screenshot",
+          "accessibility_rescue_manual"
+        ],
+        "foreground_policy": "must_not_use_daily_foreground_browser_for_scheduled_jobs"
+      },
+      "vps": {
+        "profile_dir": "/opt/getinformation/secrets/browser-profiles/<source>",
+        "display": "xvfb_or_novnc_for_manual_login",
+        "scheduler": "systemd"
+      },
+      "guardrails": [
+        "manual_login_only",
+        "no_password_storage",
+        "no_captcha_bypass",
+        "profiles_are_secrets",
+        "fulltext_capture_top_k_only"
+      ]
+    }
+  },
+  "source_tiers": {
+    "tier_0_primary": {
+      "trust": "high",
+      "examples": [
+        "official_lab_blog",
+        "official_docs_changelog",
+        "arxiv",
+        "semantic_scholar",
+        "openalex",
+        "github_release",
+        "official_event_page"
+      ]
+    },
+    "tier_1_expert": {
+      "trust": "medium_high",
+      "examples": [
+        "researcher_blog",
+        "personal_homepage",
+        "verified_github_user",
+        "google_scholar_profile",
+        "high_signal_x_account"
+      ]
+    },
+    "tier_2_community": {
+      "trust": "medium_low_until_verified",
+      "examples": [
+        "zhihu",
+        "hacker_news",
+        "lesswrong",
+        "linux_do",
+        "v2ex",
+        "stack_exchange",
+        "github_discussions"
+      ]
+    },
+    "tier_3_broad_search": {
+      "trust": "low_until_verified",
+      "examples": [
+        "brave_search",
+        "global_search",
+        "generic_social_search"
+      ]
+    }
+  },
+  "cadence": {
+    "rapid_scan": {
+      "frequency": "15m",
+      "llm": false,
+      "scope": [
+        "p0_x_timelines",
+        "official_lab_deltas",
+        "github_release_watch",
+        "arxiv_query_deltas"
+      ]
+    },
+    "zhihu_discovery": {
+      "frequency": "1h-4h",
+      "llm": false,
+      "quota_budget": {
+        "zhihu_search_calls_per_day": 200,
+        "hot_list_calls_per_day": 2,
+        "fulltext_browser_pages_per_day": 60
+      },
+      "fulltext_policy": "only_top_ranked_or_user_requested"
+    },
+    "source_discovery": {
+      "frequency": "4h",
+      "llm": "light_codex_review_for_top_k_or_borderline"
+    },
+    "daily_report": {
+      "frequency": "daily",
+      "llm": "codex_writer_allowed"
+    },
+    "weekly_curator": {
+      "frequency": "weekly",
+      "llm": "codex_curator_allowed"
+    }
+  },
+  "query_packs": {
+    "research": [
+      "(\"agent\" OR \"tool use\" OR \"computer use\") AND (benchmark OR evaluation OR dataset)",
+      "(\"LLM inference\" OR \"serving\" OR \"KV cache\" OR \"speculative decoding\")",
+      "(\"SGLang\" OR \"vLLM\" OR \"Triton\" OR \"CUDA kernel\")",
+      "(\"world model\" OR \"robotics foundation model\" OR \"embodied AI\")",
+      "(\"formal reasoning\" OR \"theorem proving\" OR \"proof assistant\")"
+    ],
+    "learning": [
+      "(\"CS PhD\" OR \"machine learning systems lab\" OR \"MLSys lab\")",
+      "(\"MIT course\" OR \"CMU course\" OR \"Stanford CS\" OR \"Berkeley CS\")",
+      "(\"reading group\" OR \"seminar\" OR \"lecture notes\") AI"
+    ],
+    "developer_opportunity": [
+      "(\"hackathon\" OR \"developer challenge\" OR \"grant\" OR \"credits\") AI",
+      "(\"Vertex AI\" OR \"Workers AI\" OR \"Azure AI\" OR \"Bedrock\") event",
+      "(\"webinar\" OR \"workshop\" OR \"bootcamp\") (\"agent\" OR \"LLM\")"
+    ],
+    "corporate_lab_strategy": [
+      "(\"OpenAI\" OR \"Anthropic\" OR \"Google DeepMind\" OR \"Microsoft Research\") (\"release notes\" OR \"research blog\" OR \"developer docs\" OR \"GitHub issues\")",
+      "(\"Codex\" OR \"Claude Code\" OR \"Gemini CLI\" OR \"Agents SDK\") (\"hooks\" OR \"skills\" OR \"automation\" OR \"context engineering\" OR \"computer use\")",
+      "(\"Microsoft Research Asia\" OR \"MSRA\") (\"foundation systems\" OR \"low-bit\" OR \"RAG\" OR \"HCI\" OR \"spatial intelligence\" OR \"speech\")",
+      "(\"MIT CSAIL\" OR \"CMU\" OR \"Stanford AI Lab\" OR \"Berkeley BAIR\") (\"seminar\" OR \"course notes\" OR \"recent papers\" OR \"research areas\")",
+      "(\"AI capex\" OR \"GPU\" OR \"datacenter\" OR \"earnings call\" OR \"hiring\") (\"OpenAI\" OR \"Microsoft\" OR \"Google\" OR \"Meta\" OR \"NVIDIA\")"
+    ],
+    "chinese_community": [
+      "大模型 推理 系统",
+      "MLSys 实验室 申请",
+      "vLLM SGLang Triton CUDA",
+      "CS PhD 课程 讲义",
+      "量化 大模型 金融"
+    ]
+  },
+  "source_groups": {
+    "frontier_ai_labs": {
+      "priority": "p0",
+      "scan_frequency": "1h-4h",
+      "output_sections": [
+        "Research Info",
+        "AI Info",
+        "Learning / Action Queue"
+      ],
+      "targets": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind",
+        "Google Research",
+        "Meta AI",
+        "Microsoft Research",
+        "NVIDIA Research"
+      ]
+    },
+    "corporate_lab_strategy": {
+      "priority": "p0",
+      "scan_frequency": "1h-4h",
+      "output_sections": [
+        "Corporate Lab Strategy",
+        "Research Info",
+        "AI Info",
+        "Learning / Action Queue"
+      ],
+      "targets": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind",
+        "Meta AI",
+        "Microsoft Research",
+        "Microsoft Research Asia",
+        "NVIDIA Research",
+        "MIT CSAIL",
+        "CMU",
+        "Stanford AI Lab",
+        "Berkeley BAIR"
+      ],
+      "signal_axes": [
+        "resource_allocation",
+        "bottleneck_exposure",
+        "research_to_product_bridge",
+        "developer_pain",
+        "cross_lab_convergence",
+        "personal_opportunity"
+      ]
+    },
+    "university_labs": {
+      "priority": "p0",
+      "scan_frequency": "daily",
+      "output_sections": [
+        "Research Info",
+        "Lab Survey",
+        "Learning / Action Queue"
+      ],
+      "targets": [
+        "MIT CSAIL",
+        "Stanford AI Lab",
+        "CMU ML",
+        "Berkeley BAIR",
+        "Princeton NLP",
+        "UW NLP",
+        "UIUC",
+        "Tsinghua",
+        "Peking University",
+        "Shanghai AI Lab",
+        "HKUST"
+      ]
+    },
+    "paper_code_ecosystem": {
+      "priority": "p0",
+      "scan_frequency": "1h-4h",
+      "collectors": [
+        "arxiv",
+        "semantic_scholar",
+        "openalex",
+        "papers_with_code",
+        "huggingface",
+        "github"
+      ]
+    },
+    "developer_events": {
+      "priority": "p1",
+      "scan_frequency": "daily",
+      "output_sections": [
+        "Opportunity Watch",
+        "Learning / Action Queue"
+      ],
+      "targets": [
+        "Google Cloud",
+        "Cloudflare Developers",
+        "Microsoft Azure AI",
+        "AWS Bedrock",
+        "NVIDIA Developer",
+        "Hugging Face",
+        "GitHub",
+        "Vercel",
+        "Supabase",
+        "Modal",
+        "Replicate",
+        "LangChain",
+        "LlamaIndex",
+        "Kaggle"
+      ]
+    },
+    "forums": {
+      "priority": "p1",
+      "scan_frequency": "1h-6h",
+      "candidate_only_by_default": true,
+      "targets": [
+        "Hacker News",
+        "LessWrong",
+        "linux.do",
+        "V2EX",
+        "Stack Exchange",
+        "GitHub Discussions",
+        "Hugging Face Forums",
+        "Reddit technical communities"
+      ]
+    },
+    "zhihu": {
+      "priority": "p1",
+      "scan_frequency": "1h-4h",
+      "source_modes": [
+        "official_search_summary",
+        "official_hotlist",
+        "logged_in_browser_fulltext_top_k",
+        "personal_collection_snapshot",
+        "personal_follow_recommendation_snapshot"
+      ],
+      "report_policy": "private_personalized_by_default"
+    }
+  },
+  "promotion_rules": {
+    "forum_item": {
+      "default_status": "candidate",
+      "accept_requires": [
+        "primary_source_link",
+        "known_expert_author_or_commenter",
+        "repeated_independent_mentions",
+        "strong_user_feedback"
+      ]
+    },
+    "developer_event": {
+      "accept_requires": [
+        "official_event_page",
+        "date_or_deadline",
+        "relevance_to_ai_research_or_builder_path"
+      ]
+    },
+    "corporate_lab_strategy": {
+      "accept_requires": [
+        "official_or_research_source",
+        "specific_product_research_hiring_issue_or_finance_signal",
+        "bottleneck_or_resource_allocation_interpretation",
+        "personal_research_or_build_opportunity"
+      ],
+      "thin_homepage_policy": "watchlist_only_until_complete_source_document_or_specific_event",
+      "x_or_community_policy": "commentary_until_supported_by_official_paper_repo_hiring_or_finance_evidence"
+    },
+    "zhihu_fulltext": {
+      "accept_requires": [
+        "browser_fetched_text",
+        "user_interest_or_ranker_score",
+        "expanded_original_checked",
+        "author_identity_or_profile_captured"
+      ],
+      "api_summary_fallback_status": "api_text_snapshot",
+      "studyos_dropzone": "/Users/mengqingliu/StudyOS/_Inbox/Dropzone/zhihu/",
+      "person_graph_policy": [
+        "capture_author_profile_url",
+        "extract_high_value_comments_and_commenters",
+        "extract_named_people_labs_courses_repos_and_seminars",
+        "queue_author_channel_expansion_for_blog_github_scholar_linkedin_lab_page",
+        "reject_marketing_or_unverified_influencer_accounts",
+        "allow_short_items_when_they_contain_precise_research_or_build_leads"
+      ]
+    }
+  }
+}

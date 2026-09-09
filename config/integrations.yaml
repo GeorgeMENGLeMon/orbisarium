@@ -1,0 +1,22 @@
+{
+  "studyos": {
+    "mode": "draft_queue",
+    "environment_variable": "GETINFO_STUDYOS_DRAFT_ROOT",
+    "default_relative_path": "_Inbox/GetInformation",
+    "promotion_requires_human_approval": true
+  },
+  "zotero": {
+    "mode": "portable_import_queue",
+    "environment_variable": "GETINFO_ZOTERO_IMPORT_ROOT",
+    "formats": ["bibtex", "ris", "json_manifest"],
+    "mutate_zotero_database": false,
+    "include_local_pdf_only_when_present": true,
+    "import_requires_human_or_zotero_action": true
+  },
+  "github": {
+    "mode": "proposal_only",
+    "include_private_evidence": false,
+    "include_secrets": false,
+    "push_requires_human_approval": true
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "case_id": "kernel_design_autoresearch",
+  "dossier_id": "dossier_golden_autoresearch",
+  "dossier": {"primary_topic_id": "topic_autoresearch"},
+  "mode": "fixture",
+  "manifest_origin": "fixture",
+  "golden_run_id": "fixture_golden_run",
+  "build_receipt": {"status": "pass", "blockers": []},
+  "dossier_snapshot": {"id": "snapshot_fixture", "version": 1, "content_sha256": "snapshot-fixture-hash"},
+  "evidence": [
+    {"id": "ev_repo", "source_family": "official_code", "full_text_status": "readable", "document_id": "doc_repo"},
+    {"id": "ev_paper", "source_family": "paper", "full_text_status": "readable", "document_id": "doc_paper"},
+    {"id": "ev_author", "source_family": "researcher_primary", "full_text_status": "metadata", "document_id": "doc_author"},
+    {"id": "ev_independent", "source_family": "independent_technical_analysis", "full_text_status": "readable", "document_id": "doc_independent"}
+  ],
+  "questions": [
+    {"id": "q0", "depth": 0, "question": "What is the measured autoresearch loop?"},
+    {"id": "q1", "depth": 1, "question": "Which evaluator and baseline make it trustworthy?"},
+    {"id": "q2", "depth": 2, "question": "How does the method transfer beyond model training?"}
+  ],
+  "investigation_rounds": [
+    {"round": 1, "status": "pass", "evidence_gain": 0.42, "new_evidence_ids": ["ev_independent"]}
+  ],
+  "hypotheses": [
+    {"id": "h1", "statement": "A fixed metric reduces self-deception.", "falsification_criteria": "No reduction in false promotion rate."},
+    {"id": "h2", "statement": "One-variable mutation improves attribution.", "falsification_criteria": "Multi-change candidates are equally attributable."},
+    {"id": "h3", "statement": "Keep/revert transfers to collector tuning.", "falsification_criteria": "Collector quality does not improve over a frozen baseline."}
+  ],
+  "experiments": [
+    {
+      "id": "exp1",
+      "status": "measured",
+      "measurement_class": "research_outcome",
+      "run_id": "fixture_golden_run",
+      "topic_id": "topic_autoresearch",
+      "evidence_ids": ["ev_repo", "ev_paper"],
+      "baseline": {"name": "frozen collector", "value": 0.61},
+      "metric": {"name": "document grounding yield", "value": 0.74},
+      "decision": "keep"
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "f1",
+      "forecast": "Measured research loops will spread to agent harness optimization.",
+      "horizon": "12 months",
+      "triggers": ["public benchmark with keep/revert history"],
+      "disconfirming_conditions": ["no reproducible gain across two domains"],
+      "evidence_ids": ["ev_repo", "ev_paper"]
+    }
+  ],
+  "operator_analysis": {
+    "neutral_baseline": {"status": "pass", "evidence_ids": ["ev_repo", "ev_paper"]},
+    "contributions": [
+      {
+        "lens_id": "minimal_builder_systems_lens",
+        "status": "pass",
+        "expert_corpus_chunk_ids": ["expert_chunk_karpathy_1"],
+        "evidence_ids": ["ev_repo"]
+      },
+      {
+        "lens_id": "representation_ablation_lens",
+        "status": "pass",
+        "expert_corpus_chunk_ids": ["expert_chunk_he_1"],
+        "evidence_ids": ["ev_paper"]
+      }
+    ],
+    "debate": {"status": "pass", "evidence_ids": ["ev_repo", "ev_paper"]}
+  },
+  "research_actions": [
+    {
+      "id": "action_1",
+      "status": "completed",
+      "action_type": "adopt_system_method",
+      "artifact_paths": ["artifacts/actions/action_1.md"],
+      "evidence_ids": ["ev_repo", "ev_paper"]
+    }
+  ],
+  "paper_atlas": {
+    "factual_node_count": 20,
+    "evidence_resolved_node_count": 20,
+    "factual_edge_count": 24,
+    "evidence_resolved_edge_count": 24
+  },
+  "reviews": {
+    "formal": [{"round": 1, "status": "revise"}, {"round": 2, "status": "pass"}],
+    "visual": [{"round": 1, "status": "pass", "critical_blockers": []}]
+  },
+  "privacy_review": {"critical_blockers": []},
+  "model_runs": [
+    {"stage": "critic", "status": "pass", "provider": "cpa_chatgpt", "receipt_id": "receipt_critic"},
+    {"stage": "synthesis", "status": "pass", "provider": "cpa_chatgpt", "receipt_id": "receipt_synthesis"}
+  ],
+  "outputs": {
+    "semantic_hashes": {
+      "dashboard": "same-semantics",
+      "html": "same-semantics",
+      "markdown": "same-semantics",
+      "studyos": "same-semantics"
+    }
+  }
+}

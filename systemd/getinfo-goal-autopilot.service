@@ -1,0 +1,11 @@
+[Unit]
+Description=GetInformation safe goal-loop autopilot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/goal_loop_autopilot.py --repo-root /opt/getinformation/repo --execute

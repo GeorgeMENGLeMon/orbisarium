@@ -1,0 +1,162 @@
+{
+  "id": "atlas-visual-fixture",
+  "schema_version": 1,
+  "dossier_id": "dossier-paper",
+  "focal_paper_id": "paper-focus",
+  "privacy_scope": "public",
+  "nodes": [
+    {
+      "id": "paper-focus",
+      "label": "Verifier-Guided Search for Reliable Research Agents",
+      "node_type": "paper",
+      "claim_type": "fact",
+      "confidence": 0.98,
+      "evidence_ids": ["ev-focus"],
+      "discovery_method": "paper_record",
+      "entity_id": "paper-focus",
+      "document_id": "doc-focus",
+      "properties": {"published_at": "2026-01-01"}
+    },
+    {
+      "id": "paper-parent",
+      "label": "Search and Verify",
+      "node_type": "paper",
+      "claim_type": "fact",
+      "confidence": 0.96,
+      "evidence_ids": ["ev-parent"],
+      "discovery_method": "paper_record",
+      "entity_id": "paper-parent",
+      "document_id": "doc-parent",
+      "properties": {"published_at": "2024-01-01"}
+    },
+    {
+      "id": "paper-neighbor",
+      "label": "Trajectory Search for Tool-Using Agents",
+      "node_type": "paper",
+      "claim_type": "fact",
+      "confidence": 0.9,
+      "evidence_ids": ["ev-neighbor"],
+      "discovery_method": "paper_record",
+      "entity_id": "paper-neighbor",
+      "document_id": "doc-neighbor",
+      "properties": {"published_at": "2025-01-01"}
+    },
+    {
+      "id": "method-verifier",
+      "label": "Verifier feedback loop",
+      "node_type": "method",
+      "claim_type": "fact",
+      "confidence": 0.94,
+      "evidence_ids": ["ev-method"],
+      "discovery_method": "method_anatomy",
+      "properties": {}
+    },
+    {
+      "id": "paper-lab-peer",
+      "label": "Reliable Agents from the Same Frontier Lab",
+      "node_type": "paper",
+      "claim_type": "fact",
+      "confidence": 0.9,
+      "evidence_ids": ["ev-lab"],
+      "discovery_method": "affiliation_record",
+      "entity_id": "paper-lab-peer",
+      "document_id": "doc-lab-peer",
+      "properties": {}
+    },
+    {
+      "id": "opportunity-x",
+      "label": "Transfer verifier-guided search to constrained optimization",
+      "node_type": "opportunity",
+      "claim_type": "hypothesis",
+      "confidence": 0.55,
+      "evidence_ids": ["ev-focus", "ev-parent"],
+      "discovery_method": "opportunity_analyzer",
+      "properties": {}
+    },
+    {
+      "id": "paper-disconnected",
+      "label": "Disconnected Paper",
+      "node_type": "paper",
+      "claim_type": "fact",
+      "confidence": 0.8,
+      "evidence_ids": ["ev-disconnected"],
+      "discovery_method": "paper_record",
+      "properties": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "explicit-citation",
+      "source_id": "paper-focus",
+      "target_id": "paper-parent",
+      "relation": "cites",
+      "claim_type": "fact",
+      "confidence": 0.99,
+      "evidence_ids": ["ev-citation"],
+      "discovery_method": "citation_record"
+    },
+    {
+      "id": "semantic-neighbor",
+      "source_id": "paper-focus",
+      "target_id": "paper-neighbor",
+      "relation": "semantic_neighbor",
+      "claim_type": "computed_relation",
+      "confidence": 0.82,
+      "evidence_ids": ["ev-focus", "ev-neighbor"],
+      "discovery_method": "semantic_similarity_port",
+      "relation_receipt_id": "receipt-semantic-neighbor",
+      "relation_receipt_issuer_id": "fixture-issuer",
+      "relation_receipt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "relation_receipt_signature_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "relation_score": 0.82,
+      "relation_algorithm_version": "fixture-v1",
+      "relation_inputs": {
+        "similarity": 0.82,
+        "similarity_model": "fixture-v1"
+      },
+      "relation_inputs_sha256": "ff3de276e30f8dbdc8e76238bf6c30eff202c93a6ca818bf73273fadea973f0b"
+    },
+    {
+      "id": "uses-verifier",
+      "source_id": "paper-focus",
+      "target_id": "method-verifier",
+      "relation": "uses_method",
+      "claim_type": "fact",
+      "confidence": 0.94,
+      "evidence_ids": ["ev-method"],
+      "discovery_method": "method_anatomy"
+    },
+    {
+      "id": "same-lab",
+      "source_id": "paper-focus",
+      "target_id": "paper-lab-peer",
+      "relation": "same_lab",
+      "claim_type": "fact",
+      "confidence": 0.9,
+      "evidence_ids": ["ev-lab"],
+      "discovery_method": "affiliation_record"
+    },
+    {
+      "id": "future-opportunity",
+      "source_id": "paper-focus",
+      "target_id": "opportunity-x",
+      "relation": "possible_method_transfer",
+      "claim_type": "hypothesis",
+      "confidence": 0.55,
+      "evidence_ids": ["ev-focus", "ev-parent"],
+      "discovery_method": "opportunity_analyzer"
+    }
+  ],
+  "clusters": [],
+  "taxonomy": {},
+  "layouts": {},
+  "novelty_deltas": [],
+  "unresolved_gaps": [],
+  "opportunity_hypotheses": [],
+  "experiment_paths": [],
+  "explanatory_assets": [],
+  "evidence_coverage": 0.92,
+  "build_receipts": [],
+  "review_receipts": [],
+  "created_at": "2026-07-26T12:00:00Z"
+}

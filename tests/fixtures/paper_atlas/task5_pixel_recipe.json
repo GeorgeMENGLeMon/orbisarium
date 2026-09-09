@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "viewport": [1200, 720],
+  "views": {
+    "lineage": {"nodes": 2, "edges": 1, "evidence": 3},
+    "landscape": {"nodes": 6, "edges": 5, "evidence": 6},
+    "timeline": {"nodes": 3, "edges": 2, "evidence": 4},
+    "method_anatomy": {"nodes": 2, "edges": 1, "evidence": 2},
+    "comparison": {"nodes": 3, "edges": 2, "evidence": 4},
+    "people_labs": {"nodes": 2, "edges": 1, "evidence": 2},
+    "experiment_path": {"nodes": 3, "edges": 2, "evidence": 3},
+    "opportunity": {"nodes": 2, "edges": 1, "evidence": 2}
+  },
+  "adversarial_fixtures": [
+    "dense",
+    "parallel",
+    "cjk",
+    "long_token",
+    "focus_only"
+  ],
+  "min_pixel_variance": 1.0,
+  "min_nonwhite_ratio": 0.001
+}

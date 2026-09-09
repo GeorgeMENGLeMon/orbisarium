@@ -1,0 +1,625 @@
+{
+  "id": "production_daily_research",
+  "description": "Bounded VPS-first production cycle: collect a diverse public evidence desk, archive canonical originals, select 15-20 fresh headlines, deeply research the strongest three topics, run only topic-bound experiment requests, and export reader artifacts without private browser state.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_ids": [
+        "src_openai_news",
+        "src_openai_research",
+        "src_anthropic_news",
+        "src_anthropic_research",
+        "src_anthropic_engineering",
+        "src_google_deepmind_blog",
+        "src_google_research",
+        "src_meta_ai_blog",
+        "src_microsoft_research_blog",
+        "src_microsoft_research_asia",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_nvidia_developer",
+        "src_openai_developers_strategy",
+        "src_google_developers_blog",
+        "src_model_context_protocol",
+        "src_hn_algolia",
+        "src_lesswrong",
+        "src_openai_developer_forum",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_apple_swift_student_challenge",
+        "src_microsoft_imagine_cup",
+        "src_kaggle_competitions",
+        "src_neurips_competitions",
+        "src_google_summer_of_code",
+        "src_arxiv_cs_ai",
+        "src_arxiv_cs_lg",
+        "src_x_karpathy",
+        "src_x_fei_fei_li",
+        "src_x_shunyu_yao",
+        "src_x_chollet",
+        "src_x_lilian_weng"
+      ],
+      "source_types": [
+        "blog_post",
+        "community_forum",
+        "community_search",
+        "developer_events",
+        "developer_platform",
+        "developer_qna",
+        "finance_policy",
+        "github_discussions",
+        "github_profile",
+        "github_repo",
+        "google_scholar",
+        "jobs_page",
+        "market_data",
+        "official_blog",
+        "official_changelog",
+        "official_docs",
+        "official_lab_profile",
+        "paper_author_watch",
+        "paper_index",
+        "personal_blog",
+        "personal_homepage",
+        "personal_x",
+        "prediction_market",
+        "research_page",
+        "research_seminar",
+        "university_lab_news",
+        "x_official"
+      ],
+      "recent_records_per_source": 3,
+      "active_topic_limit": 8,
+      "queued_exploration_topic_limit": 8,
+      "experiment_topic_limit": 5,
+      "lens_ids": [
+        "abstraction_generalization_lens",
+        "agent_system_survey_lens",
+        "agent_trajectory_react_lens",
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "rl_experience_search_lens",
+        "spatial_intelligence_human_lens",
+        "world_model_causal_lens"
+      ],
+      "context_limits": {
+        "topic_evidence_per_topic": 180,
+        "topic_timeline_per_topic": 120,
+        "dossier_evidence_per_dossier": 260,
+        "entity_edges_total": 3500,
+        "source_documents_per_event": 2,
+        "artifacts_per_raw_event": 2,
+        "dossier_snapshots_per_dossier": 2,
+        "exploration_tasks_per_topic": 50,
+        "exploration_runs_per_topic": 12,
+        "analysis_artifacts_per_topic": 3
+      }
+    }
+  },
+  "preflight": {
+    "require_harness_integrity_key": true,
+    "require_writable_artifacts": true,
+    "require_storage_guard": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_model_routes": [
+      {
+        "agent_id": "source_coverage_agent",
+        "provider": "codex",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "exploration_critic",
+        "provider": "codex",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "synthesis_forecast_agent",
+        "provider": "codex",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "research_do_orchestrator_agent",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "research_do_build_worker",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "research_do_learning_worker",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "refresh_daily_source_universe",
+      "type": "source_universe.plan",
+      "config_path": "config/source-universe.yaml",
+      "limit_per_family": 1
+    },
+    {
+      "id": "scan_due_daily_public_sources",
+      "type": "source_dispatch.coverage_sweep",
+      "source_ids": [
+        "src_openai_news",
+        "src_openai_research",
+        "src_anthropic_news",
+        "src_anthropic_research",
+        "src_anthropic_engineering",
+        "src_google_deepmind_blog",
+        "src_google_research",
+        "src_meta_ai_blog",
+        "src_microsoft_research_blog",
+        "src_microsoft_research_asia",
+        "src_mit_csail_news",
+        "src_fai_seminar",
+        "src_github_changelog",
+        "src_cloudflare_blog",
+        "src_nvidia_developer",
+        "src_openai_developers_strategy",
+        "src_google_developers_blog",
+        "src_model_context_protocol",
+        "src_hn_algolia",
+        "src_lesswrong",
+        "src_openai_developer_forum",
+        "src_openai_careers",
+        "src_anthropic_careers",
+        "src_google_deepmind_careers",
+        "src_apple_swift_student_challenge",
+        "src_microsoft_imagine_cup",
+        "src_kaggle_competitions",
+        "src_neurips_competitions",
+        "src_google_summer_of_code"
+      ],
+      "max_batches": 2,
+      "max_sources": 24,
+      "max_requests": 80,
+      "max_wall_seconds": 300,
+      "max_per_host": 2,
+      "max_bytes": 67108864,
+      "lease_seconds": 900,
+      "limit_per_source": 2,
+      "required_result_statuses": ["pass", "partial", "no_due_sources"]
+    },
+    {
+      "id": "scan_selected_public_researcher_x",
+      "type": "collector.x_sources",
+      "source_types": ["personal_x", "x_official"],
+      "limit_per_source": 2,
+      "required_result_statuses": ["pass", "partial"]
+    },
+    {
+      "id": "scan_recent_papers",
+      "type": "collector.papers",
+      "source_types": ["paper_index"],
+      "source_ids": ["src_arxiv_cs_ai", "src_arxiv_cs_lg"],
+      "max_results": 5,
+      "required_result_statuses": ["pass", "partial"]
+    },
+    {
+      "id": "scan_market_context",
+      "type": "collector.market_data",
+      "config_path": "config/market-symbols.yaml"
+    },
+    {
+      "id": "refresh_people_and_institution_graph",
+      "type": "collector.people_graph"
+    },
+    {
+      "id": "backfill_recent_publication_fulltexts",
+      "type": "document_grounding.publication_fulltexts",
+      "limit": 8
+    },
+    {
+      "id": "ground_daily_source_documents",
+      "type": "document_grounding.ensure",
+      "max_documents": 180
+    },
+    {
+      "id": "expand_daily_opportunity_events",
+      "type": "opportunity_events.expand",
+      "limit": 32,
+      "profile_path": "config/personal-opportunity-profile.yaml",
+      "ai_mode": "dynamic",
+      "required_result_statuses": ["pass", "no_candidates", "partial"]
+    },
+    {
+      "id": "schedule_daily_opportunity_resolution",
+      "type": "exploration.schedule",
+      "limit": 24,
+      "budget_points": 8,
+      "execute_private": false,
+      "generated_by": "opportunity_events.expand"
+    },
+    {
+      "id": "execute_daily_opportunity_resolution",
+      "type": "exploration.execute",
+      "limit": 6,
+      "execute_private": false,
+      "require_queued": true,
+      "max_rounds": 2,
+      "max_results_per_provider": 3,
+      "max_wall_seconds": 360,
+      "policy_path": "config/exploration-depth-policy.yaml",
+      "ai_mode": "dynamic",
+      "generated_by": "opportunity_events.expand",
+      "resumable_result_statuses": ["blocked"]
+    },
+    {
+      "id": "ground_resolved_opportunity_sources",
+      "type": "document_grounding.ensure",
+      "max_documents": 220
+    },
+    {
+      "id": "refresh_daily_opportunity_events",
+      "type": "opportunity_events.expand",
+      "limit": 80,
+      "profile_path": "config/personal-opportunity-profile.yaml",
+      "ai_mode": "dynamic",
+      "due_only": false,
+      "required_result_statuses": ["pass", "no_candidates", "partial"]
+    },
+    {
+      "id": "audit_daily_opportunity_events",
+      "type": "opportunity_events.quality_gate",
+      "min_verified_events": 1,
+      "required_result_statuses": ["pass", "no_candidates"]
+    },
+    {
+      "id": "build_daily_event_candidates",
+      "type": "candidate_queue.build",
+      "candidate_types": ["event"]
+    },
+    {
+      "id": "score_daily_event_candidates",
+      "type": "ranker.score",
+      "limit": 500,
+      "candidate_types": ["event"],
+      "max_age_days": 21
+    },
+    {
+      "id": "assign_daily_topics",
+      "type": "topic.assign_backfill",
+      "main_window_days": 30,
+      "deep_window_days": 90,
+      "extended_window_days": 150,
+      "max_events": 700
+    },
+    {
+      "id": "generate_initial_daily_headline_edition",
+      "type": "report.generate",
+      "products_path": "config/output-products.yaml",
+      "product_ids": [
+        "ai_daily_brief_obsidian_private",
+        "ai_daily_brief_en"
+      ]
+    },
+    {
+      "id": "mine_initial_research_expansion",
+      "type": "research_expansion.mine",
+      "top_clusters": 3,
+      "ai_mode": "dynamic"
+    },
+    {
+      "id": "mine_initial_research_invention",
+      "type": "research_invention.mine",
+      "top_clusters": 3,
+      "ai_mode": "dynamic"
+    },
+    {
+      "id": "build_daily_information_neurons",
+      "type": "information_neurons.build",
+      "topic_limit": 24
+    },
+    {
+      "id": "run_pre_experiment_analysis",
+      "type": "daily_heavy.analyze",
+      "top_clusters": 3,
+      "ai_mode": "dynamic",
+      "analysis_phase": "pre_experiment",
+      "required_result_statuses": ["pass", "partial_quality_failure"],
+      "required_result_minimums": {
+        "topic_artifact_count": 3,
+        "accepted_round_count": 27,
+        "expert_lens_depth_pass_count": 3
+      }
+    },
+    {
+      "id": "schedule_record_specific_research",
+      "type": "exploration.schedule",
+      "limit": 24,
+      "budget_points": 10,
+      "execute_private": false,
+      "generated_by": "daily_heavy_record_insight",
+      "current_run_only": true,
+      "fair_by_topic": true
+    },
+    {
+      "id": "execute_record_specific_research",
+      "type": "exploration.execute",
+      "limit": 8,
+      "execute_private": false,
+      "require_queued": true,
+      "max_rounds": 3,
+      "max_results_per_provider": 4,
+      "max_wall_seconds": 900,
+      "policy_path": "config/exploration-depth-policy.yaml",
+      "ai_mode": "dynamic",
+      "generated_by": "daily_heavy_record_insight",
+      "current_run_only": true,
+      "resumable_result_statuses": ["pass", "partial", "blocked", "deferred"]
+    },
+    {
+      "id": "backfill_researched_publication_fulltexts",
+      "type": "document_grounding.publication_fulltexts",
+      "limit": 10
+    },
+    {
+      "id": "ground_record_specific_research",
+      "type": "document_grounding.ensure",
+      "max_documents": 240
+    },
+    {
+      "id": "refresh_topics_after_research",
+      "type": "topic.assign_backfill",
+      "main_window_days": 30,
+      "deep_window_days": 90,
+      "extended_window_days": 150,
+      "max_events": 1000
+    },
+    {
+      "id": "refresh_research_expansion_after_research",
+      "type": "research_expansion.mine",
+      "top_clusters": 3,
+      "ai_mode": "dynamic"
+    },
+    {
+      "id": "refresh_research_invention_after_research",
+      "type": "research_invention.mine",
+      "top_clusters": 3,
+      "ai_mode": "dynamic"
+    },
+    {
+      "id": "execute_topic_research_actions",
+      "type": "research_actions.execute",
+      "topic_limit": 3,
+      "action_limit": 20,
+      "max_rounds": 3,
+      "ai_mode": "dynamic",
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "run_pre_experiment_analysis",
+      "accepted_analysis_run_statuses": ["completed", "partial_quality_failure"],
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "completed_action_count": 3
+      }
+    },
+    {
+      "id": "execute_research_action_exploration",
+      "type": "exploration.execute",
+      "limit": 8,
+      "execute_private": false,
+      "require_queued": true,
+      "max_rounds": 3,
+      "max_results_per_provider": 4,
+      "max_wall_seconds": 900,
+      "policy_path": "config/exploration-depth-policy.yaml",
+      "ai_mode": "dynamic",
+      "generated_by": "research_action_loop",
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "run_pre_experiment_analysis",
+      "accepted_analysis_run_statuses": ["completed", "partial_quality_failure"],
+      "resumable_result_statuses": ["pass", "partial", "blocked", "deferred"]
+    },
+    {
+      "id": "ground_research_action_evidence",
+      "type": "document_grounding.ensure",
+      "max_documents": 300
+    },
+    {
+      "id": "refresh_topics_after_research_actions",
+      "type": "topic.assign_backfill",
+      "main_window_days": 30,
+      "deep_window_days": 90,
+      "extended_window_days": 150,
+      "max_events": 1200
+    },
+    {
+      "id": "refresh_invention_after_research_actions",
+      "type": "research_invention.mine",
+      "top_clusters": 3,
+      "ai_mode": "dynamic",
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "run_pre_experiment_analysis",
+      "accepted_analysis_run_statuses": ["completed", "partial_quality_failure"]
+    },
+    {
+      "id": "rerun_pre_experiment_analysis",
+      "type": "daily_heavy.analyze",
+      "top_clusters": 3,
+      "ai_mode": "dynamic",
+      "analysis_phase": "pre_experiment",
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "run_pre_experiment_analysis",
+      "accepted_analysis_run_statuses": ["completed", "partial_quality_failure"],
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "analysis_artifact_count": 3,
+        "expert_lens_depth_pass_count": 3
+      }
+    },
+    {
+      "id": "promote_analysis_ready_signals",
+      "type": "signal.promote_analysis_ready",
+      "min_score": 65,
+      "min_analysis_score": 0.75,
+      "limit": 60,
+      "current_run_only": true,
+      "analysis_run_id_from_step": "rerun_pre_experiment_analysis",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "summary.promotedSignalEventCount": 3
+      }
+    },
+    {
+      "id": "compile_topic_bound_experiment_requests",
+      "type": "experiment.compile",
+      "limit": 20,
+      "budget_points": 15,
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "rerun_pre_experiment_analysis"
+    },
+    {
+      "id": "run_topic_bound_experiment_lifecycle",
+      "type": "experiment.lifecycle",
+      "limit": 20,
+      "budget_points": 15,
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "rerun_pre_experiment_analysis"
+    },
+    {
+      "id": "run_post_experiment_analysis",
+      "type": "daily_heavy.analyze",
+      "top_clusters": 3,
+      "ai_mode": "dynamic",
+      "analysis_phase": "post_experiment",
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "rerun_pre_experiment_analysis",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "analysis_artifact_count": 3,
+        "expert_lens_depth_pass_count": 3
+      }
+    },
+    {
+      "id": "promote_post_experiment_analysis",
+      "type": "signal.promote_analysis_ready",
+      "min_score": 65,
+      "min_analysis_score": 0.75,
+      "limit": 60,
+      "current_run_only": true,
+      "analysis_run_id_from_step": "run_post_experiment_analysis",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "summary.promotedSignalEventCount": 3
+      }
+    },
+    {
+      "id": "sync_qualified_topics_to_dossiers",
+      "type": "dossier.sync_active_topics",
+      "limit": 3,
+      "topic_ids_from_analysis_run": true,
+      "analysis_run_id_from_step": "run_post_experiment_analysis",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "eligible_topic_count": 3,
+        "synced_topic_count": 3
+      }
+    },
+    {
+      "id": "promote_governed_foresight_candidates",
+      "type": "foresight.promote_candidates",
+      "limit": 20,
+      "required_result_statuses": ["pass", "no_candidates", "planned"]
+    },
+    {
+      "id": "compile_daily_research_blackboard",
+      "type": "research_blackboard.compile",
+      "topic_limit": 24
+    },
+    {
+      "id": "schedule_unresolved_research_followups",
+      "type": "research_blackboard.schedule",
+      "topic_limit": 24,
+      "limit": 40
+    },
+    {
+      "id": "generate_daily_reader_family",
+      "type": "report.generate",
+      "products_path": "config/output-products.yaml",
+      "product_ids": [
+        "ai_daily_brief_obsidian_private",
+        "research_brief",
+        "ai_daily_brief_en"
+      ],
+      "analysis_run_id_from_step": "run_post_experiment_analysis",
+      "dossier_ids_from_step": "sync_qualified_topics_to_dossiers",
+      "dossier_topic_mapping_from_step": "sync_qualified_topics_to_dossiers",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "headline_count": 20,
+        "dossier_count": 3,
+        "distinct_dossier_topic_count": 3,
+        "output_file_count": 6
+      }
+    },
+    {
+      "id": "export_reader_family_to_studyos",
+      "type": "studyos.export",
+      "product_ids": [
+        "ai_daily_brief_obsidian_private",
+        "research_brief",
+        "ai_daily_brief_en"
+      ],
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "exported_count": 3,
+        "output_file_count": 3
+      }
+    },
+    {
+      "id": "export_dossiers_to_studyos",
+      "type": "studyos.export_dossiers",
+      "limit": 3,
+      "dossier_ids_from_step": "sync_qualified_topics_to_dossiers",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "exported_count": 3,
+        "output_file_count": 9
+      }
+    },
+    {
+      "id": "export_dossier_papers_to_zotero",
+      "type": "zotero.export_dossier_papers",
+      "limit": 3,
+      "dossier_ids_from_step": "sync_qualified_topics_to_dossiers",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "dossier_count": 3,
+        "requested_dossier_count": 3,
+        "representation_receipt_count": 3,
+        "current_run_bound_dossier_count": 3,
+        "direct_identifier_representation_count": 3,
+        "publication_count": 1,
+        "represented_dossier_count": 3,
+        "output_file_count": 3
+      }
+    },
+    {
+      "id": "summarize_daily_source_health",
+      "type": "source_health.summary",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "source_count": 1,
+        "observed_source_count": 1,
+        "successful_source_count": 1
+      }
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "analysis_lane_outputs": true,
+    "research_blackboard": true,
+    "daily_edition_manifest": true
+  }
+}

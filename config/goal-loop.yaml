@@ -1,0 +1,462 @@
+{
+  "goal_id": "private_research_os",
+  "snapshot_interval_seconds": 3600,
+  "status_levels": [
+    "planned",
+    "scaffolded",
+    "implemented",
+    "tested",
+    "exercised_end_to_end",
+    "production_ready"
+  ],
+  "dimensions": [
+    {
+      "id": "deployment_ops_migration",
+      "label": "Deployment / Ops / Migration",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "portable_runtime_runbook", "kind": "path_exists", "path": "docs/operations/portable-runtime-runbook.md"},
+          {"id": "azure_atlas_handoff_doc", "kind": "path_exists", "path": "docs/operations/azure-student-atlas-handoff.md"}
+        ],
+        "implemented": [
+          {"id": "deployment_acceptance_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/deployment_acceptance.py"},
+          {"id": "runtime_readiness_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/readiness.py"},
+          {"id": "runtime_bundle_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/bundle.py"},
+          {"id": "health_monitor_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/health_monitor.py"},
+          {"id": "remote_acceptance_suite_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/remote_acceptance_suite.py"}
+        ],
+        "tested": [
+          {"id": "deployment_acceptance_tests", "kind": "path_exists", "path": "tests/test_deployment_acceptance.py"},
+          {"id": "runtime_bundle_tests", "kind": "path_exists", "path": "tests/test_runtime_bundle.py"},
+          {"id": "runtime_health_tests", "kind": "path_exists", "path": "tests/test_runtime_health_monitor.py"},
+          {"id": "remote_acceptance_suite_tests", "kind": "path_exists", "path": "tests/test_remote_acceptance_suite.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "deployment_acceptance_artifact", "kind": "glob_exists", "path": "artifacts/deployment/acceptance-*.json"},
+          {"id": "runtime_bundle_artifact", "kind": "glob_exists", "path": "backups/runtime-bundles/getinformation-runtime-*.tar.gz"}
+        ],
+        "production_ready": [
+          {"id": "deployment_proof_verification_complete", "kind": "json_fields_match", "path": "artifacts/deployment/deployment-proof-verification-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "completeProof", "equals": true}
+          ]},
+          {"id": "remote_acceptance_suite_complete", "kind": "json_fields_match", "path": "artifacts/deployment/remote-acceptance-suite-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "deployment.status", "equals": "pass"},
+            {"field": "deployment.proofVerification.status", "equals": "pass"},
+            {"field": "deployment.proofVerification.completeProof", "equals": true}
+          ]},
+          {"id": "remote_vps_single_receipt_complete", "kind": "json_fields_match", "path": "artifacts/deployment/remote-vps-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "preflight.status", "equals": "pass"},
+            {"field": "remote.status", "equals": "pass"},
+            {"field": "import.importedCount", "min": 2}
+          ]},
+          {"id": "remote_vps_acceptance_receipt_passed", "kind": "json_field_equals", "path": "artifacts/deployment/remote-vps-acceptance-*.json", "field": "status", "equals": "pass"},
+          {"id": "remote_vps_preflight_passed", "kind": "json_field_equals", "path": "artifacts/deployment/remote-vps-acceptance-*.json", "field": "preflight.status", "equals": "pass"},
+          {"id": "remote_vps_execution_passed", "kind": "json_field_equals", "path": "artifacts/deployment/remote-vps-acceptance-*.json", "field": "remote.status", "equals": "pass"},
+          {"id": "remote_vps_imported_artifacts", "kind": "json_field_min", "path": "artifacts/deployment/remote-vps-acceptance-*.json", "field": "import.importedCount", "min": 2},
+          {"id": "remote_vps_probe_passed", "kind": "json_fields_match", "path": "artifacts/deployment/remote-vps-probe-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "returncode", "equals": 0}
+          ]},
+          {"id": "vps_acceptance_single_artifact", "kind": "json_fields_match", "path": "artifacts/deployment/vps-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"}
+          ]},
+          {"id": "vps_acceptance_passed", "kind": "json_field_equals", "path": "artifacts/deployment/vps-acceptance-*.json", "field": "status", "equals": "pass"},
+          {"id": "vps_acceptance_profile", "kind": "json_field_equals", "path": "artifacts/deployment/vps-acceptance-*.json", "field": "profile", "equals": "vps_public"},
+          {"id": "azure_cost_guard_passed", "kind": "json_field_equals", "path": "artifacts/deployment/azure-cost-*.json", "field": "status", "equals": "pass"},
+          {"id": "secrets_inventory_passed", "kind": "json_field_equals", "path": "artifacts/security/secrets-inventory-*.json", "field": "status", "equals": "pass"},
+          {"id": "ai_provider_readiness_passed", "kind": "json_fields_match", "path": "artifacts/deployment/ai-provider-readiness-*.json", "latest": true, "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"}
+          ]},
+          {"id": "postgres_primary_profile_ready", "kind": "json_fields_match", "path": "artifacts/readiness/runtime-readiness-*.json", "latest": true, "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"},
+            {"field": "databaseUrlRequired", "equals": true},
+            {"field": "databaseUrlConfigured", "equals": true}
+          ]},
+          {"id": "postgres_primary_acceptance_passed", "kind": "json_fields_match", "path": "artifacts/deployment/postgres-primary-acceptance-*.json", "latest": true, "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"},
+            {"field": "databaseUrlConfigured", "equals": true},
+            {"field": "summary.coreTableCount", "min": 8},
+            {"field": "summary.populatedCoreTableCount", "min": 8},
+            {"field": "summary.totalPostgresRows", "min": 1},
+            {"field": "summary.pgDumpStatus", "equals": "pass"}
+          ]},
+          {"id": "ai_provider_watcher_runtime_active", "kind": "json_fields_match", "path": "artifacts/health/autopilot-readiness-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"},
+            {"field": "scope.scopeId", "equals": "ai_provider_activation_watcher"},
+            {"field": "checkSystemdRuntime", "equals": true},
+            {"field": "summary.scheduleCount", "min": 1}
+          ]},
+          {"id": "runtime_restore_acceptance_passed", "kind": "json_field_equals", "path": "artifacts/deployment/restore-acceptance-*.json", "field": "status", "equals": "pass"},
+          {"id": "runtime_restore_mode", "kind": "json_field_equals", "path": "artifacts/deployment/restore-acceptance-*.json", "field": "restoreMode", "equals": "portable_runtime_bundle"},
+          {"id": "report_push_notification_sent", "kind": "json_field_equals", "path": "artifacts/notifications/report-*.json", "field": "notification.status", "equals": "sent"},
+          {"id": "report_push_state_artifact", "kind": "path_exists", "path": "artifacts/notifications/report-notifier-state.json"}
+        ]
+      }
+    },
+    {
+      "id": "webui_monitoring",
+      "label": "WebUI Monitoring",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "webui_architecture_doc", "kind": "path_exists", "path": "docs/architecture/webui-design-lab.md"}
+        ],
+        "implemented": [
+          {"id": "webui_server", "kind": "path_exists", "path": "src/getinfo/webui/server.py"},
+          {"id": "webui_systemd_service", "kind": "path_exists", "path": "systemd/getinfo-webui.service"}
+        ],
+        "tested": [
+          {"id": "webui_tests", "kind": "path_exists", "path": "tests/test_webui.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "post_deploy_webui_artifact", "kind": "glob_exists", "path": "artifacts/deployment/post-deploy-*.json"}
+        ],
+        "production_ready": [
+          {"id": "webui_remote_acceptance_single_artifact", "kind": "json_fields_match", "path": "artifacts/deployment/webui-remote-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"}
+          ]},
+          {"id": "webui_remote_acceptance_suite_linked", "kind": "json_fields_match", "path": "artifacts/deployment/remote-acceptance-suite-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "deployment.acceptance.status", "equals": "pass"},
+            {"field": "deployment.proofVerification.contracts.webuiRemoteAcceptance.status", "equals": "pass"}
+          ]},
+          {"id": "webui_remote_acceptance_artifact", "kind": "json_field_equals", "path": "artifacts/deployment/webui-remote-acceptance-*.json", "field": "status", "equals": "pass"},
+          {"id": "webui_remote_acceptance_profile", "kind": "json_field_equals", "path": "artifacts/deployment/webui-remote-acceptance-*.json", "field": "profile", "equals": "vps_public"}
+        ]
+      }
+    },
+    {
+      "id": "collector_coverage",
+      "label": "Collector Coverage",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "source_collection_strategy", "kind": "path_exists", "path": "config/source-collection-strategy.yaml"},
+          {"id": "sources_registry", "kind": "path_exists", "path": "config/sources-registry.yaml"}
+        ],
+        "implemented": [
+          {"id": "official_collectors", "kind": "path_exists", "path": "src/getinfo/collectors/official_sources.py"},
+          {"id": "paper_collectors", "kind": "path_exists", "path": "src/getinfo/collectors/papers.py"},
+          {"id": "x_collectors", "kind": "path_exists", "path": "src/getinfo/collectors/x_sources.py"},
+          {"id": "market_collectors", "kind": "path_exists", "path": "src/getinfo/collectors/market_data.py"},
+          {"id": "private_feed_collectors", "kind": "path_exists", "path": "src/getinfo/collectors/personal_feeds.py"}
+        ],
+        "tested": [
+          {"id": "secondary_collector_tests", "kind": "path_exists", "path": "tests/test_secondary_collectors.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "source_coverage_sources_seen", "kind": "json_field_min", "path": "artifacts/runs/*/*/source-coverage.json", "field": "source_count", "min": 1}
+        ],
+        "production_ready": [
+          {"id": "collector_coverage_contract", "kind": "json_fields_match", "path": "artifacts/runs/*/*/source-coverage.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "dry_run", "equals": false},
+            {"field": "source_count", "min": 1},
+            {"field": "source_type_count", "min": 1},
+            {"field": "event_count", "min": 1},
+            {"field": "event_source_count", "min": 1}
+          ]},
+          {"id": "opportunity_intelligence_acceptance", "kind": "json_fields_match", "path": "artifacts/deployment/opportunity-intelligence-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "checks.opportunity_detected", "equals": true},
+            {"field": "checks.student_eligibility", "equals": true},
+            {"field": "checks.credits_benefit", "equals": true},
+            {"field": "checks.actionability_high", "equals": true},
+            {"field": "checks.shortlisted_by_ranker", "equals": true},
+            {"field": "checks.concrete_event_created", "equals": true},
+            {"field": "checks.deadline_verified", "equals": true},
+            {"field": "checks.personal_match_created", "equals": true},
+            {"field": "checks.preparation_route_created", "equals": true},
+            {"field": "checks.deadline_reminders_scheduled", "equals": true},
+            {"field": "checks.automatic_tracker_active", "equals": true}
+          ]},
+          {"id": "source_universe_activation_acceptance", "kind": "json_fields_match", "path": "artifacts/deployment/source-universe-activation-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "checks.planned_tasks", "equals": true},
+            {"field": "checks.task_specs_present", "equals": true},
+            {"field": "checks.public_tasks_queued", "equals": true},
+            {"field": "checks.opportunity_tasks_prioritized", "equals": true},
+            {"field": "checks.private_tasks_not_auto_queued", "equals": true}
+          ]},
+          {"id": "information_neuron_source_gap_acceptance", "kind": "json_fields_match", "path": "artifacts/deployment/information-neuron-activation-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.sourceGapTaskGenerated", "equals": true},
+            {"field": "summary.sourceGapSynapseGenerated", "equals": true},
+            {"field": "summary.maxRounds", "min": 6},
+            {"field": "summary.minDistinctSources", "min": 6}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "source_document_layer",
+      "label": "Source Document Layer",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "analysis_first_doc", "kind": "path_exists", "path": "docs/architecture/analysis-first-render-harness.md"}
+        ],
+        "implemented": [
+          {"id": "document_grounding_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/document_grounding.py"},
+          {"id": "source_document_availability", "kind": "path_exists", "path": "src/getinfo/source_documents/page_avail.py"}
+        ],
+        "tested": [
+          {"id": "deep_intelligence_tests", "kind": "path_exists", "path": "tests/test_deep_intelligence_pipeline.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "document_chunks_artifact", "kind": "glob_exists", "path": "artifacts/runs/*/*/document-chunks.jsonl"}
+        ],
+        "production_ready": [
+          {"id": "document_gate_acceptance_contract", "kind": "json_fields_match", "path": "artifacts/deployment/document-grounding-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.documentCount", "min": 1},
+            {"field": "summary.chunkCount", "min": 1},
+            {"field": "summary.chunkArtifactRowCount", "min": 1},
+            {"field": "summary.evidenceSpanCount", "min": 1}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "deep_research_agent",
+      "label": "Deep Research Agent",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "deep_research_workflow_doc", "kind": "path_exists", "path": "docs/architecture/deep-research-intelligence-workflow.md"},
+          {"id": "dynamic_research_agents_doc", "kind": "path_exists", "path": "docs/operations/dynamic-research-agents.md"}
+        ],
+        "implemented": [
+          {"id": "exploration_loop_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/exploration_loop.py"},
+          {"id": "exploration_scheduler_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/exploration_scheduler.py"}
+        ],
+        "tested": [
+          {"id": "exploration_scheduler_tests", "kind": "path_exists", "path": "tests/test_exploration_scheduler.py"},
+          {"id": "deep_research_simulation_tests", "kind": "path_exists", "path": "tests/test_deep_research_simulation.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "deep_research_rounds", "kind": "json_field_min", "path": "artifacts/runs/*/*/deep-research-trace.json", "field": "round_count", "min": 1},
+          {"id": "deep_research_inserted_events", "kind": "json_field_min", "path": "artifacts/runs/*/*/deep-research-trace.json", "field": "inserted_event_count", "min": 1}
+        ],
+        "production_ready": [
+          {"id": "deep_research_acceptance_contract", "kind": "json_fields_match", "path": "artifacts/deployment/deep-research-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.roundCount", "min": 2},
+            {"field": "summary.synthesisCount", "min": 1},
+            {"field": "summary.generatedTaskCount", "min": 1},
+            {"field": "summary.persistedChildTaskCount", "min": 1}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "research_invention_layer",
+      "label": "Research Invention Layer",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "adaptive_graph_doc", "kind": "path_exists", "path": "docs/architecture/adaptive-intelligence-graph-v2.md"}
+        ],
+        "implemented": [
+          {"id": "research_invention_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/research_invention.py"},
+          {"id": "research_expansion_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/research_expansion.py"}
+        ],
+        "tested": [
+          {"id": "research_os_loop_tests", "kind": "path_exists", "path": "tests/test_research_os_loops.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "research_invention_ideas", "kind": "json_field_min", "path": "artifacts/runs/*/*/research-invention.json", "field": "research_idea_count", "min": 1},
+          {"id": "research_invention_blueprints", "kind": "json_field_min", "path": "artifacts/runs/*/*/research-invention.json", "field": "experiment_blueprint_count", "min": 1}
+        ],
+        "production_ready": [
+          {"id": "research_invention_acceptance_contract", "kind": "json_fields_match", "path": "artifacts/deployment/research-invention-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.researchIdeaCount", "min": 1},
+            {"field": "summary.experimentBlueprintCount", "min": 2},
+            {"field": "summary.methodPatternCount", "min": 1},
+            {"field": "summary.ideaEdgeCount", "min": 1}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "expert_lens_rag_debate",
+      "label": "Expert Lens RAG + Debate",
+      "priority": "P1",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "expert_lens_doc", "kind": "path_exists", "path": "docs/architecture/expert-lens-rag-debate-harness.md"},
+          {"id": "expert_lens_profiles", "kind": "path_exists", "path": "config/expert-lens-profiles.yaml"}
+        ],
+        "implemented": [
+          {"id": "expert_corpus_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/expert_corpus.py"},
+          {"id": "expert_lens_rag_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/expert_lens_rag.py"},
+          {"id": "expert_lens_depth_loop_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/expert_lens_depth_loop.py"},
+          {"id": "expert_lens_depth_runner_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/expert_lens_depth_runner.py"}
+        ],
+        "tested": [
+          {"id": "expert_corpus_tests", "kind": "path_exists", "path": "tests/test_expert_corpus.py"},
+          {"id": "expert_lens_rag_tests", "kind": "path_exists", "path": "tests/test_expert_lens_rag.py"},
+          {"id": "expert_lens_depth_tests", "kind": "path_exists", "path": "tests/test_expert_lens_depth_loop.py"},
+          {"id": "expert_lens_depth_runner_tests", "kind": "path_exists", "path": "tests/test_expert_lens_depth_runner.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "expert_lens_debate_single_artifact", "kind": "json_fields_match", "path": "artifacts/runs/*/*/expert-lens-debate.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "lens_count", "min": 3},
+            {"field": "combined_experiment_count", "min": 3}
+          ]}
+        ],
+        "production_ready": [
+          {"id": "expert_corpus_activation_acceptance", "kind": "json_fields_match", "path": "artifacts/deployment/expert-corpus-activation-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "checks.profiles_loaded", "equals": true},
+            {"field": "checks.people_synced", "equals": true},
+            {"field": "checks.source_channels_synced", "equals": true},
+            {"field": "checks.corpus_documents_seeded", "equals": true},
+            {"field": "checks.idea_signatures_seeded", "equals": true},
+            {"field": "checks.backfill_tasks_queued", "equals": true},
+            {"field": "checks.operator_coverage_audited", "equals": true},
+            {"field": "checks.operator_coverage_passed", "equals": true},
+            {"field": "summary.operatorCoveragePassCount", "min": 8}
+          ]},
+          {"id": "expert_lens_acceptance_contract", "kind": "json_fields_match", "path": "artifacts/deployment/expert-lens-acceptance-*.json", "latest": true, "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "profile", "equals": "vps_public"},
+            {"field": "summary.lensCount", "min": 3},
+            {"field": "summary.combinedExperimentCount", "min": 3},
+            {"field": "summary.overallScore", "min": 9.5}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "experiment_loop",
+      "label": "Experiment Loop",
+      "priority": "P1",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "experiment_runtime_doc", "kind": "path_exists", "path": "docs/operations/experiment-workbench-runtime.md"}
+        ],
+        "implemented": [
+          {"id": "experiment_loop_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/experiment_loop.py"},
+          {"id": "experiment_executor_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/experiment_executor.py"},
+          {"id": "experiment_contract", "kind": "path_exists", "path": "contracts/experiment-workbench.yaml"}
+        ],
+        "tested": [
+          {"id": "experiment_loop_tests", "kind": "path_exists", "path": "tests/test_experiment_workbench.py"},
+          {"id": "experiment_executor_tests", "kind": "path_exists", "path": "tests/test_experiment_executor.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "experiment_run_executed", "kind": "json_field_min", "path": "artifacts/runs/*/*/experiments/*/result.json", "field": "executed_count", "min": 1}
+        ],
+        "production_ready": [
+          {"id": "experiment_acceptance_contract", "kind": "json_fields_match", "path": "artifacts/deployment/experiment-loop-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.executedCount", "min": 1},
+            {"field": "summary.passedCount", "min": 1},
+            {"field": "summary.blueprintCount", "min": 1},
+            {"field": "summary.runCount", "min": 1},
+            {"field": "summary.evaluationCount", "min": 1},
+            {"field": "summary.artifactCount", "min": 1}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "research_institute_loop",
+      "label": "Private Research Institute Loop",
+      "priority": "P0",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "research_institute_contract", "kind": "path_exists", "path": "contracts/research-institute-cycle.yaml"}
+        ],
+        "implemented": [
+          {"id": "research_institute_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/research_institute_loop.py"},
+          {"id": "research_blackboard_runtime", "kind": "path_exists", "path": "src/getinfo/intelligence/research_blackboard.py"},
+          {"id": "research_institute_acceptance_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/research_institute_acceptance.py"},
+          {"id": "research_institute_acceptance_cli", "kind": "path_exists", "path": "scripts/research_institute_acceptance.py"}
+        ],
+        "tested": [
+          {"id": "research_institute_loop_tests", "kind": "path_exists", "path": "tests/test_research_institute_loop.py"},
+          {"id": "research_blackboard_tests", "kind": "path_exists", "path": "tests/test_research_blackboard.py"},
+          {"id": "research_blackboard_contract_tests", "kind": "path_exists", "path": "tests/test_research_blackboard_contract.py"},
+          {"id": "research_institute_acceptance_tests", "kind": "path_exists", "path": "tests/test_research_institute_acceptance.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "research_institute_cycle_artifact", "kind": "json_fields_match", "path": "artifacts/runs/*/*/research-institute-cycle.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.portfolio_item_count", "min": 1},
+            {"field": "summary.action_count", "min": 1},
+            {"field": "summary.created_forecasts", "min": 1}
+          ]},
+          {"id": "research_blackboard_artifact", "kind": "json_fields_match", "path": "artifacts/runs/*/*/research-blackboard.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.topic_count", "min": 1},
+            {"field": "summary.unresolved_question_count", "min": 1},
+            {"field": "summary.next_action_count", "min": 1}
+          ]},
+          {"id": "research_blackboard_schedule_artifact", "kind": "json_fields_match", "path": "artifacts/runs/*/*/research-blackboard-schedule.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "materialized_count", "min": 1},
+            {"field": "inserted_or_updated_count", "min": 1}
+          ]}
+        ],
+        "production_ready": [
+          {"id": "research_institute_acceptance_contract", "kind": "json_fields_match", "path": "artifacts/deployment/research-institute-acceptance-*.json", "conditions": [
+            {"field": "status", "equals": "pass"},
+            {"field": "summary.portfolioItemCount", "min": 1},
+            {"field": "summary.actionCount", "min": 1},
+            {"field": "summary.forecastCount", "min": 1},
+            {"field": "summary.blueprintCount", "min": 1}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "self_evolution_loop",
+      "label": "Self Evolution Loop",
+      "priority": "P1",
+      "target_status": "production_ready",
+      "phase_gates": {
+        "scaffolded": [
+          {"id": "implementation_backlog", "kind": "path_exists", "path": "docs/architecture/implementation-backlog.md"}
+        ],
+        "implemented": [
+          {"id": "goal_loop_runtime", "kind": "path_exists", "path": "src/getinfo/runtime/goal_loop.py"},
+          {"id": "goal_loop_cli", "kind": "path_exists", "path": "scripts/goal_loop_status.py"}
+        ],
+        "tested": [
+          {"id": "goal_loop_tests", "kind": "path_exists", "path": "tests/test_goal_loop_runtime.py"}
+        ],
+        "exercised_end_to_end": [
+          {"id": "goal_loop_progress_artifact", "kind": "glob_exists", "path": "artifacts/goals/latest/progress.json"}
+        ],
+        "production_ready": [
+          {"id": "skill_promotion_artifact", "kind": "json_field_equals", "path": "artifacts/evolution/skill-promotions/*.json", "field": "status", "equals": "proposal"},
+          {"id": "skill_promotion_requires_approval", "kind": "json_field_equals", "path": "artifacts/evolution/skill-promotions/*.json", "field": "requiresHumanApproval", "equals": true},
+          {"id": "skill_promotion_not_auto_active", "kind": "json_field_equals", "path": "artifacts/evolution/skill-promotions/*.json", "field": "activationAllowed", "equals": false}
+        ]
+      }
+    }
+  ]
+}

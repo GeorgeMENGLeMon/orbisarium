@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "date": "2026-06-01",
+    "timezone": "Asia/Shanghai",
+    "title": "AI Deep Research Daily — 2026-06-01",
+    "window_start": "2026-01-01",
+    "window_end": "2026-06-01"
+  },
+  "defaults": {
+    "summary_image_fallback": "artifacts/reports/2026-05-23/summary-image.png"
+  },
+  "items": [
+    {
+      "id": "res_openai_science_collab",
+      "source_id": "src_openai_research",
+      "url": "https://cdn.openai.com/pdf/f4b4a5da-b2de-418d-9fcd-6b293e9dc157/oai_ai-as-a-scientific-collaborator_jan-2026.pdf",
+      "section": "research_info",
+      "type": "research / ai_for_science",
+      "topic_ids": ["topic_ai_for_science", "topic_research_workflow"],
+      "org_ids": ["org_openai"],
+      "history_urls": [
+        "https://openai.com/research/index/",
+        "https://openai.com/index/first-proof-submissions"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "res_openai_first_proof",
+      "source_id": "src_openai_research",
+      "url": "https://openai.com/index/first-proof-submissions",
+      "section": "research_info",
+      "type": "research / reasoning",
+      "topic_ids": ["topic_ai_for_science", "topic_formal_reasoning"],
+      "org_ids": ["org_openai"],
+      "history_urls": [
+        "https://cdn.openai.com/pdf/a430f16e-08c6-49c7-9ed0-ce5368b71d3c/1stproof_oai.pdf",
+        "https://arxiv.org/abs/2605.13171"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "res_gemini_for_science",
+      "source_id": "src_google_deepmind_blog",
+      "url": "https://ai.google/gemini-for-science",
+      "section": "research_info",
+      "type": "research / ai_for_science",
+      "topic_ids": ["topic_ai_for_science", "topic_research_workflow"],
+      "org_ids": ["org_google_deepmind"],
+      "history_urls": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "res_glasswing_update",
+      "source_id": "src_anthropic_news",
+      "url": "https://www.anthropic.com/research/glasswing-initial-update",
+      "section": "research_info",
+      "type": "research / safety_runtime",
+      "topic_ids": ["topic_agent_runtime", "topic_safety_runtime"],
+      "org_ids": ["org_anthropic"],
+      "history_urls": [
+        "https://www.anthropic.com/glasswing"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "ai_openai_codex_release_notes",
+      "source_id": "src_openai_release_notes",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "section": "ai_info",
+      "type": "tools / coding_agent / workflow",
+      "topic_ids": ["topic_agent_runtime", "topic_human_loop_artifacts"],
+      "org_ids": ["org_openai"],
+      "priority": "critical"
+    },
+    {
+      "id": "ai_claude_opus_48",
+      "source_id": "src_anthropic_news",
+      "url": "https://www.anthropic.com/news/claude-opus-4-8",
+      "section": "ai_info",
+      "type": "model / coding_agent",
+      "topic_ids": ["topic_agent_runtime"],
+      "org_ids": ["org_anthropic"],
+      "history_urls": [
+        "https://www.anthropic.com/news/claude-design-anthropic-labs"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "ai_claude_design",
+      "source_id": "src_anthropic_news",
+      "url": "https://www.anthropic.com/news/claude-design-anthropic-labs",
+      "section": "ai_info",
+      "type": "design / artifacts / workflow",
+      "topic_ids": ["topic_human_loop_artifacts", "topic_agent_runtime"],
+      "org_ids": ["org_anthropic"],
+      "priority": "high"
+    },
+    {
+      "id": "ai_github_cloud_agent",
+      "source_id": "src_github_changelog",
+      "url": "https://github.blog/changelog/2026-05-18-copilot-cloud-agent-fast-cost-efficient-models-for-simple-tasks",
+      "section": "ai_info",
+      "type": "developer_platform / hosted_agent",
+      "topic_ids": ["topic_agent_runtime", "topic_hosted_execution"],
+      "org_ids": ["org_github"],
+      "history_urls": [
+        "https://github.blog/changelog/2026-05-13-start-copilot-cloud-agent-tasks-via-the-rest-api",
+        "https://github.blog/changelog/2026-05-19-easily-apply-copilot-code-review-feedback-with-copilot-cloud-agent"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "ai_cloudflare_managed_agents",
+      "source_id": "src_cloudflare_blog",
+      "url": "https://blog.cloudflare.com/claude-managed-agents/",
+      "section": "ai_info",
+      "type": "developer_platform / hosted_agent",
+      "topic_ids": ["topic_agent_runtime", "topic_hosted_execution"],
+      "org_ids": ["org_cloudflare"],
+      "priority": "high"
+    },
+    {
+      "id": "ai_google_io_agents",
+      "source_id": "src_google_deepmind_blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/",
+      "section": "ai_info",
+      "type": "developer_platform / model_stack",
+      "topic_ids": ["topic_agent_runtime", "topic_developer_platforms"],
+      "org_ids": ["org_google_deepmind"],
+      "priority": "high"
+    },
+    {
+      "id": "fin_anthropic_series_h",
+      "source_id": "src_anthropic_news",
+      "url": "https://www.anthropic.com/news/series-h?939688b5_page=1&refid=f12170c9-3765-478f-9679-5ed11bf6510b",
+      "section": "finance_info",
+      "type": "finance / private_capital",
+      "topic_ids": ["topic_ai_capital", "topic_agent_runtime"],
+      "org_ids": ["org_anthropic"],
+      "priority": "high"
+    },
+    {
+      "id": "fin_openai_next_phase",
+      "source_id": "src_openai_news",
+      "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "section": "finance_info",
+      "type": "finance / platform_capital",
+      "topic_ids": ["topic_ai_capital", "topic_agent_runtime"],
+      "org_ids": ["org_openai"],
+      "priority": "high"
+    },
+    {
+      "id": "fin_nvidia_rtx_pro_servers",
+      "source_id": "src_nvidia_developer",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-rtx-pro-servers-bring-enterprise-ai-factory-infrastructure-to-global-channel-partners",
+      "section": "finance_info",
+      "type": "finance / ai_infrastructure",
+      "topic_ids": ["topic_ai_capital", "topic_ai_infra"],
+      "org_ids": ["org_nvidia"],
+      "priority": "high"
+    }
+  ]
+}

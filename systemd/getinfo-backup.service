@@ -1,0 +1,14 @@
+[Unit]
+Description=GetInformation portable runtime backup
+RequiresMountsFor=/opt/getinformation
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=12h
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+EnvironmentFile=/opt/getinformation/repo/config/storage-policy.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/backup_runtime.py --profile vps_public --repo-root /opt/getinformation/repo

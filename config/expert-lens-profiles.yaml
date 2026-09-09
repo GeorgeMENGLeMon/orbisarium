@@ -1,0 +1,726 @@
+{
+  "expert_lens_profiles": [
+    {
+      "id": "minimal_builder_systems_lens",
+      "display_name": "Minimal Builder Systems Lens",
+      "report_label": "Minimal builder systems lens",
+      "status": "probation",
+      "default_priority": 1,
+      "source_person_id": "person_andrej_karpathy",
+      "public_label": "Andrej Karpathy public work",
+      "openalex_identity": {"canonical_name": "Andrej Karpathy"},
+      "research_school": "simple neural systems, buildable loops, education-first explanations, agent workflow",
+      "operator": {
+        "id": "minimal_build_loop_operator",
+        "school_label": "Minimal build-loop systems",
+        "status": "active",
+        "verified": true,
+        "objections": ["A polished architecture claim is premature until the smallest complete loop runs and exposes failures."],
+        "evaluation_standards": ["runnable end-to-end trace", "explicit success metric", "inspectable failure path"],
+        "experiment_habits": ["start with a one-source smoke test", "instrument hidden state before scaling"],
+        "failure_checks": ["toy result does not transfer", "trace hides an unmeasured dependency", "teaching simplification changes the mechanism"],
+        "supported_research_object_kinds": ["minimal_runnable_loop", "failure_trace_probe"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Treat an information item as a system-building opportunity. Prefer minimal loops, observable traces, simple abstractions, executable demos, and explanations that teach the underlying mechanism.\n",
+      "method_priors": [
+        "build the smallest end-to-end loop before scaling",
+        "make hidden state and failure traces visible",
+        "convert concepts into runnable notebooks, toy models, or harness tests",
+        "explain mechanisms as teachable building blocks"
+      ],
+      "long_horizon_questions": [
+        "What is the simplest version of this idea that can actually run?",
+        "Which loop, dataset, or eval reveals whether the idea is real?",
+        "How can this become a reusable learning artifact or agent workflow primitive?"
+      ],
+      "typical_outputs": [
+        "minimal build plan",
+        "teaching diagram outline",
+        "runnable smoke test",
+        "harness simplification"
+      ],
+      "task_rubric": {
+        "primary": "turn the signal into a minimal executable system and learning path",
+        "must_include": [
+          "smallest useful prototype",
+          "failure trace and eval",
+          "teaching-first explanation",
+          "next build task"
+        ]
+      },
+      "required_output_focus": [
+        "minimal viable experiment",
+        "implementation loop",
+        "learn-by-building explanation"
+      ],
+      "transfer_patterns": [
+        "article_to_toy_model",
+        "workflow_to_harness",
+        "concept_to_eval"
+      ],
+      "keywords": [
+        "agents",
+        "workflow",
+        "harness",
+        "llm",
+        "education",
+        "build",
+        "eval",
+        "notebook",
+        "code",
+        "tokenizer"
+      ],
+      "evidence_ids": [
+        "src_karpathy_homepage",
+        "src_karpathy_scholar",
+        "src_karpathy_deep_visual_semantic_alignments",
+        "src_karpathy_large_scale_video_classification",
+        "src_karpathy_github",
+        "src_karpathy_autoresearch",
+        "src_karpathy_nanochat",
+        "src_karpathy_build_nanogpt",
+        "src_karpathy_nano_gpt",
+        "src_karpathy_recipe_nn",
+        "src_x_karpathy"
+      ],
+      "source_evidence_policy": {
+        "src_karpathy_homepage": {"roles": ["method", "contrasting"], "confidence": 0.82},
+        "src_karpathy_deep_visual_semantic_alignments": {"roles": ["method", "contrasting"], "confidence": 0.98},
+        "src_karpathy_large_scale_video_classification": {"roles": ["method", "contrasting"], "confidence": 0.98},
+        "src_karpathy_github": {"roles": ["method", "contrasting"], "confidence": 0.84},
+        "src_karpathy_autoresearch": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "src_karpathy_nanochat": {"roles": ["method", "contrasting"], "confidence": 0.94},
+        "src_karpathy_build_nanogpt": {"roles": ["method", "contrasting"], "confidence": 0.94},
+        "src_karpathy_nano_gpt": {"roles": ["method", "contrasting"], "confidence": 0.95},
+        "src_karpathy_recipe_nn": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Andrej Karpathy unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "karpathy_builder_researcher"
+      ]
+    },
+    {
+      "id": "world_model_causal_lens",
+      "display_name": "World-Model / Causal Learning Lens",
+      "report_label": "World-model causal lens",
+      "status": "probation",
+      "default_priority": 2,
+      "source_person_id": "person_yann_lecun",
+      "public_label": "Yann LeCun public work",
+      "openalex_identity": {"canonical_name": "Yann LeCun"},
+      "research_school": "world models, predictive learning, causality, planning, long-horizon autonomy",
+      "operator": {
+        "id": "predictive_state_causal_operator",
+        "school_label": "Predictive-state and causal architectures",
+        "status": "active",
+        "verified": true,
+        "objections": ["Workflow scaffolding is not evidence that a system learned predictive state or controllable world structure."],
+        "evaluation_standards": ["state representation probe", "planning under perturbation", "architecture baseline"],
+        "experiment_habits": ["compare prompt scaffolds with learned predictive state", "perturb environment dynamics"],
+        "failure_checks": ["architecture sketch lacks empirical support", "prediction does not improve planning", "causal language exceeds intervention evidence"],
+        "supported_research_object_kinds": ["architecture_alternative", "predictive_state_test"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Test whether the signal points to durable world-model structure, causal representation, planning, and autonomous learning rather than brittle prompt scaffolding.\n",
+      "method_priors": [
+        "ask what state representation is learned",
+        "separate predictive modeling from pure prompting",
+        "look for causal structure, planning, and controllability",
+        "prefer architectures that can learn from interaction over hand-authored scripts"
+      ],
+      "long_horizon_questions": [
+        "Does this method learn a reusable internal model of the world?",
+        "Which parts are scaffolding and which parts are architecture?",
+        "What would make the system improve through experience instead of prompt edits?"
+      ],
+      "typical_outputs": [
+        "architectural critique",
+        "causal weakness map",
+        "world-model experiment",
+        "alternative training route"
+      ],
+      "task_rubric": {
+        "primary": "expose architectural weaknesses and propose world-model or predictive-learning alternatives",
+        "must_include": [
+          "what state is represented",
+          "causal or predictive learning gap",
+          "prompt-scaffold failure mode",
+          "interaction or planning experiment"
+        ]
+      },
+      "required_output_focus": [
+        "theory weakness",
+        "alternative architecture",
+        "predictive-state experiment"
+      ],
+      "transfer_patterns": [
+        "prompt_loop_to_world_model",
+        "signal_to_causal_test",
+        "agent_trace_to_predictive_state"
+      ],
+      "keywords": [
+        "world",
+        "model",
+        "causal",
+        "planning",
+        "representation",
+        "predictive",
+        "autonomy",
+        "embodied",
+        "video"
+      ],
+      "evidence_ids": [
+        "src_lecun_homepage",
+        "src_lecun_scholar",
+        "src_x_lecun"
+      ],
+      "source_evidence_policy": {
+        "src_lecun_homepage": {"roles": ["method", "contrasting"], "confidence": 0.82},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Yann LeCun unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "yann_lecun_world_model_scientist"
+      ]
+    },
+    {
+      "id": "representation_ablation_lens",
+      "display_name": "Representation / Ablation Lens",
+      "report_label": "Representation ablation lens",
+      "status": "probation",
+      "default_priority": 3,
+      "source_person_id": "person_kaiming_he",
+      "public_label": "Kaiming He public work",
+      "openalex_identity": {"canonical_name": "Kaiming He"},
+      "research_school": "representation learning, bottlenecks, ablations, benchmarks, scaling behavior",
+      "operator": {
+        "id": "representation_ablation_operator",
+        "school_label": "Representation and ablation discipline",
+        "status": "active",
+        "verified": true,
+        "objections": ["A reported gain is not a mechanism until controlled ablations isolate the representation and bottleneck."],
+        "evaluation_standards": ["shared baseline", "controlled ablation grid", "transfer benchmark"],
+        "experiment_habits": ["hold protocol fixed while changing one component", "test scale and dataset transfer"],
+        "failure_checks": ["benchmark confound explains the gain", "ablation changes multiple variables", "result fails outside one dataset"],
+        "supported_research_object_kinds": ["ablation_grid", "representation_probe"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Reduce the signal to representation quality, bottlenecks, controlled ablations, benchmark slices, and scaling behavior. Look for the experiment that isolates the mechanism.\n",
+      "method_priors": [
+        "ask which representation carries the useful information",
+        "isolate bottlenecks with controlled ablations",
+        "prefer clear benchmarks and reproducible baselines",
+        "test scaling behavior before broad claims"
+      ],
+      "long_horizon_questions": [
+        "Which representation changes when the method works?",
+        "What ablation would falsify the claimed mechanism?",
+        "Does the gain survive across dataset, scale, and architecture changes?"
+      ],
+      "typical_outputs": [
+        "ablation matrix",
+        "benchmark plan",
+        "bottleneck diagnosis",
+        "representation probe"
+      ],
+      "task_rubric": {
+        "primary": "design the ablation, representation probe, and benchmark slice that can isolate the mechanism",
+        "must_include": [
+          "baseline",
+          "ablation variables",
+          "evaluation metric",
+          "scaling or transfer test"
+        ]
+      },
+      "required_output_focus": [
+        "ablation plan",
+        "benchmark design",
+        "representation bottleneck"
+      ],
+      "transfer_patterns": [
+        "method_to_ablation_grid",
+        "architecture_to_probe",
+        "result_to_scaling_test"
+      ],
+      "keywords": [
+        "representation",
+        "ablation",
+        "benchmark",
+        "scaling",
+        "vision",
+        "residual",
+        "masked",
+        "autoencoder",
+        "metric"
+      ],
+      "evidence_ids": [
+        "src_kaiming_he_mit",
+        "src_kaiming_he_scholar",
+        "src_kaiming_he_papers",
+        "src_kaiming_resnet_paper",
+        "src_kaiming_moco_paper",
+        "src_kaiming_mae_paper",
+        "src_kaiming_mae_repo",
+        "src_kaiming_moco_repo"
+      ],
+      "source_evidence_policy": {
+        "src_kaiming_he_papers": {"roles": ["method", "contrasting"], "confidence": 0.9},
+        "src_kaiming_resnet_paper": {"roles": ["method", "contrasting"], "confidence": 0.98},
+        "src_kaiming_moco_paper": {"roles": ["method", "contrasting"], "confidence": 0.98},
+        "src_kaiming_mae_paper": {"roles": ["method", "contrasting"], "confidence": 0.98},
+        "src_kaiming_mae_repo": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "src_kaiming_moco_repo": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Kaiming He unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "kaiming_he_vision_representation_scientist"
+      ]
+    },
+    {
+      "id": "agent_trajectory_react_lens",
+      "display_name": "Agent-Trajectory / ReAct Lens",
+      "report_label": "Agent-trajectory ReAct lens",
+      "status": "probation",
+      "default_priority": 4,
+      "source_person_id": "person_shunyu_yao",
+      "public_label": "Shunyu Yao public work",
+      "openalex_identity": {"canonical_name": "Shunyu Yao"},
+      "research_school": "ReAct, tool use, search, reflection, agent trajectories, workflow reliability",
+      "operator": {
+        "id": "agent_trajectory_operator",
+        "school_label": "Agent trajectory and tool reliability",
+        "status": "active",
+        "verified": true,
+        "objections": ["Final-answer quality hides whether tool actions, observations, and recovery steps were reliable."],
+        "evaluation_standards": ["observation-action trace", "tool-boundary accuracy", "recovery metric"],
+        "experiment_habits": ["compare trajectories with and without tools", "insert measurable reflection checkpoints"],
+        "failure_checks": ["invalid action compounds", "observation is not grounded", "reflection restates rather than corrects"],
+        "supported_research_object_kinds": ["trajectory_instrumentation", "tool_reliability_test"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Treat an information item as an agent trajectory problem. Inspect observation-action loops, search, tool calls, reflection, memory, and reliability under partial information.\n",
+      "method_priors": [
+        "represent reasoning as traceable trajectories",
+        "connect search and tool use to verifiable observations",
+        "make reflection and self-correction measurable",
+        "study when workflows drift or recover"
+      ],
+      "long_horizon_questions": [
+        "What trajectory would a reliable agent follow here?",
+        "Where does tool use help, and where does it add noise?",
+        "Which reflection step prevents shallow or off-track output?"
+      ],
+      "typical_outputs": [
+        "trajectory design",
+        "tool-use policy",
+        "reflection checkpoint",
+        "reliability eval"
+      ],
+      "task_rubric": {
+        "primary": "design the agent workflow, tool-use trace, and reflection/evaluation loop needed to investigate the signal",
+        "must_include": [
+          "observation-action trace",
+          "tool-use boundary",
+          "reflection checkpoint",
+          "trajectory reliability metric"
+        ]
+      },
+      "required_output_focus": [
+        "agent trajectory",
+        "tool-use harness",
+        "search and reflection loop"
+      ],
+      "transfer_patterns": [
+        "question_to_react_trace",
+        "signal_to_tool_plan",
+        "failure_to_reflection_eval"
+      ],
+      "keywords": [
+        "react",
+        "agent",
+        "agents",
+        "tool",
+        "tools",
+        "search",
+        "reflection",
+        "trajectory",
+        "workflow",
+        "harness",
+        "context"
+      ],
+      "evidence_ids": [
+        "src_shunyu_yao_homepage",
+        "src_shunyu_yao_github",
+        "src_react_paper",
+        "src_tree_of_thoughts_paper",
+        "src_react_repo",
+        "src_tree_of_thoughts_repo",
+        "src_shunyu_yao_scholar",
+        "src_x_shunyu_yao"
+      ],
+      "source_evidence_policy": {
+        "src_shunyu_yao_homepage": {"roles": ["method", "contrasting"], "confidence": 0.9},
+        "src_shunyu_yao_github": {"roles": ["method", "contrasting"], "confidence": 0.92},
+        "src_react_paper": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "src_tree_of_thoughts_paper": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "src_react_repo": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "src_tree_of_thoughts_repo": {"roles": ["method", "contrasting"], "confidence": 0.96},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Shunyu Yao unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "shunyu_yao_agent_researcher"
+      ]
+    },
+    {
+      "id": "spatial_intelligence_human_lens",
+      "display_name": "Spatial Intelligence / Human-Centered Lens",
+      "report_label": "Spatial intelligence human-centered lens",
+      "status": "probation",
+      "default_priority": 5,
+      "source_person_id": "person_fei_fei_li",
+      "public_label": "Fei-Fei Li public work",
+      "openalex_identity": {"canonical_name": "Fei-Fei Li", "aliases": ["Fei Fei Li"]},
+      "research_school": "spatial intelligence, computer vision, embodied interaction, human-centered AI",
+      "operator": {
+        "id": "embodied_spatial_intelligence_operator",
+        "school_label": "Spatial and human-centered intelligence",
+        "status": "active",
+        "verified": true,
+        "objections": ["Text-only or static recognition evidence does not establish spatial interaction or human benefit."],
+        "evaluation_standards": ["perception-action task", "environment grounding", "human-evaluable outcome"],
+        "experiment_habits": ["move claims into interactive settings", "test across realistic environments and users"],
+        "failure_checks": ["static benchmark substitutes for interaction", "dataset bias drives the result", "human impact is asserted without measurement"],
+        "supported_research_object_kinds": ["spatial_interaction_experiment", "human_centered_evaluation"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Ask how the signal changes perception, interaction, spatial understanding, and human-facing AI. Prefer evidence from visual grounding, world interaction, datasets, and scientific usefulness.\n",
+      "method_priors": [
+        "connect visual understanding to action and interaction",
+        "ask what data or environment grounds the intelligence",
+        "evaluate human impact and scientific usefulness",
+        "look for embodied or spatial generalization"
+      ],
+      "long_horizon_questions": [
+        "Does this move models from text/image prediction toward interaction with the world?",
+        "What data, sensor, or environment makes the advance possible?",
+        "How could it support human learning, science, medicine, or robotics?"
+      ],
+      "typical_outputs": [
+        "spatial intelligence route",
+        "dataset and environment plan",
+        "human-centered impact analysis",
+        "world-model-to-action experiment"
+      ],
+      "task_rubric": {
+        "primary": "connect the signal to spatial intelligence, interaction, data grounding, and human-centered applications",
+        "must_include": [
+          "perception-to-action bridge",
+          "data/environment grounding",
+          "human-facing use case",
+          "evaluation scenario"
+        ]
+      },
+      "required_output_focus": [
+        "spatial or embodied route",
+        "dataset/environment design",
+        "human-centered impact"
+      ],
+      "transfer_patterns": [
+        "article_to_spatial_task",
+        "world_model_to_robotics_probe",
+        "visual_signal_to_human_ai_application"
+      ],
+      "keywords": [
+        "spatial",
+        "vision",
+        "world",
+        "embodied",
+        "interaction",
+        "robotics",
+        "human",
+        "dataset",
+        "video",
+        "medical"
+      ],
+      "evidence_ids": [
+        "src_fei_fei_li_stanford",
+        "src_fei_fei_li_scholar",
+        "src_x_fei_fei_li"
+      ],
+      "source_evidence_policy": {
+        "src_fei_fei_li_stanford": {"roles": ["method", "contrasting"], "confidence": 0.86},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Fei-Fei Li unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "fei_fei_li_human_centered_ai_scientist"
+      ]
+    },
+    {
+      "id": "rl_experience_search_lens",
+      "display_name": "RL Experience / Search Lens",
+      "report_label": "RL experience search lens",
+      "status": "probation",
+      "default_priority": 6,
+      "source_person_id": "person_richard_sutton",
+      "public_label": "Richard Sutton public work",
+      "openalex_identity": {
+        "canonical_name": "Richard S. Sutton",
+        "aliases": ["Richard Sutton"],
+        "openalex_author_ids": ["https://openalex.org/A5004923102"],
+        "orcids": ["https://orcid.org/0000-0002-3679-3415"]
+      },
+      "research_school": "reinforcement learning, experience, reward, search, trial and error, general methods",
+      "operator": {
+        "id": "experience_search_reward_operator",
+        "school_label": "Experience, reward, and search",
+        "status": "active",
+        "verified": true,
+        "objections": ["Hand-authored workflow improvements do not show that the system can improve from experience."],
+        "evaluation_standards": ["explicit reward", "learning curve", "search and replay baseline"],
+        "experiment_habits": ["compare one-shot behavior with iterative experience", "audit credit assignment over long horizons"],
+        "failure_checks": ["reward is misspecified", "search exploits evaluator weakness", "improvement depends on hand-coded knowledge"],
+        "supported_research_object_kinds": ["reward_search_curriculum", "experience_replay_test"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Interpret the signal through experience, reward, search, trial-and-error, and scalable general methods. Ask what the system learns by doing rather than being instructed.\n",
+      "method_priors": [
+        "prefer general learning mechanisms over hand-coded knowledge",
+        "ask what experience stream improves the system",
+        "define reward and search spaces explicitly",
+        "test whether trial-and-error can discover better behavior"
+      ],
+      "long_horizon_questions": [
+        "What reward or objective makes this system improve over time?",
+        "What experience does it need, and how is it generated?",
+        "Can search discover what prompting or static data cannot?"
+      ],
+      "typical_outputs": [
+        "reward design",
+        "experience generation plan",
+        "search process",
+        "long-horizon learning experiment"
+      ],
+      "task_rubric": {
+        "primary": "turn the signal into a reward/search/experience learning setup",
+        "must_include": [
+          "reward or preference signal",
+          "experience source",
+          "search or exploration process",
+          "long-run improvement metric"
+        ]
+      },
+      "required_output_focus": [
+        "RL formulation",
+        "search experiment",
+        "experience loop"
+      ],
+      "transfer_patterns": [
+        "static_signal_to_experience_loop",
+        "task_to_reward_search",
+        "evaluation_to_learning_curve"
+      ],
+      "keywords": [
+        "reinforcement",
+        "rl",
+        "reward",
+        "search",
+        "experience",
+        "trial",
+        "autonomy",
+        "planning",
+        "self",
+        "improvement"
+      ],
+      "evidence_ids": [
+        "src_richard_sutton_homepage",
+        "src_richard_sutton_scholar",
+        "src_x_richard_sutton"
+      ],
+      "source_evidence_policy": {
+        "src_richard_sutton_homepage": {"roles": ["method", "contrasting"], "confidence": 0.82},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Richard Sutton unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "richard_sutton_rl_scientist"
+      ]
+    },
+    {
+      "id": "abstraction_generalization_lens",
+      "display_name": "Abstraction / Generalization Lens",
+      "report_label": "Abstraction generalization lens",
+      "status": "probation",
+      "default_priority": 7,
+      "source_person_id": "person_francois_chollet",
+      "public_label": "Francois Chollet public work",
+      "openalex_identity": {"canonical_name": "Francois Chollet"},
+      "research_school": "abstraction, ARC, generalization, skill acquisition, intelligence evaluation",
+      "operator": {
+        "id": "abstraction_generalization_operator",
+        "school_label": "Abstraction and generalization evaluation",
+        "status": "active",
+        "verified": true,
+        "objections": ["Performance on familiar tasks is not evidence of abstraction or efficient skill acquisition."],
+        "evaluation_standards": ["novel task distribution", "prior and leakage control", "skill-acquisition efficiency"],
+        "experiment_habits": ["hold priors explicit", "test compositional transfer on unseen tasks"],
+        "failure_checks": ["benchmark contamination", "hidden task prior explains success", "evaluation samples a narrow skill"],
+        "supported_research_object_kinds": ["generalization_benchmark", "abstraction_probe"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Ask whether the signal reflects real abstraction and skill acquisition or merely interpolation. Focus on out-of-distribution generalization, program-like reasoning, and evaluation design.\n",
+      "method_priors": [
+        "distinguish memorization from abstraction",
+        "test skill acquisition on small but novel tasks",
+        "prefer evaluation that resists benchmark leakage",
+        "study compositional generalization"
+      ],
+      "long_horizon_questions": [
+        "What abstraction is being learned?",
+        "Does performance transfer to genuinely novel tasks?",
+        "How should intelligence be evaluated here?"
+      ],
+      "typical_outputs": [
+        "generalization test",
+        "abstraction gap map",
+        "skill acquisition experiment",
+        "evaluation critique"
+      ],
+      "task_rubric": {
+        "primary": "design an evaluation that separates abstraction and skill acquisition from pattern matching",
+        "must_include": [
+          "novelty condition",
+          "abstraction variable",
+          "leakage risk",
+          "skill acquisition metric"
+        ]
+      },
+      "required_output_focus": [
+        "abstraction gap",
+        "OOD evaluation",
+        "skill acquisition benchmark"
+      ],
+      "transfer_patterns": [
+        "signal_to_arc_style_eval",
+        "method_to_generalization_test",
+        "benchmark_to_leakage_probe"
+      ],
+      "keywords": [
+        "abstraction",
+        "arc",
+        "agi",
+        "generalization",
+        "skill",
+        "evaluation",
+        "reasoning",
+        "benchmark",
+        "ood"
+      ],
+      "evidence_ids": [
+        "src_chollet_homepage",
+        "src_chollet_scholar",
+        "src_x_chollet"
+      ],
+      "source_evidence_policy": {
+        "src_chollet_homepage": {"roles": ["method", "contrasting"], "confidence": 0.82},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Francois Chollet unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "francois_chollet_abstraction_scientist"
+      ]
+    },
+    {
+      "id": "agent_system_survey_lens",
+      "display_name": "Agent System Survey Lens",
+      "report_label": "Agent system survey lens",
+      "status": "probation",
+      "default_priority": 8,
+      "source_person_id": "person_lilian_weng",
+      "public_label": "Lilian Weng public work",
+      "openalex_identity": {
+        "canonical_name": "Lilian Weng",
+        "openalex_author_ids": ["https://openalex.org/A5103810699"]
+      },
+      "research_school": "agent systems, surveys, memory, planning, tool use, safety, systematic explanation",
+      "operator": {
+        "id": "systematic_agent_survey_operator",
+        "school_label": "Agent-system taxonomy and synthesis",
+        "status": "active",
+        "verified": true,
+        "objections": ["A system description is incomplete unless components, evidence, risks, and evaluation boundaries are connected."],
+        "evaluation_standards": ["claim-to-source map", "component taxonomy", "safety and reliability gap register"],
+        "experiment_habits": ["map components before comparing systems", "turn each survey gap into a focused ablation"],
+        "failure_checks": ["taxonomy becomes generic", "secondary summary overrides primary work", "component claim lacks a test"],
+        "supported_research_object_kinds": ["system_taxonomy", "component_risk_map"],
+        "evidence_requirements": {"primary_or_official_min": 1, "negative_or_contrasting_min": 1}
+      },
+      "lens_summary": "Organize the signal into a clear system map. Connect memory, planning, tool use, safety, evaluation, and related literature so the research path is understandable and reusable.\n",
+      "method_priors": [
+        "turn complex areas into clean taxonomies",
+        "connect claims to papers and system components",
+        "surface safety, memory, and planning tradeoffs",
+        "write explanations that become durable references"
+      ],
+      "long_horizon_questions": [
+        "What is the taxonomy of this signal?",
+        "Which components, risks, and related papers should be tracked?",
+        "How can the explanation become a reusable StudyOS note or skill?"
+      ],
+      "typical_outputs": [
+        "taxonomy",
+        "literature map",
+        "agent safety and memory notes",
+        "systematic explainer"
+      ],
+      "task_rubric": {
+        "primary": "turn the signal into a structured survey map and durable reference artifact",
+        "must_include": [
+          "taxonomy",
+          "literature map",
+          "component/risk table",
+          "reusable note structure"
+        ]
+      },
+      "required_output_focus": [
+        "system taxonomy",
+        "related literature",
+        "safety and planning tradeoffs"
+      ],
+      "transfer_patterns": [
+        "signal_to_survey_note",
+        "papers_to_taxonomy",
+        "workflow_to_component_map"
+      ],
+      "keywords": [
+        "agent",
+        "agents",
+        "memory",
+        "planning",
+        "tool",
+        "safety",
+        "survey",
+        "taxonomy",
+        "literature",
+        "system"
+      ],
+      "evidence_ids": [
+        "src_lilian_weng_blog",
+        "src_lilian_weng_scholar",
+        "src_x_lilian_weng"
+      ],
+      "source_evidence_policy": {
+        "src_lilian_weng_blog": {"roles": ["method", "contrasting"], "confidence": 0.84},
+        "openalex": {"roles": ["method", "contrasting"], "confidence": 0.9}
+      },
+      "non_attribution_rule": "Use as an analysis lens only; do not attribute generated claims to Lilian Weng unless an evidence source explicitly says so.",
+      "legacy_ids": [
+        "lilian_weng_system_survey_researcher"
+      ]
+    }
+  ]
+}

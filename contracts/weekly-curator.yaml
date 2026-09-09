@@ -1,0 +1,60 @@
+{
+  "id": "weekly_curator",
+  "description": "Weekly source, people graph, and skill evolution review.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "source_statuses": ["active", "probation", "candidate", "paused"],
+      "active_topic_limit": 20,
+      "queued_exploration_topic_limit": 20,
+      "experiment_topic_limit": 20,
+      "lens_ids": [
+        "abstraction_generalization_lens",
+        "agent_system_survey_lens",
+        "agent_trajectory_react_lens",
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "rl_experience_search_lens",
+        "spatial_intelligence_human_lens",
+        "world_model_causal_lens"
+      ],
+      "context_limits": {
+        "topic_evidence_per_topic": 80,
+        "topic_timeline_per_topic": 80,
+        "dossier_evidence_per_dossier": 120,
+        "entity_edges_total": 2000,
+        "source_documents_per_event": 1,
+        "artifacts_per_raw_event": 1,
+        "dossier_snapshots_per_dossier": 1,
+        "exploration_tasks_per_topic": 30,
+        "exploration_runs_per_topic": 5,
+        "analysis_artifacts_per_topic": 1
+      }
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "source_health_summary", "type": "source_health.summary"},
+    {"id": "observe_weekly_autoresearch_metrics", "type": "autoresearch.observe", "metrics_path": "config/autoresearch-metrics.yaml"},
+    {"id": "recommend_weekly_autoresearch_tasks", "type": "autoresearch.recommend", "metrics_path": "config/autoresearch-metrics.yaml", "limit": 50},
+    {"id": "propose_weekly_autoresearch_mutations", "type": "autoresearch.propose_mutations", "limit": 25},
+    {"id": "plan_weekly_autoresearch_patches", "type": "autoresearch.plan_patches", "limit": 25},
+    {"id": "bundle_weekly_autoresearch_patches", "type": "autoresearch.bundle_patches", "limit": 25},
+    {"id": "dispatch_weekly_autoresearch_patch_executions", "type": "autoresearch.dispatch_patch_executions", "limit": 25, "execution_mode": "proposal_only"},
+    {"id": "preflight_weekly_autoresearch_patch_executions", "type": "autoresearch.preflight_patch_executions", "limit": 25},
+    {"id": "prepare_weekly_autoresearch_candidate_patches", "type": "autoresearch.prepare_candidate_patches", "limit": 25},
+    {"id": "evaluate_weekly_autoresearch_candidate_patches", "type": "autoresearch.evaluate_candidate_patches", "limit": 25},
+    {"id": "execute_weekly_autoresearch_candidate_patches", "type": "autoresearch.execute_candidate_patches", "limit": 25, "allow_execution": false},
+    {"id": "mine_weekly_evolution_proposals", "type": "skill_factory.mine"},
+    {"id": "codex_weekly_evolution_review", "type": "codex.exec", "prompt": "Review this week's GetInformation run traces and evolution proposal artifacts. Summarize risks, missing tests, and human-approval decisions. Do not mutate files, secrets, providers, sources, or skills."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

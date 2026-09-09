@@ -1,0 +1,19 @@
+{
+  "name": "getinformation-codex-browser-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-profile collectors for private GetInformation sources.",
+  "scripts": {
+    "zhihu:profile-login": "node scripts/zhihu_playwright_detail.mjs --login --headed --url https://www.zhihu.com --profile-dir .secrets/browser-profiles/zhihu",
+    "zhihu:profile-smoke": "node scripts/zhihu_playwright_detail.mjs --url https://www.zhihu.com --profile-dir .secrets/browser-profiles/zhihu",
+    "zhihu:profile-refresh": "bash scripts/refresh_zhihu_profile.sh",
+    "x:profile-login": "node scripts/private_browser_collect.mjs --login --headed --hold-seconds 90 --platform x --url https://x.com/home --profile-dir .secrets/browser-profiles/x --output artifacts/private-browser-login/x-login-smoke.json --limit 1 --detail-limit 0 --scrolls 0",
+    "x:profile-smoke": "node scripts/private_social_full_crawl.mjs --platform x --profile-dir .secrets/browser-profiles/x --browser-channel bundled --max-items 3 --max-scrolls 1 --stable-rounds 1 --detail-limit 0 --wait-ms 400 --output artifacts/private-browser-smoke/x.json",
+    "x:profile-refresh": "bash scripts/refresh_x_profile.sh",
+    "private:browser-smoke": "node scripts/private_browser_collect.mjs --platform zhihu --url https://www.zhihu.com/collection/747285069 --profile-dir .secrets/browser-profiles/zhihu --output artifacts/private-browser-smoke/zhihu.json --limit 3 --detail-limit 1"
+  },
+  "dependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini-led / Command Atlas</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --panel: #f9fbfd;
+      --panel-2: #ffffff;
+      --line: #cfdae6;
+      --line-strong: #aab9cb;
+      --text: #102a43;
+      --muted: #627d98;
+      --accent: #2563eb;
+      --accent-2: #0f766e;
+    }
+
+    .summary-image {
+      background:
+        linear-gradient(180deg, rgba(37, 99, 235, 0.1), rgba(15, 118, 110, 0.08)),
+        linear-gradient(90deg, rgba(98, 125, 152, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(98, 125, 152, 0.08) 1px, transparent 1px);
+      background-size: auto, 24px 24px, 24px 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">GetInformation / Gemini-led</div>
+      <div class="product-name">Command Atlas</div>
+      <div class="lane-note">把信号评分、来源治理、运行状态和调查路径放进一个更分析型的控制台。</div>
+
+      <div class="nav-group">
+        <div class="nav-label">Views</div>
+        <a class="nav-link" data-page-link href="?page=dashboard"><span>Control Deck</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=signals"><span>Signal Grid</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=runs"><span>Runs & Logs</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=sources"><span>Sources / Graph</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=settings"><span>Settings</span><span class="nav-dot"></span></a>
+      </div>
+
+      <div class="rail-block">
+        <div class="nav-label">Filters</div>
+        <ul class="mini-list">
+          <li><span>Cadence</span><strong>15m / 4h / daily</strong></li>
+          <li><span>Confidence</span><strong>accepted+</strong></li>
+          <li><span>Route</span><strong>AI / Research / Finance</strong></li>
+        </ul>
+      </div>
+
+      <div class="rail-block">
+        <div class="nav-label">Ranking</div>
+        <ul class="mini-list">
+          <li><span>Novelty</span><strong>0.12</strong></li>
+          <li><span>Source trust</span><strong>0.16</strong></li>
+          <li><span>Graph signal</span><strong>0.14</strong></li>
+          <li><span>Noise penalty</span><strong>0-25</strong></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="search">Search candidates, people, routes, source health, failed runs</div>
+          <span class="pill">ranker v1</span>
+          <span class="pill">feedback loop on</span>
+        </div>
+        <div class="topbar-right">
+          <span class="tag good">candidate queue active</span>
+          <span class="tag">4h Codex rerank</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="page" data-page="dashboard">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Control Deck</h1>
+              <p>先看信号分布和来源质量，再下钻到报告和日志。</p>
+            </div>
+            <div class="action-row">
+              <span class="action">Open candidate queue</span>
+              <span class="action">Review rerank</span>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat">
+              <div class="stat-label">Candidate Queue</div>
+              <div class="stat-value">63</div>
+              <div class="stat-foot">event / person / source / edge</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Accepted</div>
+              <div class="stat-value">12</div>
+              <div class="stat-foot">daily-ready items</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Top-K Rerank</div>
+              <div class="stat-value">18</div>
+              <div class="stat-foot">every 4 hours</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Noisy Sources</div>
+              <div class="stat-value">2</div>
+              <div class="stat-foot">manual decision required</div>
+            </div>
+          </div>
+
+          <div class="section split">
+            <div class="panel">
+              <div class="section-title">
+                <h2>Score Surface</h2>
+                <p>把评分逻辑显式化</p>
+              </div>
+              <div class="summary-image">
+                <strong>Top Signal Composition</strong>
+                <div class="summary-sketch">
+                  <div class="summary-card"><strong>Novelty</strong>新 fingerprint 仍占优势，但重复热帖迅速衰减。</div>
+                  <div class="summary-card"><strong>Trust</strong>官方 blog / 论文 / repo 压过单一社交来源。</div>
+                  <div class="summary-card"><strong>Graph</strong>P0 人物间 quote / reply / mention 边提高优先级。</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <h3>Route Mix</h3>
+                <ul class="mini-list">
+                  <li><span>Research</span><strong>41%</strong></li>
+                  <li><span>AI tools</span><strong>37%</strong></li>
+                  <li><span>Finance</span><strong>14%</strong></li>
+                  <li><span>Personal feeds</span><strong>8%</strong></li>
+                </ul>
+              </div>
+              <div class="panel">
+                <h3>Needs Decision</h3>
+                <ul class="mini-list">
+                  <li><span>Pause noisy source?</span><strong>1</strong></li>
+                  <li><span>Promote person candidate?</span><strong>2</strong></li>
+                  <li><span>Track new developer event source?</span><strong>3</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="signals">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Signal Grid</h1>
+              <p>高密度、可排序、可审阅，适合批量处理并跳转到正式日报。</p>
+            </div>
+          </div>
+
+          <div class="board">
+            <table>
+              <thead>
+                <tr>
+                  <th>Signal</th>
+                  <th>Score</th>
+                  <th>Evidence</th>
+                  <th>Cross validation</th>
+                  <th>Next</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Project Glasswing</strong><div class="small">Anthropic research / security / workflow</div></td>
+                  <td>92</td>
+                  <td>official research + downstream reporting</td>
+                  <td>strong</td>
+                  <td>deep dive</td>
+                </tr>
+                <tr>
+                  <td><strong>Codex release notes</strong><div class="small">OpenAI / product / runtime</div></td>
+                  <td>90</td>
+                  <td>release notes + product docs</td>
+                  <td>strong</td>
+                  <td>track</td>
+                </tr>
+                <tr>
+                  <td><strong>Google I/O search agents</strong><div class="small">Google / DeepMind / workflow</div></td>
+                  <td>82</td>
+                  <td>official + media</td>
+                  <td>medium</td>
+                  <td>watch</td>
+                </tr>
+                <tr>
+                  <td><strong>Virgin Atlantic case study</strong><div class="small">enterprise use</div></td>
+                  <td>76</td>
+                  <td>official case study</td>
+                  <td>medium</td>
+                  <td>read</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page" data-page="runs">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Runs & Logs</h1>
+              <p>这里更像控制台，关注 contract、preflight、rerank 和 proposal 输出。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Contract Health</h3>
+              <table>
+                <thead><tr><th>Contract</th><th>Last run</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>rapid_scan</td><td class="mono">08:48</td><td><span class="tag good">passed</span></td></tr>
+                  <tr><td>source_discovery</td><td class="mono">08:48</td><td><span class="tag good">passed</span></td></tr>
+                  <tr><td>daily</td><td class="mono">08:48</td><td><span class="tag good">passed</span></td></tr>
+                  <tr><td>weekly_curator</td><td class="mono">Sun</td><td><span class="tag">scheduled</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <h3>Rerank Output</h3>
+              <div class="log-box">candidate_id=cand_041 adj=+8 route=ai_info
+reason=official source plus strong workflow relevance
+
+candidate_id=cand_044 adj=-6 route=watchlist
+reason=X-only commentary without independent confirmation
+
+candidate_id=cand_051 adj=+11 route=developer_events
+reason=new official event source with direct student value</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="sources">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Sources / Graph</h1>
+              <p>这一版最强调来源治理和人物关系，而不是只显示内容列表。</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel">
+              <h3>Source Tiers</h3>
+              <ul class="mini-list">
+                <li><span>active</span><strong>18</strong></li>
+                <li><span>probation</span><strong>6</strong></li>
+                <li><span>candidate</span><strong>13</strong></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Graph Edges</h3>
+              <ul class="mini-list">
+                <li><span>quote</span><strong>21</strong></li>
+                <li><span>reply</span><strong>9</strong></li>
+                <li><span>coauthor</span><strong>14</strong></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Verification</h3>
+              <ul class="mini-list">
+                <li><span>needs_url_check</span><strong>7</strong></li>
+                <li><span>verified</span><strong>24</strong></li>
+                <li><span>failed</span><strong>2</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section panel">
+            <h3>Candidate Promotion Logic</h3>
+            <ul class="dense-list">
+              <li><span>person candidate requires two high-trust signals or one strong non-X source</span><span>Rule</span><span>strict</span></li>
+              <li><span>X-only findings stay commentary_source unless cross-validated</span><span>Rule</span><span>strict</span></li>
+              <li><span>Brave result enters candidate queue, never active source directly</span><span>Rule</span><span>strict</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Settings</h1>
+              <p>更像策略面板，主要设置都是“规则、节奏、准入条件”。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Ranking Defaults</h3>
+              <dl class="key-value">
+                <dt>novelty</dt><dd>0.12</dd>
+                <dt>source_trust</dt><dd>0.16</dd>
+                <dt>person_weight</dt><dd>0.12</dd>
+                <dt>graph_signal</dt><dd>0.14</dd>
+                <dt>research_value</dt><dd>0.14</dd>
+                <dt>learning_value</dt><dd>0.12</dd>
+              </dl>
+            </div>
+            <div class="panel">
+              <h3>Thresholds</h3>
+              <dl class="key-value">
+                <dt>&gt;=80</dt><dd>enter signal_events</dd>
+                <dt>65-79</dt><dd>shortlisted for Codex rerank</dd>
+                <dt>45-64</dt><dd>keep as candidate</dd>
+                <dt>&lt;45</dt><dd>reject unless tracked topic or P0 person</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer-note">
+          Gemini-led judgment: this is the strongest governance and ranking surface, but it needs a
+          softer reading layer so the daily brief does not feel buried inside an analytics tool.
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="shared.js"></script>
+</body>
+</html>

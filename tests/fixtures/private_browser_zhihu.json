@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "platform": "zhihu",
+  "source_kind": "collection",
+  "feed_url": "https://www.zhihu.com/collection/747285069",
+  "captured_at": "2026-06-20T00:00:00Z",
+  "diagnostics": {
+    "actual_url": "https://www.zhihu.com/collection/747285069",
+    "page_text_length": 2400,
+    "needs_login": false,
+    "captcha_likely": false
+  },
+  "items": [
+    {
+      "platform": "zhihu",
+      "url": "https://www.zhihu.com/question/123/answer/456",
+      "title": "如何系统学习 agent workflow 和推理系统？",
+      "author_name": "高价值作者",
+      "author_url": "https://www.zhihu.com/people/high-value-author",
+      "excerpt": "这是一篇关于 AI agent workflow、推理系统、论文阅读和实验复现的高价值回答。",
+      "body_text": "这是一篇关于 AI agent workflow、推理系统、论文阅读和实验复现的高价值回答。作者讨论了 Codex、Claude Code、tool use、benchmark、MLSys 和 inference serving。回答中包含如何从论文抽象出实验，如何设计可复现的 ablation，如何把阅读材料转成 personal research system。这里还有足够长的正文，用于验证 document grounding 能生成 chunk，并且这条私有内容只应作为 private_personalized signal，不应直接进入 public fact layer。",
+      "comments": [
+        "评论里补充了一篇 arXiv paper 和一个 GitHub repo，可以继续进入 deep research。",
+        "另一个评论提到 CMU lab 的相关课程和 benchmark。"
+      ],
+      "links": [
+        {"text": "paper", "href": "https://arxiv.org/abs/2606.00001"},
+        {"text": "repo", "href": "https://github.com/example/agent-workflow"}
+      ],
+      "images": [
+        {"src": "https://picx.zhimg.com/example.jpg", "alt": "workflow diagram", "width": 640, "height": 360}
+      ],
+      "diagnostics": {
+        "detail": {
+          "needs_login": false,
+          "captcha_likely": false,
+          "primary_text_length": 330
+        }
+      }
+    }
+  ]
+}

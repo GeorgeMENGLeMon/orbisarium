@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation X timeline contract
+
+[Timer]
+OnBootSec=5m
+OnUnitActiveSec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

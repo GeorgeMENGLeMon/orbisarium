@@ -1,0 +1,10 @@
+{
+  "branches": [
+    {"id": "community_pulse", "name": "Community Pulse", "max_items": 12},
+    {"id": "papers", "name": "Papers", "max_items": 10},
+    {"id": "research_labs", "name": "Research & Labs", "max_items": 10},
+    {"id": "corporate_lab_strategy", "name": "Corporate Lab Strategy", "max_items": 10},
+    {"id": "tools_workflow", "name": "Tools & Workflow", "max_items": 10},
+    {"id": "dev_opportunities", "name": "Dev Opportunities", "max_items": 8}
+  ]
+}

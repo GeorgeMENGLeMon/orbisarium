@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: getinformation-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: getinfo
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: getinformation
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - getinfo-postgres:/var/lib/postgresql/data
+
+volumes:
+  getinfo-postgres:

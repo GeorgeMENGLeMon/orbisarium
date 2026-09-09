@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation AI provider activation watcher
+
+[Timer]
+OnBootSec=10m
+OnUnitActiveSec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

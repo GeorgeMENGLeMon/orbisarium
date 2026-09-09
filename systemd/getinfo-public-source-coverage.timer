@@ -1,0 +1,10 @@
+[Unit]
+Description=Wake GetInformation adaptive due-source dispatcher
+
+[Timer]
+OnBootSec=5m
+OnUnitActiveSec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

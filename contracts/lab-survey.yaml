@@ -1,0 +1,18 @@
+{
+  "id": "lab_survey",
+  "description": "Generate lab, institution, and admissions investigation reports.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": true,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "select_lab_entities", "type": "quality.noop"},
+    {"id": "lab_survey_writer", "type": "codex.exec", "prompt": "Create a Chinese lab/admissions survey from entity graph evidence. Include labs, faculty, recent papers, projects, admissions signals, and fit analysis. Do not publish."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}
