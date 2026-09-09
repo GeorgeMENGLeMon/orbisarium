@@ -1,0 +1,11 @@
+[Unit]
+Description=Run GetInformation private research institute cycle
+
+[Timer]
+OnCalendar=*-*-* 05:20:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+Unit=getinfo-research-institute.service
+
+[Install]
+WantedBy=timers.target

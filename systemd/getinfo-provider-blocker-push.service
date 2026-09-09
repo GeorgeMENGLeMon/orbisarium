@@ -1,0 +1,10 @@
+[Unit]
+Description=GetInformation AI provider blocker notification
+After=getinfo-ai-provider-watcher.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/notify_provider_blocker.py --profile vps_public --repo-root /opt/getinformation/repo --allow-not-blocked

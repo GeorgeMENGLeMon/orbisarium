@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetInformation WebUI Preview Index</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body {
+      background: #f5f1e8;
+    }
+
+    .index-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero .panel {
+      min-height: 220px;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .concept-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .concept-card h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .concept-card p {
+      color: var(--muted);
+    }
+
+    .concept-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .page-links {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .page-links a {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      background: var(--panel-2);
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="index-wrap">
+    <div class="headline-row">
+      <div class="headline">
+        <h1>GetInformation WebUI Preview Lab</h1>
+        <p>三套方向都围绕同一个信息系统内核：日报阅读、运行监控、日志排障、来源治理、设置与调度。</p>
+      </div>
+      <div class="action-row">
+        <a class="action" href="../architecture/webui-reference-pack.md">Reference Pack</a>
+        <a class="action" href="../architecture/webui-design-lab.md">Design Lab</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="panel">
+        <h3>Shared Product Requirements</h3>
+        <ul class="dense-list">
+          <li><span>首页必须同时支持“20 秒扫读”与“10 分钟深读”。</span><span>Priority</span><span>P0</span></li>
+          <li><span>报告阅读和 runtime 运维不能割裂成两个产品。</span><span>Priority</span><span>P0</span></li>
+          <li><span>不做大面积圆角卡片墙；优先使用边线、表格、侧栏、带状区块。</span><span>Priority</span><span>P0</span></li>
+          <li><span>每条情报必须支持 `read / track / deep dive / ignore`。</span><span>Priority</span><span>P1</span></li>
+          <li><span>页面未来要能迁移进现有 Python WebUI。</span><span>Priority</span><span>P1</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Directions</h3>
+        <div class="key-value">
+          <dt>Codex-led</dt>
+          <dd>偏运维总控台，强调执行、追踪、候选队列和报告入口的均衡。</dd>
+          <dt>Claude-led</dt>
+          <dd>偏“情报编辑台”，强调阅读节奏、研究上下文与审阅感，但仍保留工具属性。</dd>
+          <dt>Gemini-led</dt>
+          <dd>偏“分析控制台”，强调数据网格、信号排序、来源质量和调查路径。</dd>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Preview Set</h2>
+      <p>每套都有 5 个页面视图：Dashboard / Signals / Runs / Sources / Settings。</p>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="small">Lane A</div>
+        <h2>Codex-led / Ledger Console</h2>
+        <p>最靠近当前系统落地路线的一套。侧栏偏窄，主区块更像运营台，适合先实现。</p>
+        <div class="concept-links">
+          <span class="tag good">Best migration fit</span>
+          <span class="tag">Runtime-first</span>
+        </div>
+        <div class="page-links">
+          <a href="codex-led.html?page=dashboard">Dashboard</a>
+          <a href="codex-led.html?page=signals">Signals</a>
+          <a href="codex-led.html?page=runs">Runs</a>
+          <a href="codex-led.html?page=sources">Sources</a>
+          <a href="codex-led.html?page=settings">Settings</a>
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="small">Lane B</div>
+        <h2>Claude-led / Field Notes Ops</h2>
+        <p>更强调日报和深读体验，运维区仍在，但以“编辑桌面”的方式组织。</p>
+        <div class="concept-links">
+          <span class="tag">Reading-first</span>
+          <span class="tag warn">Slightly softer density</span>
+        </div>
+        <div class="page-links">
+          <a href="claude-led.html?page=dashboard">Dashboard</a>
+          <a href="claude-led.html?page=signals">Signals</a>
+          <a href="claude-led.html?page=runs">Runs</a>
+          <a href="claude-led.html?page=sources">Sources</a>
+          <a href="claude-led.html?page=settings">Settings</a>
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="small">Lane C</div>
+        <h2>Gemini-led / Command Atlas</h2>
+        <p>更像分析与治理控制台，适合高频筛选、来源治理、排名和质量诊断。</p>
+        <div class="concept-links">
+          <span class="tag">Data-first</span>
+          <span class="tag good">Strong source governance</span>
+        </div>
+        <div class="page-links">
+          <a href="gemini-led.html?page=dashboard">Dashboard</a>
+          <a href="gemini-led.html?page=signals">Signals</a>
+          <a href="gemini-led.html?page=runs">Runs</a>
+          <a href="gemini-led.html?page=sources">Sources</a>
+          <a href="gemini-led.html?page=settings">Settings</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      当前预览是静态 HTML，用来定结构与观感；下一步再把选中的方向迁入真实 Python WebUI。
+    </div>
+  </div>
+</body>
+</html>

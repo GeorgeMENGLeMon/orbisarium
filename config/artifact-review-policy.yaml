@@ -1,0 +1,38 @@
+schema_version: 1
+
+review_policy:
+  min_revision_rounds: 2
+  max_rounds: 5
+  max_model_calls: 20
+  max_cost_usd: 5.0
+  max_wall_time_seconds: 300.0
+  require_semantic_review: true
+  require_visual_review: true
+  allow_completed_with_gaps: true
+
+rubrics:
+  report:
+    - evidence_fidelity
+    - mechanism_depth
+    - context_completeness
+    - novelty
+    - experiment_specificity
+    - falsifiability
+    - readability
+    - unsupported_compression
+  graph:
+    - manifest_parity
+    - label_correctness
+    - relation_semantics
+    - overlap
+    - density
+    - hierarchy
+    - accessibility
+    - connection_explanations
+  generated_image:
+    - intent_fidelity
+    - factual_text_risk
+    - legibility
+    - composition
+    - visual_defects
+    - explanation_only_labelling

@@ -1,0 +1,23 @@
+{
+  "id": "source_discovery",
+  "description": "Discover new people, labs, sources, and relationship edges from high-quality content.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": true,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "scan_frontier_labs", "type": "collector.official_plan", "plan_path": "config/deep-research-official-plan.yaml"},
+    {"id": "scan_researcher_graph", "type": "collector.people_graph"},
+    {"id": "scan_paper_code_ecosystem", "type": "collector.papers", "source_types": ["paper_index"], "max_results": 6},
+    {"id": "build_discovery_candidate_queue", "type": "candidate_queue.build"},
+    {"id": "score_discovery_candidates", "type": "ranker.score", "limit": 1000},
+    {"id": "codex_light_rerank", "type": "codex.rerank", "limit": 50},
+    {"id": "codex_candidate_curator", "type": "codex.exec", "prompt": "Review recent high-quality posts, papers, repos, and official AI lab updates. Propose candidate people, labs, sources, and graph edges. Do not promote anything to active."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

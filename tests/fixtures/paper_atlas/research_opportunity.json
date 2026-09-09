@@ -1,0 +1,76 @@
+{
+  "chunks": [
+    {
+      "id": "chunk-focus-objective",
+      "paper_id": "paper-focus",
+      "component_type": "objective",
+      "text": "We introduce verifier feedback into proof-search scoring.",
+      "delta_type": "modified",
+      "basis": "author_stated",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true
+    },
+    {
+      "id": "chunk-neighbor-objective",
+      "paper_id": "paper-neighbor",
+      "component_type": "objective",
+      "text": "The prior system scores proof candidates only by model likelihood.",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "chunk-focus-objective",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true
+    },
+    {
+      "id": "chunk-neighbor-objective",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "document_chunk",
+      "authorized": true
+    }
+  ],
+  "opportunity": {
+    "opportunity_id": "opportunity-verifier-transfer",
+    "source_kind": "cross_field_method_transfer",
+    "research_problem_reframe": "Can verifier-guided proof search transfer to constrained program optimization?",
+    "falsifiable_hypothesis": "Verifier-guided search improves valid optimized programs by at least 10% on a held-out task suite.",
+    "mechanistic_rationale": "The verifier rejects invalid trajectories while search recombines reusable optimization tactics.",
+    "minimum_experiment": {
+      "duration": "1 day",
+      "steps": [
+        "sample 50 held-out constrained optimization tasks",
+        "run an identical generator budget with and without verifier feedback",
+        "compare validity, objective value, latency, and verifier failures"
+      ]
+    },
+    "baseline": "best-of-N generation without verifier feedback",
+    "candidate": "best-of-N generation with verifier feedback and repair",
+    "metric": "valid-solution rate and median objective improvement at equal token budget",
+    "expected_observation": "valid-solution rate increases by at least 10% without worse median latency",
+    "disconfirming_observation": "validity does not improve or objective quality regresses at equal budget",
+    "data": "50 public constrained optimization tasks with deterministic validators",
+    "code": "sandboxed Python evaluation harness with seeded candidate generation",
+    "compute_estimate": "CPU plus fewer than 5 GPU-hours",
+    "evidence_ids": [
+      "chunk-focus-objective",
+      "chunk-neighbor-objective"
+    ],
+    "uncertainty": 0.42,
+    "expires_at": "2027-01-01T00:00:00Z",
+    "failure_modes": [
+      "benchmark too small",
+      "verifier leakage"
+    ],
+    "stop_rule": "stop if validity drops in two consecutive seeded runs"
+  }
+}

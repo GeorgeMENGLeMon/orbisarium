@@ -1,0 +1,45 @@
+{
+  "id": "golden_expert_corpus_smoke",
+  "description": "Hydrate and hard-gate the three expert operator corpora used by the AutoResearch Golden Dossier before any expensive analysis runs.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_harness_integrity_key": false
+  },
+  "steps": [
+    {
+      "id": "activate_golden_expert_corpus",
+      "type": "expert_corpus.activate",
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ]
+    },
+    {
+      "id": "backfill_golden_expert_corpus",
+      "type": "expert_corpus.hydrate_registered",
+      "limit": 3,
+      "current_run_only": true,
+      "artifact_slug": "expert-corpus-backfill",
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ]
+    },
+    {
+      "id": "audit_golden_expert_corpus",
+      "type": "expert_corpus.audit",
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ],
+      "artifact_slug": "expert-corpus-audit",
+      "required_result_statuses": ["pass"]
+    }
+  ]
+}

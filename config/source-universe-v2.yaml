@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "description": "Governed source universe. Imported rows are candidates until identity and capture receipts justify activation.",
+  "imports": [
+    {"kind": "broad_source_universe", "path": "config/source-universe.yaml"},
+    {"kind": "source_registry", "path": "config/sources-registry.yaml"},
+    {"kind": "people_registry", "path": "config/people-registry.yaml"}
+  ],
+  "canonical_sources": [
+    {
+      "id": "src_openai_research",
+      "display_name": "OpenAI Research",
+      "source_type": "official_research_blog",
+      "canonical_url": "https://openai.com/research/",
+      "identity_evidence": [
+        {"id": "identity_openai_research", "evidence_type": "canonical_owner_page", "source_url": "https://openai.com/", "claim": "OpenAI canonical domain hosts and links its research surface.", "confidence": 0.99, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_anthropic_research",
+      "display_name": "Anthropic Research",
+      "source_type": "official_research_blog",
+      "canonical_url": "https://www.anthropic.com/research",
+      "identity_evidence": [
+        {"id": "identity_anthropic_research", "evidence_type": "canonical_owner_page", "source_url": "https://www.anthropic.com/", "claim": "Anthropic canonical domain hosts its research surface.", "confidence": 0.99, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_google_deepmind_blog",
+      "display_name": "Google DeepMind Blog",
+      "source_type": "official_research_blog",
+      "canonical_url": "https://deepmind.google/blog/",
+      "identity_evidence": [
+        {"id": "identity_deepmind_blog", "evidence_type": "canonical_owner_page", "source_url": "https://deepmind.google/", "claim": "DeepMind canonical domain hosts its research blog.", "confidence": 0.99, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_meta_ai_research",
+      "display_name": "Meta AI Research",
+      "source_type": "official_research_blog",
+      "canonical_url": "https://ai.meta.com/research/",
+      "identity_evidence": [
+        {"id": "identity_meta_ai_research", "evidence_type": "canonical_owner_page", "source_url": "https://ai.meta.com/", "claim": "Meta AI canonical domain hosts its research surface.", "confidence": 0.99, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_microsoft_research_ai",
+      "display_name": "Microsoft Research AI",
+      "source_type": "official_research_blog",
+      "canonical_url": "https://www.microsoft.com/en-us/research/research-area/artificial-intelligence/",
+      "identity_evidence": [
+        {"id": "identity_microsoft_research", "evidence_type": "canonical_owner_page", "source_url": "https://www.microsoft.com/en-us/research/", "claim": "Microsoft Research canonical domain hosts the AI program.", "confidence": 0.99, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_mit_csail_research",
+      "display_name": "MIT CSAIL Research",
+      "source_type": "university_lab_news",
+      "canonical_url": "https://www.csail.mit.edu/research",
+      "identity_evidence": [
+        {"id": "identity_mit_csail", "evidence_type": "institutional_profile", "source_url": "https://www.csail.mit.edu/", "claim": "MIT CSAIL institutional domain hosts its research programs.", "confidence": 0.99, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_cmu_ai_strategy",
+      "display_name": "CMU AI",
+      "source_type": "university_lab_news",
+      "canonical_url": "https://ai.cmu.edu/",
+      "identity_evidence": [
+        {"id": "identity_cmu_ai", "evidence_type": "institutional_profile", "source_url": "https://www.cmu.edu/", "claim": "CMU institutional domain links the AI program.", "confidence": 0.97, "verified": true, "independent": true}
+      ]
+    },
+    {
+      "id": "src_stanford_ai_lab",
+      "display_name": "Stanford AI Lab",
+      "source_type": "university_lab_news",
+      "canonical_url": "https://ai.stanford.edu/",
+      "identity_evidence": [
+        {"id": "identity_stanford_ai", "evidence_type": "institutional_profile", "source_url": "https://www.stanford.edu/", "claim": "Stanford institutional surface identifies the AI lab.", "confidence": 0.97, "verified": true, "independent": true}
+      ]
+    }
+  ]
+}

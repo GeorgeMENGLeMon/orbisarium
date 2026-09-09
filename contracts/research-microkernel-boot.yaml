@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "contract_id": "research_microkernel_boot_stage_a_v1",
+  "description": "Complete deterministic Research OS boot over the Stage A microkernel interfaces.",
+  "child_processes": [
+    {
+      "role": "evidence_analyst",
+      "process_id": "process_boot_evidence_analyst",
+      "process_type": "research.evidence_analysis",
+      "objective": "Check the reported gain against the preserved baseline.",
+      "depends_on": []
+    },
+    {
+      "role": "critic",
+      "process_id": "process_boot_critic",
+      "process_type": "research.critic",
+      "objective": "Find one bounded research gap in the initial analysis.",
+      "depends_on": ["evidence_analyst"]
+    },
+    {
+      "role": "followup_research",
+      "process_id": "process_boot_followup_research",
+      "process_type": "research.followup",
+      "objective": "Resolve the bounded critic question through a governed context syscall.",
+      "depends_on": ["critic"]
+    },
+    {
+      "role": "experiment",
+      "process_id": "process_boot_experiment",
+      "process_type": "research.experiment",
+      "objective": "Compare the locked retrieval baseline and candidate policy.",
+      "depends_on": ["followup_research"]
+    },
+    {
+      "role": "artifact_review",
+      "process_id": "process_boot_artifact_review",
+      "process_type": "research.artifact_review",
+      "objective": "Review persisted evidence and experiment state before rendering.",
+      "depends_on": ["experiment"]
+    },
+    {
+      "role": "system_improvement",
+      "process_id": "process_boot_system_improvement",
+      "process_type": "system.improvement_proposal",
+      "objective": "Propose, but do not promote, a Stage A system improvement.",
+      "depends_on": ["artifact_review"]
+    }
+  ],
+  "artifact_review": {
+    "required_evidence_source": "experiment.inputs.relevant_evidence_ids",
+    "required_process_state": "completed_validated",
+    "proposal_state": "proposed",
+    "promotion_allowed": false
+  },
+  "invocation_witness": {
+    "format": "append_only_hash_chained_jsonl",
+    "schema_version": 2,
+    "required_director_occurrences": 1,
+    "required_worker_occurrences": 6,
+    "ambiguous_crash_boundary": "after_invoke_return_before_result_persist",
+    "unresolved_intent_status": "blocked_unknown_external_outcome",
+    "canonical_digest_required": true,
+    "pre_invocation_repository_binding_required": true,
+    "repository_binding_event": "boot.invocation_intent_bound",
+    "repository_binding_fields": [
+      "witness_generation_id",
+      "root_process_id",
+      "process_id",
+      "run_id",
+      "request_id",
+      "intent_sequence_no",
+      "intent_cardinality",
+      "witness_event_cardinality",
+      "intent_head_sha256"
+    ],
+    "unbound_prefix_recovery": "fail_closed"
+  },
+  "live_provider": {
+    "director_agent_id": "neutral_frontier_researcher_baseline",
+    "critic_agent_id": "expert_lens_cross_debate_critic",
+    "required_ai_status": "pass",
+    "required_ai_provenance_fields": ["status", "provider", "model"],
+    "forbidden_output_origins": ["fixture", "fallback", "simulation", "synthetic"],
+    "forbidden_output_flags": ["simulation_only", "_simulation_only"],
+    "live_provider_worker_roles": ["critic"],
+    "deterministic_worker_execution_kind": "deterministic_algorithm",
+    "recursive_worker_output_validation": true
+  },
+  "artifacts": [
+    "microkernel-boot-manifest.json",
+    "microkernel-process-tree.json",
+    "microkernel-timeline.jsonl",
+    "microkernel-boot-report.md"
+  ]
+}

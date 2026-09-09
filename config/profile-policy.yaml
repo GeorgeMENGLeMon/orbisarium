@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "canonical_channel_types": ["homepage", "institutional_profile", "google_scholar", "official_lab_page"],
+  "public_channel_types": ["homepage", "personal_blog", "google_scholar", "github", "linkedin", "x", "youtube", "talks", "courses"],
+  "verified_claim_precedence": ["official_registry", "institutional_profile", "author_owned_homepage", "paper_metadata", "verified_employer_profile", "social_bio"],
+  "required_person_sections": ["education", "employment", "research_topics", "papers", "citations", "code_repositories", "projects", "talks", "courses", "blogs", "collaborators", "recent_changes", "why_tracked", "unresolved_gaps"],
+  "required_lab_sections": ["programs", "people_movements", "hiring_signals", "benchmarks", "releases", "patents", "grants", "partnerships", "capex_signals", "filings", "resource_allocation_signals"],
+  "conflict_policy": "Keep conflicting claims unresolved until stronger independent evidence resolves them."
+}

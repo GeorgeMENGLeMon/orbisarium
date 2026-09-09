@@ -1,0 +1,25 @@
+{
+  "id": "hybrid_local_discovery",
+  "description": "Hybrid local-runtime discovery contract that combines private logged-in sources with public research and graph growth.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "scan_frontier_labs", "type": "collector.official_plan", "plan_path": "config/deep-research-official-plan.yaml"},
+    {"id": "import_private_personal_feeds", "type": "collector.personal_feeds", "requires_capabilities": ["private_browser_sources"], "db_path": "artifacts/personal-feeds/personal-feeds.sqlite", "source_ids": ["src_zhihu_collection_747285069"], "min_value_score": 25, "min_text_length": 800, "limit": 20},
+    {"id": "scan_paper_code_ecosystem", "type": "collector.papers", "source_types": ["paper_index"], "max_results": 6},
+    {"id": "scan_x_commentary_chain", "type": "collector.x_sources", "source_types": ["personal_x", "x_official"], "limit_per_source": 4},
+    {"id": "build_researcher_graph", "type": "collector.people_graph"},
+    {"id": "build_candidate_queue", "type": "candidate_queue.build"},
+    {"id": "score_candidates", "type": "ranker.score", "limit": 1000},
+    {"id": "hybrid_quality_gate", "type": "quality.noop"},
+    {"id": "generate_report_family", "type": "report.generate", "products_path": "config/output-products.yaml", "product_ids": ["ai_daily_brief_obsidian_private", "research_brief", "ai_daily_brief_en"]}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

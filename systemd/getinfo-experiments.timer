@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation experiment workbench loop
+
+[Timer]
+OnBootSec=40m
+OnUnitActiveSec=4h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

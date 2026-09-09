@@ -1,0 +1,21 @@
+{
+  "id": "daily",
+  "description": "Daily deterministic pipeline dry-run capable contract.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "collect_official_sources", "type": "collector.official_plan", "plan_path": "config/deep-research-official-plan.yaml"},
+    {"id": "build_daily_candidate_queue", "type": "candidate_queue.build"},
+    {"id": "score_daily_candidates", "type": "ranker.score", "limit": 1000},
+    {"id": "quality_gate", "type": "quality.noop"},
+    {"id": "daily_writer", "type": "codex.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "target_radar_daily",
+  "description": "One-shot Target Radar acceptance contract for governed people and Lab tracking. It excludes experiments, AutoResearch, and the daily-heavy chain.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "postgres_projection": {
+    "scope": "target_radar",
+    "tables": [
+      "sources",
+      "source_health",
+      "people",
+      "person_channels",
+      "person_edges",
+      "entities",
+      "entity_aliases",
+      "entity_channels",
+      "entity_edges",
+      "raw_events",
+      "artifacts",
+      "media_assets",
+      "normalized_events",
+      "source_documents",
+      "document_chunks",
+      "evidence_spans",
+      "event_entities",
+      "publications",
+      "labs",
+      "runs",
+      "report_outputs",
+      "source_universe_sources",
+      "source_universe_channels",
+      "source_identity_evidence",
+      "source_quality_assessments",
+      "source_capture_receipts_v2",
+      "source_discovery_candidates_v2",
+      "source_document_records_v2",
+      "source_document_versions_v2",
+      "source_document_representations_v2",
+      "source_passage_anchors_v2",
+      "entity_profiles_v2",
+      "entity_profile_channels_v2",
+      "entity_profile_claims_v2"
+    ]
+  },
+  "steps": [
+    {
+      "id": "sync_target_radar_registry",
+      "type": "target_radar.sync",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "person_count": 18,
+        "lab_count": 22,
+        "target_count": 40
+      }
+    },
+    {
+      "id": "collect_target_radar_public_sources",
+      "type": "collector.target_radar_public",
+      "limit_per_source": 3
+    },
+    {
+      "id": "validate_target_radar_captures",
+      "type": "target_radar.quality_gate",
+      "required_result_statuses": ["pass"]
+    },
+    {
+      "id": "bind_target_radar_activity",
+      "type": "target_radar.bind",
+      "required_result_statuses": ["pass"]
+    },
+    {
+      "id": "ground_target_radar_documents",
+      "type": "document_grounding.ensure",
+      "max_documents": 160
+    },
+    {
+      "id": "analyze_target_radar_daily",
+      "type": "target_radar.analyze",
+      "selection_minimum": 15,
+      "selection_limit": 20
+    },
+    {
+      "id": "generate_target_radar_daily",
+      "type": "target_radar.report",
+      "selection_minimum": 15,
+      "selection_limit": 20,
+      "probe_providers": true
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "target_radar_report": true
+  }
+}

@@ -1,0 +1,3 @@
+# Reviewed deterministic test fixture, not a usable credential.
+tests/test_hotpotqa_isolation.py:generic-api-key:271
+tests/test_hotpotqa_isolation.py:generic-api-key:299

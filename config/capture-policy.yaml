@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "interval_minutes": {
+    "official_research_blog": 60,
+    "official_changelog": 60,
+    "official_blog": 180,
+    "paper_index": 240,
+    "company_filing": 180,
+    "central_bank_release": 180,
+    "community_forum": 360,
+    "x_account": 720,
+    "university_lab_news": 720,
+    "financial_specialist": 720,
+    "zhihu_account": 1440
+  },
+  "profile_refresh": {"active_people_labs_minutes": 1440, "graph_expansion_minutes": 10080, "historical_reconciliation_minutes": 43200},
+  "health": {"manual_review_below": 0.35, "degrade_cadence_below": 0.5, "stale_after_intervals": 2},
+  "private_sources": {"runtime": "local_hybrid_only", "auto_captcha": false, "credential_export": false}
+}

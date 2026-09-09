@@ -1,0 +1,158 @@
+{
+  "people": [
+    {
+      "id": "person_andrej_karpathy",
+      "display_name": "Andrej Karpathy",
+      "handles": {"x": "karpathy"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9,
+      "primary_branch": ["community_pulse", "tools_workflow", "research_labs"],
+      "watch_reason": "High-signal explanations of LLMs, agents, tokenization, software engineering, and education."
+    },
+    {
+      "id": "person_francois_chollet",
+      "display_name": "Francois Chollet",
+      "handles": {"x": "fchollet"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9
+    },
+    {
+      "id": "person_yann_lecun",
+      "display_name": "Yann LeCun",
+      "handles": {"x": "ylecun"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_andrew_ng",
+      "display_name": "Andrew Ng",
+      "handles": {"x": "AndrewYNg"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_sebastian_raschka",
+      "display_name": "Sebastian Raschka",
+      "handles": {"x": "rasbt"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_lilian_weng",
+      "display_name": "Lilian Weng",
+      "handles": {"x": "lilianweng"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9
+    },
+    {
+      "id": "person_simon_willison",
+      "display_name": "Simon Willison",
+      "handles": {"x": "simonw"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9
+    },
+    {
+      "id": "person_riley_goodside",
+      "display_name": "Riley Goodside",
+      "handles": {"x": "goodside"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_demis_hassabis",
+      "display_name": "Demis Hassabis",
+      "handles": {"x": "demishassabis"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9
+    },
+    {
+      "id": "person_dair_ai",
+      "display_name": "DAIR.AI",
+      "handles": {"x": "dair_ai"},
+      "priority": "p1",
+      "status": "probation",
+      "trust_score": 7,
+      "notes": "Discovery-heavy source; requires stronger filtering."
+    },
+    {
+      "id": "person_jeremy_howard",
+      "display_name": "Jeremy Howard",
+      "handles": {"x": "jeremyphoward"},
+      "priority": "p1",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_akhaliq",
+      "display_name": "AK",
+      "handles": {"x": "_akhaliq"},
+      "priority": "p1",
+      "status": "probation",
+      "trust_score": 7,
+      "notes": "Discovery-heavy source; requires stronger filtering."
+    },
+    {
+      "id": "person_john_carmack",
+      "display_name": "John Carmack",
+      "handles": {"x": "ID_AA_Carmack"},
+      "priority": "p1",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_gwern",
+      "display_name": "Gwern Branwen",
+      "handles": {"x": "gwern"},
+      "priority": "p1",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_fei_fei_li",
+      "display_name": "Fei-Fei Li",
+      "handles": {"x": "drfeifei"},
+      "priority": "p1",
+      "status": "probation",
+      "trust_score": 8
+    },
+    {
+      "id": "person_kaiming_he",
+      "display_name": "Kaiming He",
+      "handles": {},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9,
+      "primary_branch": ["research_labs", "papers"],
+      "watch_reason": "Representation learning, residual networks, masked autoencoders, benchmarks, and ablation discipline."
+    },
+    {
+      "id": "person_shunyu_yao",
+      "display_name": "Shunyu Yao",
+      "handles": {"x": "ShunyuYao12"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9,
+      "primary_branch": ["tools_workflow", "research_labs", "agent_runtime"],
+      "watch_reason": "ReAct, tool use, agent trajectories, self-reflection, and reliable agent workflows."
+    },
+    {
+      "id": "person_richard_sutton",
+      "display_name": "Richard Sutton",
+      "handles": {"x": "RichardSSutton"},
+      "priority": "p0",
+      "status": "probation",
+      "trust_score": 9,
+      "primary_branch": ["research_labs", "ai_for_science", "agent_runtime"],
+      "watch_reason": "Reinforcement learning, experience, search, reward, and long-term autonomous learning."
+    }
+  ]
+}

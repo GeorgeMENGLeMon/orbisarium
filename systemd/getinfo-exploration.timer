@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation active exploration backlog loop
+
+[Timer]
+OnBootSec=25m
+OnUnitActiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

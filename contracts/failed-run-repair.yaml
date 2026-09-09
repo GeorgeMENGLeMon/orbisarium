@@ -1,0 +1,18 @@
+{
+  "id": "failed_run_repair",
+  "description": "Triage failed runs and create repair proposals.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": true,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "find_failed_runs", "type": "quality.noop"},
+    {"id": "codex_repair_proposal", "type": "codex.exec", "prompt": "Inspect failed GetInformation runs and write a minimal repair proposal. Do not edit production config."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

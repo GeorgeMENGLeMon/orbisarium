@@ -1,0 +1,29 @@
+default_contract:
+  task_type: synthesis
+  output_schema:
+    - summary
+    - citations
+  allowed_tools:
+    - web_search
+    - read_document
+  allowed_child_task_types:
+    - source_check
+    - evidence_read
+  allowed_child_operations:
+    - read
+    - verify
+    - compare
+    - search
+  max_depth: 2
+  max_tasks: 12
+
+default_policy:
+  max_wall_seconds: 1800
+  max_model_cost_usd: 5.0
+  max_children_per_task: 3
+  max_retries: 2
+
+context_budget:
+  max_chars: 24000
+  max_chunks: 12
+  max_tokens: 6000

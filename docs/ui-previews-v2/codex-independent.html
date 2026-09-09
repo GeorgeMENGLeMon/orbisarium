@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex / Graphite Desk</title>
+  <link rel="stylesheet" href="obsidian-fonts.css">
+  <style>
+    :root {
+      --bg: #0f1113;
+      --surface: #171a1d;
+      --surface-2: #111315;
+      --line: #2c3137;
+      --ink: #e5e7eb;
+      --muted: #9aa4af;
+      --accent: #9fb3c8;
+      --teal: #7dd3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+    }
+    .rail {
+      border-right: 1px solid var(--line);
+      background: var(--surface-2);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .rail .mark {
+      padding: 18px 0;
+      text-align: center;
+      font: 700 18px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      border-bottom: 1px solid var(--line);
+    }
+    .rail nav {
+      display: grid;
+      align-content: start;
+    }
+    .rail nav a {
+      padding: 18px 10px;
+      text-align: center;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      height: 96px;
+      justify-self: stretch;
+    }
+    .rail nav a[aria-current="page"] {
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .rail .foot {
+      padding: 12px 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 11px;
+    }
+    .main {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      min-width: 0;
+    }
+    .commandbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    .cmd {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .telemetry {
+      display: flex;
+      gap: 16px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .band {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .band div {
+      padding: 11px 14px;
+      border-right: 1px solid var(--line);
+    }
+    .band div:last-child { border-right: 0; }
+    .band span {
+      display: block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+    }
+    .band strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .page {
+      padding: 18px;
+      min-width: 0;
+    }
+    .dash {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+    .panel,
+    .sheet,
+    .split,
+    .matrix {
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+    }
+    .body { padding: 14px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: #f3f4f6;
+    }
+    .stamp {
+      text-align: right;
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    .signalset {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .signalset article {
+      padding: 14px;
+      border-right: 1px solid var(--line);
+    }
+    .signalset article:last-child { border-right: 0; }
+    .signalset h2 {
+      margin: 0 0 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .signalset h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #f8fafc;
+    }
+    .signalset p { margin: 0; color: #cbd5e1; }
+    .queue .row,
+    .runs .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .queue .row:last-child,
+    .runs .row:last-child { border-bottom: 0; }
+    .queue strong,
+    .runs strong { display: block; color: #f8fafc; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .score { color: var(--teal); font: 600 18px/1 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .split {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      min-height: 640px;
+    }
+    .leftcol {
+      border-right: 1px solid var(--line);
+      padding: 14px;
+    }
+    .rightcol {
+      padding: 14px;
+    }
+    .log {
+      margin-top: 14px;
+      padding: 14px;
+      background: #0b0d0f;
+      border: 1px solid var(--line);
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      font: 12px/1.65 ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .matrix > div {
+      border-right: 1px solid var(--line);
+    }
+    .matrix > div:last-child { border-right: 0; }
+    .lineitem {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lineitem:last-child { border-bottom: 0; }
+    .kv {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 10px 16px;
+      padding: 14px;
+    }
+    .kv div:nth-child(odd) { color: var(--muted); }
+    .detail-shell {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .detail-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .detail-kicker {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .detail-head h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.15;
+      color: #f8fafc;
+    }
+    .detail-score {
+      min-width: 78px;
+      padding: 10px 8px;
+      border-left: 1px solid var(--line);
+      font: 700 28px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      text-align: center;
+      color: var(--teal);
+    }
+    .detail-strength {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .detail-meter-row {
+      padding: 12px 14px;
+      border-right: 1px solid var(--line);
+    }
+    .detail-meter-row:last-child { border-right: 0; }
+    .detail-meter-label,
+    .detail-meter-value {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .detail-meter-track {
+      height: 6px;
+      margin: 10px 0 8px;
+      background: #22272d;
+      position: relative;
+      overflow: hidden;
+    }
+    .detail-meter-track span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, #5e6a78 0%, #7b8794 55%, #94b5c7 100%);
+    }
+    .detail-section {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .detail-section:last-child { border-bottom: 0; }
+    .detail-section h3 {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .detail-section p { margin: 0; max-width: 84ch; color: #cbd5e1; }
+    .detail-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .detail-links a { color: #c6d4e2; }
+    .detail-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .detail-columns .detail-section:first-child { border-right: 1px solid var(--line); }
+    .detail-kv {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+    .detail-kv div {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+    }
+    .detail-kv dt { color: var(--muted); }
+    .detail-kv dd { margin: 0; color: #e5e7eb; }
+    [data-item-link] { color: inherit; }
+    [data-item-link][data-active-item="true"] { color: #d8e4ef; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1100px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { grid-template-rows: auto auto auto; }
+      .rail nav { grid-template-columns: repeat(5, 1fr); }
+      .rail nav a { writing-mode: initial; height: auto; }
+      .dash, .split, .matrix { grid-template-columns: 1fr; }
+      .leftcol { border-right: 0; border-bottom: 1px solid var(--line); }
+      .band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .signalset { grid-template-columns: 1fr; }
+      .signalset article { border-right: 0; border-bottom: 1px solid var(--line); }
+      .signalset article:last-child { border-bottom: 0; }
+      .detail-strength, .detail-columns { grid-template-columns: 1fr; }
+      .detail-columns .detail-section:first-child { border-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="mark">GI</div>
+      <nav>
+        <a data-link href="?page=dashboard">Dash</a>
+        <a data-link href="?page=signals">Signals</a>
+        <a data-link href="?page=runs">Runs</a>
+        <a data-link href="?page=sources">Sources</a>
+        <a data-link href="?page=settings">Set</a>
+      </nav>
+      <div class="foot">graphite</div>
+    </aside>
+
+    <main class="main">
+      <div class="commandbar">
+        <div class="cmd">&gt; open daily_2026-05-23 --with lineage --mode operator</div>
+        <div class="telemetry">
+          <span>queue:18</span>
+          <span>failed:2</span>
+          <span>budget:ok</span>
+        </div>
+      </div>
+
+      <div class="band">
+        <div><span>signals</span><strong>12</strong></div>
+        <div><span>shortlisted</span><strong>27</strong></div>
+        <div><span>coverage</span><strong>91%</strong></div>
+        <div><span>rerank</span><strong>18</strong></div>
+        <div><span>x chain</span><strong>prob.</strong></div>
+        <div><span>status</span><strong>stable</strong></div>
+      </div>
+
+      <section class="page" data-page="dashboard">
+        <div class="dash">
+          <div class="sheet">
+            <div class="head"><span>Daily Brief</span><span>2026-05-23</span></div>
+            <div class="body">
+              <div class="hero">
+                <div>
+                  <h1>Long-task coding agents are becoming runtime systems, not just assistants.</h1>
+                </div>
+                <div class="stamp">daily_0848<br>Asia/Shanghai<br>private</div>
+              </div>
+              <div class="signalset">
+                <article>
+                  <h2>Research</h2>
+                  <h3><a data-item-link="glasswing">Glasswing</a></h3>
+                  <p>漏洞发现被做成有复核、有追踪、有量化结果的 workflow。</p>
+                </article>
+                <article>
+                  <h2>Runtime</h2>
+                  <h3><a data-item-link="codex_updates">Codex updates</a></h3>
+                  <p>Goal mode、browser annotations、locked use 让 Codex 更接近持续执行层。</p>
+                </article>
+                <article>
+                  <h2>Watch</h2>
+                  <h3><a data-item-link="coscientist">Co-Scientist line</a></h3>
+                  <p>research assistant 不再只是 demo，而是在变成系统类别。</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel queue">
+            <div class="head"><span>Queue</span><span>actions</span></div>
+            <div class="body">
+              <div class="row"><div><strong>deep dive / codex primitives</strong><span class="muted">read + extract system patterns</span></div><div class="score">P0</div></div>
+              <div class="row"><div><strong>track / google cloud events</strong><span class="muted">developer opportunities</span></div><div class="score">P1</div></div>
+              <div class="row"><div><strong>repair / brave key path</strong><span class="muted">provider health</span></div><div class="score">P1</div></div>
+              <div class="row"><div><strong>deploy / azure bootstrap</strong><span class="muted">move public collectors to VPS</span></div><div class="score">P0</div></div>
+            </div>
+          </div>
+        </div>
+        <div data-detail-root data-default-item="codex_updates"></div>
+      </section>
+
+      <section class="page" data-page="signals" hidden>
+        <div class="panel">
+          <div class="head"><span>Signal Table</span><span>accepted first</span></div>
+          <table>
+            <thead>
+              <tr>
+                <th>signal</th>
+                <th>score</th>
+                <th>evidence</th>
+                <th>route</th>
+                <th>next</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a data-item-link="glasswing">Project Glasswing</a></strong><br><span class="muted">research / security</span></td><td>92</td><td>official research</td><td>Research</td><td>deep dive</td></tr>
+              <tr><td><strong><a data-item-link="codex_updates">Codex release notes</a></strong><br><span class="muted">runtime / workflow</span></td><td>90</td><td>release notes + docs</td><td>AI Info</td><td>track</td></tr>
+              <tr><td><strong><a data-item-link="coscientist">Google I/O + Co-Scientist</a></strong><br><span class="muted">search / lab workflow</span></td><td>82</td><td>official + media</td><td>AI Info</td><td>watch</td></tr>
+              <tr><td><strong><a data-item-link="virgin_case">Virgin Atlantic case study</a></strong><br><span class="muted">enterprise</span></td><td>76</td><td>official case</td><td>Watch</td><td>read</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-detail-root data-default-item="glasswing"></div>
+      </section>
+
+      <section class="page" data-page="runs" hidden>
+        <div class="split">
+          <div class="leftcol runs">
+            <div class="row"><div><strong class="mono">daily_20260523T084815Z</strong><span class="muted">daily</span></div><div class="score">ok</div></div>
+            <div class="row"><div><strong class="mono">source_discovery_20260523T084815Z</strong><span class="muted">rerank</span></div><div class="score">ok</div></div>
+            <div class="row"><div><strong class="mono">rapid_scan_20260523T084815Z</strong><span class="muted">candidate build</span></div><div class="score">ok</div></div>
+            <div class="row"><div><strong class="mono">zhihu_private_sync_manual</strong><span class="muted">local lane</span></div><div class="score">hold</div></div>
+          </div>
+          <div class="rightcol">
+            <strong class="mono">daily_20260523T084815Z / trace</strong>
+            <div class="log">run.started contract=daily
+preflight.ok storage network codex_account
+candidate_queue.build accepted=12 shortlisted=27 rejected=34
+codex.review proposal_count=4
+report.render format=markdown html
+run.finished status=passed</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="sources" hidden>
+        <div class="matrix">
+          <div>
+            <div class="head"><span>Source Health</span><span>last 24h</span></div>
+            <div class="lineitem"><strong>OpenAI News</strong><br><span class="muted">active · official</span></div>
+            <div class="lineitem"><strong>Anthropic Research</strong><br><span class="muted">active · official</span></div>
+            <div class="lineitem"><strong>Google Cloud Events</strong><br><span class="muted">candidate · opportunities</span></div>
+            <div class="lineitem"><strong>X timeline chain</strong><br><span class="muted">probation · commentary-heavy</span></div>
+          </div>
+          <div>
+            <div class="head"><span>People Graph</span><span>P0 / P1</span></div>
+            <div class="lineitem"><strong>karpathy</strong><br><span class="muted">x · talks · code</span></div>
+            <div class="lineitem"><strong>fchollet</strong><br><span class="muted">x · research · code</span></div>
+            <div class="lineitem"><strong>lilianweng</strong><br><span class="muted">research · openai</span></div>
+            <div class="lineitem"><strong>candidate edges</strong><br><span class="muted">reply · quote · coauthor · works_at</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="settings" hidden>
+        <div class="matrix">
+          <div>
+            <div class="head"><span>Providers</span><span>state</span></div>
+            <div class="kv">
+              <div>codex_chatgpt_account</div><div>active</div>
+              <div>openai_api</div><div>disabled fallback</div>
+              <div>gemini</div><div>external review only</div>
+              <div>grok_xai</div><div>disabled</div>
+            </div>
+          </div>
+          <div>
+            <div class="head"><span>Schedules</span><span>contracts</span></div>
+            <div class="kv">
+              <div>rapid_scan</div><div>15m</div>
+              <div>source_discovery</div><div>4h</div>
+              <div>daily</div><div>08:00</div>
+              <div>weekly_curator</div><div>Sunday</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="router.js"></script>
+  <script src="detail-data.js"></script>
+  <script src="detail-view.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "domain": {
+    "id": "agent_systems",
+    "title": "Agent Systems",
+    "purpose": "A research-complete map for evidence retrieval, question generation, graph construction, experiments, and coverage acceptance."
+  },
+  "branches": [
+    {
+      "id": "reasoning_and_planning",
+      "title": "Reasoning and Planning",
+      "scope": "Explicit and latent deliberation, search, decomposition, planning, verification, and test-time compute.",
+      "research_questions": [
+        "Which reasoning representation improves task success rather than only producing plausible traces?",
+        "When should an agent search, decompose, backtrack, or stop?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "official_repo", "benchmark", "author_talk"],
+      "canonical_methods": ["chain_of_thought", "tree_of_thoughts", "graph_search", "planning_with_verification"],
+      "benchmark_families": ["multi_hop_qa", "reasoning", "planning", "long_horizon_tasks"],
+      "falsification_targets": ["trace quality fails to predict final correctness", "additional search increases cost without reliable gains"],
+      "seed_sources": [
+        {"id": "src_react_paper", "name": "ReAct: Synergizing Reasoning and Acting in Language Models", "url": "https://arxiv.org/abs/2210.03629", "type": "paper_index"},
+        {"id": "src_tree_of_thoughts_paper", "name": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", "url": "https://arxiv.org/abs/2305.10601", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "tool_use_and_environment_interaction",
+      "title": "Tool Use and Environment Interaction",
+      "scope": "Observation-action loops, APIs, retrieval, code execution, tool selection, grounding, and recovery from tool failure.",
+      "research_questions": [
+        "When does interleaving reasoning and action outperform direct answering under equal model and budget?",
+        "Which tool-boundary failures compound across a trajectory, and which recovery policies contain them?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "official_repo", "tool_trace", "benchmark"],
+      "canonical_methods": ["react", "function_calling", "retrieval_agents", "code_agents"],
+      "benchmark_families": ["hotpotqa", "alfworld", "webarena", "toolbench"],
+      "falsification_targets": ["tool calls do not improve grounded accuracy", "observation errors dominate any reasoning gain"],
+      "seed_sources": [
+        {"id": "src_react_paper", "name": "ReAct: Synergizing Reasoning and Acting in Language Models", "url": "https://arxiv.org/abs/2210.03629", "type": "paper_index"},
+        {"id": "src_shunyu_tau_bench_paper", "name": "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains", "url": "https://arxiv.org/abs/2406.12045", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "memory_reflection_and_context",
+      "title": "Memory, Reflection, and Context",
+      "scope": "Working memory, episodic and semantic memory, retrieval policy, context allocation, reflection, and correction.",
+      "research_questions": [
+        "What should be stored, retrieved, summarized, or forgotten for long-running agents?",
+        "When does reflection correct a trajectory rather than merely restate it?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "official_repo", "memory_trace", "failure_analysis"],
+      "canonical_methods": ["reflexion", "episodic_memory", "context_compression", "retrieval_policy"],
+      "benchmark_families": ["long_horizon_agents", "continual_dialogue", "repository_tasks", "memory_benchmarks"],
+      "falsification_targets": ["memory retrieval adds distraction or stale state", "reflection has no causal correction effect"],
+      "seed_sources": [
+        {"id": "src_shunyu_reflexion_paper", "name": "Reflexion: Language Agents with Verbal Reinforcement Learning", "url": "https://arxiv.org/abs/2303.11366", "type": "paper_index"},
+        {"id": "src_shunyu_coala_paper", "name": "Cognitive Architectures for Language Agents", "url": "https://arxiv.org/abs/2309.02427", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "multi_agent_coordination",
+      "title": "Multi-Agent Coordination",
+      "scope": "Role decomposition, debate, voting, communication, shared state, markets, hierarchy, and collective failure.",
+      "research_questions": [
+        "Which gains come from debate itself rather than independent sampling or voting?",
+        "How do hidden anchors, correlated errors, and communication costs alter group performance?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "multi_agent_trace", "official_repo", "negative_result"],
+      "canonical_methods": ["multi_agent_debate", "ensemble_voting", "role_specialization", "agent_societies"],
+      "benchmark_families": ["reasoning_debate", "collaborative_tasks", "social_simulation", "software_agents"],
+      "falsification_targets": ["matched-budget voting explains the reported gain", "coordination amplifies correlated error"],
+      "seed_sources": [
+        {"id": "src_multiagent_debate_paper", "name": "Improving Factuality and Reasoning in Language Models through Multiagent Debate", "url": "https://arxiv.org/abs/2305.14325", "type": "paper_index"},
+        {"id": "src_autogen_paper", "name": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation", "url": "https://arxiv.org/abs/2308.08155", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "computer_use_and_gui_agents",
+      "title": "Computer Use and GUI Agents",
+      "scope": "Visual grounding, browser and desktop control, interface navigation, state tracking, and safe execution in human software.",
+      "research_questions": [
+        "Which perception-action representation generalizes across changing interfaces?",
+        "How can a computer-use agent verify state changes and avoid destructive actions?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "product_system_card", "gui_trace", "benchmark"],
+      "canonical_methods": ["visual_grounding", "browser_agents", "desktop_agents", "accessibility_tree_agents"],
+      "benchmark_families": ["osworld", "webarena", "webvoyager", "androidworld"],
+      "falsification_targets": ["success collapses after small UI changes", "reported completion lacks state-transition proof"],
+      "seed_sources": [
+        {"id": "src_shunyu_cua_system_card", "name": "Operator System Card", "url": "https://cdn.openai.com/operator_system_card.pdf", "type": "paper"},
+        {"id": "src_osworld_paper", "name": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments", "url": "https://arxiv.org/abs/2404.07972", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "embodied_and_world_agents",
+      "title": "Embodied and World Agents",
+      "scope": "Perception-action learning, world models, robotics, spatial intelligence, simulation, and physical interaction.",
+      "research_questions": [
+        "What world representation supports planning under partial observability and physical constraints?",
+        "Which improvements transfer from simulation or video to real embodied behavior?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "robotics_code", "dataset", "real_world_evaluation"],
+      "canonical_methods": ["world_models", "vision_language_action", "model_based_rl", "spatial_intelligence"],
+      "benchmark_families": ["robot_manipulation", "navigation", "simulation_to_real", "interactive_3d"],
+      "falsification_targets": ["simulation gains do not transfer", "static perception metrics fail to predict action success"],
+      "seed_sources": [
+        {"id": "src_palm_e_paper", "name": "PaLM-E: An Embodied Multimodal Language Model", "url": "https://arxiv.org/abs/2303.03378", "type": "paper_index"},
+        {"id": "src_rt2_paper", "name": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control", "url": "https://arxiv.org/abs/2307.15818", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "evaluation_reliability_and_safety",
+      "title": "Evaluation, Reliability, and Safety",
+      "scope": "Trajectory evaluation, calibration, robustness, security, oversight, provenance, privacy, and failure containment.",
+      "research_questions": [
+        "Which measurements distinguish genuine task completion from self-reported completion?",
+        "How should capability, reliability, security, and human-control regressions be evaluated together?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["evaluation_paper", "system_card", "incident_report", "benchmark_harness"],
+      "canonical_methods": ["trajectory_evaluation", "calibration", "sandboxing", "adversarial_testing"],
+      "benchmark_families": ["agentbench", "swe_bench", "safety_evals", "tool_reliability"],
+      "falsification_targets": ["aggregate success hides severe trajectory failures", "evaluator rewards evidence-free completion claims"],
+      "seed_sources": [
+        {"id": "src_shunyu_swe_bench_paper", "name": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?", "url": "https://arxiv.org/abs/2310.06770", "type": "paper_index"},
+        {"id": "src_shunyu_tau_bench_paper", "name": "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains", "url": "https://arxiv.org/abs/2406.12045", "type": "paper_index"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    },
+    {
+      "id": "learning_and_self_improvement",
+      "title": "Learning and Self-Improvement",
+      "scope": "Experience accumulation, skill discovery, curriculum, self-play, automated research, patch evaluation, and governed evolution.",
+      "research_questions": [
+        "Which agent changes persist across held-out tasks instead of overfitting one trajectory?",
+        "How can an agent propose and evaluate its own improvements without silently changing the benchmark?"
+      ],
+      "required_evidence_roles": ["primary_method", "implementation_artifact", "benchmark_or_evaluation", "contrasting_or_negative"],
+      "source_type_targets": ["paper_fulltext", "autoresearch_repo", "experiment_ledger", "negative_result"],
+      "canonical_methods": ["self_play", "skill_learning", "automated_research", "experience_replay"],
+      "benchmark_families": ["held_out_agent_tasks", "software_improvement", "continual_learning", "research_workflows"],
+      "falsification_targets": ["improvement disappears on frozen held-out tasks", "candidate changes benchmark or evaluator semantics"],
+      "seed_sources": [
+        {"id": "src_shunyu_reflexion_paper", "name": "Reflexion: Language Agents with Verbal Reinforcement Learning", "url": "https://arxiv.org/abs/2303.11366", "type": "paper_index"},
+        {"id": "src_shunyu_second_half_blog", "name": "The Second Half", "url": "https://ysymyth.github.io/The-Second-Half/", "type": "personal_blog"}
+      ],
+      "minimum_documents": 2,
+      "minimum_chunks": 4
+    }
+  ]
+}

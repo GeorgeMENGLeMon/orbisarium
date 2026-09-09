@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "description": "Adaptive depth policy for deep-research exploration. This prevents the private research institute from treating every task as a fixed three-round search.",
+  "defaults": {
+    "max_rounds": 3,
+    "max_results_per_provider": 4,
+    "min_distinct_sources": 3,
+    "max_follow_up_queries": 4,
+    "min_rounds_before_convergence": 1
+  },
+  "caps": {
+    "max_rounds": 8,
+    "max_results_per_provider": 8,
+    "min_distinct_sources": 8,
+    "max_follow_up_queries": 6
+  },
+  "priority_adjustments": {
+    "p0": {"add_rounds": 1, "add_results_per_provider": 1, "add_distinct_sources": 1},
+    "p1": {"add_rounds": 0, "add_results_per_provider": 0, "add_distinct_sources": 0},
+    "p2": {"add_rounds": -1, "add_results_per_provider": 0, "add_distinct_sources": -1}
+  },
+  "generator_adjustments": {
+    "source_universe.plan": {"add_rounds": 1, "add_distinct_sources": 1, "reason": "broad source-universe task needs cross-source coverage"},
+    "information_neurons.build": {"add_rounds": 2, "add_results_per_provider": 1, "add_distinct_sources": 2, "reason": "activated information neuron should trigger deeper cross-domain search"},
+    "exploration_synthesis": {"add_rounds": 1, "reason": "child task from prior synthesis should not stop at shallow confirmation"}
+  },
+  "task_type_rules": {
+    "source_document_reread": {
+      "max_rounds": 2,
+      "max_results_per_provider": 4,
+      "min_distinct_sources": 1,
+      "min_rounds_before_convergence": 0
+    },
+    "source_universe_search": {
+      "max_rounds": 4,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 4
+    },
+    "source_universe_gap_expansion": {
+      "max_rounds": 6,
+      "max_results_per_provider": 6,
+      "min_distinct_sources": 6,
+      "max_follow_up_queries": 6,
+      "min_rounds_before_convergence": 2
+    },
+    "opportunity_search": {
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 4
+    },
+    "market_policy_backfill": {
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 5
+    },
+    "methodology_backfill": {
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 5
+    },
+    "paper_lineage_search": {
+      "max_rounds": 5,
+      "max_results_per_provider": 6,
+      "min_distinct_sources": 5
+    },
+    "author_knowledge_backfill": {
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 5
+    },
+    "lab_strategy_backfill": {
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 5
+    },
+    "contextual_backfill": {
+      "max_rounds": 4,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 4
+    },
+    "cross_source_validation": {
+      "max_rounds": 4,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 5
+    },
+    "adjacent_topic_search": {
+      "max_rounds": 4,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 4
+    },
+    "neuron_cross_domain_deepening": {
+      "max_rounds": 6,
+      "max_results_per_provider": 6,
+      "min_distinct_sources": 6,
+      "max_follow_up_queries": 6,
+      "min_rounds_before_convergence": 2
+    },
+    "neuron_gap_deepening": {
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "min_distinct_sources": 5,
+      "min_rounds_before_convergence": 1
+    }
+  }
+}

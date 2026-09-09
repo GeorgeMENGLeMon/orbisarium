@@ -1,0 +1,64 @@
+{
+  "id": "public_source_coverage",
+  "description": "Narrow real-run contract for public source coverage. It proves collectors can traverse public source families and produce raw/normalized events without invoking private sources or AI writers.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {
+      "id": "plan_source_universe_coverage",
+      "type": "source_universe.plan",
+      "config_path": "config/source-universe.yaml",
+      "limit_per_family": 3
+    },
+    {
+      "id": "scan_public_source_coverage",
+      "type": "collector.source_coverage",
+      "source_types": [
+        "community_search",
+        "developer_qna",
+        "github_discussions",
+        "developer_events",
+        "developer_platform",
+        "university_lab_news",
+        "official_blog",
+        "official_docs",
+        "research_page",
+        "paper_index",
+        "finance_policy",
+        "prediction_market",
+        "personal_blog",
+        "community_forum"
+      ],
+      "limit_per_source": 2
+    },
+    {
+      "id": "build_source_coverage_candidates",
+      "type": "candidate_queue.build",
+      "source_types": [
+        "community_search",
+        "developer_qna",
+        "github_discussions",
+        "developer_events",
+        "developer_platform",
+        "university_lab_news",
+        "official_blog",
+        "official_docs",
+        "research_page",
+        "paper_index",
+        "finance_policy",
+        "prediction_market",
+        "personal_blog",
+        "community_forum"
+      ]
+    },
+    {"id": "score_source_coverage_candidates", "type": "ranker.score", "limit": 300}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

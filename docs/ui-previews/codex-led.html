@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex-led / Ledger Console</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root {
+      --bg: #f4f1e8;
+      --panel: #fbfaf6;
+      --panel-2: #ffffff;
+      --line: #d7d0c2;
+      --line-strong: #beb49f;
+      --text: #1f2937;
+      --muted: #667085;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">GetInformation / Codex-led</div>
+      <div class="product-name">Ledger Console</div>
+      <div class="lane-note">执行、情报、排障放在一个壳里，先做成能上线的版本。</div>
+
+      <div class="nav-group">
+        <div class="nav-label">Primary Views</div>
+        <a class="nav-link" data-page-link href="?page=dashboard"><span>Dashboard</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=signals"><span>Signals</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=runs"><span>Runs & Logs</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=sources"><span>Sources / Graph</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=settings"><span>Settings</span><span class="nav-dot"></span></a>
+      </div>
+
+      <div class="rail-block">
+        <div class="nav-label">Today</div>
+        <ul class="mini-list">
+          <li><span>Signals</span><strong>12</strong></li>
+          <li><span>Shortlisted</span><strong>27</strong></li>
+          <li><span>Failed sources</span><strong>2</strong></li>
+          <li><span>Run status</span><strong>Stable</strong></li>
+        </ul>
+      </div>
+
+      <div class="rail-block">
+        <div class="nav-label">Contracts</div>
+        <ul class="mini-list">
+          <li><span>rapid_scan</span><span>15m</span></li>
+          <li><span>source_discovery</span><span>4h</span></li>
+          <li><span>daily</span><span>08:00</span></li>
+          <li><span>weekly_curator</span><span>Sun</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="search">Search runs, people, sources, daily brief sections</div>
+          <span class="pill">Asia/Shanghai</span>
+          <span class="pill">run capsule: sqlite</span>
+        </div>
+        <div class="topbar-right">
+          <span class="tag good">Codex runtime active</span>
+          <span class="tag warn">Brave key pending</span>
+          <span class="tag">Azure target</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="page" data-page="dashboard">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Dashboard</h1>
+              <p>先看运行健康，再看今日情报，再看需要你做决定的地方。</p>
+            </div>
+            <div class="action-row">
+              <span class="action">Open latest report</span>
+              <span class="action">Inspect failed run</span>
+              <span class="action">Queue deep dive</span>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat">
+              <div class="stat-label">Accepted Signals</div>
+              <div class="stat-value">12</div>
+              <div class="stat-foot">High-confidence items for today's brief</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Shortlisted</div>
+              <div class="stat-value">27</div>
+              <div class="stat-foot">Need Codex or curator review</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Source Health</div>
+              <div class="stat-value">91%</div>
+              <div class="stat-foot">2 noisy sources, 1 disabled provider</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Latest Daily Run</div>
+              <div class="stat-value mono">daily_0848</div>
+              <div class="stat-foot">Passed with 4 follow-up proposals</div>
+            </div>
+          </div>
+
+          <div class="section split">
+            <div class="panel">
+              <div class="section-title">
+                <h2>Today’s Briefing Surface</h2>
+                <p>Top 3-5 summary image area</p>
+              </div>
+              <div class="summary-image">
+                <strong>AI Intelligence Daily — 2026-05-23</strong>
+                <div class="small">chalkboard / cartoon summary image slot</div>
+                <div class="summary-sketch">
+                  <div class="summary-card">
+                    <strong>Glasswing</strong>
+                    Anthropic 的漏洞研究 workflow，适合作为 triage 参考模型。
+                  </div>
+                  <div class="summary-card">
+                    <strong>Codex Updates</strong>
+                    Goal mode、browser annotations、locked use 影响系统设计。
+                  </div>
+                  <div class="summary-card">
+                    <strong>Google I/O + Co-Scientist</strong>
+                    多 agent research workflow 继续升温。
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <h3>Operator Watch</h3>
+                <div class="timeline">
+                  <div class="event">
+                    <strong>08:48 Daily generated</strong>
+                    <div class="small">12 accepted, 27 shortlisted, 2 noisy-source alerts</div>
+                  </div>
+                  <div class="event">
+                    <strong>08:51 Zhihu private sync pending</strong>
+                    <div class="small">Waiting for local profile collector, not VPS</div>
+                  </div>
+                  <div class="event">
+                    <strong>09:10 source_discovery rerank ready</strong>
+                    <div class="small">4 people candidates, 2 new developer event sources</div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>Action Queue</h3>
+                <ul class="mini-list">
+                  <li><span>Deep dive: Codex runtime primitives</span><strong>P0</strong></li>
+                  <li><span>Track: Google Cloud events</span><strong>P1</strong></li>
+                  <li><span>Review: noisy X source</span><strong>P1</strong></li>
+                  <li><span>Prepare: Azure VPS bootstrap</span><strong>P0</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="section board">
+            <div class="section-title" style="padding:14px 15px 0">
+              <h2>Top Signals</h2>
+              <p>Long-form cards stay in the report; dashboard keeps the lead lines only.</p>
+            </div>
+            <table class="signal-table">
+              <thead>
+                <tr>
+                  <th>Signal</th>
+                  <th>Importance</th>
+                  <th>Source</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Anthropic Project Glasswing</strong><div class="small">Agentic security triage reference model</div></td>
+                  <td><span class="tag good">92 / High</span></td>
+                  <td>anthropic.com</td>
+                  <td class="actions"><span class="buttonish">Read</span><span class="buttonish">Track</span><span class="buttonish">Deep dive</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Codex release notes</strong><div class="small">Goal mode, appshots, browser improvements</div></td>
+                  <td><span class="tag good">90 / High</span></td>
+                  <td>help.openai.com</td>
+                  <td class="actions"><span class="buttonish">Read</span><span class="buttonish">Track</span><span class="buttonish">Deep dive</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Google I/O + Co-Scientist</strong><div class="small">AI search and research workflow convergence</div></td>
+                  <td><span class="tag">82 / Med-high</span></td>
+                  <td>google / deepmind</td>
+                  <td class="actions"><span class="buttonish">Read</span><span class="buttonish">Track</span><span class="buttonish">Ignore</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page" data-page="signals">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Signals</h1>
+              <p>把正式日报、候选项和操作动作放在同一阅读语境里。</p>
+            </div>
+            <div class="action-row">
+              <span class="action">Filter: Research</span>
+              <span class="action">Filter: AI</span>
+              <span class="action">Filter: Finance</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Research Info</h3>
+              <table>
+                <thead><tr><th>Item</th><th>Why it matters</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Glasswing</strong><div class="small">Research / Security / Workflow</div></td>
+                    <td>大规模候选发现 + 人工复核，对 GetInformation 的 triage loop 很有启发。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Co-Scientist</strong><div class="small">Research assistant</div></td>
+                    <td>说明多 agent research assistance 正在成为严肃方向。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <h3>AI Info</h3>
+              <table>
+                <thead><tr><th>Group</th><th>Lead signal</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>OpenAI</td>
+                    <td>Codex richer context / goal mode / browser improvements</td>
+                  </tr>
+                  <tr>
+                    <td>Anthropic</td>
+                    <td>Glasswing and research workflow discipline</td>
+                  </tr>
+                  <tr>
+                    <td>GitHub Projects</td>
+                    <td>Pending vLLM / SGLang / Triton updates</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section board">
+            <div class="section-title" style="padding:14px 15px 0">
+              <h2>Formal Daily Brief Card Form</h2>
+              <p>结构化摘要放前，长解释跟在后面。</p>
+            </div>
+            <table>
+              <thead><tr><th>Field</th><th>Preview</th></tr></thead>
+              <tbody>
+                <tr><td>Type</td><td>工具 / coding agent / workflow</td></tr>
+                <tr><td>Importance</td><td>90</td></tr>
+                <tr><td>Confidence</td><td>High</td></tr>
+                <tr><td>Summary</td><td>OpenAI 2026-05-21 release notes 发布了一组 Codex workflow 升级，说明 Codex 更接近持续执行的 runtime partner。</td></tr>
+                <tr><td>Why it matters</td><td>直接影响 GetInformation 的 repair、review、HTML artifact 和远程维护思路。</td></tr>
+                <tr><td>Actions</td><td>read / track / deep dive / ignore</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page" data-page="runs">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Runs & Logs</h1>
+              <p>更像工程排障页，而不是漂亮但没法用的看板。</p>
+            </div>
+            <div class="action-row">
+              <span class="action">Open latest trace</span>
+              <span class="action">Inspect failed preflight</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Recent Runs</h3>
+              <table>
+                <thead><tr><th>Run ID</th><th>Status</th><th>Contract</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">daily_20260523T084815Z</td><td><span class="tag good">passed</span></td><td>daily</td></tr>
+                  <tr><td class="mono">source_discovery_20260523T084815Z</td><td><span class="tag good">passed</span></td><td>source_discovery</td></tr>
+                  <tr><td class="mono">rapid_scan_20260523T084815Z</td><td><span class="tag warn">partial</span></td><td>rapid_scan</td></tr>
+                  <tr><td class="mono">zhihu_private_sync_manual</td><td><span class="tag">local only</span></td><td>manual</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <h3>Trace Tail</h3>
+              <div class="log-box">2026-05-23T08:48:15Z run.started contract=daily
+2026-05-23T08:48:15Z preflight.ok storage network codex_account
+2026-05-23T08:48:17Z candidate_queue.build accepted=12 shortlisted=27 rejected=34
+2026-05-23T08:48:22Z report.render product=ai_daily_brief format=markdown
+2026-05-23T08:48:25Z run.finished status=passed</div>
+            </div>
+          </div>
+
+          <div class="section panel">
+            <h3>Failure Triage Strip</h3>
+            <ul class="dense-list">
+              <li><span>Brave search key unavailable on VPS profile</span><span class="tag warn">Degraded</span><span>proposal only</span></li>
+              <li><span>Zhihu full-text collector not routable on headless VPS</span><span class="tag">Expected</span><span>local lane</span></li>
+              <li><span>OpenAI API bridge returned 401 for external orchestrator</span><span class="tag bad">Needs fix</span><span>non-blocking</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="page" data-page="sources">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Sources / Graph</h1>
+              <p>来源、人物、关系边、候选队列要在同一治理平面里看。</p>
+            </div>
+            <div class="action-row">
+              <span class="action">Open people registry</span>
+              <span class="action">Review candidate source</span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel">
+              <h3>Source Health</h3>
+              <ul class="mini-list">
+                <li><span>OpenAI News</span><strong>active</strong></li>
+                <li><span>Anthropic Research</span><strong>active</strong></li>
+                <li><span>Google Cloud Events</span><strong>candidate</strong></li>
+                <li><span>X timeline chain</span><strong>probation</strong></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>People Graph</h3>
+              <ul class="mini-list">
+                <li><span>karpathy</span><strong>P0</strong></li>
+                <li><span>fchollet</span><strong>P0</strong></li>
+                <li><span>lilianweng</span><strong>P0</strong></li>
+                <li><span>simonw</span><strong>P0</strong></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Candidate Queue</h3>
+              <ul class="mini-list">
+                <li><span>new people</span><strong>4</strong></li>
+                <li><span>new sources</span><strong>3</strong></li>
+                <li><span>new edges</span><strong>11</strong></li>
+                <li><span>needs human approval</span><strong>7</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section board">
+            <div class="section-title" style="padding:14px 15px 0">
+              <h2>DB Slice</h2>
+              <p>不是所有表都放首页，但这里要能快速跳到事实层。</p>
+            </div>
+            <table>
+              <thead><tr><th>Table</th><th>Count</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">candidate_items</td><td>3</td><td>统一收纳人物、来源、事件、边的候选对象</td></tr>
+                <tr><td class="mono">signal_scores</td><td>41</td><td>特征分、噪音惩罚、解释文本</td></tr>
+                <tr><td class="mono">signal_events</td><td>12</td><td>通过阈值并进入日报候选的高价值信号</td></tr>
+                <tr><td class="mono">user_feedback</td><td>9</td><td>useful / track / deep dive / ignore 反馈</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Settings</h1>
+              <p>设置页要偏工程，不要花哨，也不要把高风险动作放得太顺手。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Provider State</h3>
+              <dl class="key-value">
+                <dt>codex_chatgpt_account</dt><dd><span class="tag good">active</span></dd>
+                <dt>openai_api</dt><dd><span class="tag bad">disabled fallback</span></dd>
+                <dt>gemini</dt><dd><span class="tag warn">external review only</span></dd>
+                <dt>grok_xai</dt><dd><span class="tag bad">disabled</span></dd>
+              </dl>
+            </div>
+            <div class="panel">
+              <h3>Schedules</h3>
+              <dl class="key-value">
+                <dt>rapid_scan</dt><dd>every 15 min</dd>
+                <dt>source_discovery</dt><dd>every 4 hours</dd>
+                <dt>daily</dt><dd>08:00 Asia/Shanghai</dd>
+                <dt>weekly_curator</dt><dd>Sunday 21:00</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="section panel">
+            <h3>Guardrails</h3>
+            <ul class="dense-list">
+              <li><span>No direct provider activation from daily jobs</span><span>Rule</span><span>strict</span></li>
+              <li><span>Source promotion requires human note</span><span>Rule</span><span>strict</span></li>
+              <li><span>Private feed collectors remain local by default</span><span>Rule</span><span>default</span></li>
+              <li><span>Codex repair jobs create proposals before mutation</span><span>Rule</span><span>strict</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="footer-note">
+          Codex-led judgment: this is the safest first implementation direction because it can absorb the
+          current read-only server with the least structural churn.
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="shared.js"></script>
+</body>
+</html>

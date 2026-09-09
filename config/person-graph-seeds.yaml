@@ -1,0 +1,18 @@
+{
+  "edges": [
+    {
+      "from_person_id": "person_andrej_karpathy",
+      "to_person_id": "person_openai",
+      "edge_type": "worked_at",
+      "confidence": 0.9,
+      "evidence": "Public career history seed"
+    },
+    {
+      "from_person_id": "person_lilian_weng",
+      "to_person_id": "person_openai",
+      "edge_type": "works_at",
+      "confidence": 0.8,
+      "evidence": "Public affiliation seed"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=GetInformation weekly curator contract
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/run_contract.py --contract contracts/weekly-curator.yaml

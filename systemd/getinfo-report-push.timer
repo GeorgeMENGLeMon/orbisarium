@@ -1,0 +1,9 @@
+[Unit]
+Description=Notify latest GetInformation report
+
+[Timer]
+OnCalendar=*-*-* 06:50:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "platform": "x",
+  "source_kind": "bookmarks",
+  "feed_url": "https://x.com/i/bookmarks",
+  "captured_at": "2026-06-20T00:00:00Z",
+  "diagnostics": {
+    "actual_url": "https://x.com/i/bookmarks",
+    "page_text_length": 1800,
+    "needs_login": false,
+    "captcha_likely": false
+  },
+  "items": [
+    {
+      "platform": "x",
+      "url": "https://x.com/researcher/status/2060000000000000000",
+      "title": "New paper on agentic search and reasoning traces",
+      "author_name": "Researcher @researcher",
+      "author_handle": "researcher",
+      "author_url": "https://x.com/researcher",
+      "post_id": "2060000000000000000",
+      "excerpt": "New paper on agentic search, reasoning traces, benchmark design, and tool use.",
+      "body_text": "New paper on agentic search, reasoning traces, benchmark design, and tool use. The post links to an arXiv paper, code, and a lab note. This should be marked as X commentary and private personalized evidence until cross-validated by the paper and official project page.",
+      "comments": [
+        "A high-value reply adds an implementation detail about search trajectory evaluation.",
+        "Another reply links a related benchmark from a different lab."
+      ],
+      "links": [
+        {"text": "arXiv", "href": "https://arxiv.org/abs/2606.00002"},
+        {"text": "project", "href": "https://example.com/agentic-search"}
+      ],
+      "images": [
+        {"src": "https://pbs.twimg.com/media/example.jpg", "alt": "paper figure", "width": 1200, "height": 675}
+      ],
+      "diagnostics": {
+        "detail": {
+          "needs_login": false,
+          "captcha_likely": false,
+          "primary_text_length": 260
+        }
+      }
+    }
+  ]
+}

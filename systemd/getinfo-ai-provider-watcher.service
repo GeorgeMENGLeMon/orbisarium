@@ -1,0 +1,11 @@
+[Unit]
+Description=GetInformation AI provider activation watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/ai_provider_activation_watcher.py --repo-root /opt/getinformation/repo --profile vps_public --execute --skip-daily-heavy --skip-expert-lens

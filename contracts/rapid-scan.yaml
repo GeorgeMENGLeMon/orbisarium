@@ -1,0 +1,27 @@
+{
+  "id": "rapid_scan",
+  "description": "High-frequency, low-cost radar loop for fast AI signals. Collect and triage only; do not invoke Codex writing.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "scan_p0_p1_people_timelines", "type": "collector.x_sources", "source_types": ["personal_x", "x_official"], "limit_per_source": 4},
+    {"id": "scan_frontier_ai_lab_updates", "type": "collector.official_plan", "plan_path": "config/deep-research-official-plan.yaml"},
+    {"id": "scan_paper_code_ecosystem", "type": "collector.papers", "source_types": ["paper_index"], "max_results": 4},
+    {"id": "scan_market_snapshot", "type": "collector.market_data", "config_path": "config/market-symbols.yaml"},
+    {
+      "id": "build_candidate_queue",
+      "type": "candidate_queue.build",
+      "source_types": ["personal_x", "x_official", "official_blog", "paper_index", "github_repo", "github_org", "market_data"]
+    },
+    {"id": "score_candidates", "type": "ranker.score", "limit": 500},
+    {"id": "rapid_dedupe_quality_gate", "type": "quality.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

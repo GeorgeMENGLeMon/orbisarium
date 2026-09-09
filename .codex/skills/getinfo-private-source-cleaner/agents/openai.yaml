@@ -1,0 +1,4 @@
+interface:
+  display_name: "GetInfo Private Source Cleaner"
+  short_description: "Clean private-source captures before StudyOS export."
+  default_prompt: "Clean a captured Zhihu/X private-source artifact, remove UI noise, preserve raw text separately, structure code blocks and comments, and export a StudyOS-ready note."

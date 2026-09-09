@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "policy_version": "source-quality-v2",
+  "principles": [
+    "Popularity is never authority.",
+    "Official ownership and institutional identity require evidence.",
+    "Social and private feeds are commentary or interest priors until cross-validated.",
+    "A specialist analyst needs identity, expertise, transparent reasoning, primary citations, historical accuracy, and low promotional noise."
+  ],
+  "activation": {
+    "high_trust_active": {"minimum_capture_successes": 3, "minimum_capture_health": 0.8, "minimum_identity_confidence": 0.9},
+    "specialist_active": {
+      "minimum_capture_successes": 3,
+      "minimum_information_density": 0.75,
+      "minimum_historical_value": 0.7,
+      "maximum_noise_risk": 0.3,
+      "maximum_manipulation_risk": 0.25,
+      "required_evidence_types": [
+        "primary_source_citation_history",
+        "historical_accuracy_record",
+        "reasoning_transparency"
+      ]
+    }
+  },
+  "finance_primary_tiers": [
+    "company_filing",
+    "investor_relations",
+    "exchange_release",
+    "central_bank_release",
+    "policy_document",
+    "tax_document",
+    "investor_letter"
+  ],
+  "quarantine": {"noise_risk": 0.9, "manipulation_risk": 0.8}
+}

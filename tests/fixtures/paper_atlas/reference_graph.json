@@ -1,0 +1,91 @@
+{
+  "dossier_id": "dossier-paper",
+  "privacy_scope": "public",
+  "papers": [
+    {"paper_id": "paper-root", "publication_date": "2022-01-01"},
+    {"paper_id": "paper-parent-a", "publication_date": "2023-01-01"},
+    {"paper_id": "paper-parent-b", "publication_date": "2023-03-01"},
+    {"paper_id": "paper-focus", "publication_date": "2024-01-01"},
+    {"paper_id": "paper-later", "publication_date": "2025-01-01"}
+  ],
+  "relations": [
+    {
+      "relation_id": "rel-parent-a-root",
+      "source_id": "paper-parent-a",
+      "target_id": "paper-root",
+      "relation": "cites",
+      "evidence_ids": ["ev-a-root"]
+    },
+    {
+      "relation_id": "rel-focus-a",
+      "source_id": "paper-focus",
+      "target_id": "paper-parent-a",
+      "relation": "extends",
+      "evidence_ids": ["ev-focus-a"]
+    },
+    {
+      "relation_id": "rel-focus-b",
+      "source_id": "paper-focus",
+      "target_id": "paper-parent-b",
+      "relation": "cites",
+      "evidence_ids": ["ev-focus-b"]
+    },
+    {
+      "relation_id": "rel-later-focus",
+      "source_id": "paper-later",
+      "target_id": "paper-focus",
+      "relation": "extends",
+      "evidence_ids": ["ev-later-focus"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-a-root",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "source_document",
+      "authorized": true,
+      "authorization_scope": "lineage",
+      "subject_id": "paper-parent-a",
+      "object_id": "paper-root",
+      "predicate": "cites",
+      "source_span": "references:1"
+    },
+    {
+      "id": "ev-focus-a",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "source_document",
+      "authorized": true,
+      "authorization_scope": "lineage",
+      "subject_id": "paper-focus",
+      "object_id": "paper-parent-a",
+      "predicate": "extends",
+      "source_span": "method:2"
+    },
+    {
+      "id": "ev-focus-b",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "source_document",
+      "authorized": true,
+      "authorization_scope": "lineage",
+      "subject_id": "paper-focus",
+      "object_id": "paper-parent-b",
+      "predicate": "cites",
+      "source_span": "references:3"
+    },
+    {
+      "id": "ev-later-focus",
+      "dossier_id": "dossier-paper",
+      "privacy_scope": "public",
+      "kind": "source_document",
+      "authorized": true,
+      "authorization_scope": "lineage",
+      "subject_id": "paper-later",
+      "object_id": "paper-focus",
+      "predicate": "extends",
+      "source_span": "method:4"
+    }
+  ]
+}

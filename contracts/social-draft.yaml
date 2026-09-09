@@ -1,0 +1,18 @@
+{
+  "id": "social_draft",
+  "description": "Generate public-facing social media and WeChat draft content for human review.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": true,
+    "require_rclone": false
+  },
+  "steps": [
+    {"id": "select_public_safe_signals", "type": "quality.noop"},
+    {"id": "social_draft_writer", "type": "codex.exec", "prompt": "Create a public-safe Chinese AI daily draft for WeChat/social media. Keep source links, respect copyright limits, and mark it as draft requiring human approval."}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true
+  }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=GetInformation runtime health monitor
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/getinformation/repo
+EnvironmentFile=-/opt/getinformation/secrets/env/getinformation.env
+EnvironmentFile=/opt/getinformation/repo/config/storage-policy.env
+Environment=PYTHONPATH=/opt/getinformation/repo/src
+ExecStart=/opt/getinformation/repo/.venv/bin/python scripts/runtime_health_monitor.py --profile vps_public --repo-root /opt/getinformation/repo --include-health --check-systemd-runtime --check-host-runtime

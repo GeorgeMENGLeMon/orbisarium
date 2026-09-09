@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "trajectory": {
+    "windows_days": [30, 90, 150],
+    "main_window_days": 30,
+    "deep_window_days": 90,
+    "minimum_distinct_timestamps": 2,
+    "minimum_independent_source_groups": 2,
+    "mixed_series_requires_normalization_contract": true,
+    "deceleration_requires_complete_coverage": true,
+    "allowed_world_provenance": [
+      "code_release",
+      "code_repository",
+      "company_filing",
+      "developer_observation",
+      "experiment_result",
+      "government_record",
+      "lab_announcement",
+      "market_data",
+      "measured_experiment",
+      "official",
+      "official_document",
+      "official_release",
+      "paper",
+      "peer_reviewed_paper",
+      "people_movement",
+      "policy_record",
+      "policy_release",
+      "primary_paper",
+      "primary_research",
+      "repository",
+      "resource_allocation",
+      "world_observation"
+    ]
+  },
+  "convergence": {
+    "minimum_independent_branches": 3,
+    "non_evidence_provenance": [
+      "deterministic_fallback",
+      "fallback",
+      "forecast",
+      "generated_narrative",
+      "generated_synthesis",
+      "model_failure",
+      "profile_seed",
+      "query_stub",
+      "task_seed_only"
+    ]
+  },
+  "weak_signals": {
+    "promotion_requires": [
+      "credible_adopter_evidence",
+      "enabling_condition_evidence"
+    ]
+  },
+  "opportunities": {
+    "types": [
+      "research",
+      "experiment",
+      "build",
+      "product",
+      "learning",
+      "competition",
+      "scholarship",
+      "developer_benefit",
+      "market_finance",
+      "monitoring"
+    ],
+    "hard_gates": [
+      "evidence",
+      "source_identity",
+      "falsifiers",
+      "prerequisites",
+      "uncertainty",
+      "expiry"
+    ],
+    "public_rank_dimensions": [
+      "public_confidence",
+      "independent_convergence",
+      "enabling_change_strength",
+      "novelty",
+      "expected_information_gain",
+      "tractability",
+      "expected_value",
+      "reversibility",
+      "competition",
+      "cost",
+      "uncertainty"
+    ],
+    "personal_prior_may_change_public_confidence": false
+  },
+  "forecasts": {
+    "binary_scoring_rule": "brier",
+    "contract_payload_schema": "foresight.forecast_contract.v1",
+    "operation_receipts_required_for": ["supersede", "resolve"],
+    "required_fields": [
+      "horizon",
+      "confirmation_triggers",
+      "falsifiers",
+      "resolution_rule",
+      "evidence_ids",
+      "source_ids",
+      "contract_receipt_id",
+      "contract_receipt"
+    ],
+    "legacy_status": "legacy_unvalidated"
+  },
+  "actions": {
+    "auto_queue_types": ["research", "monitor"],
+    "auto_queue_access_class": "public_open",
+    "access_classes": [
+      "public_open",
+      "private_authenticated",
+      "local_private",
+      "paid_external",
+      "unknown"
+    ],
+    "approval_required_for": [
+      "spending",
+      "external_publishing",
+      "private_browsing",
+      "private_browser",
+      "login_required",
+      "private_feed",
+      "provider_activation",
+      "destructive_action"
+    ]
+  }
+}
