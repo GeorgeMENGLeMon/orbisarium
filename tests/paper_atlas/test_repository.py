@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
-import subprocess
 import sys
 import types
 import uuid
@@ -45,6 +45,16 @@ _LEGACY_WATERMARK_URI = (
 )
 _DD178AD_COMMIT = "dd178adaab02825f95a08e9bfee418f9ed3cb373"
 _ROUND_THREE_COMMIT = "279b49998dc5723f58f9bd60d9807570ffe1deff"
+_HISTORICAL_FIXTURES = {
+    _DD178AD_COMMIT: (
+        "legacy_repository_dd178ad.py",
+        "6bc7e5f242863b43330b5d83ff9794b5bd269f1f8848dedfeb24a6e1776dfd7b",
+    ),
+    _ROUND_THREE_COMMIT: (
+        "legacy_repository_279b499.py",
+        "3e9ceb0cd069a2c2491a8dbb1e70c31709cc9409a993bf1ccb1649ed6c063740",
+    ),
+}
 
 
 def test_paper_atlas_migration_is_idempotent_and_indexed() -> None:
@@ -121,24 +131,15 @@ def _fetchone(
 
 @cache
 def _historical_repository_class(commit: str) -> type[Any]:
-    root = Path(__file__).resolve().parents[2]
-    completed = subprocess.run(
-        [
-            "git",
-            "show",
-            f"{commit}:src/getinfo/paper_atlas/repository.py",
-        ],
-        cwd=root,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    assert completed.returncode == 0, completed.stderr
+    filename, expected_sha256 = _HISTORICAL_FIXTURES[commit]
+    fixture = Path(__file__).resolve().parents[1] / "fixtures" / "paper_atlas" / filename
+    source = fixture.read_bytes()
+    assert hashlib.sha256(source).hexdigest() == expected_sha256
     module_name = f"_paper_atlas_repository_{commit}"
     module = types.ModuleType(module_name)
-    module.__file__ = f"{commit}:src/getinfo/paper_atlas/repository.py"
+    module.__file__ = str(fixture)
     sys.modules[module_name] = module
-    exec(compile(completed.stdout, module.__file__, "exec"), module.__dict__)
+    exec(compile(source, module.__file__, "exec"), module.__dict__)
     return module.PaperAtlasRepository
 
 

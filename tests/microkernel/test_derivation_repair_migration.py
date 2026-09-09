@@ -75,17 +75,19 @@ def _apply_historical_ledger_without_0004(
     connection.commit()
 
 
-def test_migrations_are_contiguous_through_0014_and_prior_checksums_hold() -> None:
+def test_migrations_are_contiguous_and_prior_checksums_hold() -> None:
     migrations = discover_migrations()
 
     assert [migration.version for migration in migrations] == list(range(1, 29))
     for migration in migrations[:13]:
         assert migration.checksum == PRIOR_MIGRATION_CHECKSUMS[migration.version]
     assert migrations[9].path.name == "0010_repair_analysis_artifact_derivations.sql"
-    assert migrations[-4].path.name == "0011_research_process_priority_epoch_index.sql"
-    assert migrations[-3].path.name == "0012_paper_atlas.sql"
-    assert migrations[-2].path.name == "0013_task12_foresight_calibration.sql"
-    assert migrations[-1].path.name == "0014_paper_atlas_generated_assets.sql"
+    by_version = {migration.version: migration for migration in migrations}
+    assert by_version[11].path.name == "0011_research_process_priority_epoch_index.sql"
+    assert by_version[12].path.name == "0012_paper_atlas.sql"
+    assert by_version[13].path.name == "0013_task12_foresight_calibration.sql"
+    assert by_version[14].path.name == "0014_paper_atlas_generated_assets.sql"
+    assert by_version[28].path.name == "0028_versioned_daily_editions.sql"
 
 
 def test_0010_repairs_historical_ledger_gap_without_data_loss() -> None:

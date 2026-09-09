@@ -1,8 +1,33 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
+
+
+@pytest.fixture(scope="session")
+def hotpotqa_authority_root() -> Path:
+    """Opt in to checks against the private, frozen production data export."""
+
+    configured = os.environ.get("GETINFO_TEST_HOTPOTQA_AUTHORITY_ROOT")
+    if not configured:
+        pytest.skip(
+            "Production HotpotQA data is not bundled; set "
+            "GETINFO_TEST_HOTPOTQA_AUTHORITY_ROOT to a frozen validation directory"
+        )
+    root = Path(configured).expanduser().resolve()
+    required = (
+        "hotpot_dev_distractor_v1.json",
+        "hotpotqa/benchmark/manifest.json",
+        "hotpotqa/benchmark/tasks.jsonl",
+        "hotpotqa/benchmark/gold.jsonl",
+        "hotpotqa/experiment/request.json",
+    )
+    missing = [name for name in required if not (root / name).is_file()]
+    if missing:
+        pytest.fail(f"Configured HotpotQA authority is incomplete: {', '.join(missing)}")
+    return root
 
 
 @pytest.fixture(autouse=True)

@@ -603,17 +603,7 @@ def test_immutable_migrations_upgrade_legacy_interrupt_priorities() -> None:
 
         latest_result = apply_migrations(connection)
         assert latest_result.previous_version == 5
-        assert latest_result.applied_versions == (
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-        )
+        assert latest_result.applied_versions == tuple(range(6, 29))
         assert [
             tuple(row)
             for row in connection.execute(

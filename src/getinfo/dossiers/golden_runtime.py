@@ -716,7 +716,11 @@ def _materialize_operator_analysis_receipt(
             continue
         try:
             recomputed = evaluate_expert_lens_depth(
-                **state,
+                **{
+                    key: value
+                    for key, value in state.items()
+                    if key not in {"state_attestation", "state_attestation_hmac_sha256"}
+                },
                 loop_history_integrity_key=integrity_key,
             )
         except (KeyError, TypeError, ValueError):

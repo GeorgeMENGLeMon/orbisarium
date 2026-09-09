@@ -11,9 +11,14 @@ Databases, collected source material, reports, run history, and authentication
 files are deliberately not stored in Git. The Azure exit backup is kept locally
 in a restricted directory. See [migration notes](docs/operations/azure-exit-20260909.md).
 
+The recovered main branch now has portable migration tests and a verified fix for
+Expert Lens result finalization. See [validation and integration status](docs/operations/recovery-validation-20260909.md)
+for test coverage, skipped external checks, and the reader-branch merge boundary.
+
 Codex-only VPS harness for the GetInformation system.
 
-The production runtime is deterministic Python plus systemd timers. Codex is used for judgment,
+The runtime design is deterministic Python plus systemd timers; deployment and
+schedules are currently paused. Codex is used for judgment,
 writing, repair, and review through `codex exec --json` or the Codex SDK. OpenClaw is not required.
 
 ## Runtime Layers
@@ -36,6 +41,19 @@ python scripts/preflight.py --contract contracts/daily.yaml
 python scripts/run_contract.py --contract contracts/daily.yaml --dry-run
 pytest
 ```
+
+Production HotpotQA checks need a separately retained, frozen data export. They
+are explicitly skipped in a source-only checkout. To run them without adding
+private artifacts to Git:
+
+```bash
+GETINFO_TEST_HOTPOTQA_AUTHORITY_ROOT=/path/to/frozen-validation \
+  pytest tests/test_hotpotqa_benchmark.py tests/test_hotpotqa_experiment_request.py
+```
+
+The directory must contain the original source JSON and the `hotpotqa/benchmark`
+and `hotpotqa/experiment` exports. A configured but incomplete export fails the
+tests; it is never treated as a successful or skipped production check.
 
 ## Local Environment Variables
 

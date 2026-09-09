@@ -519,7 +519,11 @@ def _seed_governed_operator_analysis(
         encoding="utf-8",
     )
     evaluation = evaluate_expert_lens_depth(
-        **state,
+        **{
+            key: value
+            for key, value in state.items()
+            if key not in {"state_attestation", "state_attestation_hmac_sha256"}
+        },
         loop_history_integrity_key=TASK11_KEY,
     )
     evaluation_path = write_depth_loop_evaluation(
@@ -1360,6 +1364,9 @@ def test_finalizer_materializes_only_governed_expert_operator_analysis(
         config_path=ROOT / "config" / "golden-dossiers.yaml",
     )
 
+    assert "operator_analysis" in result["manifest"], result["producer_diagnostics"][
+        "operator_analysis"
+    ]
     operator = result["manifest"]["operator_analysis"]
     assert operator["neutral_baseline"] == {
         "status": "pass",

@@ -460,15 +460,9 @@ def test_load_rejects_rehashed_request_that_claims_compute_matched_causality(
 
 def test_actual_v1_request_is_immutable_while_compiling_portable_v2(
     tmp_path: Path,
+    hotpotqa_authority_root: Path,
 ) -> None:
-    repository_root = Path(__file__).resolve().parents[1]
-    actual_root = (
-        repository_root
-        / "output"
-        / "goal-validation"
-        / "shunyu-corpus-live-20260824T040000Z"
-        / "hotpotqa"
-    )
+    actual_root = hotpotqa_authority_root / "hotpotqa"
     old_request_path = actual_root / "experiment" / "request.json"
     old_request_sha256 = hashlib.sha256(old_request_path.read_bytes()).hexdigest()
     portable_root = tmp_path / "hotpotqa"
@@ -516,15 +510,9 @@ def test_actual_v1_request_is_immutable_while_compiling_portable_v2(
 
 def test_production_compile_rejects_dirty_repository_before_writing_request(
     tmp_path: Path,
+    hotpotqa_authority_root: Path,
 ) -> None:
-    repository_root = Path(__file__).resolve().parents[1]
-    actual_root = (
-        repository_root
-        / "output"
-        / "goal-validation"
-        / "shunyu-corpus-live-20260824T040000Z"
-        / "hotpotqa"
-    )
+    actual_root = hotpotqa_authority_root / "hotpotqa"
     portable_root = tmp_path / "hotpotqa"
     shutil.copytree(actual_root / "benchmark", portable_root / "benchmark")
     environment_repository, dependency_lock = _production_environment_repository(
@@ -552,15 +540,10 @@ def test_production_compile_rejects_dirty_repository_before_writing_request(
 def test_production_compile_defaults_to_tracked_repository_lock(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
+    hotpotqa_authority_root: Path,
 ) -> None:
     repository_root = Path(__file__).resolve().parents[1]
-    actual_root = (
-        repository_root
-        / "output"
-        / "goal-validation"
-        / "shunyu-corpus-live-20260824T040000Z"
-        / "hotpotqa"
-    )
+    actual_root = hotpotqa_authority_root / "hotpotqa"
     portable_root = tmp_path / "hotpotqa"
     shutil.copytree(actual_root / "benchmark", portable_root / "benchmark")
     captured: dict[str, Path] = {}

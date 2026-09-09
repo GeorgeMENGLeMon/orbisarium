@@ -123,14 +123,9 @@ def test_production_freeze_rejects_noncanonical_source_even_without_optional_fla
 
 def test_production_freeze_matches_immutable_authority_manifest(
     tmp_path: Path,
+    hotpotqa_authority_root: Path,
 ) -> None:
-    repository_root = Path(__file__).resolve().parents[1]
-    validation_root = (
-        repository_root
-        / "output"
-        / "goal-validation"
-        / "shunyu-corpus-live-20260824T040000Z"
-    )
+    validation_root = hotpotqa_authority_root
     authority_dir = validation_root / "hotpotqa" / "benchmark"
     authority = json.loads(
         (authority_dir / "manifest.json").read_text(encoding="utf-8")
@@ -268,16 +263,9 @@ def test_production_loader_rejects_incomplete_or_false_retrieval_provenance(
     tmp_path: Path,
     field: str,
     value: str,
+    hotpotqa_authority_root: Path,
 ) -> None:
-    repository_root = Path(__file__).resolve().parents[1]
-    actual_benchmark = (
-        repository_root
-        / "output"
-        / "goal-validation"
-        / "shunyu-corpus-live-20260824T040000Z"
-        / "hotpotqa"
-        / "benchmark"
-    )
+    actual_benchmark = hotpotqa_authority_root / "hotpotqa" / "benchmark"
     copied_benchmark = tmp_path / "benchmark"
     shutil.copytree(actual_benchmark, copied_benchmark)
     manifest_path = copied_benchmark / "manifest.json"
@@ -294,16 +282,9 @@ def test_production_loader_rejects_incomplete_or_false_retrieval_provenance(
 
 def test_production_loader_rejects_self_consistent_rehashed_fabricated_workload(
     tmp_path: Path,
+    hotpotqa_authority_root: Path,
 ) -> None:
-    repository_root = Path(__file__).resolve().parents[1]
-    actual_benchmark = (
-        repository_root
-        / "output"
-        / "goal-validation"
-        / "shunyu-corpus-live-20260824T040000Z"
-        / "hotpotqa"
-        / "benchmark"
-    )
+    actual_benchmark = hotpotqa_authority_root / "hotpotqa" / "benchmark"
     copied_benchmark = tmp_path / "benchmark"
     shutil.copytree(actual_benchmark, copied_benchmark)
 
