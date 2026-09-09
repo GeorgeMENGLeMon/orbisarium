@@ -1,0 +1,80 @@
+{
+  "default_profile": "local_dev",
+  "profiles": {
+    "local_dev": {
+      "home": "{repo}",
+      "runtime_state_db": "{home}/data/runtime.sqlite",
+      "capabilities": {
+        "private_browser_sources": true,
+        "macos_automation": true,
+        "systemd_timers": false,
+        "headless_browser": true
+      }
+    },
+    "vps_public": {
+      "home": "/opt/getinformation",
+      "service_user": "azureuser",
+      "service_group": "azureuser",
+      "runtime_state_db": "{home}/data/runtime.sqlite",
+      "capabilities": {
+        "private_browser_sources": false,
+        "macos_automation": false,
+        "systemd_timers": true,
+        "headless_browser": true
+      }
+    },
+    "vps_full": {
+      "home": "/opt/getinformation",
+      "service_user": "azureuser",
+      "service_group": "azureuser",
+      "runtime_state_db": "{home}/data/runtime.sqlite",
+      "capabilities": {
+        "private_browser_sources": true,
+        "macos_automation": false,
+        "systemd_timers": true,
+        "headless_browser": true
+      }
+    },
+    "portable_pc": {
+      "home": "{repo}",
+      "runtime_state_db": "{home}/data/runtime.sqlite",
+      "capabilities": {
+        "private_browser_sources": false,
+        "macos_automation": false,
+        "systemd_timers": false,
+        "headless_browser": true
+      }
+    },
+    "test": {
+      "home": "{repo}/.getinfo-test-runtime",
+      "runtime_state_db": "{home}/data/runtime.sqlite",
+      "capabilities": {
+        "private_browser_sources": false,
+        "macos_automation": false,
+        "systemd_timers": false,
+        "headless_browser": false
+      }
+    },
+    "capsule": {
+      "home": "{repo}/.getinfo-capsule-runtime",
+      "runtime_state_db": "{home}/data/runtime.sqlite",
+      "capabilities": {
+        "private_browser_sources": false,
+        "macos_automation": false,
+        "systemd_timers": false,
+        "headless_browser": false
+      }
+    }
+  },
+  "paths": {
+    "repo": "{repo}",
+    "artifacts": "{home}/artifacts/runs",
+    "reports": "{home}/artifacts/reports",
+    "cache": "{home}/data/cache",
+    "data": "{home}/data",
+    "secrets": "{home}/secrets",
+    "browser_profiles": "{home}/secrets/browser-profiles",
+    "backups": "{home}/backups",
+    "logs": "{home}/logs"
+  }
+}

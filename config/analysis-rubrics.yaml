@@ -1,0 +1,76 @@
+rubrics:
+  analysis_first_v1:
+    min_pass_score: 0.70
+    formal_report_gate: hard
+    description: >
+      Formal daily, research, and Obsidian outputs must consume a completed
+      analysis artifact. Raw signals and collector summaries are not enough.
+    dimensions:
+      source_grounding:
+        weight: 0.15
+        pass_rule: "Every top item has at least one original source URL."
+      mechanism_depth:
+        weight: 0.12
+        pass_rule: "Explain the mechanism, architecture, proof/search process, or market catalyst chain."
+      background_teaching_value:
+        weight: 0.10
+        pass_rule: "Name prerequisite concepts and teach the expected missing background."
+      graph_linkage:
+        weight: 0.09
+        pass_rule: "Connect people, labs, papers, repos, organizations, or markets where evidence supports it."
+      cross_domain_connection:
+        weight: 0.08
+        pass_rule: "Explain research/platform/market/community links when present; do not force links without evidence."
+      implementation_usefulness:
+        weight: 0.12
+        pass_rule: "Provide concrete learning, reproduction, experiment, or build steps."
+      uncertainty_handling:
+        weight: 0.10
+        pass_rule: "Separate fact, commentary, inference, forecast, and private prior."
+      forecast_specificity:
+        weight: 0.05
+        pass_rule: "Forecasts include watch points or trigger conditions."
+      fact_commentary_separation:
+        weight: 0.05
+        pass_rule: "X/private/forum-only material cannot become public fact without cross-validation."
+      paper_walkthrough:
+        weight: 0.06
+        pass_rule: "Paper items include abstract reading plan, prerequisites, method map, and extension path."
+      insight_mining:
+        weight: 0.08
+        pass_rule: "Top items include lab strategy, paper lineage, reproduction plan, latent connections, hypotheses, opportunity vectors, and next exploration tasks."
+      lab_strategy_intelligence:
+        weight: 0.07
+        pass_rule: "Corporate/university lab items identify the lab, product or research surface, implied bottleneck, resource allocation evidence, and early opportunity."
+      research_to_product_bridge:
+        weight: 0.05
+        pass_rule: "Explain how papers, product releases, docs, GitHub issues, hiring, or capex connect; do not infer internal direction from a single marketing page."
+      personal_opportunity_compilation:
+        weight: 0.04
+        pass_rule: "Convert high-value lab strategy signals into concrete read, track, apply, build, reproduce, or experiment actions."
+    hard_blockers:
+      - missing_source_urls
+      - no_evidence
+      - private_only_public_claim
+      - x_only_fact_claim
+      - no_analysis_artifact
+      - thin_homepage_promoted_as_top_signal
+      - lab_strategy_claim_without_specific_evidence
+      - record_topic_context_contamination
+    renderer_policy:
+      dashboard_fields_hidden_in_private_notes:
+        - source_type
+        - score
+        - status
+        - fact_tag
+        - fact_status
+        - candidate_status
+      shallow_items_go_to: watchlist
+      corporate_lab_strategy_main_reader_fields:
+        - core_strategy_judgment
+        - what_changed
+        - implied_bottleneck
+        - evidence_chain
+        - cross_lab_comparison
+        - personal_research_opportunity
+        - experiment_or_build_task

@@ -1,0 +1,22 @@
+{
+  "id": "experiment_workbench",
+  "description": "Compile queued/candidate experiment blueprints into inspectable experiment runs and readiness evaluations.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_storage_guard": true
+  },
+  "steps": [
+    {"id": "compile_experiment_blueprint_backlog", "type": "experiment.compile", "limit": 24, "budget_points": 16},
+    {"id": "execute_guarded_ready_experiments", "type": "experiment.execute", "limit": 8, "budget_points": 6},
+    {"id": "decide_keep_revert_or_proposal", "type": "experiment.decide", "limit": 16},
+    {"id": "experiment_workbench_quality_gate", "type": "quality.noop"}
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "experiment_artifacts": true
+  }
+}

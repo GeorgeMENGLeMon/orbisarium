@@ -1,0 +1,33 @@
+{
+  "default": {
+    "enabled": true,
+    "require_receipt": true,
+    "max_chars": 48000,
+    "max_chunks": 48,
+    "max_omitted_chunks": 40,
+    "reserve_prior_phase_outputs": true,
+    "max_reserved_derived_chunks": 12,
+    "allowed_privacy_scopes": ["public", "private", "local_private", "personal"],
+    "weights": {
+      "task_relevance": 0.34,
+      "evidence_trust": 0.18,
+      "recency_or_lineage_need": 0.08,
+      "graph_centrality": 0.08,
+      "novelty": 0.08,
+      "required_by_rubric": 0.18,
+      "redundancy_penalty": 0.05,
+      "privacy_risk_penalty": 0.06,
+      "token_cost_penalty": 0.03
+    }
+  },
+  "pack_types": {
+    "source_coverage_pack": {"max_chars": 7000, "max_chunks": 18},
+    "paper_lineage_pack": {"max_chars": 16000, "max_chunks": 32},
+    "deep_read_pack": {"max_chars": 22000, "max_chunks": 44},
+    "experiment_design_pack": {"max_chars": 14000, "max_chunks": 28},
+    "people_graph_pack": {"max_chars": 12000, "max_chunks": 30},
+    "market_policy_pack": {"max_chars": 12000, "max_chunks": 26},
+    "expert_lens_pack": {"max_chars": 18000, "max_chunks": 36},
+    "synthesis_pack": {"max_chars": 26000, "max_chunks": 52}
+  }
+}

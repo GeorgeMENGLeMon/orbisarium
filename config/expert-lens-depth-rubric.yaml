@@ -1,0 +1,43 @@
+{
+  "rubric_id": "expert_lens_depth_9_5_v1",
+  "target_score": 9.5,
+  "pass_policy": "all_dimensions_must_pass",
+  "score_scale": "0_to_10",
+  "overall_score_rule": "minimum_dimension_score",
+  "description": "Strict depth loop for Expert Lens RAG + Debate. A run cannot pass by averaging away weak dimensions.",
+  "dimensions": {
+    "expert_corpus_coverage": {
+      "required": "Each selected lens needs broad, source-backed corpus evidence and idea signatures."
+    },
+    "source_document_grounding": {
+      "required": "The signal must be grounded in source documents, chunks, evidence ids, and source URLs."
+    },
+    "neutral_baseline_quality": {
+      "required": "A neutral frontier researcher baseline must exist before lens comparison."
+    },
+    "lens_research_invention": {
+      "required": "Lens outputs must generate distinct research hypotheses, method transfer, experiments, and blind spots."
+    },
+    "lens_distinctiveness": {
+      "required": "Different lenses must contribute different research objects, not similar text with renamed labels."
+    },
+    "cross_lens_debate_quality": {
+      "required": "A critic must compare neutral and lens outputs, reject weak claims, and synthesize combined experiments."
+    },
+    "analysis_artifact_depth": {
+      "required": "The analysis artifact must contain research problem reframing, gap map, hypotheses, experiments, implementation path, and next tasks."
+    },
+    "experiment_blueprint_specificity": {
+      "required": "Experiments need dataset/code/model/baseline/metric/compute/falsification details."
+    },
+    "loop_closure": {
+      "required": "The system must generate, execute, and learn from follow-up exploration tasks across multiple iterations."
+    },
+    "live_execution_trace": {
+      "required": "Neutral, lens, worker, and critic calls must be traceable and must not rely on unavailable-model fallback."
+    },
+    "non_attribution_safety": {
+      "required": "Generated lens analysis must not impersonate experts or attribute generated claims to them."
+    }
+  }
+}

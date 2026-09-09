@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation source and people discovery
+
+[Timer]
+OnBootSec=20m
+OnUnitActiveSec=4h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

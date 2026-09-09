@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "description": "Unified watch pools for personal blogs, X, Zhihu, high-signal researchers, builders, and private-personalized feeds. These pools define what the system should proactively follow, how each source should be trusted, and where items should be routed.",
+  "principles": [
+    "X is a discovery and commentary channel, not the object of collection.",
+    "Personal blogs, papers, official pages, GitHub, and course notes are higher-trust than social commentary.",
+    "Zhihu collections and logged-in feeds are private interest priors, not public evidence.",
+    "High-signal people should be tracked as multi-channel entities: X, blog, Scholar, GitHub, talks, lab page, papers, and linked projects.",
+    "A source can be high-value for discovery while still low-trust for factual claims."
+  ],
+  "collection_modes": {
+    "public_person_channels": {
+      "privacy_scope": "public",
+      "preferred_collectors": ["rss_or_sitemap", "personal_homepage", "github_profile", "scholar_profile", "rsshub_x", "fxembed", "brave_site_search"],
+      "fallback_order": ["existing_local_cache", "official_blog_or_homepage", "rss_or_sitemap", "scholar_profile", "github_profile", "rsshub_x", "fxembed", "brave_site_search", "manual_review"]
+    },
+    "private_personalized_channels": {
+      "privacy_scope": "private_personalized",
+      "preferred_collectors": ["dedicated_playwright_profile", "logged_in_browser_snapshot", "private_browser_profile"],
+      "fallback_order": ["existing_local_capsule", "dedicated_playwright_profile", "manual_login_required"],
+      "rules": ["no_cookie_export", "no_password_storage", "no_captcha_bypass", "mac_local_first", "vps_receives_private_scoped_capsule_only"]
+    },
+    "zhihu_api_channels": {
+      "privacy_scope": "public_or_private_prior",
+      "preferred_collectors": ["skill:zhihu-search", "skill:global-search", "skill:hot-list", "skill:zhida"],
+      "rules": ["api_results_are_summary_or_search_results", "fulltext_requires_browser_or_original_source", "public_claims_require_cross_validation"]
+    }
+  },
+  "pools": [
+    {
+      "id": "x_core_ai_researchers_p0",
+      "name": "X Core AI Researchers P0",
+      "priority": "p0",
+      "default_fact_status": "commentary_source",
+      "route_to": ["community_pulse", "research_labs", "corporate_lab_strategy", "tools_workflow"],
+      "members": [
+        {"person_id": "person_andrej_karpathy", "handle": "karpathy", "reason": "AI education, agents, software, autoresearch, simple buildable systems."},
+        {"person_id": "person_francois_chollet", "handle": "fchollet", "reason": "AGI, abstraction, ARC, generalization and evaluation."},
+        {"person_id": "person_yann_lecun", "handle": "ylecun", "reason": "World models, causality, self-supervised learning, long-horizon autonomy."},
+        {"person_id": "person_andrew_ng", "handle": "AndrewYNg", "reason": "AI education, applied AI, courses, product and research translation."},
+        {"person_id": "person_sebastian_raschka", "handle": "rasbt", "reason": "Practical ML/LLM education, papers, implementations and clear technical writing."},
+        {"person_id": "person_lilian_weng", "handle": "lilianweng", "reason": "Agent surveys, memory, planning, tool use, safety and systematic technical synthesis."},
+        {"person_id": "person_simon_willison", "handle": "simonw", "reason": "LLM tools, developer workflows, practical evaluations, web/software analysis."},
+        {"person_id": "person_riley_goodside", "handle": "goodside", "reason": "Prompting, model behavior, practical frontier model observations."},
+        {"person_id": "person_demis_hassabis", "handle": "demishassabis", "reason": "DeepMind strategy, AI for Science, frontier AI direction."},
+        {"person_id": "person_shunyu_yao", "handle": "ShunyuYao12", "reason": "ReAct, agent trajectories, tool use, search and reflection workflows."},
+        {"person_id": "person_fei_fei_li", "handle": "drfeifei", "reason": "Spatial intelligence, visual intelligence, world models, human-centered AI."},
+        {"person_id": "person_richard_sutton", "handle": "RichardSSutton", "reason": "RL, reward, search, experience, long-term autonomous learning."}
+      ],
+      "promotion_rule": "Posts can trigger exploration tasks and people graph edges. They cannot become public fact without official/blog/paper/code corroboration."
+    },
+    {
+      "id": "x_discovery_amplifiers_p1",
+      "name": "X Discovery Amplifiers P1",
+      "priority": "p1",
+      "default_fact_status": "discovery_or_commentary_source",
+      "route_to": ["community_pulse", "papers", "watchlist"],
+      "members": [
+        {"person_id": "person_dair_ai", "handle": "dair_ai", "reason": "AI papers, resources and community discovery; requires stronger filtering."},
+        {"person_id": "person_akhaliq", "handle": "_akhaliq", "reason": "Paper/project discovery; high volume and needs dedupe/noise control."},
+        {"person_id": "person_jeremy_howard", "handle": "jeremyphoward", "reason": "Practical AI, education, fast.ai, applied research opinions."},
+        {"person_id": "person_john_carmack", "handle": "ID_AA_Carmack", "reason": "Systems, programming, AI engineering, AGI commentary."},
+        {"person_id": "person_gwern", "handle": "gwern", "reason": "Longform research, forecasting, scaling, psychology, AI analysis."}
+      ],
+      "promotion_rule": "Useful for discovery and early routing. Promote only when linked to original paper, repo, blog, or expert discussion."
+    },
+    {
+      "id": "personal_blogs_and_essays_p0",
+      "name": "Personal Blogs and Longform Essays P0",
+      "priority": "p0",
+      "default_fact_status": "person_owned_analysis_source",
+      "route_to": ["research_labs", "tools_workflow", "learning_path", "corporate_lab_strategy"],
+      "sources": [
+        {"source_id": "src_karpathy_homepage", "reason": "Karpathy essays, education, implementation notes and autoresearch methodology."},
+        {"source_id": "src_simonw_blog", "reason": "Practical LLM tooling, agent workflow, web engineering and source-rich analysis."},
+        {"source_id": "src_lilian_weng_blog", "reason": "Systematic surveys on agents, memory, planning, safety and ML systems."},
+        {"source_id": "src_gwern", "reason": "Longform research synthesis and forecasting-style analysis."},
+        {"source_id": "src_chollet_homepage", "reason": "AGI, abstraction and intelligence evaluation."},
+        {"source_id": "src_shunyu_yao_homepage", "reason": "Agent research and tool-use trajectory papers."},
+        {"source_id": "src_richard_sutton_homepage", "reason": "RL essays, books and long-term learning theory."},
+        {"source_id": "src_thariq_html_effectiveness", "reason": "Agent artifact design and HTML-as-interface methodology."}
+      ],
+      "promotion_rule": "Longform person-owned writing can enter analysis if full text/chunks are captured and source author is clear."
+    },
+    {
+      "id": "scholar_and_paper_author_watch_p0",
+      "name": "Scholar and Paper Author Watch P0",
+      "priority": "p0",
+      "default_fact_status": "paper_index_source",
+      "route_to": ["papers", "research_labs", "expert_lens", "research_brief"],
+      "sources": [
+        "src_karpathy_scholar",
+        "src_lecun_scholar",
+        "src_kaiming_he_scholar",
+        "src_shunyu_yao_scholar",
+        "src_fei_fei_li_scholar",
+        "src_richard_sutton_scholar",
+        "src_chollet_scholar",
+        "src_lilian_weng_scholar"
+      ],
+      "promotion_rule": "Paper updates should trigger paper lineage, coauthor graph, lab strategy, and reproduction plan tasks."
+    },
+    {
+      "id": "zhihu_private_interest_pool",
+      "name": "Zhihu Private Interest Pool",
+      "priority": "p1",
+      "default_fact_status": "private_personalized_signal",
+      "privacy_scope": "private_personalized",
+      "route_to": ["personal_feed", "learning_path", "watchlist"],
+      "sources": [
+        {"source_id": "src_zhihu_collection_747285069", "reason": "User-saved collection; strong interest prior, not factual evidence."}
+      ],
+      "topics": [
+        "AI research",
+        "agent workflow",
+        "papers",
+        "AI infra",
+        "ML systems",
+        "finance and AI industrial structure",
+        "study and scholarship opportunities",
+        "high-quality Chinese technical analysis"
+      ],
+      "promotion_rule": "Zhihu items must be triaged as useful_now, evergreen_learning, outdated, casual_save, or needs_source_check before influencing reports."
+    },
+    {
+      "id": "zhihu_public_search_pool",
+      "name": "Zhihu Public Search and Hotlist Pool",
+      "priority": "p1",
+      "default_fact_status": "public_search_result_requires_verification",
+      "route_to": ["community_pulse", "learning_path", "source_discovery", "watchlist"],
+      "sources": [
+        "src_zhihu_openapi_search",
+        "src_zhihu_openapi_global_search",
+        "src_zhihu_openapi_hot_list",
+        "src_zhihu_openapi_zhida"
+      ],
+      "query_themes": [
+        "大模型 推理 系统",
+        "AI agent workflow",
+        "vLLM SGLang Triton CUDA",
+        "MLSys 实验室 申请",
+        "AI Infra",
+        "论文 解读 复现",
+        "金融 AI 算力",
+        "开发者活动 学生 竞赛 奖学金"
+      ],
+      "promotion_rule": "API results are discovery metadata. Fulltext or original public source is required before deep analysis."
+    },
+    {
+      "id": "private_x_personalized_pool",
+      "name": "Private X Personalized Pool",
+      "priority": "p1",
+      "default_fact_status": "private_personalized_commentary",
+      "privacy_scope": "private_personalized",
+      "route_to": ["personal_feed", "community_pulse", "research_labs", "tools_workflow"],
+      "sources": [
+        "src_x_private_following",
+        "src_x_private_bookmarks"
+      ],
+      "promotion_rule": "Logged-in X feed/bookmarks are private interest priors. Public claims need public-source cross-validation."
+    }
+  ],
+  "routing_policy": {
+    "high_value_person_post": ["extract_links", "resolve_original_sources", "queue_people_graph_edges", "queue_topic_backfill"],
+    "longform_blog_post": ["capture_fulltext", "chunk_document", "extract_method_patterns", "queue_research_invention"],
+    "zhihu_saved_item": ["triage_interest_value", "resolve_original_source", "capture_fulltext_if_top_k", "route_private_daily"],
+    "x_bookmark_or_thread": ["resolve_fxembed_or_rsshub", "extract_author_and_replies", "resolve_linked_sources", "route_commentary_or_private_prior"],
+    "new_high_signal_person": ["add_person_candidate", "find_channels", "require_two_high_trust_signals_before_promotion"]
+  }
+}

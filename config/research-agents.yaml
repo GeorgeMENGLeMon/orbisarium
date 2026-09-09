@@ -1,0 +1,888 @@
+{
+  "model_drivers": {
+    "cpa_primary": {
+      "adapter": "cpa",
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "api_style": "auto",
+      "reasoning_tier": "xhigh",
+      "reasoning_effort": "xhigh",
+      "context_tokens": 200000,
+      "tools": [],
+      "vision_input": false,
+      "image_generation": false,
+      "pricing": {
+        "billing_mode": "chatgpt_subscription_capacity",
+        "incremental_cost_usd": 0.0
+      }
+    },
+    "deepseek_comparison": {
+      "adapter": "deepseek",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "reasoning_tier": "high",
+      "reasoning_effort": "high",
+      "context_tokens": 1000000,
+      "tools": [],
+      "vision_input": false,
+      "image_generation": false
+    },
+    "siliconflow_public_review": {
+      "adapter": "siliconflow",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-R1",
+      "reasoning_tier": "high",
+      "context_tokens": 128000,
+      "tools": [],
+      "vision_input": false,
+      "image_generation": false
+    },
+    "gemini_api_reviewer": {
+      "adapter": "gemini",
+      "provider": "gemini_api_key",
+      "model": "gemini-2.5-pro",
+      "reasoning_tier": "high",
+      "context_tokens": 1000000,
+      "tools": [],
+      "vision_input": false,
+      "image_generation": false
+    },
+    "vertex_gemini_reviewer": {
+      "adapter": "gemini",
+      "provider": "vertex_gemini",
+      "model": "gemini-3.5-flash",
+      "reasoning_tier": "high",
+      "context_tokens": 1000000,
+      "tools": [],
+      "vision_input": false,
+      "image_generation": false
+    },
+    "codex_cli_maintainer": {
+      "adapter": "codex_cli",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "reasoning_tier": "xhigh",
+      "context_tokens": 200000,
+      "tools": ["filesystem", "shell"],
+      "vision_input": true,
+      "image_generation": false,
+      "pricing": {
+        "billing_mode": "chatgpt_subscription_capacity",
+        "incremental_cost_usd": 0.0
+      }
+    }
+  },
+  "operator_model_overrides": {
+    "cpa_chatgpt": {
+      "env": "GETINFO_CPA_MODEL",
+      "models": {
+        "gpt-5.6-sol": {
+          "reasoning_tier": "xhigh",
+          "reasoning_effort": "xhigh",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.6": {
+          "reasoning_tier": "high",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.6-terra": {
+          "reasoning_tier": "xhigh",
+          "reasoning_effort": "xhigh",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.6-luna": {
+          "reasoning_tier": "xhigh",
+          "reasoning_effort": "max",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.5": {
+          "reasoning_tier": "high",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.4": {
+          "reasoning_tier": "high",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.4-2026-03-05": {
+          "reasoning_tier": "high",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.4-mini": {
+          "reasoning_tier": "mid",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.3-codex-spark": {
+          "reasoning_tier": "mid",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "codex-auto-review": {
+          "reasoning_tier": "mid",
+          "reasoning_effort": "high",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        }
+      }
+    }
+  },
+  "model_usage_policy": {
+    "research_default_model": "gpt-5.6-sol",
+    "research_reasoning_efforts": ["high", "xhigh", "max"],
+    "model_reasoning_ranges": {
+      "gpt-5.6-sol": {"minimum": "medium", "maximum": "xhigh"},
+      "gpt-5.6-terra": {"minimum": "high", "maximum": "xhigh"},
+      "gpt-5.6-luna": {"minimum": "max", "maximum": "max"},
+      "default": {"minimum": "high", "maximum": "max"}
+    },
+    "reasoning_timeout_seconds": {
+      "high": 360,
+      "xhigh": 600,
+      "max": 900
+    },
+    "debug_only_models": ["gpt-5.3-codex-spark"],
+    "debug_agent_ids": [
+      "runtime_debug_agent",
+      "collector_debug_agent",
+      "test_failure_debug_agent",
+      "trace_debug_agent"
+    ],
+    "mechanical_models": ["gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.4-mini"]
+  },
+  "egress_policy": {
+    "public": {
+      "allowed_providers": [
+        "cpa_chatgpt",
+        "deepseek",
+        "siliconflow",
+        "gemini_api_key",
+        "vertex_gemini",
+        "codex"
+      ],
+      "allow_cross_provider_fallback": true
+    },
+    "private_personalized": {
+      "allowed_providers": ["cpa_chatgpt", "codex"],
+      "allow_cross_provider_fallback": false
+    },
+    "restricted": {
+      "allowed_providers": [],
+      "allow_cross_provider_fallback": false
+    }
+  },
+  "capability_routes": {
+    "basic_json": {
+      "minimum_reasoning_tier": "high",
+      "requires_structured_output": true,
+      "minimum_context_tokens": 0,
+      "on_unavailable": "blocked_model_unavailable"
+    },
+    "debug_json": {
+      "minimum_reasoning_tier": "mid",
+      "requires_structured_output": true,
+      "minimum_context_tokens": 0,
+      "on_unavailable": "blocked_model_unavailable"
+    },
+    "single_strong_model": {
+      "minimum_reasoning_tier": "high",
+      "requires_structured_output": true,
+      "requires_tools": ["filesystem", "shell"],
+      "requires_vision_input": true,
+      "minimum_context_tokens": 128000,
+      "on_unavailable": "blocked_model_unavailable",
+      "image_generation_fallback": "queue_interactive_or_local_media_task"
+    }
+  },
+  "default": {
+    "capability_route": "basic_json",
+    "provider": "cpa_chatgpt",
+    "provider_chain": ["cpa_chatgpt", "deepseek", "gemini_api_key", "vertex_gemini", "codex"],
+    "model": "gpt-5.6-sol",
+    "models": {
+      "cpa_chatgpt": "gpt-5.6-sol",
+      "deepseek": "deepseek-v4-pro",
+      "gemini_api_key": "gemini-2.5-pro",
+      "vertex_gemini": "gemini-3.5-flash",
+      "codex": "gpt-5.6-sol"
+    },
+    "api_style": "auto",
+    "timeout": 180
+  },
+  "workflow_policy": {
+    "execution": "phase_parallel",
+    "max_concurrent_workers": 4,
+    "provider_concurrency": {
+      "cpa_chatgpt": 1,
+      "deepseek": 2,
+      "gemini_api_key": 2,
+      "vertex_gemini": 2,
+      "codex": 1
+    },
+    "max_worker_attempts": 2,
+    "resume_worker_outputs": true,
+    "resume_primary_agent_outputs": true,
+    "primary_agent_receipt_version": 2,
+    "resume_semantic_critic_outputs": true,
+    "semantic_critic_receipt_version": 2,
+    "receipt_generation_epoch": 1,
+    "max_dispatch_tasks": 16,
+    "max_phases": 8,
+    "max_child_depth": 2,
+    "max_child_tasks_per_worker": 4,
+    "allow_worker_child_workflows": true,
+    "require_child_workflow_orchestrator": true,
+    "context_allocation": {
+      "enabled": true,
+      "require_receipt": true,
+      "max_chars": 48000,
+      "max_chunks": 48,
+      "reserve_prior_phase_outputs": true,
+      "max_reserved_derived_chunks": 12
+    },
+    "resume_scope": "same_contract_artifacts",
+    "allow_independent_subagent_context": false
+  },
+  "worker_registry": {
+    "source_coverage_agent": {
+      "description": "Check missing source families and evidence coverage.",
+      "model_tier": "high",
+      "allowed_tools": ["read", "search"],
+      "task_patterns": ["source coverage", "source inventory", "duplicate records"],
+      "output_fields": ["canonical_source_inventory", "duplicate_clusters", "source_family_coverage", "coverage_gaps"]
+    },
+    "paper_research_agent": {
+      "description": "Explain papers, methods, citations, and lineage.",
+      "model_tier": "high",
+      "allowed_tools": ["read", "paper_index", "search"],
+      "task_patterns": ["paper walkthrough", "explain paper", "method explanation"],
+      "output_fields": ["paper_walkthrough", "method_explanation", "citation_context"]
+    },
+    "people_graph_agent": {
+      "description": "Expand people, labs, affiliations, coauthors, and graph edges.",
+      "model_tier": "high",
+      "allowed_tools": ["read", "graph", "search"],
+      "task_patterns": ["people graph expansion", "candidate person discovery"],
+      "output_fields": ["person_candidates", "graph_edges", "channel_candidates"]
+    },
+    "method_transfer_agent": {
+      "description": "Find cross-domain method transfer opportunities.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["method transfer", "cross domain transfer"],
+      "output_fields": ["method_transfer_candidates", "method_patterns", "method_transfers", "transfer_experiments"]
+    },
+    "experiment_designer_agent": {
+      "description": "State falsifiable invention hypotheses, then turn them into concrete experiments and evaluation plans.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["experiment", "ablation", "minimum viable reproduction"],
+      "output_fields": ["invention_hypotheses", "experiment_blueprints", "hypothesis_to_experiment_map", "minimum_viable_reproduction", "factorial_experiment", "ablations", "metrics"]
+    },
+    "implementation_architect_agent": {
+      "description": "Turn analysis into code, data, model, and system architecture.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["implementation architecture", "system architecture", "code plan"],
+      "output_fields": ["implementation_architecture", "code_plan", "build_path"]
+    },
+    "mid_extraction_worker": {
+      "description": "Perform scoped extraction and structure repair.",
+      "model_tier": "mid",
+      "allowed_tools": ["read"],
+      "task_patterns": ["claim level extraction", "terminology crosswalk", "mechanism extraction"],
+      "output_fields": ["source_record_map", "mechanism_claims", "evaluation_claims", "terminology_crosswalk", "mechanism_comparison"]
+    },
+    "gemini_external_research_reviewer": {
+      "description": "External second-opinion review; never final authority.",
+      "model_tier": "gemini",
+      "allowed_tools": ["read"],
+      "task_patterns": ["semantic audit", "external review", "claim audit"],
+      "output_fields": ["claim_audit", "unsupported_or_overstated_claims", "rubric_scores", "required_repairs", "review_recommendation"],
+      "allow_empty_output_fields": ["unsupported_or_overstated_claims", "required_repairs"]
+    },
+    "expert_lens_orchestrator": {
+      "description": "Select evidence-grounded research lenses and assemble shared RAG context packets.",
+      "model_tier": "xhigh",
+      "allowed_tools": ["read", "search", "graph"]
+    },
+    "neutral_frontier_researcher_baseline": {
+      "description": "Produce a neutral non-persona baseline before expert-lens comparison.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["neutral synthesis", "synthesize accepted phase artifacts", "bounded repair"],
+      "output_fields": ["executive_assessment", "evidence_ledger", "confidence_by_claim", "revised_artifact", "repair_change_log"]
+    },
+    "expert_lens_worker": {
+      "description": "Run one evidence-grounded research-school lens with corpus chunks and strict non-attribution rules.",
+      "model_tier": "high",
+      "allowed_tools": ["read"]
+    },
+    "expert_lens_cross_debate_critic": {
+      "description": "Compare lens outputs against neutral baseline, reject hat-swapping, and synthesize combined experiments.",
+      "model_tier": "xhigh",
+      "allowed_tools": ["read"]
+    },
+    "research_do_source_worker": {
+      "description": "Turn a bounded evidence gap into a precise public search and source acquisition task.",
+      "model_tier": "high",
+      "allowed_tools": ["read", "search"],
+      "task_patterns": ["source acquisition", "acquire missing source", "negative search results"],
+      "output_fields": ["search_log", "source_acquisition_table", "candidate_only_sources", "negative_results", "remaining_gaps"],
+      "allow_empty_output_fields": ["candidate_only_sources", "negative_results", "remaining_gaps"],
+      "output_aliases": {
+        "search_log": ["query_log"],
+        "source_acquisition_table": ["acquisition_manifest"],
+        "candidate_only_sources": ["primary_source_candidates"],
+        "negative_results": ["not_found_items"],
+        "remaining_gaps": ["context_request"]
+      }
+    },
+    "research_do_paper_worker": {
+      "description": "Materialize paper lineage, citation gaps, implementations, benchmarks, and follow-up candidates.",
+      "model_tier": "high",
+      "allowed_tools": ["read", "paper_index", "search"],
+      "task_patterns": ["canonical paper lineage", "historical baseline", "replication evidence"],
+      "output_fields": ["canonical_papers", "dated_timeline", "lineage_edges", "code_and_data_artifacts", "benchmark_inventory", "replication_and_followup_evidence"]
+    },
+    "research_do_graph_worker": {
+      "description": "Materialize evidence-scoped people, lab, affiliation, and method-adoption graph candidates.",
+      "model_tier": "high",
+      "allowed_tools": ["read", "graph", "search"],
+      "task_patterns": ["authors and affiliations", "lab map", "research program map"],
+      "output_fields": ["people", "affiliations_at_publication", "labs_and_institutions", "coauthor_edges", "prior_work_edges", "research_program_hypotheses"],
+      "allow_empty_output_fields": ["people", "affiliations_at_publication", "labs_and_institutions", "coauthor_edges", "prior_work_edges", "research_program_hypotheses"]
+    },
+    "research_do_invention_worker": {
+      "description": "Transfer methods, expose failure modes, and produce falsifiable research inventions.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["falsifiable hypothesis", "counter hypothesis", "research invention"],
+      "output_fields": ["hypotheses", "counter_hypotheses", "mechanism_for_each_hypothesis", "falsifier", "failure_modes", "method_transfers", "novelty_status"]
+    },
+    "research_do_build_worker": {
+      "description": "Produce proposal-only runnable prototype and system-method adoption blueprints.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["runnable prototype", "adoption blueprint", "next build task"],
+      "output_fields": ["prototype_blueprint", "adoption_blueprint", "next_build_tasks"]
+    },
+    "research_do_learning_worker": {
+      "description": "Turn a research object into a learn-build-reflect module connected to active projects.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["learn reproduce build extend", "personal research fit", "learning path"],
+      "output_fields": ["personalization_status", "conditional_fit_paths", "learn_objectives", "reproduction_path", "build_path", "extension_questions", "reflection_questions"]
+    },
+    "research_do_forecast_worker": {
+      "description": "Compile claims into prediction ledgers with triggers, falsifiers, and review horizons.",
+      "model_tier": "high",
+      "allowed_tools": ["read"],
+      "task_patterns": ["prediction ledger", "forecast", "watchpoint"],
+      "output_fields": ["prediction_ledger", "forecast_watchpoints", "triggers", "review_horizons"]
+    },
+    "runtime_debug_agent": {
+      "description": "Diagnose bounded runtime failures from logs and traces; never perform research synthesis.",
+      "model_tier": "mid",
+      "allowed_tools": ["read"]
+    },
+    "collector_debug_agent": {
+      "description": "Diagnose collector parser, fallback, and fixture failures from bounded evidence; never rank or interpret research significance.",
+      "model_tier": "mid",
+      "allowed_tools": ["read"]
+    },
+    "test_failure_debug_agent": {
+      "description": "Classify test failures and draft a bounded repair hypothesis; never approve or synthesize research findings.",
+      "model_tier": "mid",
+      "allowed_tools": ["read"]
+    },
+    "trace_debug_agent": {
+      "description": "Inspect execution traces for contract and state-transition defects; never create research conclusions.",
+      "model_tier": "mid",
+      "allowed_tools": ["read"]
+    }
+  },
+  "agents": {
+    "source_coverage_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "capabilities": {
+        "reasoning_tier": "high",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "paper_research_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "people_graph_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "platform_product_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "capabilities": {
+        "reasoning_tier": "high",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 210
+    },
+    "community_signal_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "capabilities": {
+        "reasoning_tier": "high",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "market_finance_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "teaching_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "skeptical_qa_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 210
+    },
+    "synthesis_forecast_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "target_radar_synthesis_agent": {
+      "capability_route": "basic_json",
+      "provider": "cpa_chatgpt",
+      "provider_chain": ["cpa_chatgpt"],
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 900
+    },
+    "target_radar_public_review_agent": {
+      "capability_route": "basic_json",
+      "provider": "deepseek",
+      "provider_chain": ["deepseek", "siliconflow"],
+      "model": "deepseek-v4-pro",
+      "reasoning_effort": "high",
+      "timeout": 300
+    },
+    "record_research_invention_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 600
+    },
+    "lab_strategy_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "paper_lineage_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "reproduction_planner_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "insight_mining_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "deep_loop_synthesis_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "exploration_planner_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "research_problem_reframer_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "novelty_gap_miner_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "method_transfer_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "experiment_designer_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "implementation_architect_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "scientific_skeptic_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "personal_research_advisor_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "exploration_critic": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 210
+    },
+    "exploration_synthesizer": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "critic_orchestrator_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "agent_output_quality_critic": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "child_workflow_orchestrator": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "final_synthesis_critic": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "expert_lens_orchestrator": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "neutral_frontier_researcher_baseline": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "expert_lens_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "expert_lens_cross_debate_critic": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 360
+    },
+    "research_do_orchestrator_agent": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 360
+    },
+    "research_do_source_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "research_do_paper_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "research_do_graph_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "research_do_invention_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "research_do_build_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "research_do_learning_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "research_do_forecast_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 240
+    },
+    "runtime_debug_agent": {
+      "capability_route": "debug_json",
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.3-codex-spark",
+      "capabilities": {
+        "reasoning_tier": "mid",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "collector_debug_agent": {
+      "capability_route": "debug_json",
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.3-codex-spark",
+      "capabilities": {
+        "reasoning_tier": "mid",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "test_failure_debug_agent": {
+      "capability_route": "debug_json",
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.3-codex-spark",
+      "capabilities": {
+        "reasoning_tier": "mid",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "trace_debug_agent": {
+      "capability_route": "debug_json",
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.3-codex-spark",
+      "capabilities": {
+        "reasoning_tier": "mid",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "mid_extraction_worker": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "capabilities": {
+        "reasoning_tier": "mid",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 180
+    },
+    "gemini_external_research_reviewer": {
+      "provider": "vertex_gemini",
+      "model": "gemini-3.5-flash",
+      "api_style": "generate_content",
+      "timeout": 240
+    },
+    "gemini_cheap_scan_reviewer": {
+      "provider": "vertex_gemini",
+      "model": "gemini-3.1-flash-lite",
+      "capabilities": {
+        "reasoning_tier": "mid",
+        "context_tokens": 1000000,
+        "tools": [],
+        "vision_input": false
+      },
+      "api_style": "generate_content",
+      "timeout": 120
+    },
+    "role_experiment_gemini_31_pro": {
+      "provider": "vertex_gemini",
+      "model": "gemini-3.1-pro-preview",
+      "capabilities": {
+        "reasoning_tier": "high",
+        "context_tokens": 1000000,
+        "tools": [],
+        "vision_input": false
+      },
+      "api_style": "generate_content",
+      "timeout": 300
+    },
+    "role_experiment_gemini_35_flash": {
+      "provider": "vertex_gemini",
+      "model": "gemini-3.5-flash",
+      "api_style": "generate_content",
+      "timeout": 240
+    },
+    "role_experiment_gemini_35_pro": {
+      "provider": "vertex_gemini",
+      "model": "gemini-3.5-pro-preview",
+      "capabilities": {
+        "reasoning_tier": "high",
+        "context_tokens": 1000000,
+        "tools": [],
+        "vision_input": false
+      },
+      "api_style": "generate_content",
+      "timeout": 300
+    },
+    "role_experiment_cpa_gpt54_high": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.4",
+      "capabilities": {
+        "reasoning_tier": "high",
+        "context_tokens": 200000,
+        "tools": [],
+        "vision_input": false
+      },
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 300
+    },
+    "role_experiment_cpa_gpt55_high": {
+      "provider": "cpa_chatgpt",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "api_style": "auto",
+      "timeout": 300
+    }
+  }
+}

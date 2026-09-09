@@ -1,0 +1,39 @@
+[
+  {
+    "record_id": "arxiv-v1",
+    "source": "arxiv",
+    "title": "Evidence Bound Research Agents",
+    "authors": ["Ada Example", "Bo Researcher"],
+    "publication_date": "2024-01-03",
+    "external_ids": {"arxiv": "2401.01234v1"},
+    "evidence_ids": ["ev-arxiv-v1"],
+    "dossier_id": "dossier-paper",
+    "privacy_scope": "public"
+  },
+  {
+    "record_id": "openalex-bridge",
+    "source": "openalex",
+    "title": "Evidence-Bound Research Agents",
+    "authors": ["Bo Researcher", "Ada Example"],
+    "publication_date": "2024-01-03",
+    "external_ids": {
+      "arxiv": "https://arxiv.org/abs/2401.01234v2",
+      "doi": "https://doi.org/10.1000/EXAMPLE",
+      "openalex": "https://openalex.org/W123"
+    },
+    "evidence_ids": ["ev-openalex"],
+    "dossier_id": "dossier-paper",
+    "privacy_scope": "public"
+  },
+  {
+    "record_id": "publisher-doi",
+    "source": "publisher",
+    "title": "Evidence Bound Research Agents",
+    "authors": ["Ada Example", "Bo Researcher"],
+    "publication_date": "2024-02-10",
+    "external_ids": {"doi": "doi:10.1000/example"},
+    "evidence_ids": ["ev-publisher"],
+    "dossier_id": "dossier-paper",
+    "privacy_scope": "public"
+  }
+]

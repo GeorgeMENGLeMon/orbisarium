@@ -1,0 +1,32 @@
+{
+  "id": "source_registry_curator",
+  "description": "Review the latest source-universe registry promotion proposal, smoke-test proposed sources, and produce an apply preview. This contract never auto-activates sources.",
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false
+  },
+  "steps": [
+    {
+      "id": "smoke_latest_source_registry_promotion",
+      "type": "source_registry.promotion_smoke",
+      "limit": 12,
+      "min_sources": 1,
+      "execute": false
+    },
+    {
+      "id": "preview_latest_source_registry_promotion_apply",
+      "type": "source_registry.promotion_apply",
+      "limit": 12,
+      "approval_note": "Automated preview only; human approval is still required before registry mutation.",
+      "execute": false
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "source_registry_promotion_smoke": true,
+    "source_registry_promotion_apply_preview": true
+  }
+}

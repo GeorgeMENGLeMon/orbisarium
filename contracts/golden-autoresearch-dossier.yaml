@@ -1,0 +1,382 @@
+{
+  "id": "golden_autoresearch_dossier",
+  "description": "Build and hard-gate a live AutoResearch dossier from public evidence, multi-round investigation, expert operators, executable actions, and measured experiments.",
+  "runtime_state": {
+    "import_projection": {
+      "mode": "projected",
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "source_ids": [
+        "source_manual_clipper_zhihu",
+        "src_kda_github",
+        "src_kernelwiki_github",
+        "src_flashinfer_contest",
+        "src_flashinfer_bench_docs",
+        "src_flashinfer_bench_github",
+        "src_flashinfer_bench_paper",
+        "src_flashinfer_paper"
+      ],
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ]
+    }
+  },
+  "preflight": {
+    "require_writable_artifacts": true,
+    "forbid_enabled_providers": ["gemini", "siliconflow", "grok_xai"],
+    "require_codex_auth": false,
+    "require_rclone": false,
+    "require_harness_integrity_key": true,
+    "require_model_routes": [
+      {
+        "agent_id": "source_coverage_agent",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "paper_research_agent",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      },
+      {
+        "agent_id": "agent_output_quality_critic",
+        "provider": "cpa_chatgpt",
+        "capability_route": "basic_json"
+      }
+    ],
+    "require_storage_guard": true
+  },
+  "steps": [
+    {
+      "id": "intake_user_curated_manual_clips",
+      "type": "collector.manual_clipper",
+      "paths_env": "GETINFO_MANUAL_CAPTURE_PATHS_JSON",
+      "root_env": "GETINFO_STUDYOS_DROPZONE",
+      "require_explicit_selection": true,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "research_priority": 96
+    },
+    {
+      "id": "plan_autoresearch_source_universe",
+      "type": "source_universe.plan",
+      "config_path": "config/source-universe.yaml",
+      "domain_ids": ["domain_kernel_autoresearch"],
+      "family_ids": [
+        "kernel_autoresearch_primary_implementation",
+        "kernel_autoresearch_official_benchmark",
+        "kernel_autoresearch_paper_lineage"
+      ],
+      "limit_per_family": 2
+    },
+    {
+      "id": "collect_autoresearch_public_sources",
+      "type": "collector.source_coverage",
+      "source_types": [
+        "github_discussions",
+        "official_docs",
+        "research_page",
+        "paper_index"
+      ],
+      "source_ids": [
+        "src_kda_github",
+        "src_kernelwiki_github",
+        "src_flashinfer_contest",
+        "src_flashinfer_bench_docs",
+        "src_flashinfer_bench_github",
+        "src_flashinfer_bench_paper",
+        "src_flashinfer_paper"
+      ],
+      "limit_per_source": 3
+    },
+    {
+      "id": "collect_autoresearch_papers",
+      "type": "collector.papers",
+      "source_types": ["paper_index"],
+      "source_ids": [
+        "src_flashinfer_bench_paper",
+        "src_flashinfer_paper"
+      ],
+      "max_results": 2
+    },
+    {
+      "id": "ground_initial_autoresearch_documents",
+      "type": "document_grounding.ensure",
+      "max_documents": 80
+    },
+    {
+      "id": "build_autoresearch_candidates",
+      "type": "candidate_queue.build",
+      "source_ids": [
+        "source_manual_clipper_zhihu",
+        "src_kda_github",
+        "src_kernelwiki_github",
+        "src_flashinfer_contest",
+        "src_flashinfer_bench_docs",
+        "src_flashinfer_bench_github",
+        "src_flashinfer_bench_paper",
+        "src_flashinfer_paper"
+      ]
+    },
+    {
+      "id": "score_autoresearch_candidates",
+      "type": "ranker.score",
+      "limit": 1800,
+      "source_ids": [
+        "source_manual_clipper_zhihu",
+        "src_kda_github",
+        "src_kernelwiki_github",
+        "src_flashinfer_contest",
+        "src_flashinfer_bench_docs",
+        "src_flashinfer_bench_github",
+        "src_flashinfer_bench_paper",
+        "src_flashinfer_paper"
+      ]
+    },
+    {
+      "id": "assign_autoresearch_topic",
+      "type": "topic.assign_backfill",
+      "main_window_days": 30,
+      "deep_window_days": 90,
+      "extended_window_days": 150,
+      "max_events": 1600,
+      "source_ids": [
+        "source_manual_clipper_zhihu",
+        "src_kda_github",
+        "src_kernelwiki_github",
+        "src_flashinfer_contest",
+        "src_flashinfer_bench_docs",
+        "src_flashinfer_bench_github",
+        "src_flashinfer_bench_paper",
+        "src_flashinfer_paper"
+      ],
+      "focus_topic_ids": ["topic_kernel_design_autoresearch"]
+    },
+    {
+      "id": "sync_autoresearch_dossier_before_investigation",
+      "type": "dossier.sync_topic",
+      "topic_id": "topic_kernel_design_autoresearch",
+      "golden_case_id": "kernel_design_autoresearch"
+    },
+    {
+      "id": "activate_autoresearch_expert_corpus",
+      "type": "expert_corpus.activate",
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ]
+    },
+    {
+      "id": "backfill_autoresearch_expert_corpus",
+      "type": "expert_corpus.hydrate_registered",
+      "limit": 3,
+      "current_run_only": true,
+      "artifact_slug": "expert-corpus-backfill",
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ]
+    },
+    {
+      "id": "audit_autoresearch_expert_corpus",
+      "type": "expert_corpus.audit",
+      "lens_ids": [
+        "minimal_builder_systems_lens",
+        "representation_ablation_lens",
+        "agent_trajectory_react_lens"
+      ],
+      "artifact_slug": "expert-corpus-audit",
+      "required_result_statuses": ["pass"]
+    },
+    {
+      "id": "mine_initial_autoresearch_expansion",
+      "type": "research_expansion.mine",
+      "top_clusters": 1,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "lane_ids": [
+        "contextual_excavation_gate_agent",
+        "exploration_planner_agent",
+        "deep_loop_critique_agent"
+      ],
+      "ai_mode": "dynamic",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {"accepted_round_count": 1}
+    },
+    {
+      "id": "schedule_autoresearch_investigation",
+      "type": "exploration.schedule",
+      "limit": 40,
+      "budget_points": 18,
+      "execute_private": false,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "current_run_only": true
+    },
+    {
+      "id": "execute_autoresearch_investigation",
+      "type": "exploration.execute",
+      "limit": 4,
+      "execute_private": false,
+      "require_queued": true,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "current_run_only": true,
+      "max_rounds": 5,
+      "max_results_per_provider": 5,
+      "max_wall_seconds": 900,
+      "policy_path": "config/exploration-depth-policy.yaml",
+      "ai_mode": "dynamic",
+      "required_result_statuses": ["pass", "partial"],
+      "required_result_minimums": {
+        "completed": 1,
+        "validated_receipt_count": 1,
+        "round_count": 1,
+        "inserted_event_count": 1
+      }
+    },
+    {
+      "id": "backfill_autoresearch_publication_fulltexts",
+      "type": "document_grounding.publication_fulltexts",
+      "limit": 16
+    },
+    {
+      "id": "ground_autoresearch_investigation_documents",
+      "type": "document_grounding.ensure",
+      "max_documents": 260
+    },
+    {
+      "id": "refresh_autoresearch_topic",
+      "type": "topic.assign_backfill",
+      "main_window_days": 30,
+      "deep_window_days": 90,
+      "extended_window_days": 150,
+      "max_events": 2200,
+      "focus_topic_ids": ["topic_kernel_design_autoresearch"]
+    },
+    {
+      "id": "sync_autoresearch_dossier_after_investigation",
+      "type": "dossier.sync_topic",
+      "topic_id": "topic_kernel_design_autoresearch",
+      "golden_case_id": "kernel_design_autoresearch"
+    },
+    {
+      "id": "mine_autoresearch_expansion",
+      "type": "research_expansion.mine",
+      "top_clusters": 1,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "lane_ids": [
+        "lab_strategy_agent",
+        "paper_lineage_agent",
+        "reproduction_planner_agent",
+        "insight_mining_agent",
+        "deep_loop_synthesis_agent"
+      ],
+      "ai_mode": "dynamic",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {"accepted_round_count": 1}
+    },
+    {
+      "id": "mine_autoresearch_invention",
+      "type": "research_invention.mine",
+      "top_clusters": 1,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "ai_mode": "dynamic",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "fully_accepted_topic_count": 1,
+        "research_idea_count": 1,
+        "experiment_blueprint_count": 1
+      }
+    },
+    {
+      "id": "analyze_autoresearch_with_expert_operators",
+      "type": "daily_heavy.analyze",
+      "top_clusters": 1,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "ai_mode": "dynamic",
+      "analysis_phase": "pre_experiment",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "analysis_artifact_count": 1,
+        "expert_lens_depth_pass_count": 1
+      }
+    },
+    {
+      "id": "execute_autoresearch_actions",
+      "type": "research_actions.execute",
+      "topic_limit": 8,
+      "action_limit": 24,
+      "max_rounds": 4,
+      "ai_mode": "dynamic",
+      "required_result_statuses": ["pass", "partial"],
+      "required_result_minimums": {
+        "completed_action_count": 1,
+        "new_artifact_count": 1
+      }
+    },
+    {
+      "id": "compile_autoresearch_experiments",
+      "type": "experiment.compile",
+      "limit": 24,
+      "budget_points": 18,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "benchmark_profiles": ["evidence_bound_promotion"],
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "experiment_count": 1,
+        "ready_count": 1,
+        "benchmark_experiment_count": 1
+      }
+    },
+    {
+      "id": "execute_autoresearch_experiments",
+      "type": "experiment.execute",
+      "limit": 8,
+      "budget_points": 8,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {"executed_count": 1}
+    },
+    {
+      "id": "decide_autoresearch_experiments",
+      "type": "experiment.decide",
+      "limit": 16,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {"decision_count": 1}
+    },
+    {
+      "id": "refresh_autoresearch_analysis_after_actions_and_experiments",
+      "type": "daily_heavy.analyze",
+      "top_clusters": 1,
+      "topic_ids": ["topic_kernel_design_autoresearch"],
+      "ai_mode": "dynamic",
+      "analysis_phase": "post_experiment",
+      "required_result_statuses": ["pass"],
+      "required_result_minimums": {
+        "analysis_artifact_count": 1,
+        "expert_lens_depth_pass_count": 1
+      }
+    },
+    {
+      "id": "sync_autoresearch_dossier_before_finalizer",
+      "type": "dossier.sync_topic",
+      "topic_id": "topic_kernel_design_autoresearch",
+      "golden_case_id": "kernel_design_autoresearch"
+    },
+    {
+      "id": "finalize_golden_autoresearch_dossier",
+      "type": "golden_dossier.finalize",
+      "case_id": "kernel_design_autoresearch",
+      "dossier_topic_id": "topic_kernel_design_autoresearch",
+      "config_path": "config/golden-dossiers.yaml",
+      "artifact_slug": "golden-autoresearch-dossier"
+    }
+  ],
+  "artifacts": {
+    "sqlite_capsule": true,
+    "jsonl_trace": true,
+    "golden_dossier": true,
+    "multi_view_artifact_package": true
+  }
+}

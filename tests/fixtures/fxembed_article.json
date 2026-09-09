@@ -1,0 +1,28 @@
+{
+  "tweet": {
+    "id": "2052809885763747935",
+    "url": "https://x.com/trq212/status/2052809885763747935",
+    "text": "The unreasonable effectiveness of HTML",
+    "author": {
+      "screen_name": "trq212",
+      "name": "Thariq"
+    },
+    "article": {
+      "title": "The unreasonable effectiveness of HTML",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Markdown is simple, but HTML can become a richer artifact for agents and humans."
+        },
+        {
+          "type": "heading",
+          "text": "Interactive artifacts"
+        },
+        {
+          "type": "paragraph",
+          "text": "An HTML artifact can include layout, controls, and export buttons."
+        }
+      ]
+    }
+  }
+}

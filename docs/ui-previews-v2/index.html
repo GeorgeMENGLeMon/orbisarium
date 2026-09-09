@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>GetInformation Unified Preview</title>
+  <link rel="stylesheet" href="obsidian-fonts.css">
+  <link rel="stylesheet" href="preview-shell.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-block">
+        <div class="brand-mark mono">GI</div>
+        <div>
+          <div class="brand-name">GetInformation</div>
+          <div class="brand-sub">Intelligence runtime shell</div>
+        </div>
+      </div>
+
+      <section class="control-stack">
+        <div>
+          <div class="cluster-head">
+            <span>Style</span>
+            <span data-current-style>G / Grid</span>
+          </div>
+          <div class="segmented" data-style-switch data-columns="3">
+            <button type="button" data-style-option="g">G</button>
+            <button type="button" data-style-option="c">C</button>
+            <button type="button" data-style-option="l">L</button>
+          </div>
+        </div>
+        <div>
+          <div class="cluster-head">
+            <span>Mode</span>
+            <span data-current-mode>Light</span>
+          </div>
+          <div class="segmented" data-mode-switch data-columns="2">
+            <button type="button" data-mode-option="light">Light</button>
+            <button type="button" data-mode-option="dark">Dark</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-nav">
+        <a href="?page=dashboard" data-link="dashboard">Dashboard</a>
+        <a href="?page=research" data-link="research">Research</a>
+        <a href="?page=signals" data-link="signals">Signals</a>
+        <a href="?page=targets" data-link="targets">人物与 Lab</a>
+        <a href="?page=runs" data-link="runs">Runs</a>
+        <a href="?page=sources" data-link="sources">Sources</a>
+        <a href="?page=settings" data-link="settings">Settings</a>
+      </nav>
+
+      <div class="rail-card">
+        <div class="rail-card-head">Current Surface</div>
+        <dl class="rail-kv">
+          <div><dt>Edition</dt><dd data-current-edition>2026-05-23</dd></div>
+          <div><dt>Brief</dt><dd class="mono" data-current-brief>daily_0848</dd></div>
+          <div><dt>Style</dt><dd data-current-style>G / Grid</dd></div>
+          <div><dt>Mode</dt><dd data-current-mode>Light</dd></div>
+        </dl>
+      </div>
+
+      <div class="rail-card">
+        <div class="rail-card-head">Archive / Notes</div>
+        <div class="rail-links">
+          <a href="notes.md">Open notes</a>
+          <a href="gemini-independent.html?page=dashboard">Archive G lane</a>
+          <a href="codex-independent.html?page=dashboard">Archive C lane</a>
+          <a href="claude-independent.html?page=dashboard">Archive L lane</a>
+          <a href="../../artifacts/ui-previews-v2/gallery.html">Open screenshot gallery</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div>
+          <div class="page-kicker" data-page-kicker>Unified Preview / Daily Surface</div>
+          <h1 data-page-title>Dashboard</h1>
+        </div>
+        <div class="top-meta">
+          <span data-meta-timezone>Asia/Shanghai</span>
+          <span data-meta-date>2026-05-23</span>
+          <span class="mono" data-meta-brief>daily_0848</span>
+          <span data-meta-privacy>private</span>
+        </div>
+      </header>
+
+      <section class="runtime-band">
+        <article><div class="label">Signals</div><div class="value" data-kpi="signals">12</div></article>
+        <article><div class="label">Shortlisted</div><div class="value" data-kpi="shortlisted">27</div></article>
+        <article><div class="label">Failed</div><div class="value" data-kpi="failed">2</div></article>
+        <article><div class="label">Coverage</div><div class="value" data-kpi="coverage">91%</div></article>
+        <article><div class="label">Review Queue</div><div class="value" data-kpi="review_queue">18</div></article>
+        <article><div class="label">Brief</div><div class="value" data-kpi="brief">Ready</div></article>
+      </section>
+
+      <div class="content-shell">
+        <section class="page" data-page="dashboard">
+          <div class="hero-layout">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 data-brief-heading>AI Intelligence Daily</h2>
+                <div class="panel-kicker">Top 3-5</div>
+              </div>
+              <div class="panel-body">
+                <div class="hero-block">
+                  <h2 data-hero-title>Daily Lead</h2>
+                  <div class="hero-copy" data-hero-lead>Agentic coding, research assistance, and security triage are converging into a repeatable operating model.</div>
+                  <div class="action-row">
+                    <a href="#">read</a>
+                    <a href="#">track</a>
+                    <a href="#">deep dive</a>
+                    <a href="#">ignore</a>
+                  </div>
+                </div>
+
+                <div class="signal-triptych" data-top-signals>
+                  <article>
+                    <div class="tagline">Research</div>
+                    <h3><a href="?page=dashboard&item=glasswing" data-item-link="glasswing">Glasswing</a></h3>
+                    <div>Anthropic 把漏洞发现 workflow 做成了一个可审计 triage loop。</div>
+                  </article>
+                  <article>
+                    <div class="tagline">AI Info</div>
+                    <h3><a href="?page=dashboard&item=codex_updates" data-item-link="codex_updates">Codex updates</a></h3>
+                    <div>Goal mode、browser improvements、locked use 直接影响系统设计。</div>
+                  </article>
+                  <article>
+                    <div class="tagline">Watch</div>
+                    <h3><a href="?page=dashboard&item=coscientist" data-item-link="coscientist">Google research workflows</a></h3>
+                    <div>Co-Scientist 与 I/O 的组合继续推高 research assistant 叙事。</div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Action Queue</h2>
+                <div class="panel-kicker">now</div>
+              </div>
+              <div class="panel-body queue-list" data-action-queue>
+                <div class="queue-row">
+                  <div>
+                    <strong>Codex runtime primitives</strong>
+                    <div class="kicker">deep dive</div>
+                  </div>
+                  <div class="priority-pill">P0</div>
+                </div>
+                <div class="queue-row">
+                  <div>
+                    <strong>Google Cloud events</strong>
+                    <div class="kicker">track source</div>
+                  </div>
+                  <div class="priority-pill">P1</div>
+                </div>
+                <div class="queue-row">
+                  <div>
+                    <strong>Noisy X source</strong>
+                    <div class="kicker">review source health</div>
+                  </div>
+                  <div class="priority-pill">P1</div>
+                </div>
+                <div class="queue-row">
+                  <div>
+                    <strong>Azure bootstrap</strong>
+                    <div class="kicker">deploy runtime</div>
+                  </div>
+                  <div class="priority-pill">P0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel runtime-doctor-panel">
+            <div class="panel-head">
+              <h2>Runtime Doctor</h2>
+              <div class="panel-kicker" data-runtime-doctor-summary>deployment / health</div>
+            </div>
+            <div class="panel-body">
+              <div class="doctor-grid">
+                <div class="doctor-status-row">
+                  <div>
+                    <strong>Deployment</strong>
+                    <div class="kicker" data-runtime-doctor-deployment-note>Runtime structure and systemd units</div>
+                  </div>
+                  <div class="doctor-status" data-runtime-doctor-deployment-status>unknown</div>
+                </div>
+                <div class="doctor-status-row">
+                  <div>
+                    <strong>Health Mode</strong>
+                    <div class="kicker" data-runtime-doctor-health-note>State, reports, runs, and backups</div>
+                  </div>
+                  <div class="doctor-status" data-runtime-doctor-health-status>unknown</div>
+                </div>
+              </div>
+              <div class="doctor-failures" data-runtime-doctor-failures>
+                <div class="subtle">No runtime health data yet.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel ops-feed-panel">
+            <div class="panel-head">
+              <h2>Ops Feed</h2>
+              <div class="panel-kicker">health / report push</div>
+            </div>
+            <div class="panel-body ops-feed-list" data-ops-feed>
+              <div class="subtle">No ops events yet.</div>
+            </div>
+          </div>
+
+          <div data-detail-root data-default-item="glasswing"></div>
+        </section>
+
+        <section class="page research-shell" data-page="research" hidden>
+          <div class="dossier-summary-band">
+            <article><div class="label">Dossiers</div><div class="value" data-dossier-kpi="dossierCount">0</div></article>
+            <article><div class="label">Evidence</div><div class="value" data-dossier-kpi="evidenceCount">0</div></article>
+            <article><div class="label">Open Questions</div><div class="value" data-dossier-kpi="openQuestionCount">0</div></article>
+            <article><div class="label">Hypotheses</div><div class="value" data-dossier-kpi="activeHypothesisCount">0</div></article>
+            <article><div class="label">Forecasts</div><div class="value" data-dossier-kpi="activeForecastCount">0</div></article>
+            <article><div class="label">Open Actions</div><div class="value" data-dossier-kpi="openActionCount">0</div></article>
+          </div>
+
+          <div class="split-panel dossier-workspace">
+            <div class="master-pane">
+              <div class="panel-kicker">Research Dossiers</div>
+              <div class="master-list" data-dossier-list>
+                <div class="subtle">No research dossier is available yet.</div>
+              </div>
+            </div>
+
+            <div class="detail-pane" data-dossier-detail>
+              <div class="dossier-empty">
+                <div class="panel-kicker">Latest Dossier</div>
+                <h2>No active dossier</h2>
+                <p>Research questions, hypotheses, experiments, and forecasts will appear here after the first dossier sync.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page signals-shell" data-page="signals" hidden>
+          <div class="split-panel">
+            <div class="master-pane">
+              <div class="panel-kicker">Candidate Queue</div>
+              <div class="master-list" data-signals-master-list>
+                <div class="master-row">
+                  <div>
+                    <strong><a href="?page=signals&item=codex_updates" data-item-link="codex_updates">Codex richer context + goal mode</a></strong>
+                    <div class="table-note">official release note · accepted</div>
+                  </div>
+                  <div class="score-quiet mono">90</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong><a href="?page=signals&item=glasswing" data-item-link="glasswing">Project Glasswing</a></strong>
+                    <div class="table-note">security workflow · accepted</div>
+                  </div>
+                  <div class="score-quiet mono">92</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong><a href="?page=signals&item=coscientist" data-item-link="coscientist">Co-Scientist line</a></strong>
+                    <div class="table-note">lab workflow · accepted</div>
+                  </div>
+                  <div class="score-quiet mono">82</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong><a href="?page=signals&item=virgin_case" data-item-link="virgin_case">Virgin Atlantic case study</a></strong>
+                    <div class="table-note">enterprise workflow · shortlisted</div>
+                  </div>
+                  <div class="score-quiet mono">76</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong>Cloudflare developer week</strong>
+                    <div class="table-note">event collector · candidate</div>
+                  </div>
+                  <div class="score-quiet mono">68</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong>Paper with Code reproducibility pulse</strong>
+                    <div class="table-note">research infra · shortlisted</div>
+                  </div>
+                  <div class="score-quiet mono">71</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-pane">
+              <div data-detail-root data-default-item="codex_updates"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page targets-shell" data-page="targets" hidden>
+          <div class="target-summary-band">
+            <article><div class="label">Tracked</div><div class="value" data-target-kpi="targetCount">0</div></article>
+            <article><div class="label">People</div><div class="value" data-target-kpi="personCount">0</div></article>
+            <article><div class="label">Labs</div><div class="value" data-target-kpi="labCount">0</div></article>
+            <article><div class="label">Today</div><div class="value" data-target-kpi="todayActivityCount">0</div></article>
+            <article><div class="label">Following</div><div class="value" data-target-kpi="personalizedTargetCount">0</div></article>
+          </div>
+          <div class="target-toolbar" aria-label="Target filters">
+            <div class="segmented target-type-filter" data-columns="3">
+              <button type="button" data-target-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-target-filter="person" aria-pressed="false">人物</button>
+              <button type="button" data-target-filter="lab" aria-pressed="false">Lab</button>
+            </div>
+            <label class="target-search">
+              <span>搜索</span>
+              <input type="search" data-target-search placeholder="姓名、机构或研究方向">
+            </label>
+          </div>
+          <div class="target-index" data-target-list>
+            <div class="subtle">Target Radar 尚未同步。</div>
+          </div>
+        </section>
+
+        <section class="page target-detail-shell" data-page="target" hidden data-target-detail>
+          <div class="target-empty">
+            <div class="page-kicker">Target Radar</div>
+            <h2>未选择人物或 Lab</h2>
+            <p>从“人物与 Lab”中选择一个目标，查看今日动态、全部来源与最近 30 天轨迹。</p>
+          </div>
+        </section>
+
+        <section class="page runs-shell" data-page="runs" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Runtime Contracts</h2>
+              <div class="panel-kicker">systemd + codex supervisor</div>
+            </div>
+          </div>
+
+          <div class="run-layout ledger-shell">
+            <div class="run-list">
+              <div class="master-list" data-runs-list>
+                <div class="master-row">
+                  <div>
+                    <strong>rapid-scan / 2026-05-23T08:48</strong>
+                    <div class="table-note mono">run_20260523_0848</div>
+                  </div>
+                  <div class="score-quiet">pass</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong>source-discovery / 2026-05-23T12:00</strong>
+                    <div class="table-note mono">run_20260523_1200</div>
+                  </div>
+                  <div class="score-quiet">pass</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong>daily / 2026-05-23T18:10</strong>
+                    <div class="table-note mono">run_20260523_1810</div>
+                  </div>
+                  <div class="score-quiet">ready</div>
+                </div>
+                <div class="master-row">
+                  <div>
+                    <strong>zhihu-detail / 2026-05-23T22:16</strong>
+                    <div class="table-note mono">run_20260523_2216</div>
+                  </div>
+                  <div class="score-quiet">review</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="run-detail">
+              <div class="panel-kicker">Run Detail</div>
+              <table>
+                <thead>
+                  <tr><th>Field</th><th>Value</th></tr>
+                </thead>
+                <tbody data-run-detail-body>
+                  <tr><td>Status</td><td>pass</td></tr>
+                  <tr><td>Contract</td><td>rapid-scan</td></tr>
+                  <tr><td>Capsule</td><td class="mono">artifacts/runs/2026-05-23/run_20260523_0848/run.sqlite</td></tr>
+                  <tr><td>Collector mix</td><td>X chain, blogs, github, events</td></tr>
+                  <tr><td>Output</td><td>candidate queue + scoring + capsule</td></tr>
+                </tbody>
+              </table>
+
+              <div class="log-block mono" data-run-trace>[08:48:03] preflight ok
+[08:48:11] source:x_rsshub fetched 34
+[08:48:19] source:official_blogs fetched 9
+[08:48:33] ranker scored 61 candidates
+[08:48:34] accepted 12 / shortlisted 27 / rejected 22
+[08:48:36] write capsule run.sqlite
+[08:48:38] trace closed</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page sources-shell" data-page="sources" hidden>
+          <div class="columns-2">
+            <div class="table-shell">
+              <div class="panel-head">
+                <h2>Source Registry</h2>
+                <div class="panel-kicker">official + high-signal</div>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Source</th><th>Type</th><th>Status</th><th>Lane</th></tr>
+                </thead>
+                <tbody data-sources-body>
+                  <tr><td>OpenAI</td><td>official blog</td><td>active</td><td>AI Info</td></tr>
+                  <tr><td>Anthropic</td><td>official blog</td><td>active</td><td>Research / AI</td></tr>
+                  <tr><td>Google DeepMind</td><td>lab / blog</td><td>active</td><td>Research / Labs</td></tr>
+                  <tr><td>RSSHub + FxEmbed</td><td>X chain</td><td>active</td><td>people graph</td></tr>
+                  <tr><td>Brave Search</td><td>discovery</td><td>probation</td><td>backfill</td></tr>
+                  <tr><td>Zhihu search</td><td>API discovery</td><td>active</td><td>personalized</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-shell">
+              <div class="panel-head">
+                <h2>Tracked People</h2>
+                <div class="panel-kicker">P0 / P1</div>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Person</th><th>Primary channel</th><th>Tier</th><th>Focus</th></tr>
+                </thead>
+                <tbody data-people-body>
+                  <tr><td>Karpathy</td><td>X + blog</td><td>P0</td><td>agents / reasoning</td></tr>
+                  <tr><td>François Chollet</td><td>X + ARC</td><td>P0</td><td>evals / intelligence</td></tr>
+                  <tr><td>Yann LeCun</td><td>X + papers</td><td>P0</td><td>research direction</td></tr>
+                  <tr><td>Lilian Weng</td><td>blog + X</td><td>P0</td><td>survey / alignment</td></tr>
+                  <tr><td>Simon Willison</td><td>blog + fediverse</td><td>P0</td><td>tools / workflow</td></tr>
+                  <tr><td>Goodside</td><td>X</td><td>P0</td><td>prompting / model behavior</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="columns-2">
+            <div class="table-shell">
+              <div class="panel-head">
+                <h2>Collection Lanes</h2>
+                <div class="panel-kicker">coverage</div>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Lane</th><th>What enters</th><th>Cadence</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Official</td><td>blogs, release notes, labs</td><td>15m / 1h</td></tr>
+                  <tr><td>Research</td><td>papers, GitHub, benchmark, dataset</td><td>1h / 4h</td></tr>
+                  <tr><td>People Graph</td><td>X, mentions, quote chains</td><td>15m</td></tr>
+                  <tr><td>Forums</td><td>HN, linux.do, discussions</td><td>4h</td></tr>
+                  <tr><td>Developer Events</td><td>Cloudflare, GCP, Azure, NVIDIA</td><td>daily</td></tr>
+                  <tr><td>Personalized</td><td>Zhihu, private watchlists</td><td>manual + scheduled</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Graph Snapshot</h2>
+                <div class="panel-kicker">people / source / topic</div>
+              </div>
+              <div class="panel-body">
+                <div class="chipline">
+                  <span>reply</span>
+                  <span>quote</span>
+                  <span>mention</span>
+                  <span>coauthor</span>
+                  <span>works_at</span>
+                </div>
+                <div class="setting-note" style="margin-top:16px">
+                  真实系统里这里会连到人物卡、source card、topic wiki 和 evidence edges。现在先把“结构化入口”固定下来，后面接后端时不需要再改信息架构。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page settings-shell" data-page="settings" hidden>
+          <div class="mini-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Theme Control</h2>
+                <div class="panel-kicker">sync across all pages</div>
+              </div>
+              <div class="panel-body">
+                <div class="control-stack">
+                  <div>
+                    <div class="cluster-head">
+                      <span>Style</span>
+                      <span data-current-style>G / Grid</span>
+                    </div>
+                    <div class="segmented" data-style-switch data-columns="3">
+                      <button type="button" data-style-option="g">G</button>
+                      <button type="button" data-style-option="c">C</button>
+                      <button type="button" data-style-option="l">L</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cluster-head">
+                      <span>Mode</span>
+                      <span data-current-mode>Light</span>
+                    </div>
+                    <div class="segmented" data-mode-switch data-columns="2">
+                      <button type="button" data-mode-option="light">Light</button>
+                      <button type="button" data-mode-option="dark">Dark</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Consistency Rules</h2>
+                <div class="panel-kicker">fixed skeleton</div>
+              </div>
+              <div class="panel-body setting-note">
+                现在三种风格共享同一套页面、同一套 detail、同一套 sidebar、同一套 settings、同一套路由状态。后续做真实后端时，我们可以只换数据，不需要再重写三套结构。
+              </div>
+            </div>
+          </div>
+
+          <div class="columns-2">
+            <div class="table-shell">
+              <div class="panel-head">
+                <h2>Feature Parity</h2>
+                <div class="panel-kicker">all styles / all modes</div>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Surface</th><th>Status</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Dashboard</td><td>ready</td><td>hero + action queue + detail</td></tr>
+                  <tr><td>Signals</td><td>ready</td><td>master-detail review</td></tr>
+                  <tr><td>Runs</td><td>ready</td><td>run list + trace detail</td></tr>
+                  <tr><td>Sources</td><td>ready</td><td>registry + people graph</td></tr>
+                  <tr><td>Settings</td><td>ready</td><td>theme control + archive</td></tr>
+                  <tr><td>Mode switching</td><td>ready</td><td>light / dark per style</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Archive Reference</h2>
+                <div class="panel-kicker">previous independent lanes</div>
+              </div>
+              <div class="panel-body archive-list">
+                <a href="gemini-independent.html?page=dashboard">Gemini independent</a>
+                <a href="codex-independent.html?page=dashboard">Codex independent</a>
+                <a href="claude-independent.html?page=dashboard">Claude independent</a>
+                <a href="notes.md">Design notes</a>
+                <a href="../../artifacts/ui-previews-v2/gallery.html">Screenshot gallery</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="preview-state.js"></script>
+  <script src="detail-data.js"></script>
+  <!--SERVER_DATA-->
+  <script src="webui-live-data.js"></script>
+  <script src="detail-view.js"></script>
+</body>
+</html>

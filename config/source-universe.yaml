@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "description": "Broad source universe for the private research institute loop. X is a discovery channel, not the object of collection; the real objects are people, labs, projects, opportunities, papers, code, finance, policy, and communities.",
+  "defaults": {
+    "status": "candidate",
+    "privacy_scope": "public",
+    "priority": "p1",
+    "task_type": "source_universe_search"
+  },
+  "domains": [
+    {
+      "id": "domain_corporate_lab_strategy",
+      "title": "Corporate lab strategy, AI research direction, and early opportunity detection",
+      "topic_ids": ["topic_corporate_lab_strategy", "topic_agent_runtime", "topic_ai_research_frontier", "topic_ai_capital"],
+      "rationale": "Infer where frontier AI labs, corporate research groups, university labs, and AI infrastructure companies are allocating resources, which bottlenecks are becoming visible, and which early research/product/student opportunities may appear.",
+      "families": [
+        {
+          "id": "frontier_lab_strategy_official_surfaces",
+          "title": "Frontier lab official surfaces: research, engineering, release notes, docs",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "OpenAI Anthropic Google DeepMind Meta AI Microsoft Research official research blog release notes agent runtime evals AI for Science",
+            "Codex Claude Code Gemini agent runtime release notes hooks skills MCP Automations browser computer use context engineering",
+            "frontier AI lab research direction product update developer docs GitHub issues hiring papers"
+          ],
+          "seed_sources": [
+            {"id": "src_openai_research", "name": "OpenAI Research", "type": "official_blog", "platform": "web", "url": "https://openai.com/research/"},
+            {"id": "src_openai_developers_strategy", "name": "OpenAI Developers Strategy Surface", "type": "developer_platform", "platform": "web", "url": "https://developers.openai.com/"},
+            {"id": "src_openai_chatgpt_release_notes", "name": "OpenAI ChatGPT Release Notes", "type": "official_changelog", "platform": "web", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+            {"id": "src_anthropic_research", "name": "Anthropic Research", "type": "official_blog", "platform": "web", "url": "https://www.anthropic.com/research"},
+            {"id": "src_anthropic_engineering", "name": "Anthropic Engineering", "type": "official_blog", "platform": "web", "url": "https://www.anthropic.com/engineering"},
+            {"id": "src_anthropic_docs_strategy", "name": "Anthropic Docs Strategy Surface", "type": "developer_platform", "platform": "web", "url": "https://docs.anthropic.com/"},
+            {"id": "src_google_deepmind_blog", "name": "Google DeepMind Blog", "type": "official_blog", "platform": "web", "url": "https://deepmind.google/blog/"},
+            {"id": "src_google_research", "name": "Google Research", "type": "research_page", "platform": "web", "url": "https://research.google/"},
+            {"id": "src_meta_ai_blog", "name": "Meta AI Blog", "type": "official_blog", "platform": "web", "url": "https://ai.meta.com/blog/"},
+            {"id": "src_meta_ai_research_strategy", "name": "Meta AI Research Strategy Surface", "type": "official_blog", "platform": "web", "url": "https://ai.meta.com/research/"}
+          ]
+        },
+        {
+          "id": "microsoft_msra_strategy",
+          "title": "Microsoft, Microsoft Research, and Microsoft Research Asia strategy signals",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "Microsoft Research AI Copilot Azure AI Foundry Semantic Kernel AutoGen GitHub Copilot research papers product strategy",
+            "Microsoft Research Asia AI foundation systems low-bit LLM HCI industry RAG spatial intelligence speech finance simulation",
+            "Microsoft AI capex Azure earnings Copilot research hiring GitHub issues developer community bottlenecks"
+          ],
+          "seed_sources": [
+            {"id": "src_microsoft_research_ai", "name": "Microsoft Research AI", "type": "research_page", "platform": "web", "url": "https://www.microsoft.com/en-us/research/research-area/artificial-intelligence/"},
+            {"id": "src_microsoft_research_asia", "name": "Microsoft Research Asia", "type": "research_page", "platform": "web", "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/"},
+            {"id": "src_microsoft_research_blog", "name": "Microsoft Research Blog", "type": "official_blog", "platform": "web", "url": "https://www.microsoft.com/en-us/research/blog/"},
+            {"id": "src_microsoft_ai_foundry_docs", "name": "Azure AI Foundry Docs", "type": "developer_platform", "platform": "web", "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/"},
+            {"id": "src_microsoft_autogen", "name": "Microsoft AutoGen", "type": "github_discussions", "platform": "github", "url": "https://github.com/microsoft/autogen"},
+            {"id": "src_microsoft_semantic_kernel", "name": "Microsoft Semantic Kernel", "type": "github_discussions", "platform": "github", "url": "https://github.com/microsoft/semantic-kernel"}
+          ]
+        },
+        {
+          "id": "university_lab_strategy_sensors",
+          "title": "University lab strategy sensors: MIT CSAIL, CMU, Stanford, Berkeley, AI2, and peers",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "MIT CSAIL CMU Stanford Berkeley AI lab recent research papers seminars courses robotics agents world models systems",
+            "CMU Machine Learning LTI Robotics Institute HCI AI research direction publications seminars",
+            "MIT CSAIL AI machine learning systems robotics language vision computational biology recent papers talks"
+          ],
+          "seed_sources": [
+            {"id": "src_mit_csail_research", "name": "MIT CSAIL Research", "type": "university_lab_news", "platform": "web", "url": "https://www.csail.mit.edu/research"},
+            {"id": "src_mit_csail_machine_learning", "name": "MIT CSAIL Machine Learning", "type": "university_lab_news", "platform": "web", "url": "https://www.csail.mit.edu/research/machine-learning"},
+            {"id": "src_mit_eecs_ai_ml", "name": "MIT EECS AI and ML", "type": "university_lab_news", "platform": "web", "url": "https://www.eecs.mit.edu/research/explore-all-research-areas/artificial-intelligence-and-machine-learning/"},
+            {"id": "src_cmu_ai_strategy", "name": "CMU AI Strategy Surface", "type": "university_lab_news", "platform": "web", "url": "https://ai.cmu.edu/"},
+            {"id": "src_cmu_ml_research", "name": "CMU Machine Learning Research", "type": "university_lab_news", "platform": "web", "url": "https://ml.cmu.edu/research/index"},
+            {"id": "src_cmu_lti", "name": "CMU Language Technologies Institute", "type": "university_lab_news", "platform": "web", "url": "https://www.lti.cs.cmu.edu/"},
+            {"id": "src_cmu_robotics", "name": "CMU Robotics Institute", "type": "university_lab_news", "platform": "web", "url": "https://www.ri.cmu.edu/"},
+            {"id": "src_cmu_hcii", "name": "CMU Human-Computer Interaction Institute", "type": "university_lab_news", "platform": "web", "url": "https://www.hcii.cmu.edu/"},
+            {"id": "src_stanford_hai_research", "name": "Stanford HAI Research", "type": "university_lab_news", "platform": "web", "url": "https://hai.stanford.edu/research"},
+            {"id": "src_stanford_ai_index", "name": "Stanford AI Index", "type": "research_page", "platform": "web", "url": "https://hai.stanford.edu/ai-index"},
+            {"id": "src_berkeley_bair_blog", "name": "Berkeley BAIR Blog", "type": "university_lab_news", "platform": "web", "url": "https://bair.berkeley.edu/blog/"},
+            {"id": "src_allen_ai", "name": "Allen Institute for AI", "type": "research_page", "platform": "web", "url": "https://allenai.org/"}
+          ]
+        },
+        {
+          "id": "developer_pain_and_product_bottlenecks",
+          "title": "Developer pain, GitHub issues, and product bottleneck signals",
+          "task_type": "methodology_backfill",
+          "priority": "p0",
+          "queries": [
+            "OpenAI Agents SDK Claude Code Gemini CLI GitHub issues context memory tool call browser computer use bug",
+            "agent runtime developer forum issue hooks skills MCP evals tracing failure modes",
+            "AI coding agent GitHub issue long running task context drift tool call failure"
+          ],
+          "seed_sources": [
+            {"id": "src_openai_agents_sdk_github", "name": "OpenAI Agents SDK GitHub", "type": "github_discussions", "platform": "github", "url": "https://github.com/openai/openai-agents-python"},
+            {"id": "src_openai_evals_strategy", "name": "OpenAI Evals Strategy Surface", "type": "github_discussions", "platform": "github", "url": "https://github.com/openai/evals"},
+            {"id": "src_google_gemini_cli_strategy", "name": "Google Gemini CLI Strategy Surface", "type": "github_discussions", "platform": "github", "url": "https://github.com/google-gemini/gemini-cli"},
+            {"id": "src_model_context_protocol", "name": "Model Context Protocol", "type": "developer_platform", "platform": "web", "url": "https://modelcontextprotocol.io/"},
+            {"id": "src_langchain_blog_strategy", "name": "LangChain Blog Strategy Surface", "type": "developer_platform", "platform": "web", "url": "https://blog.langchain.com/"}
+          ]
+        },
+        {
+          "id": "capex_hiring_and_resource_allocation",
+          "title": "Capex, hiring, earnings, partnerships, and resource allocation",
+          "task_type": "market_policy_backfill",
+          "priority": "p1",
+          "queries": [
+            "AI capex earnings call cloud GPU datacenter OpenAI Microsoft Google Meta Anthropic NVIDIA hiring research direction",
+            "frontier AI lab hiring agent runtime evals inference systems robotics AI for science research scientist roles",
+            "AI infrastructure capital expenditure cloud revenue GPU supply datacenter power constraint semiconductors"
+          ],
+          "seed_sources": [
+            {"id": "src_microsoft_investor_relations", "name": "Microsoft Investor Relations", "type": "finance_policy", "platform": "web", "url": "https://www.microsoft.com/en-us/Investor/"},
+            {"id": "src_alphabet_investor_relations", "name": "Alphabet Investor Relations", "type": "finance_policy", "platform": "web", "url": "https://abc.xyz/investor/"},
+            {"id": "src_meta_investor_relations", "name": "Meta Investor Relations", "type": "finance_policy", "platform": "web", "url": "https://investor.atmeta.com/"},
+            {"id": "src_nvidia_investor_relations", "name": "NVIDIA Investor Relations", "type": "finance_policy", "platform": "web", "url": "https://investor.nvidia.com/"},
+            {"id": "src_openai_careers", "name": "OpenAI Careers", "type": "jobs_page", "platform": "web", "url": "https://openai.com/careers/"},
+            {"id": "src_anthropic_careers", "name": "Anthropic Careers", "type": "jobs_page", "platform": "web", "url": "https://www.anthropic.com/careers"},
+            {"id": "src_google_deepmind_careers", "name": "Google DeepMind Careers", "type": "jobs_page", "platform": "web", "url": "https://deepmind.google/careers/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain_ai_research_frontier",
+      "title": "AI / CS research frontier",
+      "topic_ids": ["topic_ai_research_frontier", "topic_ai_for_science", "topic_agent_runtime"],
+      "rationale": "Track frontier papers, labs, researchers, benchmarks, code, and research methods before they become mainstream summaries.",
+      "families": [
+        {
+          "id": "lab_radar_frontier_core",
+          "title": "Lab Radar: frontier and large research labs",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "frontier AI lab new research paper technical report benchmark model code hiring direction",
+            "OpenAI Anthropic DeepMind Meta FAIR Microsoft Research NVIDIA Research Apple ML Ai2 recent research",
+            "frontier lab researcher talk blog project page code dataset independent evaluation"
+          ],
+          "evidence_expectations": [
+            "official_lab_or_research_artifact",
+            "paper_report_or_technical_artifact",
+            "code_model_dataset_or_public_evaluation",
+            "people_or_team_signal",
+            "independent_corroboration"
+          ],
+          "output_routes": ["topic_backfill", "people_graph", "research_invention", "source_discovery", "lab_strategy"],
+          "seed_sources": [
+            {"id": "src_openai_research", "name": "OpenAI Research", "type": "official_lab_research", "platform": "web", "url": "https://openai.com/research/", "feed_url": "https://openai.com/news/rss.xml", "feed_categories": ["Research"], "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}},
+            {"id": "src_anthropic_research", "name": "Anthropic Research", "type": "official_lab_research", "platform": "web", "url": "https://www.anthropic.com/research", "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}},
+            {"id": "src_deepmind_research_radar", "name": "Google DeepMind Research", "type": "official_lab_research", "platform": "web", "url": "https://deepmind.google/research/", "feed_url": "https://deepmind.google/blog/rss.xml", "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}},
+            {"id": "src_meta_fair_research", "name": "Meta FAIR Research", "type": "official_lab_research", "platform": "web", "url": "https://ai.meta.com/research/", "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}},
+            {"id": "src_microsoft_research_radar", "name": "Microsoft Research", "type": "official_lab_research", "platform": "web", "url": "https://www.microsoft.com/en-us/research/", "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}},
+            {"id": "src_nvidia_research_labs", "name": "NVIDIA Research Labs", "type": "official_lab_research", "platform": "web", "url": "https://research.nvidia.com/research-labs", "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}},
+            {"id": "src_apple_ml_research", "name": "Apple Machine Learning Research", "type": "official_lab_research", "platform": "web", "url": "https://machinelearning.apple.com/", "tier": 1, "governance": {"lab_tier": "frontier_core", "formal_evidence_allowed": true}}
+          ]
+        },
+        {
+          "id": "lab_radar_emerging_core",
+          "title": "Lab Radar: emerging independent research labs",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "emerging independent AI research lab new paper model code benchmark research agenda",
+            "Sakana AI Kyutai Prime Intellect World Labs Physical Intelligence Letta FutureHouse Arc Institute research",
+            "AI for science world models agents open research lab technical artifact public evaluation"
+          ],
+          "evidence_expectations": [
+            "official_lab_or_research_artifact",
+            "paper_report_or_technical_artifact",
+            "code_model_dataset_or_public_evaluation",
+            "people_or_team_signal",
+            "independent_corroboration"
+          ],
+          "output_routes": ["topic_backfill", "people_graph", "research_invention", "source_discovery", "lab_strategy"],
+          "seed_sources": [
+            {"id": "src_sakana_ai_research", "name": "Sakana AI", "type": "official_lab_research", "platform": "web", "url": "https://sakana.ai/", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_kyutai_research", "name": "Kyutai", "type": "official_lab_research", "platform": "web", "url": "https://kyutai.org/", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_prime_intellect_research", "name": "Prime Intellect", "type": "official_lab_research", "platform": "web", "url": "https://www.primeintellect.ai/", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_world_labs_research", "name": "World Labs", "type": "official_lab_research", "platform": "web", "url": "https://www.worldlabs.ai/", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_physical_intelligence_research", "name": "Physical Intelligence", "type": "official_lab_research", "platform": "web", "url": "https://www.pi.website/", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_letta_research", "name": "Letta", "type": "official_lab_research", "platform": "web", "url": "https://www.letta.com/research", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_futurehouse_research", "name": "FutureHouse", "type": "official_lab_research", "platform": "web", "url": "https://www.futurehouse.org/", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}},
+            {"id": "src_arc_institute_research", "name": "Arc Institute", "type": "official_lab_research", "platform": "web", "url": "https://arcinstitute.org/research", "tier": 2, "governance": {"lab_tier": "emerging_core", "formal_evidence_allowed": true}}
+          ]
+        },
+        {
+          "id": "lab_radar_academic_public",
+          "title": "Lab Radar: academic and public-interest research labs",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "university AI lab recent paper seminar project code dataset research direction",
+            "Stanford SAIL BAIR MIT CSAIL CMU ML Princeton AI Ai2 FAI Seminar recent research",
+            "academic AI research group people publication seminar course reading list"
+          ],
+          "evidence_expectations": [
+            "official_lab_or_research_artifact",
+            "paper_report_or_technical_artifact",
+            "code_model_dataset_or_public_evaluation",
+            "people_or_team_signal",
+            "independent_corroboration"
+          ],
+          "output_routes": ["topic_backfill", "people_graph", "research_invention", "source_discovery", "lab_strategy"],
+          "seed_sources": [
+            {"id": "src_ai2_research", "name": "Ai2 Research", "type": "public_interest_lab", "platform": "web", "url": "https://allenai.org/research", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}},
+            {"id": "src_stanford_sail_blog", "name": "Stanford SAIL Blog", "type": "university_lab_news", "platform": "web", "url": "https://ai.stanford.edu/blog/", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}},
+            {"id": "src_bair_archive", "name": "Berkeley AI Research Blog", "type": "university_lab_news", "platform": "web", "url": "https://bair.berkeley.edu/blog/future/", "feed_url": "https://bairblog.github.io/feed.xml", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}},
+            {"id": "src_mit_csail_events_radar", "name": "MIT CSAIL Events", "type": "seminar_page", "platform": "web", "url": "https://www.csail.mit.edu/events", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}},
+            {"id": "src_cmu_ml_research", "name": "CMU Machine Learning Department", "type": "university_lab_news", "platform": "web", "url": "https://www.ml.cmu.edu/research/", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}},
+            {"id": "src_princeton_ai_research", "name": "Princeton AI", "type": "university_lab_news", "platform": "web", "url": "https://blog.ai.princeton.edu/", "feed_url": "https://blog.ai.princeton.edu/feed/", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}},
+            {"id": "src_fai_seminar", "name": "FAI Seminar", "type": "seminar_page", "platform": "web", "url": "https://www.fai-seminar.ac.cn/index.html", "tier": 2, "governance": {"lab_tier": "academic_public", "formal_evidence_allowed": true}}
+          ]
+        },
+        {
+          "id": "lab_radar_probation_and_discovery",
+          "title": "Lab Radar: probation and discovery-only candidates",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p1",
+          "queries": [
+            "new AI lab research claims paper code public evaluation independent corroboration",
+            "METR Concordia AI Liquid AI emerging research lab technical artifacts",
+            "NeoLab emerging AI lab directory candidate verification official source"
+          ],
+          "evidence_expectations": [
+            "official_lab_or_research_artifact",
+            "paper_report_or_technical_artifact",
+            "code_model_dataset_or_public_evaluation",
+            "people_or_team_signal",
+            "independent_corroboration"
+          ],
+          "output_routes": ["topic_backfill", "people_graph", "research_invention", "source_discovery", "lab_strategy"],
+          "seed_sources": [
+            {"id": "src_metr_research", "name": "METR Research", "type": "evaluation_lab", "platform": "web", "url": "https://metr.org/research/", "tier": 3, "governance": {"lab_tier": "probation", "formal_evidence_allowed": true, "promotion_requires": ["independent_corroboration", "repeat_successful_fetch"]}},
+            {"id": "src_concordia_ai_research", "name": "Concordia AI", "type": "official_lab_research", "platform": "web", "url": "https://www.concordia-ai.com/", "tier": 3, "governance": {"lab_tier": "probation", "formal_evidence_allowed": true, "promotion_requires": ["independent_corroboration", "repeat_successful_fetch"]}},
+            {"id": "src_liquid_ai_research", "name": "Liquid AI", "type": "official_lab_research", "platform": "web", "url": "https://www.liquid.ai/research", "tier": 3, "governance": {"lab_tier": "probation", "formal_evidence_allowed": true, "promotion_requires": ["independent_corroboration", "repeat_successful_fetch"]}},
+            {"id": "src_neolab_discovery_map", "name": "NeoLab Emerging Lab Discovery Map", "type": "secondary_discovery_directory", "platform": "web", "url": "https://xiaopingfeng.com/deepdive/neolab/", "status": "candidate", "tier": 3, "governance": {"lab_tier": "discovery_only", "formal_evidence_allowed": false, "promotion_requires": ["official_lab_source", "paper_or_report", "code_or_evaluation", "independent_corroboration"]}}
+          ]
+        },
+        {
+          "id": "ai_lab_research_programs",
+          "title": "AI lab research programs",
+          "task_type": "lab_strategy_backfill",
+          "queries": [
+            "OpenAI DeepMind Anthropic Meta AI research agenda papers talks GitHub benchmark",
+            "MIT CSAIL Stanford Berkeley CMU AI lab recent papers seminars world model agents reasoning",
+            "AI for Science formal reasoning proof generation frontier lab papers code benchmark"
+          ],
+          "seed_sources": [
+            {"id": "src_deepmind_research", "name": "Google DeepMind Research", "type": "official_blog", "platform": "web", "url": "https://deepmind.google/research/"},
+            {"id": "src_meta_ai_research", "name": "Meta AI Research", "type": "official_blog", "platform": "web", "url": "https://ai.meta.com/research/"},
+            {"id": "src_mit_csail_news", "name": "MIT CSAIL News", "type": "university_lab_news", "platform": "web", "url": "https://www.csail.mit.edu/news/"}
+          ]
+        },
+        {
+          "id": "paper_code_benchmark_ecosystem",
+          "title": "Papers, code, benchmarks, datasets",
+          "task_type": "paper_lineage_search",
+          "queries": [
+            "new AI benchmark dataset code paper with code agents reasoning world models",
+            "OpenReview arXiv Papers With Code agent evaluation formal reasoning world model",
+            "GitHub implementation reproduction benchmark dataset frontier AI paper"
+          ],
+          "seed_sources": [
+            {"id": "src_paperswithcode", "name": "Papers with Code", "type": "paper_index", "platform": "web", "url": "https://paperswithcode.com/"},
+            {"id": "src_openreview", "name": "OpenReview", "type": "paper_index", "platform": "web", "url": "https://openreview.net/"},
+            {"id": "src_huggingface_papers", "name": "Hugging Face Papers", "type": "paper_index", "platform": "web", "url": "https://huggingface.co/papers"}
+          ]
+        },
+        {
+          "id": "conference_cfp_and_programs",
+          "title": "Conference CFPs, programs, workshops, and tutorials",
+          "task_type": "deadline_opportunity_monitor",
+          "priority": "p0",
+          "queries": [
+            "NeurIPS ICML ICLR ACL CVPR AI workshops tutorials call for papers deadline official",
+            "AI conference accepted papers workshops tutorials frontier agents reasoning world models official program",
+            "machine learning conference student volunteer travel grant tutorial workshop application deadline"
+          ],
+          "seed_sources": [
+            {"id": "src_papers_with_code_conferences", "name": "Papers with Code Conferences", "type": "paper_index", "platform": "web", "url": "https://paperswithcode.com/conferences"},
+            {"id": "src_iclr", "name": "ICLR", "type": "research_page", "platform": "web", "url": "https://iclr.cc/"},
+            {"id": "src_icml", "name": "ICML", "type": "research_page", "platform": "web", "url": "https://icml.cc/"},
+            {"id": "src_neurips", "name": "NeurIPS", "type": "research_page", "platform": "web", "url": "https://neurips.cc/"}
+          ]
+        },
+        {
+          "id": "lab_talks_seminars_and_reading_lists",
+          "title": "Lab talks, seminars, reading lists, and course pages",
+          "task_type": "lab_strategy_backfill",
+          "priority": "p0",
+          "queries": [
+            "Stanford MIT Berkeley CMU AI seminar world models agents reasoning recent talks slides",
+            "AI lab reading list course seminar frontier papers agents reasoning world models",
+            "research group talk slides video AI for science formal reasoning world model robotics"
+          ],
+          "seed_sources": [
+            {"id": "src_stanford_ai_lab", "name": "Stanford AI Lab", "type": "university_lab_news", "platform": "web", "url": "https://ai.stanford.edu/"},
+            {"id": "src_berkeley_ai_research", "name": "Berkeley AI Research", "type": "university_lab_news", "platform": "web", "url": "https://bair.berkeley.edu/"},
+            {"id": "src_cmu_ai", "name": "CMU Artificial Intelligence", "type": "university_lab_news", "platform": "web", "url": "https://ai.cs.cmu.edu/"},
+            {"id": "src_stanford_cs224n", "name": "Stanford CS224N", "type": "research_page", "platform": "web", "url": "https://web.stanford.edu/class/cs224n/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain_developer_opportunities",
+      "title": "Developer platforms, competitions, grants, and student opportunities",
+      "topic_ids": ["topic_developer_opportunities", "topic_developer_platforms", "topic_learning_opportunities"],
+      "rationale": "Find actionable opportunities: competitions, grants, credits, student programs, open-source maintainer rewards, developer previews, cloud credits, hackathons, and AI tooling programs.",
+      "families": [
+        {
+          "id": "student_competitions_grants",
+          "title": "Student competitions, grants, awards",
+          "task_type": "deadline_opportunity_monitor",
+          "queries": [
+            "AI developer competition student grant cloud credits university students 2026",
+            "Apple developer student challenge AI hackathon university prize application",
+            "OpenAI Anthropic Google DeepMind student program research internship grant credits"
+          ],
+          "seed_sources": [
+            {"id": "src_apple_developer_news", "name": "Apple Developer News", "type": "developer_events", "platform": "web", "url": "https://developer.apple.com/news/"},
+            {"id": "src_apple_swift_student_challenge", "name": "Apple Swift Student Challenge", "type": "developer_events", "platform": "web", "url": "https://developer.apple.com/swift-student-challenge/"},
+            {"id": "src_microsoft_imagine_cup", "name": "Microsoft Imagine Cup", "type": "developer_events", "platform": "web", "url": "https://imaginecup.microsoft.com/"},
+            {"id": "src_kaggle_competitions", "name": "Kaggle Competitions", "type": "developer_events", "platform": "web", "url": "https://www.kaggle.com/competitions"},
+            {"id": "src_github_education", "name": "GitHub Education", "type": "developer_platform", "platform": "github", "url": "https://education.github.com/"},
+            {"id": "src_google_developers_blog", "name": "Google Developers Blog", "type": "developer_platform", "platform": "web", "url": "https://developers.googleblog.com/"}
+          ]
+        },
+        {
+          "id": "ai_tooling_free_credits",
+          "title": "AI tooling credits and developer program changes",
+          "task_type": "deadline_opportunity_monitor",
+          "queries": [
+            "ChatGPT Pro student free credits open source maintainer program Claude Code credits",
+            "developer credits AI coding agent free tier OpenAI Anthropic Google xAI 2026",
+            "cloud AI credits student startup open source maintainer developer program"
+          ],
+          "seed_sources": [
+            {"id": "src_openai_developers", "name": "OpenAI Developers", "type": "developer_platform", "platform": "web", "url": "https://developers.openai.com/"},
+            {"id": "src_anthropic_docs", "name": "Anthropic Docs", "type": "developer_platform", "platform": "web", "url": "https://docs.anthropic.com/"},
+            {"id": "src_google_ai_dev", "name": "Google AI for Developers", "type": "developer_platform", "platform": "web", "url": "https://ai.google.dev/"},
+            {"id": "src_github_student_pack", "name": "GitHub Student Developer Pack", "type": "developer_platform", "platform": "github", "url": "https://education.github.com/pack"}
+          ]
+        },
+        {
+          "id": "open_source_contributor_programs",
+          "title": "Open-source contributor and maintainer programs",
+          "task_type": "deadline_opportunity_monitor",
+          "priority": "p0",
+          "queries": [
+            "open source maintainer AI credits developer program Copilot Claude Code ChatGPT Pro",
+            "Google Summer of Code AI ML open source projects contributors official timeline",
+            "open source contributor fellowship stipend grant AI research software 2026"
+          ],
+          "seed_sources": [
+            {"id": "src_google_summer_of_code", "name": "Google Summer of Code", "type": "developer_events", "platform": "web", "url": "https://summerofcode.withgoogle.com/"},
+            {"id": "src_gsoc_timeline", "name": "Google Summer of Code Timeline", "type": "developer_events", "platform": "web", "url": "https://developers.google.com/open-source/gsoc/timeline"},
+            {"id": "src_github_sponsors", "name": "GitHub Sponsors", "type": "developer_platform", "platform": "github", "url": "https://github.com/sponsors"}
+          ]
+        },
+        {
+          "id": "research_fellowships_residencies",
+          "title": "Research fellowships, residencies, internships, and academic funding",
+          "task_type": "deadline_opportunity_monitor",
+          "priority": "p0",
+          "queries": [
+            "AI research fellowship residency internship undergraduate graduate application official",
+            "Google PhD Fellowship Microsoft Research PhD Fellowship AI ML application deadline",
+            "OpenAI residency Anthropic fellows DeepMind internship AI research program students"
+          ],
+          "seed_sources": [
+            {"id": "src_google_phd_fellowship", "name": "Google PhD Fellowship", "type": "research_page", "platform": "web", "url": "https://research.google/programs-and-events/phd-fellowship/"},
+            {"id": "src_microsoft_research_phd_fellowship", "name": "Microsoft Research PhD Fellowship", "type": "research_page", "platform": "web", "url": "https://www.microsoft.com/en-us/research/academic-program/phd-fellowship/"},
+            {"id": "src_meta_research_phd_fellowship", "name": "Meta Research PhD Fellowship", "type": "research_page", "platform": "web", "url": "https://research.facebook.com/fellowship/"}
+          ]
+        },
+        {
+          "id": "benchmark_challenge_trackers",
+          "title": "Benchmark, evaluation, and challenge trackers",
+          "task_type": "deadline_opportunity_monitor",
+          "priority": "p0",
+          "queries": [
+            "NeurIPS competition track AI evaluation challenge benchmark official",
+            "EvalAI active challenges AI benchmark robotics vision language",
+            "machine learning competitions AI research benchmark prizes official"
+          ],
+          "seed_sources": [
+            {"id": "src_neurips_competitions", "name": "NeurIPS Competition Track", "type": "developer_events", "platform": "web", "url": "https://neurips.cc/Conferences/2026/CallForCompetitions"},
+            {"id": "src_evalai_challenges", "name": "EvalAI Challenges", "type": "developer_events", "platform": "web", "url": "https://eval.ai/web/challenges"},
+            {"id": "src_drivendata_competitions", "name": "DrivenData Competitions", "type": "developer_events", "platform": "web", "url": "https://www.drivendata.org/competitions/"},
+            {"id": "src_mlcontests", "name": "ML Contests", "type": "developer_events", "platform": "web", "url": "https://mlcontests.com/"}
+          ]
+        },
+        {
+          "id": "ai_startup_cloud_credit_programs",
+          "title": "AI startup and cloud credit programs",
+          "task_type": "deadline_opportunity_monitor",
+          "priority": "p1",
+          "queries": [
+            "AI startup cloud credits Google Cloud AWS Azure NVIDIA Inception official",
+            "startup AI compute credits GPU cloud program application official",
+            "student founder AI startup developer credits cloud grant accelerator"
+          ],
+          "seed_sources": [
+            {"id": "src_google_cloud_ai_startup", "name": "Google Cloud AI Startup Program", "type": "developer_platform", "platform": "web", "url": "https://cloud.google.com/startup/ai"},
+            {"id": "src_aws_activate_credits", "name": "AWS Activate Credits", "type": "developer_platform", "platform": "web", "url": "https://aws.amazon.com/startups/credits/"},
+            {"id": "src_nvidia_inception", "name": "NVIDIA Inception", "type": "developer_platform", "platform": "web", "url": "https://www.nvidia.com/en-us/startups/"}
+          ]
+        },
+        {
+          "id": "student_scholarships_mobility_and_research_visits",
+          "title": "Student scholarships, mobility, visiting research, and升学 opportunities",
+          "task_type": "deadline_opportunity_monitor",
+          "priority": "p0",
+          "queries": [
+            "AI computer science visiting research student scholarship fellowship international application deadline",
+            "CSC scholarship AI PhD visiting scholar computer science official deadline application",
+            "university AI summer school research school travel grant student application official"
+          ],
+          "seed_sources": [
+            {"id": "src_csc_scholarship", "name": "China Scholarship Council", "type": "research_page", "platform": "web", "url": "https://www.csc.edu.cn/"},
+            {"id": "src_daad_scholarships", "name": "DAAD Scholarships", "type": "research_page", "platform": "web", "url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/"},
+            {"id": "src_ercim_fellowship", "name": "ERCIM Fellowships", "type": "research_page", "platform": "web", "url": "https://fellowship.ercim.eu/"},
+            {"id": "src_mlss", "name": "Machine Learning Summer Schools", "type": "developer_events", "platform": "web", "url": "https://mlss.cc/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain_ai_tools_infrastructure_runtime",
+      "title": "AI tools, runtime, infra releases, and developer ecosystems",
+      "topic_ids": ["topic_ai_tools_runtime", "topic_agent_runtime", "topic_developer_platforms"],
+      "rationale": "Track the infrastructure and developer workflow changes that make new research or automation possible: agent SDKs, model runtimes, browsers, IDEs, cloud APIs, evaluation platforms, and release notes.",
+      "families": [
+        {
+          "id": "agent_runtime_release_channels",
+          "title": "Agent runtime, coding agent, and harness release channels",
+          "task_type": "methodology_backfill",
+          "priority": "p0",
+          "queries": [
+            "OpenAI Codex Claude Code Gemini CLI agent SDK release notes goal mode automation harness engineering",
+            "agent framework release notes LangGraph DSPy CrewAI AutoGen OpenAI Agents SDK evals workflow",
+            "AI coding agent browser computer use automation release notes developer workflow"
+          ],
+          "seed_sources": [
+            {"id": "src_openai_codex_docs", "name": "OpenAI Codex Docs", "type": "developer_platform", "platform": "web", "url": "https://developers.openai.com/codex/"},
+            {"id": "src_openai_agents_sdk", "name": "OpenAI Agents SDK", "type": "developer_platform", "platform": "web", "url": "https://openai.github.io/openai-agents-python/"},
+            {"id": "src_anthropic_claude_code_docs", "name": "Anthropic Claude Code Docs", "type": "developer_platform", "platform": "web", "url": "https://docs.anthropic.com/en/docs/claude-code/overview"},
+            {"id": "src_google_gemini_cli", "name": "Google Gemini CLI", "type": "developer_platform", "platform": "github", "url": "https://github.com/google-gemini/gemini-cli"}
+          ]
+        },
+        {
+          "id": "eval_observability_and_model_ops",
+          "title": "Evals, observability, model ops, and benchmark infrastructure",
+          "task_type": "methodology_backfill",
+          "priority": "p1",
+          "queries": [
+            "LLM evals observability agent evaluation benchmark production monitoring open source",
+            "AI model eval platform prompt regression test agent trajectory evals GitHub",
+            "model ops inference serving evaluation tracing RAG agent monitoring release notes"
+          ],
+          "seed_sources": [
+            {"id": "src_openai_evals", "name": "OpenAI Evals", "type": "github_discussions", "platform": "github", "url": "https://github.com/openai/evals"},
+            {"id": "src_langchain_blog", "name": "LangChain Blog", "type": "developer_platform", "platform": "web", "url": "https://blog.langchain.com/"},
+            {"id": "src_dspy_docs", "name": "DSPy Docs", "type": "developer_platform", "platform": "web", "url": "https://dspy.ai/"},
+            {"id": "src_lilypad_docs", "name": "Lilypad Docs", "type": "developer_platform", "platform": "web", "url": "https://mirascope.com/docs/lilypad"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain_kernel_autoresearch",
+      "title": "Kernel design autoresearch and measured GPU optimization loops",
+      "topic_ids": ["topic_agent_runtime", "topic_ai_infra", "topic_research_methods"],
+      "rationale": "Ground the Kernel Design Agents golden case in its implementation, the official FlashInfer benchmark surface, and the paper lineage needed to reproduce and falsify the workflow.",
+      "priority": "p0",
+      "families": [
+        {
+          "id": "kernel_autoresearch_primary_implementation",
+          "title": "Kernel Design Agents implementation and kernel knowledge base",
+          "task_type": "methodology_backfill",
+          "priority": "p0",
+          "queries": [
+            "Kernel Design Agents Research Iterate Autotune implementation acceptance criteria baseline verifier",
+            "KernelWiki GPU kernel optimization knowledge base Kernel Design Agents"
+          ],
+          "seed_sources": [
+            {
+              "id": "src_kda_github",
+              "name": "MIT HAN Lab Kernel Design Agents",
+              "type": "github_discussions",
+              "platform": "github",
+              "url": "https://github.com/mit-han-lab/kernel-design-agents",
+              "watch_repos": ["mit-han-lab/kernel-design-agents"],
+              "capture_repo_snapshot": true,
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            },
+            {
+              "id": "src_kernelwiki_github",
+              "name": "MIT HAN Lab KernelWiki",
+              "type": "github_discussions",
+              "platform": "github",
+              "url": "https://github.com/mit-han-lab/KernelWiki",
+              "watch_repos": ["mit-han-lab/KernelWiki"],
+              "capture_repo_snapshot": true,
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            }
+          ]
+        },
+        {
+          "id": "kernel_autoresearch_official_benchmark",
+          "title": "MLSys 2026 FlashInfer contest and benchmark infrastructure",
+          "task_type": "methodology_backfill",
+          "priority": "p0",
+          "queries": [
+            "MLSys 2026 FlashInfer contest Kernel Design Agents results official",
+            "FlashInfer-Bench trace baseline ratio speedup definition workload official documentation"
+          ],
+          "seed_sources": [
+            {
+              "id": "src_flashinfer_contest",
+              "name": "MLSys 2026 FlashInfer AI Kernel Generation Contest",
+              "type": "research_page",
+              "platform": "web",
+              "url": "https://mlsys26.flashinfer.ai/",
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            },
+            {
+              "id": "src_flashinfer_bench_docs",
+              "name": "FlashInfer-Bench Trace Documentation",
+              "type": "official_docs",
+              "platform": "web",
+              "url": "https://bench.flashinfer.ai/docs/flashinfer-trace",
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            },
+            {
+              "id": "src_flashinfer_bench_github",
+              "name": "FlashInfer-Bench",
+              "type": "github_discussions",
+              "platform": "github",
+              "url": "https://github.com/flashinfer-ai/flashinfer-bench",
+              "watch_repos": ["flashinfer-ai/flashinfer-bench"],
+              "capture_repo_snapshot": true,
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            }
+          ]
+        },
+        {
+          "id": "kernel_autoresearch_paper_lineage",
+          "title": "FlashInfer benchmark and serving-system paper lineage",
+          "task_type": "paper_lineage_search",
+          "priority": "p0",
+          "queries": [
+            "FlashInfer-Bench AI-driven kernel generation paper code benchmark",
+            "FlashInfer efficient customizable attention engine serving paper"
+          ],
+          "seed_sources": [
+            {
+              "id": "src_flashinfer_bench_paper",
+              "name": "FlashInfer-Bench Paper",
+              "type": "paper_index",
+              "platform": "arxiv",
+              "url": "https://arxiv.org/abs/2601.00227",
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            },
+            {
+              "id": "src_flashinfer_paper",
+              "name": "FlashInfer Paper",
+              "type": "paper_index",
+              "platform": "arxiv",
+              "url": "https://arxiv.org/abs/2501.01005",
+              "topic_ids": ["topic_agent_runtime", "topic_ai_infra"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain_finance_policy_ai",
+      "title": "Finance, policy, law, and AI industrial structure",
+      "topic_ids": ["topic_ai_finance_policy", "topic_ai_capital", "topic_ai_infra"],
+      "rationale": "Track AI through capital markets, taxation, rates, geopolitics, labor, policy, and compute supply chains rather than isolating finance as price headlines.",
+      "families": [
+        {
+          "id": "ai_market_structure",
+          "title": "AI market structure and capital flows",
+          "task_type": "market_policy_backfill",
+          "queries": [
+            "AI capex cloud GPU semiconductors rates Fed financing layoffs tax section 174 stock reaction",
+            "NVIDIA AMD TSMC ASML Broadcom Oracle CoreWeave AI infrastructure market catalyst",
+            "AI layoffs section 174 tax law interest rates shareholder letters tech headcount bubble"
+          ],
+          "seed_sources": [
+            {"id": "src_sec_press", "name": "SEC Press Releases", "type": "finance_policy", "platform": "web", "url": "https://www.sec.gov/newsroom/press-releases"},
+            {"id": "src_federal_reserve_news", "name": "Federal Reserve News", "type": "finance_policy", "platform": "web", "url": "https://www.federalreserve.gov/newsevents.htm"},
+            {"id": "src_irs_newsroom", "name": "IRS Newsroom", "type": "finance_policy", "platform": "web", "url": "https://www.irs.gov/newsroom"}
+          ]
+        },
+        {
+          "id": "web3_prediction_markets",
+          "title": "Crypto, Web3, and prediction markets",
+          "task_type": "market_policy_backfill",
+          "queries": [
+            "AI crypto prediction markets Polymarket frontier AI policy market signal",
+            "web3 AI agents crypto compute DePIN GPU market risk",
+            "prediction market AI regulation model release probability compute shortage"
+          ],
+          "seed_sources": [
+            {"id": "src_polymarket_ai", "name": "Polymarket AI markets", "type": "prediction_market", "platform": "web", "url": "https://polymarket.com/"}
+          ]
+        },
+        {
+          "id": "tax_law_labor_policy_and_geopolitics",
+          "title": "Tax law, labor policy, export controls, and geopolitics as AI catalysts",
+          "task_type": "market_policy_backfill",
+          "priority": "p0",
+          "queries": [
+            "Section 174 software R&D capitalization tech layoffs AI capex shareholder pressure official",
+            "AI chips export controls China Taiwan semiconductors policy Nvidia TSMC ASML official",
+            "labor market AI automation layoffs tax policy interest rates tech sector financial statements"
+          ],
+          "seed_sources": [
+            {"id": "src_bis_export_controls", "name": "BIS Export Controls", "type": "finance_policy", "platform": "web", "url": "https://www.bis.gov/"},
+            {"id": "src_ustr_news", "name": "USTR News", "type": "finance_policy", "platform": "web", "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases"},
+            {"id": "src_bls_news", "name": "BLS News Releases", "type": "finance_policy", "platform": "web", "url": "https://www.bls.gov/bls/newsrels.htm"},
+            {"id": "src_congress_gov", "name": "Congress.gov", "type": "finance_policy", "platform": "web", "url": "https://www.congress.gov/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain_people_and_methods",
+      "title": "Researchers, builders, and methodology carriers",
+      "topic_ids": ["topic_research_methods", "topic_people_graph", "topic_agent_runtime"],
+      "rationale": "Follow the people and projects that generate ideas; X, blogs, talks, repos, and papers are channels into their research method, not isolated feeds.",
+      "families": [
+        {
+          "id": "research_methodology_tracking",
+          "title": "Actual research methodology tracking",
+          "task_type": "methodology_backfill",
+          "queries": [
+            "Karpathy autoresearch methodology benchmark loop eval bpb research automation",
+            "Shunyu Yao agent workflow ReAct Reflexion search tool use research methodology",
+            "Lilian Weng agents survey planning memory tool use methodology blog"
+          ],
+          "seed_sources": [
+            {"id": "src_karpathy_github_autoresearch", "name": "Karpathy autoresearch repo", "type": "github_discussions", "platform": "github", "url": "https://github.com/karpathy/autoresearch"},
+            {"id": "src_lilian_weng_blog", "name": "Lilian Weng Blog", "type": "personal_blog", "platform": "blog", "url": "https://lilianweng.github.io/"},
+            {"id": "src_shunyu_yao_homepage", "name": "Shunyu Yao Homepage", "type": "personal_blog", "platform": "web", "url": "https://ysymyth.github.io/"}
+          ]
+        },
+        {
+          "id": "person_owned_research_articles",
+          "title": "Person-owned research articles, essays, and build notes",
+          "task_type": "person_article_backfill",
+          "priority": "p0",
+          "queries": [
+            "Karpathy autoresearch blog repo methodology eval loop bpb implementation notes",
+            "researcher essay HTML effectiveness agents workflow source original article discussion implementation",
+            "Fei-Fei Li World Labs world models original article paper team progress spatial intelligence research"
+          ],
+          "seed_sources": [
+            {"id": "src_karpathy_homepage", "name": "Andrej Karpathy Homepage", "type": "personal_blog", "platform": "web", "url": "https://karpathy.ai/"},
+            {"id": "src_karpathy_github", "name": "Andrej Karpathy GitHub", "type": "github_discussions", "platform": "github", "url": "https://github.com/karpathy"},
+            {"id": "src_simon_willison_blog", "name": "Simon Willison Blog", "type": "personal_blog", "platform": "blog", "url": "https://simonwillison.net/"},
+            {"id": "src_gwern", "name": "Gwern", "type": "personal_blog", "platform": "blog", "url": "https://gwern.net/"},
+            {"id": "src_goodside_x", "name": "Riley Goodside X", "type": "community_search", "platform": "x", "url": "https://x.com/goodside"},
+            {"id": "src_chollet_blog", "name": "Francois Chollet Blog", "type": "personal_blog", "platform": "blog", "url": "https://fchollet.com/"},
+            {"id": "src_world_labs_blog", "name": "World Labs Blog", "type": "official_blog", "platform": "web", "url": "https://www.worldlabs.ai/blog"},
+            {"id": "src_thariq_html_effectiveness", "name": "HTML Effectiveness Examples", "type": "personal_blog", "platform": "web", "url": "https://thariqs.github.io/html-effectiveness/"}
+          ]
+        },
+        {
+          "id": "research_harness_and_context_engineering_corpus",
+          "title": "Research harness, context engineering, and cognitive operators",
+          "task_type": "methodology_backfill",
+          "priority": "p0",
+          "queries": [
+            "OpenAI harness engineering Anthropic context engineering agent patterns evaluator optimizer",
+            "persona prompting multi agent debate context engineering prompt chaining research papers",
+            "cognitive operators graph of thoughts tree of thoughts ReAct Reflexion CRITIC DSPy"
+          ],
+          "seed_sources": [
+            {"id": "src_openai_harness_engineering", "name": "OpenAI Harness Engineering", "type": "personal_blog", "platform": "web", "url": "https://openai.com/index/harness-engineering/"},
+            {"id": "src_anthropic_effective_agents", "name": "Anthropic Building Effective Agents", "type": "personal_blog", "platform": "web", "url": "https://www.anthropic.com/engineering/building-effective-agents"},
+            {"id": "src_anthropic_context_engineering", "name": "Anthropic Effective Context Engineering", "type": "personal_blog", "platform": "web", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"},
+            {"id": "src_react_paper", "name": "ReAct Paper", "type": "paper_index", "platform": "arxiv", "url": "https://arxiv.org/abs/2210.03629"},
+            {"id": "src_tree_of_thoughts_paper", "name": "Tree of Thoughts Paper", "type": "paper_index", "platform": "arxiv", "url": "https://arxiv.org/abs/2305.10601"}
+          ]
+        }
+      ]
+    }
+  ]
+}

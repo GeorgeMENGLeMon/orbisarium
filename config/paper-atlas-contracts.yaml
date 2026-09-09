@@ -1,0 +1,58 @@
+schema_version: 1
+
+operations:
+  paper_walkthrough:
+    required_payload_fields: [problem, mechanism, evaluation, limitations]
+    instruction: >-
+      Reconstruct the focal paper's problem, prerequisites, mechanism, architecture,
+      evaluation, limitations, and result boundaries from the supplied source chunks.
+  nearest_neighbor_search:
+    required_payload_fields: [neighbors]
+    instruction: >-
+      Identify only evidence-supported nearest papers and explain whether each is a
+      semantic neighbor, method neighbor, benchmark neighbor, or misleading surface match.
+  ancestry_analysis:
+    required_payload_fields: [ancestors, descendants]
+    instruction: >-
+      Analyze the factual and candidate ancestry of the focal paper. Separate explicit
+      citations and author-stated lineage from computed method dependencies.
+  competing_route_analysis:
+    required_payload_fields: [routes]
+    instruction: >-
+      Compare competing technical routes that address the same research problem,
+      including their assumptions, bottlenecks, evaluation regimes, and failure modes.
+  missing_evidence_search:
+    required_payload_fields: [evidence_audit]
+    instruction: >-
+      Audit the current evidence pack for claim-critical gaps. Emit bounded child
+      workflow requests only when a precise missing source could change the conclusion.
+  novelty_analysis:
+    required_payload_fields: [novelty_deltas]
+    instruction: >-
+      Derive novelty as a delta against explicit neighbors: introduced, removed,
+      recombined, scaled, or evaluated-differently components. Reject novelty by slogan.
+  skeptical_critique:
+    required_payload_fields: [gate_decision]
+    instruction: >-
+      Stress-test the emerging paper graph. Locate unsupported leaps, contradictory
+      results, benchmark leakage, attribution errors, and alternative explanations.
+  targeted_research:
+    required_payload_fields: [research_round]
+    instruction: >-
+      Resolve the highest-value remaining evidence gap without widening scope. Report
+      only genuinely new claims, relations, contradictions, or experiment-changing facts.
+  opportunity_analysis:
+    required_payload_fields: [opportunities]
+    instruction: >-
+      Turn validated structural gaps into falsifiable research opportunities with
+      evidence, expiry, uncertainty, disconfirming observations, and stop rules.
+  experiment_compilation:
+    required_payload_fields: [experiments]
+    instruction: >-
+      Compile accepted opportunities into executable experiments with baseline,
+      candidate, data, code, metric, compute budget, ablations, and falsification checks.
+  synthesis:
+    required_payload_fields: [synthesis]
+    instruction: >-
+      Synthesize the reviewed paper atlas without weakening any evidence, privacy,
+      contradiction, source-independence, or experiment gate. Preserve unresolved gaps.

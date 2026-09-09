@@ -1,0 +1,144 @@
+{
+  "cadence": {
+    "rapid_scan": {
+      "description": "Low-cost radar loop for fast AI changes. It collects, dedupes, and queues candidates without LLM writing.",
+      "frequency": "15m",
+      "examples": ["P0/P1 X timelines", "frontier lab news pages", "arXiv/Papers with Code deltas", "GitHub release watchlist"]
+    },
+    "hot_sources": {
+      "description": "High-signal sources and P0/P1 people timelines.",
+      "frequency": "10m-30m",
+      "examples": ["P0 X timelines", "official AI lab blogs", "GitHub releases watchlist"]
+    },
+    "four_hour_discovery": {
+      "description": "Medium-frequency expansion from high-quality posts, papers, repos, and official announcements.",
+      "frequency": "4h",
+      "examples": ["new blog author", "paper coauthors", "project maintainers", "quoted experts"]
+    },
+    "daily_brief": {
+      "description": "Daily synthesis for private reading. Uses accumulated high-frequency signals, not raw feeds.",
+      "frequency": "daily",
+      "examples": ["AI daily brief", "what changed today", "next learning threads"]
+    },
+    "weekly_graph_curator": {
+      "description": "Review candidates, update people graph, promote/degrade sources, and create watchlists.",
+      "frequency": "weekly",
+      "examples": ["candidate person ranking", "lab profile refresh", "source health review"]
+    },
+    "monthly_lab_survey": {
+      "description": "Deeper survey for universities, labs, faculty, admissions, research directions, and long-term fit.",
+      "frequency": "monthly_or_on_demand",
+      "examples": ["MIT CSAIL", "CMU ML", "Stanford AI Lab", "Berkeley BAIR"]
+    },
+    "weekly_lab_strategy": {
+      "description": "Cross-lab strategy survey for frontier labs, Microsoft/MSRA, university labs, AI infra, developer platforms, hiring, GitHub pain points, and capex signals.",
+      "frequency": "weekly",
+      "examples": ["OpenAI vs Anthropic agent runtime", "Microsoft/MSRA research vectors", "MIT CSAIL and CMU early method sensors", "NVIDIA AI infra bottlenecks"]
+    }
+  },
+  "discovery_targets": [
+    {
+      "id": "frontier_ai_labs",
+      "priority": "p0",
+      "entities": ["OpenAI", "Google DeepMind", "Anthropic", "Meta AI", "Microsoft Research"],
+      "source_types": ["official_blog", "research_page", "publication_page", "github_org", "youtube_channel", "x_official", "jobs_page"],
+      "scan_frequency": "1h-4h"
+    },
+    {
+      "id": "corporate_lab_strategy",
+      "priority": "p0",
+      "entities": ["OpenAI", "Anthropic", "Google DeepMind", "Meta AI", "Microsoft Research", "Microsoft Research Asia", "NVIDIA Research", "xAI", "Mistral AI"],
+      "source_types": ["official_blog", "official_changelog", "developer_docs", "github_org", "github_issues", "research_page", "jobs_page", "earnings_call", "investor_relations", "researcher_blog", "x_researcher"],
+      "scan_frequency": "1h-4h",
+      "promotion_focus": ["resource_allocation_signal", "bottleneck_exposure", "research_to_product_bridge", "cross_lab_convergence"]
+    },
+    {
+      "id": "top_university_ai_labs",
+      "priority": "p0",
+      "entities": ["MIT CSAIL", "CMU Machine Learning", "Stanford AI Lab", "Berkeley BAIR", "Princeton NLP", "UW NLP"],
+      "source_types": ["lab_news", "people_page", "publication_page", "seminar_page", "github_org", "course_page"],
+      "scan_frequency": "daily"
+    },
+    {
+      "id": "paper_and_code_ecosystem",
+      "priority": "p0",
+      "entities": ["Papers with Code", "arXiv cs.AI", "arXiv cs.LG", "arXiv cs.CL", "Semantic Scholar", "OpenAlex"],
+      "source_types": ["paper_index", "benchmark_page", "dataset_page", "github_repo"],
+      "scan_frequency": "1h-4h"
+    },
+    {
+      "id": "researcher_graph",
+      "priority": "p0",
+      "entities": ["Andrej Karpathy", "Lilian Weng", "Simon Willison", "Francois Chollet", "Yann LeCun", "Andrew Ng"],
+      "source_types": ["personal_x", "personal_blog", "github_user", "google_scholar", "personal_homepage", "youtube"],
+      "scan_frequency": "10m-30m_for_x_4h_for_non_x"
+    },
+    {
+      "id": "developer_platforms_and_events",
+      "priority": "p1",
+      "entities": ["Google Cloud", "Cloudflare Developers", "Azure AI", "AWS Bedrock", "NVIDIA Developer", "Hugging Face", "GitHub", "Vercel"],
+      "source_types": ["developer_docs", "changelog_page", "event_page", "webinar_page", "hackathon_page"],
+      "scan_frequency": "daily"
+    },
+    {
+      "id": "engineering_communities",
+      "priority": "p1",
+      "entities": ["Hacker News", "LessWrong", "linux.do", "V2EX", "Stack Exchange", "GitHub Discussions"],
+      "source_types": ["community_forum", "discussion_api", "qna_api", "rss_feed"],
+      "scan_frequency": "1h-6h"
+    },
+    {
+      "id": "chinese_knowledge_communities",
+      "priority": "p1",
+      "entities": ["Zhihu", "linux.do", "V2EX"],
+      "source_types": ["openapi_search", "logged_in_browser_snapshot", "community_forum"],
+      "scan_frequency": "1h-4h"
+    }
+  ],
+  "follow_the_thread_rules": [
+    {
+      "trigger": "high_quality_blog_post",
+      "actions": ["extract_author", "find_author_channels", "extract_mentioned_people", "extract_projects", "queue_candidate_sources"]
+    },
+    {
+      "trigger": "high_quality_paper",
+      "actions": ["extract_authors", "extract_affiliations", "extract_code_repo", "extract_dataset_benchmark", "queue_coauthors_and_labs"]
+    },
+    {
+      "trigger": "high_quality_github_repo",
+      "actions": ["extract_maintainers", "extract_related_papers", "extract_org", "queue_release_watch"]
+    },
+    {
+      "trigger": "high_quality_x_thread_or_quote",
+      "actions": ["extract_author", "extract_quoted_people", "extract_replies_from_known_people", "queue_candidate_people"]
+    },
+    {
+      "trigger": "high_quality_forum_discussion",
+      "actions": ["extract_primary_links", "extract_high_signal_authors", "queue_candidate_topics", "queue_candidate_sources"]
+    },
+    {
+      "trigger": "relevant_developer_event_or_changelog",
+      "actions": ["extract_deadline_or_event_time", "extract_platform", "route_to_opportunity_watch", "queue_learning_actions"]
+    },
+    {
+      "trigger": "frontier_lab_product_or_research_update",
+      "actions": ["extract_lab", "extract_product_surface", "extract_implied_bottleneck", "extract_related_papers_people_repos", "queue_lab_strategy_backfill", "route_to_corporate_lab_strategy"]
+    },
+    {
+      "trigger": "github_issue_cluster_or_developer_pain",
+      "actions": ["cluster_issue_theme", "extract_affected_product", "map_to_runtime_bottleneck", "queue_developer_pain_backfill", "route_to_corporate_lab_strategy"]
+    },
+    {
+      "trigger": "hiring_or_capex_signal",
+      "actions": ["extract_role_or_spend", "map_to_research_vector", "cross_check_with_official_updates", "queue_resource_allocation_backfill", "route_to_corporate_lab_strategy"]
+    }
+  ],
+  "promotion_rules": {
+    "candidate_person": "needs two high-trust signals or one strong non-X source",
+    "candidate_source": "starts candidate, can become probation after successful fetch and relevance evidence",
+    "active_source": "requires explicit promotion note and source health evidence",
+    "x_only_claim": "stays commentary_source until cross-validated",
+    "corporate_lab_strategy_signal": "can promote when official/product/research evidence is linked to at least one of: hiring/capex, GitHub issue/community pain, paper/person graph, or cross-lab convergence",
+    "thin_homepage_or_index": "cannot become a Top signal without complete source document chunks and a specific research/product/market event"
+  }
+}

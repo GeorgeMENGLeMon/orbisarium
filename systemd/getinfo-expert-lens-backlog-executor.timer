@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GetInformation Expert Lens depth backlog executor
+
+[Timer]
+OnBootSec=18m
+OnUnitActiveSec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

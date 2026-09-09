@@ -1,0 +1,9 @@
+[Unit]
+Description=Run GetInformation daily heavy intelligence contract
+
+[Timer]
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+{
+  "groups": [
+    {
+      "id": "arxiv_recent_ai",
+      "source_ids": ["src_arxiv_cs_ai", "src_arxiv_cs_lg"],
+      "description": "Recent arXiv streams most likely to surface agent, reasoning, and AI-for-science papers."
+    }
+  ]
+}

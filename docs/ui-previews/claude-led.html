@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude-led / Field Notes Ops</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root {
+      --bg: #f5f0e7;
+      --panel: #fcfaf5;
+      --panel-2: #fffefb;
+      --line: #dad0c1;
+      --line-strong: #c4b59f;
+      --text: #262524;
+      --muted: #746e65;
+      --accent: #8b5e3c;
+      --accent-2: #355c7d;
+    }
+
+    .summary-image {
+      background:
+        linear-gradient(180deg, rgba(139, 94, 60, 0.12), rgba(53, 92, 125, 0.08)),
+        repeating-linear-gradient(0deg, transparent 0 28px, rgba(38, 37, 36, 0.04) 28px 29px);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">GetInformation / Claude-led</div>
+      <div class="product-name">Field Notes Ops</div>
+      <div class="lane-note">让情报阅读像认真做研究，同时不丢掉运维视角。</div>
+
+      <div class="nav-group">
+        <div class="nav-label">Views</div>
+        <a class="nav-link" data-page-link href="?page=dashboard"><span>Briefing Desk</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=signals"><span>Signals</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=runs"><span>Runs & Logs</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=sources"><span>Sources / Graph</span><span class="nav-dot"></span></a>
+        <a class="nav-link" data-page-link href="?page=settings"><span>Settings</span><span class="nav-dot"></span></a>
+      </div>
+
+      <div class="rail-block">
+        <div class="nav-label">Reading Pulse</div>
+        <ul class="mini-list">
+          <li><span>Unread top items</span><strong>5</strong></li>
+          <li><span>Deep dives queued</span><strong>3</strong></li>
+          <li><span>Watchlist unresolved</span><strong>8</strong></li>
+        </ul>
+      </div>
+
+      <div class="rail-block">
+        <div class="nav-label">Context</div>
+        <ul class="mini-list">
+          <li><span>Primary audience</span><strong>private</strong></li>
+          <li><span>Language mode</span><strong>ZH + EN terms</strong></li>
+          <li><span>Output formats</span><strong>MD / HTML</strong></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="search">Search reports, people, labs, unresolved claims</div>
+          <span class="pill">private brief</span>
+          <span class="pill">human-in-the-loop</span>
+        </div>
+        <div class="topbar-right">
+          <span class="tag">report-first shell</span>
+          <span class="tag good">quiet UI</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="page" data-page="dashboard">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Briefing Desk</h1>
+              <p>把“今天最重要的东西”和“我现在要做什么”并排放好，减少切换成本。</p>
+            </div>
+            <div class="action-row">
+              <span class="action">Resume daily brief</span>
+              <span class="action">Open learning queue</span>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel">
+              <div class="section-title">
+                <h2>Executive Brief</h2>
+                <p>像编辑台，不像指标墙</p>
+              </div>
+              <div class="summary-image">
+                <strong>Today’s thesis</strong>
+                <p style="margin-top:10px">
+                  Agentic coding、research assistance 和 security triage 正在收敛成一类“长期运行、可审计、可修复”的工作流软件。
+                </p>
+                <div class="summary-sketch">
+                  <div class="summary-card"><strong>Top 1</strong>Glasswing 说明人机复核 loop 的上限。</div>
+                  <div class="summary-card"><strong>Top 2</strong>Codex 更新让远程执行与 UI 审查更可信。</div>
+                  <div class="summary-card"><strong>Top 3</strong>Google 的 research assistant 叙事持续加码。</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <h3>What to do next</h3>
+                <ul class="mini-list">
+                  <li><span>Read Codex release note block by block</span><strong>read</strong></li>
+                  <li><span>Track Anthropic security workflow discipline</span><strong>track</strong></li>
+                  <li><span>Make deep dive: AI research assistants</span><strong>deep dive</strong></li>
+                </ul>
+              </div>
+              <div class="panel">
+                <h3>What remains uncertain</h3>
+                <ul class="mini-list">
+                  <li><span>X graph still partial</span><strong>open</strong></li>
+                  <li><span>Zhihu full-text is local-only</span><strong>known</strong></li>
+                  <li><span>Developer event collector not live yet</span><strong>pending</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="section board">
+            <div class="section-title" style="padding:14px 15px 0">
+              <h2>Reading Queue</h2>
+              <p>把正式日报、学习路径和实验室调查串起来。</p>
+            </div>
+            <table>
+              <thead><tr><th>Artifact</th><th>Why open it</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>AI Daily Brief</strong><div class="small">formal.zh</div></td><td>快速扫读与行动判断</td><td><span class="tag good">fresh</span></td></tr>
+                <tr><td><strong>Learning Path / Agent Harness</strong></td><td>把今天的 agent workflow 信号转成学习顺序</td><td><span class="tag">queued</span></td></tr>
+                <tr><td><strong>Lab Survey / AI Research Assistants</strong></td><td>跟踪实验室与导师动态</td><td><span class="tag warn">needs build</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page" data-page="signals">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Signals</h1>
+              <p>更像可审阅的研究卡，而不是单纯的 ticker。</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Lead Card</h3>
+            <dl class="key-value">
+              <dt>Title</dt><dd>OpenAI Codex updates: richer context, goal mode, browser improvements, and remote locked use</dd>
+              <dt>Type</dt><dd>工具 / coding agent / workflow</dd>
+              <dt>Importance</dt><dd>90</dd>
+              <dt>Confidence</dt><dd>High</dd>
+              <dt>Summary</dt><dd>Codex 从一次性 coding assistant 更明确地走向长期执行的 runtime partner。</dd>
+              <dt>Why it matters</dt><dd>直接影响 GetInformation 的 repair、审计、HTML artifact 和远程 Computer Use 设计。</dd>
+              <dt>Actions</dt><dd>read / track / deep dive / ignore</dd>
+            </dl>
+          </div>
+
+          <div class="section grid-2">
+            <div class="panel">
+              <h3>Research Info</h3>
+              <ul class="dense-list">
+                <li><span>Glasswing</span><span>92</span><span>accepted</span></li>
+                <li><span>Co-Scientist</span><span>82</span><span>accepted</span></li>
+                <li><span>Gemini science workflows</span><span>76</span><span>watch</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>AI Info</h3>
+              <ul class="dense-list">
+                <li><span>OpenAI Codex release notes</span><span>90</span><span>accepted</span></li>
+                <li><span>Gartner coding leader signal</span><span>84</span><span>accepted</span></li>
+                <li><span>Virgin Atlantic case study</span><span>76</span><span>shortlisted</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="runs">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Runs & Logs</h1>
+              <p>这里保持安静，但仍然是工程页面，不把故障信息藏起来。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Run Story</h3>
+              <div class="timeline">
+                <div class="event"><strong>rapid_scan</strong><div class="small">collect → candidate queue → score → capsule</div></div>
+                <div class="event"><strong>source_discovery</strong><div class="small">review top-K and new person/source candidates</div></div>
+                <div class="event"><strong>daily</strong><div class="small">read accepted signals and render formal brief</div></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Trace Excerpt</h3>
+              <div class="log-box">run.started daily_0848
+preflight.ok storage network provider
+report.plan loaded ai_daily_brief
+render.section research_info=4 ai_info=5 finance_info=3
+render.finished outputs=markdown,html</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="sources">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Sources / Graph</h1>
+              <p>这里更强调“谁在说话、为什么值得信、还差什么证据”。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>People to Track</h3>
+              <table>
+                <thead><tr><th>Person</th><th>Channels</th><th>Trust</th></tr></thead>
+                <tbody>
+                  <tr><td>Andrej Karpathy</td><td>X / talks / code</td><td>P0</td></tr>
+                  <tr><td>Lilian Weng</td><td>X / OpenAI / research</td><td>P0</td></tr>
+                  <tr><td>Simon Willison</td><td>blog / X / GitHub</td><td>P0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <h3>Evidence Rules</h3>
+              <ul class="mini-list">
+                <li><span>X-only claim</span><strong>commentary</strong></li>
+                <li><span>Official + repo + talk</span><strong>strong</strong></li>
+                <li><span>Candidate source</span><strong>probation</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings">
+          <div class="headline-row">
+            <div class="headline">
+              <h1>Settings</h1>
+              <p>强调可读性和解释，而不是开关很多。</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Policy Summary</h3>
+            <ul class="dense-list">
+              <li><span>Public social posting requires separate draft pipeline</span><span>Policy</span><span>strict</span></li>
+              <li><span>Private feeds stay local unless remote login lane is explicitly built</span><span>Policy</span><span>default</span></li>
+              <li><span>Promotion requires human note</span><span>Policy</span><span>strict</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="footer-note">
+          Claude-led judgment: this direction gives the best report-reading experience, but it risks
+          underplaying the operational state unless the runtime strip stays prominent.
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="shared.js"></script>
+</body>
+</html>
