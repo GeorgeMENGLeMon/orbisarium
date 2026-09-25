@@ -1,5 +1,14 @@
 # GetInformation Codex Runtime
 
+## Research Reading Library
+
+[研究参考库：从这里开始](docs/research/README.md) ·
+[完整来源索引](docs/research/sources.md) ·
+[信息源 Library：人物与 Lab](docs/research/source-atlas/README.md)
+
+面向个人阅读的六组专题导读，整理项目背后的文章、论文、实践与设计参考。
+这些是研究与设计依据，不代表相关能力已经接入或通过生产验收。
+
 ## Migration Snapshot (2026-09-09)
 
 This repository preserves the current source code and uncommitted project work
