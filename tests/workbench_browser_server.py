@@ -1,0 +1,43 @@
+"""Isolated browser-test server; fixture transport never contacts the network."""
+
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import uvicorn
+
+from getinfo.workbench.app import create_workbench_app
+from getinfo.workbench.ingest import Article
+
+
+def article(url, title):
+    body = "\n\n".join(
+        f"Section {i}. This is synthetic browser-test evidence, not a published research result. "
+        * 4
+        for i in range(25)
+    )
+    return Article(url, title, body, body.encode(), "text/plain", source_label="Fixture Lab")
+
+
+with tempfile.TemporaryDirectory(prefix="getinfo-browser-") as directory:
+    app = create_workbench_app(Path(directory))
+    for i in range(3):
+        app.state.workbench.save_article(
+            article(f"https://example.com/test-{i}", f"测试资料 {i + 1}: Research reading fixture"),
+            entities=[{"id": f"fixture-lab-{i}", "name": f"Fixture Lab {i + 1}", "kind": "organization"}],
+        )
+
+    def capture(url):
+        if "blocked" in url:
+            raise ValueError("login_wall_page")
+        return article(url, "测试导入: Public article fixture")
+
+    def refresh(source):
+        if source["id"] == "src_anthropic_research":
+            raise ValueError("fixture_source_failure")
+        return [article(source["url"] + "test", "测试来源更新: " + source["name"])]
+
+    app.state.runner.importer = capture
+    app.state.runner.refresh = refresh
+    uvicorn.run(app, host="127.0.0.1", port=8189, access_log=False)

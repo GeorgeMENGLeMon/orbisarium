@@ -1,8 +1,40 @@
 # GetInformation WebUI First Vertical Slice V0.1
 
-Status: implementation planning.
+Status: local reading/manual acquisition, evidence/target views, and version-bound annotations implemented; automated research pending.
 
-Updated: 2026-09-26.
+Updated: 2026-09-28.
+
+## Reading-loop checkpoint (2026-09-28)
+
+Evidence Inspector now uses the current source version and shows an explicit gap
+when no source-bound claim can be checked. A person/Lab opens a full local profile
+without replacing the selected event; returning restores its reading position.
+Highlight and optional Note persist in local SQLite with document version, body
+fingerprint, block, UTF-16 selection range, and exact quote. Old-version notes
+remain marked for review rather than silently moving. Cross-block selections are
+explicitly unsupported. The [Figma implementation map](figma-workbench-alignment.md)
+links nodes to components and data; none of this adds automatic analysis or collection.
+
+## Dogfood checkpoint (2026-09-27)
+
+The user superseded the teaching-first assignment with implementation-first dogfood.
+See [Workbench Dogfood v0.1](workbench-dogfood-v0.1.md) for the delivered local
+reading, persistence, safe intake, and verification scope. Synthetic lesson
+fixtures remain test-only; their interaction checks now run in the normal suite.
+Highlight/Note persistence arrived in the following reading-loop checkpoint; AI research remains outside the delivered subset.
+See the [Figma implementation map](figma-workbench-alignment.md) for exact node
+references, implemented Focus/Context behavior, and remaining design differences.
+The original teaching checkpoint below records the earlier decision, not current
+implementation instructions.
+
+## Teaching checkpoint (2026-09-27)
+
+[Session 01](../../webui/README.md) prepares an isolated React/TypeScript/Vite
+environment, synthetic fixtures, and separate starter/lesson checks. The user
+chose to implement the CSS Grid layout, TimelineItem, and selectedEventId flow
+themselves. These exercises are intentionally unfinished; the starter is not
+interaction parity with Figma and does not complete this vertical slice.
+No backend routes, collection jobs, model calls, or cloud resources are changed.
 
 ## Goal
 

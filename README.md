@@ -1,5 +1,16 @@
 # GetInformation Codex Runtime
 
+## Local Workbench Dogfood
+
+[Workbench：启动、使用与代码导览](webui/README.md)。本机运行的三栏阅读工作台，
+支持真实公开资料、搜索与人物筛选、收藏、继续阅读、手动添加 HTML 文章和刷新三个官方来源。
+从仓库根目录运行 `python3 scripts/workbench.py start`；首次安装见指南。
+仅使用本地 SQLite，不依赖 VPS、模型密钥或定时任务。
+网络失败与未分析状态明确显示；这不是完整自动研究系统的验收结论。
+
+[Figma 与 Workbench 实现对照](docs/architecture/figma-workbench-alignment.md)：
+设计节点、已实现与待实现状态，以及设计 chat 与工程协作的固定入口。
+
 ## Research Reading Library
 
 [研究参考库：从这里开始](docs/research/README.md) ·
