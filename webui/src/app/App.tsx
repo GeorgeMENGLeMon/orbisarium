@@ -13,6 +13,7 @@ import {
   FileSearch,
   Inbox,
   Link2,
+  Library,
   ListChecks,
   PanelRight,
   Plus,
@@ -24,6 +25,7 @@ import {
 import Markdown from "react-markdown";
 import {
   dateLabel,
+  countLabel,
   workbenchApi,
   type Job,
   type ReaderEntry,
@@ -31,6 +33,7 @@ import {
   type StatePatch,
   type Timeline,
   type WorkbenchClient,
+  type ConceptRef,
 } from "../api/workbench";
 import { TimelineItem } from "../features/timeline/TimelineItem";
 import { ContextPanel } from "../features/reader/ContextPanel";
@@ -38,6 +41,7 @@ import { EvidencePanel } from "../features/reader/EvidencePanel";
 import { AnnotatedSource } from "../features/reader/AnnotatedSource";
 import { TargetProfile } from "../features/targets/TargetProfile";
 import { FocusLens } from "../features/timeline/FocusLens";
+import { LibraryWorkspace } from "../features/library/LibraryWorkspace";
 import type { Entity } from "../api/workbench";
 
 const empty: Timeline = {
@@ -48,19 +52,27 @@ const empty: Timeline = {
   entities: [],
 };
 const statuses: Record<string, string> = {
-  queued: "等待获取",
-  running: "获取中",
-  success: "完成",
-  partial: "部分失败",
-  failed: "失败",
-  interrupted: "已中断",
-  never: "尚未获取",
+  queued: "Queued",
+  running: "Fetching",
+  success: "Completed",
+  partial: "Partially failed",
+  failed: "Failed",
+  interrupted: "Interrupted",
+  never: "Not fetched",
 };
 export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
   const [timeline, setTimeline] = useState<Timeline>(empty);
   const [selected, setSelected] = useState<string | null>(null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+  const searchWasOpen = useRef(false);
+  const [workspace, setWorkspace] = useState<"stream" | "library">("stream");
+  const [libraryOrigin, setLibraryOrigin] = useState(false);
+  const [libraryConcept, setLibraryConcept] = useState<ConceptRef | null>(null);
+  const streamPosition = useRef(0);
   const [view, setView] = useState("all");
   const [entities, setEntities] = useState<string[]>([]);
   const [target, setTarget] = useState<Entity | null>(null);
@@ -71,9 +83,10 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
   const [reading, setReading] = useState(false);
   const [error, setError] = useState("");
   const [mobileReader, setMobileReader] = useState(false);
-  const [panel, setPanel] = useState<"context" | "evidence" | "sources" | "jobs" | null>(
-    () =>
-      window.matchMedia?.("(min-width: 1151px)").matches ? "context" : null,
+  const [panel, setPanel] = useState<
+    "context" | "evidence" | "sources" | "jobs" | null
+  >(() =>
+    window.matchMedia?.("(min-width: 1151px)").matches ? "context" : null,
   );
   const [sources, setSources] = useState<Source[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -89,6 +102,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
     undefined,
   );
   const initialized = useRef(false);
+  const navigationChosen = useRef(false);
   const jobSnapshot = useRef("");
   const queryGeneration = useRef(0);
   const selectedVersion =
@@ -145,7 +159,8 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           if (!initialized.current) {
             initialized.current = true;
             setSelected(result.selectedId || result.items[0]?.id || null);
-            setMobileReader(Boolean(result.selectedId));
+            if (!navigationChosen.current)
+              setMobileReader(Boolean(result.selectedId));
           }
         })
         .catch((e) => {
@@ -214,7 +229,22 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
       current.current = item;
       pendingRestore.current = null;
     }
-  }, [reading, reader?.id, reader?.versionId, mobileReader]);
+  }, [reading, reader?.id, reader?.versionId, mobileReader, workspace]);
+  useLayoutEffect(() => {
+    if (
+      workspace === "stream" &&
+      scroll.current &&
+      !pendingRestore.current &&
+      current.current
+    ) {
+      scroll.current.scrollTop = streamPosition.current;
+    }
+  }, [workspace]);
+  useLayoutEffect(() => {
+    if (searchOpen) searchInput.current?.focus();
+    else if (searchWasOpen.current) searchTrigger.current?.focus();
+    searchWasOpen.current = searchOpen;
+  }, [searchOpen]);
   useLayoutEffect(() => {
     if (!target && profileReturnPosition.current !== null && scroll.current) {
       scroll.current.scrollTop = profileReturnPosition.current;
@@ -266,15 +296,28 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
   }, [panel, client, revision, reportError]);
 
   function select(id: string) {
+    setWorkspace("stream");
     if (target && id !== selected) profileReturnPosition.current = null;
     setTarget(null);
-    setPanel((previous) => previous === "evidence" ? "context" : previous);
+    setPanel((previous) => (previous === "evidence" ? "context" : previous));
     if (id !== selected) {
       persistPosition();
       current.current = null;
       setSelected(id);
     }
     setMobileReader(true);
+  }
+  function switchWorkspace(next: "stream" | "library") {
+    navigationChosen.current = true;
+    if (workspace === "stream") {
+      streamPosition.current = scroll.current?.scrollTop || 0;
+      persistPosition();
+    }
+    setWorkspace(next);
+  }
+  function openConcept(concept: ConceptRef) {
+    setLibraryConcept({ ...concept });
+    switchWorkspace("library");
   }
   function openTarget(next: Entity) {
     profileReturnPosition.current = scroll.current?.scrollTop ?? 0;
@@ -330,7 +373,9 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
   const isDemo = timeline.items.some((item) => item.dataKind === "demo");
   const busy = jobs.some((job) => ["queued", "running"].includes(job.status));
   return (
-    <div className={`workbench ${mobileReader ? "show-reader" : ""}`}>
+    <div
+      className={`workbench ${workspace === "library" ? "library-open" : ""} ${mobileReader ? "show-reader" : ""}`}
+    >
       <nav className="nav-rail" aria-label="Workspace">
         <div
           className="brand-mark"
@@ -341,34 +386,34 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
         </div>
         <div className="nav-divider" />
         <button
-          className={`icon-button ${view === "all" ? "active" : ""}`}
-          title="全部资料"
-          aria-label="全部资料"
+          className={`icon-button ${workspace === "stream" ? "active" : ""}`}
+          title="Stream"
+          aria-label="Stream"
+          aria-current={workspace === "stream" ? "page" : undefined}
           onClick={() => {
-            setView("all");
-            setQuery("");
-            setEntities([]);
+            switchWorkspace("stream");
             setMobileReader(false);
           }}
         >
           <Inbox size={20} />
         </button>
         <button
-          className={`icon-button ${view === "saved" ? "active" : ""}`}
-          title="收藏"
-          aria-label="收藏"
-          onClick={() => {
-            setView("saved");
-            setMobileReader(false);
-          }}
+          className={`icon-button ${workspace === "library" ? "active" : ""}`}
+          title="Library"
+          aria-label="Library"
+          aria-current={workspace === "library" ? "page" : undefined}
+          onClick={() => switchWorkspace("library")}
         >
-          <Bookmark size={20} />
+          <Library size={20} />
         </button>
+        <div className="nav-spacer" />
         <button
           className="icon-button"
-          title="关注来源"
-          aria-label="关注来源"
+          title="Sources"
+          aria-label="Sources"
           onClick={() => {
+            switchWorkspace("stream");
+            setTarget(null);
             setPanel("sources");
             setMobileReader(true);
           }}
@@ -377,9 +422,11 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
         </button>
         <button
           className="icon-button"
-          title="获取任务"
-          aria-label="获取任务"
+          title="Activity"
+          aria-label="Activity"
           onClick={() => {
+            switchWorkspace("stream");
+            setTarget(null);
             setPanel("jobs");
             setMobileReader(true);
           }}
@@ -388,20 +435,61 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           {busy && <span className="activity-dot" />}
         </button>
         <div className="nav-bottom">
-          <span className="local-indicator" title="仅本机运行" />
+          <span className="local-indicator" title="Local only" />
           <span>LOCAL</span>
         </div>
       </nav>
-      <section className="timeline" aria-label="研究动态">
+      <section
+        className="timeline"
+        aria-label="Research stream"
+        hidden={workspace !== "stream"}
+      >
         <header className="timeline-header">
-          <div>
-            <h1>Research Stream</h1>
-            <p className="muted">{isDemo ? "示例数据" : "本地研究资料库"}</p>
-          </div>
+          {searchOpen || query ? (
+            <label className="search-field stream-search">
+              <Search size={15} />
+              <input
+                ref={searchInput}
+                aria-label="Search articles"
+                placeholder="Search articles"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && !query) setSearchOpen(false);
+                }}
+              />
+              <button
+                className="icon-button"
+                aria-label={query ? "Clear search" : "Close search"}
+                title={query ? "Clear search" : "Close search"}
+                onClick={() => {
+                  if (query) {
+                    setQuery("");
+                    searchInput.current?.focus();
+                  } else setSearchOpen(false);
+                }}
+              >
+                <X size={15} />
+              </button>
+            </label>
+          ) : (
+            <>
+              <h1>Stream</h1>
+              <button
+                className="icon-button stream-search-trigger"
+                ref={searchTrigger}
+                aria-label="Search Stream"
+                title="Search Stream"
+                onClick={() => setSearchOpen(true)}
+              >
+                <Search size={18} />
+              </button>
+            </>
+          )}
           <button
             className="icon-button"
-            title="添加文章链接"
-            aria-label="添加文章链接"
+            title="Add article link"
+            aria-label="Add article link"
             onClick={() => {
               setDialogError("");
               dialog.current?.showModal();
@@ -415,20 +503,11 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           selected={entities}
           onChange={setEntities}
         />
-        <label className="search-field">
-          <Search size={15} />
-          <input
-            aria-label="搜索资料"
-            placeholder="搜索标题、作者、来源"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-        <div className="view-tabs" role="group" aria-label="阅读筛选">
+        <div className="view-tabs" role="group" aria-label="Reading filters">
           {[
-            ["all", "全部"],
-            ["unread", "未读"],
-            ["saved", "收藏"],
+            ["all", "All"],
+            ["unread", "Unread"],
+            ["saved", "Saved"],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -439,15 +518,15 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
               {label}
             </button>
           ))}
-          <span className="dataset-count">{timeline.total} 条</span>
+          <span className="dataset-count">{countLabel(timeline.total, "item")}</span>
         </div>
         <div className="timeline-list" aria-busy={loading}>
           {loading && !timeline.items.length && (
-            <p className="empty-state">正在加载资料…</p>
+            <p className="empty-state">Loading articles…</p>
           )}
           {!loading && !timeline.items.length && (
             <p className="empty-state">
-              {error ? "资料暂不可用" : "没有符合条件的资料"}
+              {error ? "Articles unavailable" : "No matching articles"}
             </p>
           )}
           {timeline.items.map((item) => (
@@ -455,11 +534,16 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
               key={item.id}
               item={item}
               selected={selected === item.id}
-              onSelect={select}
+              onSelect={(id) => {
+                setLibraryOrigin(false);
+                select(id);
+              }}
               onTarget={(next, shift) => {
                 if (shift) {
                   if (!entities.includes(next.id) && entities.length >= 50) {
-                    setError("一次最多关注 50 个目标。请先移除一个目标。");
+                    setError(
+                      "You can focus on up to 50 targets. Remove one before adding another.",
+                    );
                     return;
                   }
                   setEntities((ids) =>
@@ -479,16 +563,19 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
               disabled={loading || loadingMore}
               onClick={() => void loadMore()}
             >
-              {loadingMore ? "加载中…" : "加载更多"}
+              {loadingMore ? "Loading…" : "Load more"}
             </button>
           )}
         </div>
         <footer className="timeline-footer">
-          <span>GetInformation</span>
+          <span>
+            GetInformation
+            {isDemo && <> · <span className="demo-label">Demo data</span></>}
+          </span>
           <button
             className="icon-button"
-            title="刷新关注来源"
-            aria-label="刷新关注来源"
+            title="Refresh sources"
+            aria-label="Refresh sources"
             disabled={submitting || busy}
             onClick={() => void command(() => client.refresh())}
           >
@@ -496,195 +583,262 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           </button>
         </footer>
       </section>
-      <main className="reader" aria-label="Reader">
-        <div className={`reader-workspace ${panel && !target ? "with-panel" : ""}`}>
+      <main
+        className="reader"
+        aria-label="Reader"
+        hidden={workspace !== "stream"}
+      >
+        <div
+          className={`reader-workspace ${panel && !target ? "with-panel" : ""}`}
+        >
           <div className="reader-main">
-            {target ? <TargetProfile
-              entityId={target.id}
-              client={client}
-              onReturn={() => setTarget(null)}
-              onSelectEvent={select}
-            /> : <>
-            <header className="reader-toolbar">
-              <div className="breadcrumb">
-                <button
-                  className="icon-button back-button"
-                  title="返回时间线"
-                  aria-label="返回时间线"
-                  onClick={() => {
-                    persistPosition();
-                    setMobileReader(false);
-                  }}
-                >
-                  <ArrowLeft size={18} />
-                </button>
-                <span>Workspace</span>
-                <span>/</span>
-                <strong>{reader?.entities[0]?.name || "Library"}</strong>
-              </div>
-              <div className="reader-actions">
-                {reader && (
-                  <>
+            {target ? (
+              <TargetProfile
+                entityId={target.id}
+                client={client}
+                onReturn={() => setTarget(null)}
+                onSelectEvent={select}
+                onConcept={openConcept}
+              />
+            ) : (
+              <>
+                <header className="reader-toolbar">
+                  <div className="breadcrumb">
+                    {libraryOrigin && (
+                      <button
+                        className="icon-button"
+                        title="Back to Library"
+                        aria-label="Back to Library"
+                        onClick={() => switchWorkspace("library")}
+                      >
+                        <Library size={17} />
+                      </button>
+                    )}
                     <button
-                      className={`icon-button ${reader.state.saved ? "active" : ""}`}
-                      aria-label={
-                        reader.state.saved ? "取消收藏文章" : "收藏文章"
-                      }
-                      title={reader.state.saved ? "取消收藏文章" : "收藏文章"}
-                      onClick={() =>
-                        void updateState(reader.id, {
-                          saved: !reader.state.saved,
-                        }).catch(reportError)
-                      }
+                      className="icon-button back-button"
+                      title="Back to Stream"
+                      aria-label="Back to Stream"
+                      onClick={() => {
+                        persistPosition();
+                        setMobileReader(false);
+                      }}
                     >
-                      <Bookmark
-                        size={17}
-                        fill={reader.state.saved ? "currentColor" : "none"}
-                      />
+                      <ArrowLeft size={18} />
                     </button>
-                    <button
-                      className="icon-button"
-                      aria-label={reader.state.read ? "标为未读" : "标为已读"}
-                      title={reader.state.read ? "标为未读" : "标为已读"}
-                      onClick={() =>
-                        void updateState(reader.id, {
-                          read: !reader.state.read,
-                        }).catch(reportError)
-                      }
-                    >
-                      <Check size={17} />
-                    </button>
-                    <button
-                      className="icon-button"
-                      title="查看证据"
-                      aria-label="查看证据"
-                      aria-pressed={panel === "evidence"}
-                      onClick={() => setPanel(panel === "evidence" ? "context" : "evidence")}
-                    ><FileSearch size={17} /></button>
-                    <button
-                      className="icon-button"
-                      title="来源与目标"
-                      aria-label="来源与目标"
-                      aria-pressed={panel === "context"}
-                      onClick={() =>
-                        setPanel(panel === "context" ? null : "context")
-                      }
-                    >
-                      <PanelRight size={17} />
-                    </button>
-                  </>
-                )}
-              </div>
-            </header>
-            {error && (
-              <div className="error-banner" role="alert">
-                <span>{error}</span>
-                <button
-                  onClick={() => {
-                    setError("");
-                    setRevision((v) => v + 1);
-                    setReaderRetry((v) => v + 1);
-                  }}
-                >
-                  重试
-                </button>
-              </div>
-            )}
-            <article
-              className="reader-scroll"
-              ref={scroll}
-              onScroll={() => {
-                clearTimeout(scrollTimer.current);
-                scrollTimer.current = setTimeout(persistPosition, 350);
-              }}
-              aria-busy={reading}
-            >
-              {reading || (selected && reader?.id !== selected) ? (
-                <p className="empty-state">正在打开原文…</p>
-              ) : reader && reader.id === selected ? (
-                <div className="reader-document">
-                  <h1>{reader.title}</h1>
-                  <div className="document-meta">
-                    <span>
-                      <span className="meta-label">作者 / 来源</span>{" "}
-                      {reader.author || reader.sourceLabel}
-                    </span>
-                    <span>
-                      <span className="meta-label">
-                        {reader.publishedAt ? "发布于" : "获取于"}
-                      </span>{" "}
-                      {dateLabel(reader.publishedAt || reader.capturedAt)}
-                    </span>
-                    <span>
-                      {reader.origin === "archive"
-                        ? "历史资料"
-                        : reader.dataKind === "demo"
-                          ? "示例数据"
-                          : "公开来源"}
-                    </span>
-                    <span>{reader.analysis ? "已有分析" : "未分析"}</span>
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong>{reader?.entities[0]?.name || "Library"}</strong>
                   </div>
-                  {reader.sourceUrl && (
-                    <a
-                      className="original-link"
-                      href={reader.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
+                  <div className="reader-actions">
+                    {reader && (
+                      <>
+                        <button
+                          className={`icon-button ${reader.state.saved ? "active" : ""}`}
+                          aria-label={
+                            reader.state.saved
+                              ? "Unsave article"
+                              : "Save article"
+                          }
+                          title={
+                            reader.state.saved
+                              ? "Unsave article"
+                              : "Save article"
+                          }
+                          onClick={() =>
+                            void updateState(reader.id, {
+                              saved: !reader.state.saved,
+                            }).catch(reportError)
+                          }
+                        >
+                          <Bookmark
+                            size={17}
+                            fill={reader.state.saved ? "currentColor" : "none"}
+                          />
+                        </button>
+                        <button
+                          className="icon-button"
+                          aria-label={
+                            reader.state.read ? "Mark unread" : "Mark read"
+                          }
+                          title={
+                            reader.state.read ? "Mark unread" : "Mark read"
+                          }
+                          onClick={() =>
+                            void updateState(reader.id, {
+                              read: !reader.state.read,
+                            }).catch(reportError)
+                          }
+                        >
+                          <Check size={17} />
+                        </button>
+                        <button
+                          className="icon-button"
+                          title="View evidence"
+                          aria-label="View evidence"
+                          aria-pressed={panel === "evidence"}
+                          onClick={() =>
+                            setPanel(
+                              panel === "evidence" ? "context" : "evidence",
+                            )
+                          }
+                        >
+                          <FileSearch size={17} />
+                        </button>
+                        <button
+                          className="icon-button"
+                          title="Sources and targets"
+                          aria-label="Sources and targets"
+                          aria-pressed={panel === "context"}
+                          onClick={() =>
+                            setPanel(panel === "context" ? null : "context")
+                          }
+                        >
+                          <PanelRight size={17} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </header>
+                {error && (
+                  <div className="error-banner" role="alert">
+                    <span>{error}</span>
+                    <button
+                      onClick={() => {
+                        setError("");
+                        setRevision((v) => v + 1);
+                        setReaderRetry((v) => v + 1);
+                      }}
                     >
-                      原始来源 <ExternalLink size={13} />
-                    </a>
-                  )}
-                  <div className="document-rule" />
-                  <h2 className="section-label">原文</h2>
-                  {reader.bodyStatus === "available" ? (
-                    <AnnotatedSource entry={reader} client={client} onError={reportError} />
+                      Retry
+                    </button>
+                  </div>
+                )}
+                <article
+                  className="reader-scroll"
+                  ref={scroll}
+                  onScroll={() => {
+                    clearTimeout(scrollTimer.current);
+                    scrollTimer.current = setTimeout(persistPosition, 350);
+                  }}
+                  aria-busy={reading}
+                >
+                  {reading || (selected && reader?.id !== selected) ? (
+                    <p className="empty-state">Opening article…</p>
+                  ) : reader && reader.id === selected ? (
+                    <div className="reader-document">
+                      <h1>{reader.title}</h1>
+                      <div className="document-meta">
+                        <span>
+                          <span className="meta-label">Author / source</span>{" "}
+                          {reader.author || reader.sourceLabel}
+                        </span>
+                        <span>
+                          <span className="meta-label">
+                            {reader.publishedAt ? "Published" : "Captured"}
+                          </span>{" "}
+                          {dateLabel(reader.publishedAt || reader.capturedAt)}
+                        </span>
+                        <span>
+                          {reader.origin === "archive"
+                            ? "Archive"
+                            : reader.dataKind === "demo"
+                              ? "Demo data"
+                              : "Public source"}
+                        </span>
+                        <span>
+                          {reader.analysis
+                            ? "Existing analysis"
+                            : "Not analyzed"}
+                        </span>
+                      </div>
+                      {reader.sourceUrl && (
+                        <a
+                          className="original-link"
+                          href={reader.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Original source <ExternalLink size={13} />
+                        </a>
+                      )}
+                      <div className="document-rule" />
+                      <h2 className="section-label">Source text</h2>
+                      {reader.bodyStatus === "available" ? (
+                        <AnnotatedSource
+                          entry={reader}
+                          client={client}
+                          onError={reportError}
+                        />
+                      ) : (
+                        <p className="status-note">
+                          The local body is missing or failed its integrity
+                          check. The original link remains available.
+                        </p>
+                      )}
+                      <button
+                        className="reader-evidence"
+                        onClick={() => setPanel("evidence")}
+                        aria-label="Inspect evidence for this article"
+                      >
+                        <FileSearch size={17} />
+                        <span>
+                          <strong>Evidence and sources</strong>
+                          <small>Source version, linked claims and gaps</small>
+                        </span>
+                      </button>
+                      {reader.analysis && (
+                        <section className="analysis-section">
+                          <h2 className="section-label">Existing analysis</h2>
+                          <Markdown>{reader.analysis.text}</Markdown>
+                        </section>
+                      )}
+                    </div>
                   ) : (
-                    <p className="status-note">
-                      本地正文缺失或校验失败。原始来源链接仍可使用。
-                    </p>
+                    <div className="empty-state">
+                      <Inbox size={28} />
+                      <h2>No event selected</h2>
+                    </div>
                   )}
-                  <button className="reader-evidence" onClick={() => setPanel("evidence")}
-                    aria-label="检查当前资料的证据记录">
-                    <FileSearch size={17} /><span><strong>证据与来源</strong><small>查看原文版本、可核对的论断与缺口</small></span>
-                  </button>
-                  {reader.analysis && (
-                    <section className="analysis-section">
-                      <h2 className="section-label">已有分析</h2>
-                      <Markdown>{reader.analysis.text}</Markdown>
-                    </section>
-                  )}
-                </div>
-              ) : (
-                <div className="empty-state">
-                  <Inbox size={28} />
-                  <h2>尚未选择事件</h2>
-                </div>
-              )}
-            </article>
-            </>}
+                </article>
+              </>
+            )}
           </div>
-          {panel === "context" && reader && reader.id === selected && !target && (
-            <ContextPanel
-              entry={reader}
-              client={client}
-              target={null}
-              onTargetChange={(next) => { if (next) openTarget(next); }}
-              onClose={() => setPanel(null)}
-            />
-          )}
-          {panel === "evidence" && reader && reader.id === selected && !target && <EvidencePanel entry={reader} client={client}
-            onBack={() => setPanel("context")} onClose={() => setPanel(null)} />}
+          {panel === "context" &&
+            reader &&
+            reader.id === selected &&
+            !target && (
+              <ContextPanel
+                entry={reader}
+                client={client}
+                target={null}
+                onTargetChange={(next) => {
+                  if (next) openTarget(next);
+                }}
+                onClose={() => setPanel(null)}
+              />
+            )}
+          {panel === "evidence" &&
+            reader &&
+            reader.id === selected &&
+            !target && (
+              <EvidencePanel
+                entry={reader}
+                client={client}
+                onBack={() => setPanel("context")}
+                onClose={() => setPanel(null)}
+              />
+            )}
           {(panel === "sources" || panel === "jobs") && (
             <aside
               className="context-panel"
-              aria-label={panel === "sources" ? "关注来源列表" : "任务列表"}
+              aria-label={panel === "sources" ? "Sources" : "Activity"}
             >
               <div className="panel-heading">
-                <h2>{panel === "sources" ? "关注来源" : "获取任务"}</h2>
+                <h2>{panel === "sources" ? "Sources" : "Activity"}</h2>
                 <button
                   className="icon-button"
-                  title="关闭面板"
-                  aria-label="关闭面板"
+                  title="Close panel"
+                  aria-label="Close panel"
                   onClick={() => setPanel(null)}
                 >
                   <X size={16} />
@@ -698,7 +852,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                     onClick={() => void command(() => client.refresh())}
                   >
                     <RefreshCw size={14} />
-                    刷新三个来源
+                    Refresh three sources
                   </button>
                   {sources.map((source) => (
                     <section className="source-row" key={source.id}>
@@ -706,17 +860,23 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                         {source.name}
                       </a>
                       <p>{statuses[source.status] || source.status}</p>
-                      <small>最近成功：{dateLabel(source.last_success)}</small>
+                      <small>
+                        Last success: {dateLabel(source.last_success)}
+                      </small>
                     </section>
                   ))}
                 </>
               ) : (
                 <>
-                  {!jobs.length && <p className="muted">尚无获取任务</p>}
+                  {!jobs.length && (
+                    <p className="muted">No acquisition tasks yet</p>
+                  )}
                   {jobs.map((job) => (
                     <section className="job-row" key={job.id}>
                       <h3>
-                        {job.kind === "import" ? "导入链接" : "刷新关注来源"}
+                        {job.kind === "import"
+                          ? "Import link"
+                          : "Refresh sources"}
                       </h3>
                       <span className={`job-status ${job.status}`}>
                         {statuses[job.status] || job.status}
@@ -727,7 +887,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          原链接 <ExternalLink size={12} />
+                          Original link <ExternalLink size={12} />
                         </a>
                       )}
                       {job.results.map((result, i) => (
@@ -735,8 +895,9 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                           <strong>{result.name}</strong>
                           {result.added !== undefined && (
                             <p>
-                              新增 {result.added} · 更新 {result.updated} · 重复{" "}
-                              {result.duplicate} · 失败 {result.failed}
+                              Added {result.added} · Updated {result.updated} ·
+                              Duplicate {result.duplicate} · Failed{" "}
+                              {result.failed}
                             </p>
                           )}
                           {result.outcome && (
@@ -744,9 +905,9 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                               {
                                 (
                                   {
-                                    added: "已加入资料库",
-                                    updated: "已保存新版本",
-                                    duplicate: "已有相同内容",
+                                    added: "Added to library",
+                                    updated: "New version saved",
+                                    duplicate: "Content already exists",
                                   } as Record<string, string>
                                 )[result.outcome]
                               }
@@ -760,7 +921,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                                 setPanel(null);
                               }}
                             >
-                              阅读文章
+                              Read article
                             </button>
                           )}
                           {result.error && (
@@ -783,7 +944,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
                             void command(() => client.retry(job.id))
                           }
                         >
-                          重试任务
+                          Retry task
                         </button>
                       )}
                     </section>
@@ -794,6 +955,15 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           )}
         </div>
       </main>
+      <LibraryWorkspace
+        client={client}
+        active={workspace === "library"}
+        requestedConcept={libraryConcept}
+        onSelectEvent={(id) => {
+          setLibraryOrigin(true);
+          select(id);
+        }}
+      />
       <dialog ref={dialog} className="import-dialog">
         <form
           onSubmit={(event) => {
@@ -802,18 +972,18 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           }}
         >
           <div className="panel-heading">
-            <h2>添加文章链接</h2>
+            <h2>Add article link</h2>
             <button
               type="button"
               className="icon-button"
-              title="关闭"
-              aria-label="关闭"
+              title="Close"
+              aria-label="Close"
               onClick={() => dialog.current?.close()}
             >
               <X size={18} />
             </button>
           </div>
-          <label htmlFor="article-url">公开文章 URL</label>
+          <label htmlFor="article-url">Public article URL</label>
           <input
             id="article-url"
             type="url"
@@ -824,12 +994,13 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
             placeholder="https://…"
           />
           <p className="muted">
-            支持公开 HTML 文章；暂不处理登录内容、PDF 和音视频。
+            Public HTML articles only. Login-only content, PDFs, audio and video
+            are not supported yet.
           </p>
           {dialogError && <p role="alert">{dialogError}</p>}
           <button className="command-button" disabled={submitting}>
             <Link2 size={16} />
-            {submitting ? "提交中…" : "获取文章"}
+            {submitting ? "Submitting…" : "Fetch article"}
           </button>
         </form>
       </dialog>

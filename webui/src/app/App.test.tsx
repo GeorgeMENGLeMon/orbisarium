@@ -6,10 +6,10 @@ import { fixtureClient } from '../test/fixtureClient';
 describe('teaching environment', () => {
   it('renders the project and labels the offline dataset', async () => {
     render(<App client={fixtureClient()} />);
-    await screen.findByText('3 条');
-    expect(screen.getByText('GetInformation')).toBeVisible();
-    expect(screen.getAllByText('示例数据').length).toBeGreaterThan(0);
-    expect(screen.getByText('3 条')).toBeVisible();
+    await screen.findByText('3 items');
+    expect(screen.getByLabelText('GetInformation')).toBeVisible();
+    expect(screen.getAllByText('Demo data').length).toBeGreaterThan(0);
+    expect(screen.getByText('3 items')).toBeVisible();
   });
 
   it('does not invent real-time or verified status', () => {
@@ -19,6 +19,6 @@ describe('teaching environment', () => {
 
   it('accepts an empty fixture without failing', () => {
     render(<App client={fixtureClient([])} />);
-    expect(screen.getByText('0 条')).toBeVisible();
+    expect(screen.getByText('0 items')).toBeVisible();
   });
 });

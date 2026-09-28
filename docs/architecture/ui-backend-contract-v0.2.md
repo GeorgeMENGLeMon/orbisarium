@@ -2,7 +2,7 @@
 
 Status: active design/implementation contract.
 
-Updated: 2026-09-26.
+Updated: 2026-09-29.
 
 Supersedes `ui-backend-contract-v0.1.md` for the current Figma prototype direction while preserving V0.1 as historical design context.
 
@@ -382,6 +382,94 @@ Exact endpoint naming remains an implementation decision.
 - PDF annotation UI;
 - Reader Focus Mode;
 - final color, typography, icons, motion, and branding.
+
+## 19. Stream / Library dogfood increment
+
+Approved after the reading loop: navigation has two primary destinations, **Stream**
+and **Library**, with **Sources** and **Activity** lower in the rail. Saved is a
+Stream reading filter and an article action, not a second navigation destination.
+All UI copy, dates and accessibility names are English. Documents, user notes and
+directory descriptions keep their original languages.
+
+Stream uses one 32px heading/search row, one 32px Focus row and reading filters.
+Search replaces the heading within its existing row; a nonempty query remains
+visible. Focus remains an explicit multi-select operation, not an auto-applied
+change while editing the selector. A default control region <=144px is tested.
+This is an approved usability revision, not a claim that new Figma frames exist.
+
+Library provides All, People, Labs & Teams, Concepts and Works. Seminar,
+community, institute, project and organization types remain distinct. All supports
+type filtering; target and work views support directory-direction filtering.
+Each workspace keeps its filters and list position during navigation. Library
+detail history restores its own position; reading a local work has a return to
+Library action. Narrow screens switch between list and detail.
+
+### Local directory contract
+
+- An explicit `scripts/workbench.py import-library` command imports the 18-person
+  registry, 22 P0 Lab seeds and 100 Source Atlas records. It backs up SQLite first,
+  saves a per-run receipt, and never mutates active collection configuration.
+- `entities` remains the identity system. `wb_directory_records` stores the
+  directory-record-to-entity mapping and original review metadata; it is not a
+  second person/lab table. Existing Workbench IDs for OpenAI, Anthropic and
+  DeepMind are explicitly reused. Names or shared institution URLs alone never
+  merge identities. Stable-ID conflicts require review.
+- The legacy `person_dair_ai` ID is retained with organization classification.
+  FAI Seminar is a seminar, not a laboratory. The source registry is not rewritten.
+- Existing directory topic labels form a read-only concept projection with
+  `basis=directory_topic`. Only whitespace and case are normalized. Semantic
+  synonyms and different levels of granularity remain separate.
+- Recommended readings are URL-deduplicated works with
+  `relation=recommended_reading`. Their topics come from the recommending
+  profiles, not an independent content classifier. Neither recommendation nor a
+  topic tag establishes authorship, employment or collaboration.
+- Review status/date, candidate status, missing channels and capture health are
+  separate. Manual source review is not proof of automated collection. New
+  directory channels are always capture-unverified; collection dates are only
+  shown where there is a stored local receipt.
+- `GET /api/v1/workbench/library`, `/library/concepts`, `/library/works` are
+  read-only, paginated projections. The existing `/targets/{entity_id}` adds
+  directory metadata, concepts and recommended works. No GET starts an import.
+
+## 20. Discovery and relationships (future, not implemented)
+
+Keep four domain categories distinct: concrete people/institutions; works such as
+papers and code; concepts such as questions and methods; dated events. Source
+documents and versions support the relationships between them.
+
+The intended discovery path is: source mention -> identity disambiguation ->
+entity/concept candidate -> source-backed relationship -> review and refresh.
+
+1. Factual relationships (employment, authorship, publication, proposed method)
+   require source, time range and review state. Historical employment is not
+   silently displayed as current affiliation.
+2. Similarity links explain their basis, such as shared directory topics or
+   readings. They are not factual collaboration edges.
+3. Research hypotheses (possible collaboration, technology transfer, shifting
+   demand) carry supporting material and explicit open questions.
+
+Start graphs around a selected person, team or question. Every edge must open
+its evidence or explain why it is only a similarity/hypothesis. No decorative
+global graph or automatic ontology merge is part of the current increment.
+
+## 21. AI Workspace and personal research (future, not implemented)
+
+An independent AI Workspace should support durable conversations, selected
+articles/targets/concepts as context, cross-document comparisons, citation
+backlinks, and saving discussion as notes or research questions. Short questions
+may start in the reader rail; sustained discussion belongs in the full workspace.
+Context must retain document/version IDs and source-bound references.
+
+Provider integration and the conversation UI are separate decisions. Verify
+available models, reasoning support, privacy boundaries and costs before enabling
+either. [OpenAI ChatKit](https://developers.openai.com/api/docs/guides/chatkit) is
+an option to evaluate, not a chosen dependency or a promise to embed ChatGPT.
+No model calls, API keys or chat controls are added by the Library increment.
+
+Two further destinations remain reserved product directions, not navigation:
+**Notebooks / Projects** for personal questions and judgments, and
+**Opportunities** for admissions, jobs and competitions. Add their navigation
+only when each has a usable workflow.
 
 ## Related
 

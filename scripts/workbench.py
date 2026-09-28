@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("start", "serve", "import-archive"))
+    parser.add_argument("command", choices=("start", "serve", "import-archive", "import-library"))
     parser.add_argument(
         "--root", type=Path, default=Path.home() / ".local/share/getinformation/workbench"
     )
@@ -28,6 +28,12 @@ def main():
     args = parser.parse_args()
     root = args.root.expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if args.command == "import-library":
+        from getinfo.workbench.store import WorkbenchStore
+
+        report = WorkbenchStore(root).import_library(repo_root=REPO)
+        print(json.dumps({k: v if not isinstance(v, list) else len(v) for k, v in report.items()}, indent=2))
+        return
     if args.command == "import-archive":
         if not args.database or not args.archive_root:
             parser.error("--database and --archive-root required")

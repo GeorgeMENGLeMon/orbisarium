@@ -27,6 +27,19 @@ with tempfile.TemporaryDirectory(prefix="getinfo-browser-") as directory:
             article(f"https://example.com/test-{i}", f"测试资料 {i + 1}: Research reading fixture"),
             entities=[{"id": f"fixture-lab-{i}", "name": f"Fixture Lab {i + 1}", "kind": "organization"}],
         )
+    app.state.workbench.import_library(records=[
+        {"id": "fixture-researcher", "name": "Fixture Researcher", "kind": "researcher",
+         "identity_url": "https://example.com/person", "topics": ["AI infra", "Sequence models"],
+         "status": "candidate", "why": "Synthetic profile for browser tests.",
+         "channels": {"research": "https://example.com/research", "x": None},
+         "open_questions": "Affiliation not verified.",
+         "artifact": {"title": "Fixture method", "url": "https://example.com/test-0", "type": "technical article", "review": "Synthetic reading note. " * 50},
+         "more": ["https://example.com/external-paper"]},
+        {"id": "fixture-institute", "name": "Fixture Institute", "kind": "lab",
+         "identity_url": "https://example.com/institute", "topics": ["AI infra"]},
+        {"id": "fixture-seminar", "name": "Fixture Seminar", "kind": "seminar",
+         "identity_url": None, "topics": []},
+    ] + [{"id": f"directory-fixture-{i}", "name": f"Z Directory Fixture {i:03}", "kind": "researcher", "topics": []} for i in range(110)])
 
     def capture(url):
         if "blocked" in url:

@@ -48,13 +48,16 @@ export function ContextPanel({
     | { url?: string; platform?: string }[]
     | undefined;
   return (
-    <aside className="context-panel context-rail" aria-label="来源与目标">
+    <aside
+      className="context-panel context-rail"
+      aria-label="Sources and targets"
+    >
       <div className="panel-heading">
-        <h2>{target ? "目标档案" : "CONTEXT"}</h2>
+        <h2>{target ? "Target profile" : "CONTEXT"}</h2>
         <button
           className="icon-button"
-          title="关闭上下文"
-          aria-label="关闭上下文"
+          title="Close context"
+          aria-label="Close context"
           onClick={onClose}
         >
           <X size={16} />
@@ -63,25 +66,25 @@ export function ContextPanel({
       {target ? (
         <>
           <button className="text-button" onClick={() => onTargetChange(null)}>
-            返回来源
+            Back to source
           </button>
           <h3>{target.name}</h3>
           <p className="muted">{target.kind}</p>
           {identity?.canonical_url && (
             <a href={identity.canonical_url} target="_blank" rel="noreferrer">
-              身份入口 <ExternalLink size={12} />
+              Identity page <ExternalLink size={12} />
             </a>
           )}
           {topics?.length ? (
             <p>{topics.join(" · ")}</p>
           ) : (
-            <p className="muted">当前资料未提供研究方向。</p>
+            <p className="muted">No research directions are provided.</p>
           )}
           {channels
             ?.filter((c) => c.url?.startsWith("https://"))
             .map((c, i) => (
               <a key={i} href={c.url} target="_blank" rel="noreferrer">
-                {c.platform || "公开渠道"} <ExternalLink size={12} />
+                {c.platform || "Public channel"} <ExternalLink size={12} />
               </a>
             ))}
         </>
@@ -110,7 +113,7 @@ export function ContextPanel({
                 </button>
               ))
             ) : (
-              <p className="muted">尚未绑定人物或 Lab</p>
+              <p className="muted">No person or lab linked</p>
             )}
           </section>
           <section className="context-section">
@@ -118,32 +121,38 @@ export function ContextPanel({
             <h3>{entry.sourceLabel}</h3>
             {entry.sourceUrl && (
               <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
-                打开原始来源 <ExternalLink size={12} />
+                Open original source <ExternalLink size={12} />
               </a>
             )}
             <dl>
-              <dt>获取日期</dt>
+              <dt>Captured</dt>
               <dd>{dateLabel(entry.capturedAt)}</dd>
-              <dt>正文状态</dt>
+              <dt>Source body</dt>
               <dd>
-                {entry.bodyStatus === "available" ? "本地正文可读" : "正文缺失"}
+                {entry.bodyStatus === "available"
+                  ? "Local body available"
+                  : "Body missing"}
               </dd>
             </dl>
           </section>
           <section className="context-section">
             <h3 className="eyebrow">ANALYSIS</h3>
-            <p>{entry.analysis ? "已有与本版原文关联的分析" : "未分析"}</p>
+            <p>
+              {entry.analysis
+                ? "Analysis linked to this source version"
+                : "Not analyzed"}
+            </p>
           </section>
           <details className="source-details">
-            <summary>来源记录</summary>
+            <summary>Source record</summary>
             <dl>
-              <dt>内容指纹</dt>
-              <dd className="hash">{entry.contentHash || "不可用"}</dd>
+              <dt>Content fingerprint</dt>
+              <dd className="hash">{entry.contentHash || "Unavailable"}</dd>
             </dl>
           </details>
         </>
       )}
-      {error && <p className="status-note">详情暂不可用：{error}</p>}
+      {error && <p className="status-note">Details unavailable: {error}</p>}
     </aside>
   );
 }

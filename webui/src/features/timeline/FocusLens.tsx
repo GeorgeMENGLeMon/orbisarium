@@ -53,10 +53,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
   return (
     <div className="focus-lens" ref={root}>
       <div className="focus-heading">
-        <span>FOCUS LENS</span>
-        <span>
-          {selected.length ? `${selected.length} 个目标` : "人物与 Lab"}
-        </span>
+        <span>Focus</span>
       </div>
       <div className="focus-chips">
         {!selected.length && <span className="focus-chip all-chip">All</span>}
@@ -64,8 +61,8 @@ export function FocusLens({ entities, selected, onChange }: Props) {
           <button
             key={entity.id}
             className="focus-chip"
-            title={`移除 ${entity.name}`}
-            aria-label={`移除 ${entity.name}`}
+            title={`Remove ${entity.name}`}
+            aria-label={`Remove ${entity.name}`}
             onClick={() => onChange(selected.filter((id) => id !== entity.id))}
           >
             <span>{entity.name}</span>
@@ -75,7 +72,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
         {selected.length > 2 && (
           <button
             className="focus-chip"
-            aria-label={`查看全部 ${selected.length} 个关注目标`}
+            aria-label={`Show all ${selected.length} focused targets`}
             onClick={show}
           >
             +{selected.length - 2}
@@ -84,7 +81,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
         <button
           ref={trigger}
           className="focus-chip add-focus"
-          aria-label="选择关注人物与 Lab"
+          aria-label="Choose people and labs"
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="focus-selector"
@@ -105,8 +102,8 @@ export function FocusLens({ entities, selected, onChange }: Props) {
             <h2>Focus Timeline</h2>
             <button
               className="icon-button"
-              aria-label="关闭关注选择"
-              title="关闭"
+              aria-label="Close Focus selector"
+              title="Close"
               onClick={dismiss}
             >
               <X size={15} />
@@ -116,8 +113,8 @@ export function FocusLens({ entities, selected, onChange }: Props) {
             <Search size={14} />
             <input
               ref={search}
-              aria-label="搜索人物与 Lab"
-              placeholder="搜索人物或 Lab"
+              aria-label="Search people and labs"
+              placeholder="Search people or labs"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -131,7 +128,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
                   <button
                     className="focus-chip"
                     key={entity.id}
-                    aria-label={`取消选择 ${entity.name}`}
+                    aria-label={`Deselect ${entity.name}`}
                     onClick={() =>
                       setDraft(draft.filter((id) => id !== entity.id))
                     }
@@ -140,7 +137,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
                     <X size={10} />
                   </button>
                 ))}
-              {!draft.length && <span className="muted">全部目标</span>}
+              {!draft.length && <span className="muted">All targets</span>}
             </div>
           </section>
           <section className="focus-options">
@@ -158,7 +155,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
                     disabled={!draft.includes(entity.id) && draft.length >= 50}
                     title={
                       draft.length >= 50 && !draft.includes(entity.id)
-                        ? "一次最多关注 50 个目标"
+                        ? "Up to 50 targets at a time"
                         : undefined
                     }
                     onChange={(event) =>
@@ -171,12 +168,12 @@ export function FocusLens({ entities, selected, onChange }: Props) {
                   />
                 </label>
               ))}
-              {!options.length && <p className="muted">没有匹配的目标</p>}
+              {!options.length && <p className="muted">No matching targets</p>}
             </div>
           </section>
           <footer>
             <button className="command-button" onClick={dismiss}>
-              取消
+              Cancel
             </button>
             <button
               className="command-button primary"
@@ -185,7 +182,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
                 dismiss();
               }}
             >
-              应用关注
+              Apply Focus
             </button>
           </footer>
         </div>

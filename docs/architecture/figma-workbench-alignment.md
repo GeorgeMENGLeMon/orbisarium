@@ -1,6 +1,6 @@
 # Figma 与 Workbench 实现对照
 
-核查日期：2026-09-28。用途：连接设计 chat、Figma 和工程实现，不代替长期产品约定。
+核查日期：Figma 基线 2026-09-28；本地 Library 验收 2026-09-29。用途：连接设计 chat、Figma 和工程实现，不代替长期产品约定。
 
 ## 先看结论
 
@@ -8,8 +8,8 @@
 Figma 中的 baseline、design、prototype 分别用于保留起点、确定视觉结构、验证操作，
 这里的 React 工作台负责把它们接到真实资料和持久化状态上。
 
-首版 Dogfood 已能本地读资料、收藏、继续阅读和手动获取；本轮补上证据检查、
-完整目标档案和版本绑定的高亮/笔记。它仍不是自动研究系统：新增资料不会自动生成分析，
+首版 Dogfood 已能本地读资料、收藏、继续阅读、手动获取、证据检查及版本绑定的高亮/笔记。
+最新一轮补上英文界面、紧凑 Stream 和本地 Library。它仍不是自动研究系统：新增资料不会自动生成分析，
 证据不足时也不会显示原型中的 `Grounded` 等标记。
 
 ## 共同依据
@@ -58,8 +58,8 @@ Figma 中的 baseline、design、prototype 分别用于保留起点、确定视�
 
 以下差异是明确保留的当前范围，不是已完成的设计还原：
 
-- 导航只放已实现功能：资料、收藏、来源、任务。没有工作的图谱、设置、导出按钮不装成可用。
-- 搜索、未读和收藏是 Dogfood 新增操作；相较原型，时间线上方占用更多高度。
+- 导航只放已实现功能：Stream、Library，底部 Sources、Activity；Saved 只保留在 Stream 筛选和文章操作中。没有工作的图谱、设置、聊天按钮不装成可用。
+- 搜索、未读和收藏是 Dogfood 新增操作。搜索现在替换标题行，Focus 压成固定一行；默认列表起点以不超过 144px 为目标，而非继续累加控件高度。
 - 数据采用实际日期和来源状态。原型的 `Verified`、相对时间、实验数值不复制为真实证据。
 - 原文及已有证据绑定分析可读，但尚无新的自动 Summary / Evidence 综合。证据侧栏展示的是同版来源绑定，不代表独立复核。
 - 目标档案是可读的第一版，不包含原型中尚无本地资料支撑的关系图和自动补全画像。
@@ -101,4 +101,41 @@ Anthropic Research 本地文章检查了 13,983 字正文、真实来源链接�
 Anthropic 档案的 10 条关联动态。真实数据检查不等于外网采集成功或研究结论已核实。
 本轮未启动新的采集、模型调用、云服务或定时任务。
 
-下一轮再讨论中英切换、反馈、关系图与自动研究；本轮继续把真实使用中发现的阅读问题记回此表。
+## 最新增量：英文界面、Stream 与 Library
+
+这轮依据用户确认的计划，不重新绘制 Figma；下面是相对 20:39 / 20:484 的
+明确产品变更，不能描述为新 Figma 节点的逐像素还原。
+
+| 区域 | 已实现变更 | 代码 / 数据 |
+|---|---|---|
+| Stream 顶部 | 同行标题/搜索、32px Focus、All / Unread / Saved；非空搜索保持可见，空搜索可用 Escape 收起 | [App](../../webui/src/app/App.tsx)、[FocusLens](../../webui/src/features/timeline/FocusLens.tsx) |
+| 界面语言 | 控件、状态、日期、无障碍名称统一英文，文档语言为 en；原文/笔记/目录说明不翻写 | [API 类型与日期](../../webui/src/api/workbench.ts)、Reader 组件 |
+| Library 导航 | People、Labs & Teams、Concepts、Works；All 可筛 Seminar 等类型；独立搜索和方向筛选 | [LibraryWorkspace](../../webui/src/features/library/LibraryWorkspace.tsx) |
+| 档案 | 身份、推荐理由、方向、推荐阅读、已有动态、渠道与缺口、目录出处 | [TargetProfile](../../webui/src/features/targets/TargetProfile.tsx) |
+| 名册接入 | 18 人物名册记录 + 22 P0 Lab 种子 + 100 Atlas 记录，映射到现有 entities | [library.py](../../src/getinfo/workbench/library.py) |
+| 两条探索路径 | 人物/团队 → 方向 → 其他对象/作品；方向 → 对象 → 原始材料。可读本地作品打开 Reader，否则外部原文 | `GET /api/v1/workbench/library`、`/library/concepts`、`/library/works`、既有 targets 接口 |
+| 上下文保留 | 两个入口保留各自筛选/列表位置，Library 内有详情返回历史，进入原文后能回 Library | [Library 浏览器测试](../../webui/tests/browser/library.spec.ts) |
+
+### 本地接入记录
+
+- 导入前已有 3 个规范机构实体、110 条文章；目录导入新增 137、复用 3、冲突 0。
+- 第二次导入新增 0、复用 140。最终 140 个对象、111 个目录方向、113 项 URL 去重的推荐阅读。
+- 52 个 Person；85 个 Lab/Team/Group/Organization/Institute/Department；其余为 Seminar、Community、Project。DAIR.AI 沿用旧 ID，但显示为 Organization。
+- 所有 140 条输入都至少存在一个未记录渠道，不会显示全覆盖；40 条 Atlas 精核记录仍与自动采集未验证状态分开。
+- 原 110 条文章、70 条含历史来源的数据库记录、2 个获取任务不因目录导入而增加；配置、定时器、云服务和模型均未动。
+- 本地备份及逐条 receipt 位于运行目录 `library-imports/430128e2da8842b7b24d4a5d9031cd2a/`，SQLite 完整性检查为 `ok`。它不是远端灾备演练。
+
+这轮后端及既有 API 68 项、前端 27 项、浏览器 12 项通过；浏览器覆盖
+1440、876、390 三种宽度以及已读/收藏、证据、笔记、失败重试、分页、双向探索和位置保持。
+界面截图位于 `webui/test-results/`，测试资料仍清楚标为合成内容。另在实际运行库
+走通 Tri Dao → AI infra → 相关人物/团队及阅读目录，三种宽度的 Stream 列表
+起点均为 136px、无横向溢出和页面异常；真实截图及回执位于
+`output/workbench-library-qa/`，可用 `webui/scripts/verify-local-library.mjs` 重新检查。
+该检查只读取本机页面，不点击刷新、导入或外部原文；不属于实时采集成功证明。
+独立审查发现的缺失身份网址误复用与切换入口丢失分页问题，均已补回归测试并修复；
+缺少正向身份匹配的改名进入冲突清单，已加载的目录分页随入口切换保留。
+当前改动验收与 Git 同步状态以本轮交付消息和提交记录为准，不由旧版验证数字推断。
+
+完整关系图、自动身份/概念发现、AI Workspace、Notebooks / Projects、Opportunities
+仅写入 [同一份产品约定第 19–21 节](ui-backend-contract-v0.2.md#19-stream--library-dogfood-increment)。
+不显示占位导航，不把推荐关联冒充任职/合作事实，不预先选定聊天服务商。

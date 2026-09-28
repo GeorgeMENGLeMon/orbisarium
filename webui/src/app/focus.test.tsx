@@ -9,15 +9,15 @@ it("applies multiple targets together without replacing the selected reader", as
   const user = userEvent.setup();
   render(<App client={fixtureClient()} />);
   await screen.findByRole("heading", { name: exampleEvents[0].title });
-  const trigger = screen.getByRole("button", { name: "选择关注人物与 Lab" });
+  const trigger = screen.getByRole("button", { name: "Choose people and labs" });
   await user.click(trigger);
   await user.click(
     screen.getByRole("checkbox", { name: /Example Researcher B/ }),
   );
-  expect(screen.getByText("3 条")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "取消" }));
+  expect(screen.getByText("3 items")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Cancel" }));
   expect(trigger).toHaveFocus();
-  expect(screen.getByText("3 条")).toBeVisible();
+  expect(screen.getByText("3 items")).toBeVisible();
   await user.click(trigger);
   expect(
     screen.getByRole("checkbox", { name: /Example Researcher B/ }),
@@ -26,30 +26,30 @@ it("applies multiple targets together without replacing the selected reader", as
     screen.getByRole("checkbox", { name: /Example Researcher B/ }),
   );
   await user.click(screen.getByRole("checkbox", { name: /Example Lab C/ }));
-  await user.click(screen.getByRole("button", { name: "应用关注" }));
-  await waitFor(() => expect(screen.getByText("2 条")).toBeVisible());
+  await user.click(screen.getByRole("button", { name: "Apply Focus" }));
+  await waitFor(() => expect(screen.getByText("2 items")).toBeVisible());
   expect(
     screen.getByRole("heading", { name: exampleEvents[0].title }),
   ).toBeVisible();
   expect(
     screen.queryByRole("button", { name: exampleEvents[0].title }),
   ).not.toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "移除 Example Lab C" }));
-  await waitFor(() => expect(screen.getByText("1 条")).toBeVisible());
+  await user.click(screen.getByRole("button", { name: "Remove Example Lab C" }));
+  await waitFor(() => expect(screen.getByText("1 item")).toBeVisible());
   await user.click(
-    screen.getByRole("button", { name: "移除 Example Researcher B" }),
+    screen.getByRole("button", { name: "Remove Example Researcher B" }),
   );
-  await waitFor(() => expect(screen.getByText("3 条")).toBeVisible());
+  await waitFor(() => expect(screen.getByText("3 items")).toBeVisible());
 });
 
 it("supports searching, Escape and keyboard focus in the anchored selector", async () => {
   const user = userEvent.setup();
   render(<App client={fixtureClient()} />);
-  await screen.findByText("3 条");
-  const trigger = screen.getByRole("button", { name: "选择关注人物与 Lab" });
+  await screen.findByText("3 items");
+  const trigger = screen.getByRole("button", { name: "Choose people and labs" });
   trigger.focus();
   await user.keyboard("{Enter}");
-  const search = screen.getByRole("textbox", { name: "搜索人物与 Lab" });
+  const search = screen.getByRole("textbox", { name: "Search people and labs" });
   expect(search).toHaveFocus();
   await user.type(search, "Researcher");
   expect(screen.getAllByRole("checkbox")).toHaveLength(1);
@@ -61,7 +61,7 @@ it("supports searching, Escape and keyboard focus in the anchored selector", asy
     screen.queryByRole("dialog", { name: "Focus Timeline" }),
   ).not.toBeInTheDocument();
   expect(trigger).toHaveFocus();
-  expect(screen.getByText("3 条")).toBeVisible();
+  expect(screen.getByText("3 items")).toBeVisible();
 });
 
 it("opens a target independently of event selection; Shift-click toggles focus", async () => {
@@ -71,20 +71,20 @@ it("opens a target independently of event selection; Shift-click toggles focus",
   render(<App client={client} />);
   await screen.findByRole("heading", { name: exampleEvents[0].title });
   const target = screen.getByRole("button", {
-    name: "查看 Example Researcher B 的档案",
+    name: "View Example Researcher B profile",
   });
   await user.click(target);
   expect(await screen.findByRole("heading", { name: "Example Researcher B" })).toBeVisible();
   expect(profile).toHaveBeenCalledWith("demo-person-b");
-  await user.click(screen.getByRole("button", { name: "返回研究文章" }));
+  await user.click(screen.getByRole("button", { name: "Back to article" }));
   expect(screen.getByRole("heading", { name: exampleEvents[0].title })).toBeVisible();
   await user.keyboard("{Shift>}");
   await user.click(target);
   await user.keyboard("{/Shift}");
-  await waitFor(() => expect(screen.getByText("1 条")).toBeVisible());
+  await waitFor(() => expect(screen.getByText("1 item")).toBeVisible());
   await user.click(
     screen.getByRole("button", { name: exampleEvents[1].title }),
   );
   await screen.findByRole("heading", { name: exampleEvents[1].title });
-  expect(screen.queryByRole("region", { name: "目标档案页面" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("region", { name: "Target profile" })).not.toBeInTheDocument();
 });

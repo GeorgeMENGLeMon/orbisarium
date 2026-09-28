@@ -14,12 +14,12 @@ it("persists selection and saved state across a remount", async () => {
     screen.getByRole("button", { name: exampleEvents[1].title }),
   );
   await screen.findByRole("heading", { name: exampleEvents[1].title });
-  await user.click(screen.getByRole("button", { name: "收藏文章" }));
-  await screen.findByRole("button", { name: "取消收藏文章" });
+  await user.click(screen.getByRole("button", { name: "Save article" }));
+  await screen.findByRole("button", { name: "Unsave article" });
   first.unmount();
   render(<App client={client} />);
   await screen.findByRole("heading", { name: exampleEvents[1].title });
-  expect(screen.getByRole("button", { name: "取消收藏文章" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Unsave article" })).toBeVisible();
 });
 it("has an actionable backend failure state without showing fixtures", async () => {
   const client = fixtureClient();
@@ -29,18 +29,19 @@ it("has an actionable backend failure state without showing fixtures", async () 
   render(<App client={client} />);
   await screen.findByRole("alert");
   expect(screen.getByText("Backend unavailable")).toBeVisible();
-  expect(screen.queryByText("示例数据")).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "重试" })).toBeVisible();
+  expect(screen.queryByText("Demo data")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
 });
 it("filters by search and does not lose the selected reader", async () => {
   const user = userEvent.setup();
   render(<App client={fixtureClient()} />);
   await screen.findByRole("heading", { name: exampleEvents[0].title });
+  await user.click(screen.getByRole("button", { name: "Search Stream" }));
   await user.type(
-    screen.getByRole("textbox", { name: "搜索资料" }),
+    screen.getByRole("textbox", { name: "Search articles" }),
     "Inference",
   );
-  await waitFor(() => expect(screen.getByText("1 条")).toBeVisible());
+  await waitFor(() => expect(screen.getByText("1 item")).toBeVisible());
   expect(
     screen.getByRole("heading", { name: exampleEvents[0].title }),
   ).toBeVisible();
@@ -74,7 +75,7 @@ it("retries a failed reader request without changing the selected event", async 
   };
   render(<App client={client} />);
   await screen.findByText("Reader unavailable");
-  await userEvent.click(screen.getByRole("button", { name: "重试" }));
+  await userEvent.click(screen.getByRole("button", { name: "Retry" }));
   expect(
     await screen.findByRole("heading", { name: exampleEvents[0].title }),
   ).toBeVisible();
@@ -87,11 +88,11 @@ it("removes an unbookmarked item from the saved timeline but keeps its reader", 
   render(<App client={client} />);
   await screen.findByRole("heading", { name: exampleEvents[0].title });
   await user.click(
-    screen.getAllByRole("button", { name: "收藏" })[0],
+    screen.getAllByRole("button", { name: "Saved" })[0],
   );
-  await waitFor(() => expect(screen.getByText("1 条")).toBeVisible());
-  await user.click(screen.getByRole("button", { name: "取消收藏文章" }));
-  await waitFor(() => expect(screen.getByText("0 条")).toBeVisible());
+  await waitFor(() => expect(screen.getByText("1 item")).toBeVisible());
+  await user.click(screen.getByRole("button", { name: "Unsave article" }));
+  await waitFor(() => expect(screen.getByText("0 items")).toBeVisible());
   expect(
     screen.getByRole("heading", { name: exampleEvents[0].title }),
   ).toBeVisible();

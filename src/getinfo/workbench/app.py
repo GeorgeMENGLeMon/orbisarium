@@ -3,6 +3,7 @@ from __future__ import annotations
 import secrets
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import HTTPException, Query, Request, Response
@@ -135,6 +136,24 @@ def create_workbench_app(root: Path, *, start_worker=True):
     @app.get(prefix + "/targets/{entity_id}")
     def target_profile(entity_id: str):
         return store.target_profile(entity_id)
+
+    @app.get(prefix + "/library")
+    def library(
+        category: Literal["all", "people", "labs", "concepts", "works"] = "all",
+        q: str = Query(default="", max_length=500), kind: str = "", concept: str = "",
+        entity_id: str = "", limit: int = Query(default=100, ge=1, le=200),
+        offset: int = Query(default=0, ge=0),
+    ):
+        return store.library(category=category, q=q, kind=kind, concept=concept,
+                             entity_id=entity_id, limit=limit, offset=offset)
+
+    @app.get(prefix + "/library/concepts")
+    def concepts(q: str = Query(default="", max_length=500), offset: int = Query(default=0, ge=0), limit: int = Query(default=100, ge=1, le=200)):
+        return store.library(category="concepts", q=q, offset=offset, limit=limit)
+
+    @app.get(prefix + "/library/works")
+    def works(q: str = Query(default="", max_length=500), concept: str = "", entity_id: str = "", offset: int = Query(default=0, ge=0), limit: int = Query(default=100, ge=1, le=200)):
+        return store.library(category="works", q=q, concept=concept, entity_id=entity_id, offset=offset, limit=limit)
 
     @app.get(prefix + "/events/{event_id}/annotations")
     def annotations(event_id: str):

@@ -47,13 +47,13 @@ describe('Lesson 3: selectedEventId', () => {
     const initialData = JSON.stringify(exampleEvents);
     render(<App client={fixtureClient()} />);
     await screen.findByRole('heading', {name:exampleEvents[0].title});
-    const timeline = screen.getByRole('region', { name: '研究动态' });
+    const timeline = screen.getByRole('region', { name: 'Research stream' });
     const reader = screen.getByRole('main', { name: 'Reader' });
     const nav = screen.getByRole('navigation', { name: 'Workspace' });
     for (const event of [...exampleEvents, exampleEvents[0]]) {
       await user.click(screen.getByRole('button', { name: event.title }));
       expect(screen.getByRole('main', { name: 'Reader' })).toBe(reader);
-      expect(screen.getByRole('region', { name: '研究动态' })).toBe(timeline);
+      expect(screen.getByRole('region', { name: 'Research stream' })).toBe(timeline);
       expect(screen.getByRole('navigation', { name: 'Workspace' })).toBe(nav);
       expect(await within(reader).findByRole('heading', { name: event.title })).toBeVisible();
       expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(1);
@@ -65,7 +65,7 @@ describe('Lesson 3: selectedEventId', () => {
 
   it('has no active event for an empty dataset', () => {
     render(<App client={fixtureClient([])} />);
-    expect(within(screen.getByRole('main', { name: 'Reader' })).getByText('尚未选择事件')).toBeVisible();
+    expect(within(screen.getByRole('main', { name: 'Reader' })).getByText('No event selected')).toBeVisible();
     expect(screen.queryByRole('button', { pressed: true })).not.toBeInTheDocument();
   });
 });

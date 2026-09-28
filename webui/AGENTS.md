@@ -3,7 +3,9 @@
 The user explicitly changed the division of work: implement a usable local product
 first, then teach from working code. The earlier learner-owned exercises below
 are historical, not a restriction on implementation. Promote their assertions to
-normal product tests. Preserve Chinese accessibility labels and existing edits.
+normal product tests. The approved Library iteration uses English UI and
+accessibility labels. Preserve source documents, user notes, directory text and
+unrelated existing edits in their original languages.
 Real local data is the default; fixtures must remain explicitly synthetic.
 Backend and isolated local database changes are authorized for dogfood. No cloud,
 scheduled jobs, external models, or private browser access are authorized.

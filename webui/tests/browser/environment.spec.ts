@@ -8,9 +8,9 @@ test("Figma geometry and anchored focus preserve reading context", async ({
   await expect(page.locator(".timeline-item").first()).toBeAttached();
   if (
     mobile &&
-    (await page.getByRole("button", { name: "返回时间线" }).isVisible())
+    (await page.getByRole("button", { name: "Back to Stream" }).isVisible())
   ) {
-    await page.getByRole("button", { name: "返回时间线" }).click();
+    await page.getByRole("button", { name: "Back to Stream" }).click();
   }
   await page
     .getByRole("button", { name: "测试资料 2: Research reading fixture" })
@@ -53,18 +53,18 @@ test("Figma geometry and anchored focus preserve reading context", async ({
   await expect
     .poll(() => page.locator(".reader-scroll").evaluate((e) => e.scrollTop))
     .toBe(350);
-  if (mobile) await page.getByRole("button", { name: "返回时间线" }).click();
-  const trigger = page.getByRole("button", { name: "选择关注人物与 Lab" });
+  if (mobile) await page.getByRole("button", { name: "Back to Stream" }).click();
+  const trigger = page.getByRole("button", { name: "Choose people and labs" });
   await trigger.click();
   const popover = page.getByRole("dialog", { name: "Focus Timeline" });
   await expect(popover).toBeVisible();
   const box = await popover.boundingBox();
   await popover
-    .getByRole("textbox", { name: "搜索人物与 Lab" })
+    .getByRole("textbox", { name: "Search people and labs" })
     .fill("Fixture Lab 1");
   await expect(popover.getByRole("checkbox")).toHaveCount(1);
   expect((await popover.boundingBox())!.height).toBe(box!.height);
-  await popover.getByRole("textbox", { name: "搜索人物与 Lab" }).fill("");
+  await popover.getByRole("textbox", { name: "Search people and labs" }).fill("");
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
@@ -74,7 +74,7 @@ test("Figma geometry and anchored focus preserve reading context", async ({
     path: testInfo.outputPath("focus-selector.png"),
     fullPage: true,
   });
-  await popover.getByRole("button", { name: "应用关注" }).click();
+  await popover.getByRole("button", { name: "Apply Focus" }).click();
   await expect(page.locator(".timeline-item")).toHaveCount(2);
   if (!mobile) {
     await expect(
@@ -91,21 +91,21 @@ test("Figma geometry and anchored focus preserve reading context", async ({
   await expect(popover).toHaveCount(0);
   await expect(trigger).toBeFocused();
   const previousPosition = await page.locator(".reader-scroll").evaluate((e) => e.scrollTop);
-  await page.getByRole("button", { name: "查看 Fixture Lab 1 的档案" }).click();
+  await page.getByRole("button", { name: "View Fixture Lab 1 profile" }).click();
   await expect(
     page.getByRole("heading", { name: "Fixture Lab 1" }),
   ).toBeVisible();
-  await expect(page.getByText("本地尚无关联事件。")).toHaveCount(0);
-  await page.getByRole("button", { name: "返回研究文章" }).click();
+  await expect(page.getByText("No linked local events. This directory has not started collection.")).toHaveCount(0);
+  await page.getByRole("button", { name: "Back to article" }).click();
   await expect(
     page.getByRole("heading", { name: "测试资料 2: Research reading fixture" }),
   ).toBeVisible();
   expect(
     await page.locator(".reader-scroll").evaluate((e) => e.scrollTop),
   ).toBe(previousPosition);
-  await page.getByRole("button", { name: "查看证据" }).click();
-  await expect(page.getByRole("complementary", { name: "证据检查" })).toBeVisible();
-  await expect(page.getByText("尚无可核验证据")).toBeVisible();
+  await page.getByRole("button", { name: "View evidence" }).click();
+  await expect(page.getByRole("complementary", { name: "Evidence Inspector" })).toBeVisible();
+  await expect(page.getByText("No verifiable evidence yet")).toBeVisible();
   await expect(page.getByRole("heading", { name: "测试资料 2: Research reading fixture" })).toBeVisible();
   expect(await page.locator(".reader-scroll").evaluate((e) => e.scrollTop)).toBe(previousPosition);
   await page.screenshot({
@@ -137,12 +137,12 @@ test("real API reading, keyboard, saved state, import and source refresh", async
   await page.goto("/");
   if (testInfo.project.name === "narrow") {
     await expect(page.locator(".timeline-item").first()).toBeAttached();
-    if (await page.getByRole("button", { name: "返回时间线" }).isVisible())
-      await page.getByRole("button", { name: "返回时间线" }).click();
+    if (await page.getByRole("button", { name: "Back to Stream" }).isVisible())
+      await page.getByRole("button", { name: "Back to Stream" }).click();
   }
   await expect(page.getByText("GetInformation")).toBeVisible();
-  await expect(page.getByText("本地研究资料库")).toBeVisible();
-  await expect(page.getByRole("region", { name: "研究动态" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Stream", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Research stream" })).toBeVisible();
   const entry = page.getByRole("button", {
     name: "测试资料 2: Research reading fixture",
   });
@@ -152,10 +152,10 @@ test("real API reading, keyboard, saved state, import and source refresh", async
   await expect(
     page.getByRole("heading", { name: "测试资料 2: Research reading fixture" }),
   ).toBeVisible();
-  if (await page.getByRole("button", { name: "收藏文章", exact: true }).count())
-    await page.getByRole("button", { name: "收藏文章", exact: true }).click();
+  if (await page.getByRole("button", { name: "Save article", exact: true }).count())
+    await page.getByRole("button", { name: "Save article", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "取消收藏文章" }),
+    page.getByRole("button", { name: "Unsave article" }),
   ).toBeVisible();
   await page.locator(".reader-scroll").evaluate((element) => {
     element.scrollTop = 350;
@@ -178,7 +178,7 @@ test("real API reading, keyboard, saved state, import and source refresh", async
     page.getByRole("heading", { name: "测试资料 2: Research reading fixture" }),
   ).toBeAttached();
   await expect(
-    page.getByRole("button", { name: "取消收藏文章" }),
+    page.getByRole("button", { name: "Unsave article" }),
   ).toBeVisible();
   await expect
     .poll(() => page.locator(".reader-scroll").evaluate((e) => e.scrollTop))
@@ -188,29 +188,29 @@ test("real API reading, keyboard, saved state, import and source refresh", async
     fullPage: true,
   });
   if (testInfo.project.name === "narrow")
-    await page.getByRole("button", { name: "返回时间线" }).click();
-  await page.getByRole("button", { name: "添加文章链接" }).click();
+    await page.getByRole("button", { name: "Back to Stream" }).click();
+  await page.getByRole("button", { name: "Add article link" }).click();
   await page
-    .getByRole("textbox", { name: "公开文章 URL" })
+    .getByRole("textbox", { name: "Public article URL" })
     .fill("https://example.com/new-" + testInfo.project.name);
-  await page.getByRole("button", { name: "获取文章", exact: true }).click();
+  await page.getByRole("button", { name: "Fetch article", exact: true }).click();
   await expect(
     page
-      .getByRole("complementary", { name: "任务列表" })
-      .getByText("已加入资料库")
+      .getByRole("complementary", { name: "Activity" })
+      .getByText("Added to library")
       .first(),
   ).toBeVisible({ timeout: 15000 });
-  await page.getByRole("button", { name: "阅读文章" }).first().click();
+  await page.getByRole("button", { name: "Read article" }).first().click();
   await expect(
     page.getByRole("heading", { name: "测试导入: Public article fixture" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "关注来源", exact: true }).click();
-  await page.getByRole("button", { name: "刷新三个来源" }).click();
+  await page.getByRole("button", { name: "Sources", exact: true }).click();
+  await page.getByRole("button", { name: "Refresh three sources" }).click();
   await expect(page.getByText("fixture_source_failure").first()).toBeVisible({
     timeout: 15000,
   });
   await expect(
-    page.getByRole("button", { name: "重试任务" }).first(),
+    page.getByRole("button", { name: "Retry task" }).first(),
   ).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath("tasks.png"),
@@ -229,8 +229,8 @@ test("source annotation persists and stays anchored to selected text", async ({ 
   await page.goto("/");
   if (testInfo.project.name === "narrow") {
     await expect(page.locator(".timeline-item").first()).toBeAttached();
-    if (await page.getByRole("button", { name: "返回时间线" }).isVisible())
-      await page.getByRole("button", { name: "返回时间线" }).click();
+    if (await page.getByRole("button", { name: "Back to Stream" }).isVisible())
+      await page.getByRole("button", { name: "Back to Stream" }).click();
   }
   await page.getByRole("button", { name: "测试资料 1: Research reading fixture" }).click();
   await expect(page.getByRole("heading", { name: "测试资料 1: Research reading fixture" })).toBeVisible();
@@ -250,14 +250,14 @@ test("source annotation persists and stays anchored to selected text", async ({ 
       inSurface: element.closest(".annotation-surface")?.contains(range.commonAncestorContainer) };
   });
   expect(selectionState).toEqual({ text: "Section", block: "line:1", inSurface: true });
-  await page.getByRole("button", { name: "为所选文字添加笔记" }).click();
-  await page.getByRole("textbox", { name: "批注内容" }).fill("Read this source again");
-  await page.getByRole("button", { name: "保存" }).click();
-  await expect(page.getByRole("region", { name: "我的笔记" }).getByText("Read this source again").first()).toBeVisible();
+  await page.getByRole("button", { name: "Add note to selection" }).click();
+  await page.getByRole("textbox", { name: "Note text" }).fill("Read this source again");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByRole("region", { name: "My notes" }).getByText("Read this source again").first()).toBeVisible();
   await expect(page.locator(".annotation-highlight")).not.toHaveCount(0);
   await page.screenshot({ path: testInfo.outputPath("annotation.png"), fullPage: true });
   await page.reload();
-  await expect(page.getByRole("region", { name: "我的笔记" }).getByText("Read this source again").first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "My notes" }).getByText("Read this source again").first()).toBeVisible();
   await expect(page.locator(".annotation-highlight")).not.toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

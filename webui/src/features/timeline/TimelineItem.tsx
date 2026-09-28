@@ -20,7 +20,7 @@ export function TimelineItem({
         {(entity?.name || item.sourceLabel).slice(0, 1)}
       </span>
       <span>{entity?.name || item.sourceLabel}</span>
-      {!item.state.read && <span className="unread-dot" title="未读" />}
+      {!item.state.read && <span className="unread-dot" title="Unread" />}
     </>
   );
   return (
@@ -29,8 +29,8 @@ export function TimelineItem({
         {entity && onTarget ? (
           <button
             className="entity-name entity-link"
-            title={`查看 ${entity.name} 的档案`}
-            aria-label={`查看 ${entity.name} 的档案`}
+            title={`View ${entity.name} profile`}
+            aria-label={`View ${entity.name} profile`}
             onClick={(event) => onTarget(entity, event.shiftKey)}
           >
             {identity}
@@ -41,9 +41,9 @@ export function TimelineItem({
         <time
           className="item-time"
           dateTime={item.publishedAt || item.capturedAt || undefined}
-          title={`${item.publishedAt ? "发布于" : "获取于"} ${dateLabel(item.publishedAt || item.capturedAt)}`}
+          title={`${item.publishedAt ? "Published" : "Captured"} ${dateLabel(item.publishedAt || item.capturedAt)}`}
         >
-          {!item.publishedAt && "获取 "}
+          {!item.publishedAt && "Captured "}
           {dateLabel(item.publishedAt || item.capturedAt)}
         </time>
       </div>
@@ -59,12 +59,12 @@ export function TimelineItem({
           <span className="item-source">{item.sourceLabel}</span>
           <span className="item-state">
             {item.dataKind === "demo"
-              ? "示例"
+              ? "Demo"
               : item.origin === "archive"
-                ? "历史资料"
+                ? "Archive"
                 : item.analysis
-                  ? "已有分析"
-                  : "未分析"}
+                  ? "Existing analysis"
+                  : "Not analyzed"}
           </span>
         </span>
       </button>

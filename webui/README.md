@@ -1,4 +1,4 @@
-# Workbench Dogfood v0.1
+# Workbench Dogfood: Stream & Library
 
 先使用，再结合真实代码学习。现在默认读取本地数据库，不再显示教学示例。
 本轮由 Codex 完成工程实现；没有把这些代码算作你的练习成果。
@@ -17,7 +17,9 @@ python3 scripts/workbench.py start
 被占用时选择空闲端口，不结束其他程序。启动后可以关闭启动终端。
 当前本机实例使用 **http://127.0.0.1:5175**；以启动命令实际返回的网址为准。
 
-- 左侧列表选择事件；搜索标题、作者或来源。Focus Lens 支持搜索和多选人物/Lab，应用后筛选时间线，不替换当前正文。
+- `Stream` 列表选择事件；标题行的搜索图标展开搜索，不增加一行。Focus 保留多选和溢出提示；下方 `All / Unread / Saved` 只筛选列表，不替换当前正文。
+- `Library` 按 People、Labs & Teams、Concepts、Works 浏览目录；All 下还能筛选 Seminar、Community 等准确类型。人物/团队的研究方向可继续进入同方向的对象和推荐作品。
+- 档案和作品之间返回保留上下文；有匹配正文时可 `Read local article`，否则明确标为 `External original`。目录推荐不等于作者作品，目录精核也不等于自动采集验证。
 - 顶部书签收藏文章；全部、未读、收藏视图使用同一份资料，不复制记录。
 - `+` 添加公开 HTML 文章；任务完成后点击「阅读文章」。PDF、X 受限内容、音视频暂不抓取。
 - 来源按钮查看 OpenAI Research、Anthropic Research、Google DeepMind Blog；手动刷新每源最多 10 个候选，串行处理。
@@ -27,7 +29,7 @@ python3 scripts/workbench.py start
 - 在原文的单个段落或标题内选中文字，使用轻量工具条高亮、添加笔记或复制。刷新后恢复；原文变更时旧批注待核对，不自动错位迁移。跨段选区会提示不支持。
 - 关闭或刷新后恢复选择与阅读位置；正文版本改变时重置位置，保留收藏。
 
-历史资料标明「历史资料」；没有可靠发布时间时显示「获取于」。新内容明确「未分析」。
+界面与无障碍名称使用英语；原文、已有笔记和目录说明保持原语言。历史资料标明 `Archive`；没有可靠发布时间时显示 `Captured`，新内容明确 `Not analyzed`。
 现存旧分析只有与正文的版本 ID 和哈希同时一致才能显示，不把旧日报的主题判断冒充当前原文分析。
 
 ## 数据与停止
@@ -61,11 +63,28 @@ python3 scripts/workbench.py import-archive \
 
 ## 检查与边界
 
+首次接入本地名册（只导入目录，不获取新闻）：
+
 ```bash
-python3 -m pytest -q tests/test_workbench_dogfood.py tests/test_workbench_reading_loop.py
+python3 scripts/workbench.py import-library
+```
+
+导入前 SQLite 快照与新增、复用、冲突、缺失渠道清单保存在本地运行目录
+`library-imports/<run-id>/`。同一目录重复导入不会重复建立身份；有冲突时保留原身份。
+输入来自 `config/people-registry.yaml`、P0 Lab 种子和
+`docs/research/source-atlas/catalog.jsonl`，并非新一轮身份/网页核验。
+目录只读关联不新增自动追踪任务，不写来源运行配置。
+
+```bash
+python3 -m pytest -q tests/test_workbench_dogfood.py tests/test_workbench_reading_loop.py tests/test_workbench_library.py
 npm --prefix webui run check
 npm --prefix webui run test:browser
 ```
+
+对已启动且已导入目录的真实本地实例，可在 `webui/` 执行
+`node scripts/verify-local-library.mjs`。默认检查 5175；可用 `WORKBENCH_URL`
+指定其他本机端口。只访问本地页面，输出三种宽度截图和检查回执到
+`output/workbench-library-qa/`；不会点击获取操作。
 
 浏览器测试使用独立的临时 SQLite 和受控文章响应，验证完整 API/界面流程；
 它不是外网成功证据。现场获取回执另存于
@@ -87,6 +106,7 @@ npm --prefix webui run test:browser
 | 4. 存储 | [store](../src/getinfo/workbench/store.py) | ID、版本、去重、收藏与阅读位置 |
 | 5. 获取 | [ingest](../src/getinfo/workbench/ingest.py)、[network](../src/getinfo/workbench/network.py)、[jobs](../src/getinfo/workbench/jobs.py) | 安全边界、正文提取和可恢复任务 |
 | 6. 阅读闭环 | [EvidencePanel](src/features/reader/EvidencePanel.tsx)、[TargetProfile](src/features/targets/TargetProfile.tsx)、[AnnotatedSource](src/features/reader/AnnotatedSource.tsx) | 证据边界、档案返回与版本绑定批注 |
+| 7. Library | [LibraryWorkspace](src/features/library/LibraryWorkspace.tsx)、[目录接入](../src/getinfo/workbench/library.py) | 身份去重、只读方向/作品投影、探索路径与返回状态 |
 
 整体实现和验收范围见 [Dogfood 说明](../docs/architecture/workbench-dogfood-v0.1.md)。
 先实际阅读几篇，再记录「哪个操作打断了阅读」「哪篇正文缺失或时间不对」。这些问题优先修复。

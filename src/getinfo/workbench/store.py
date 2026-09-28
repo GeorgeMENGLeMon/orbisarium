@@ -14,6 +14,7 @@ from getinfo.source_documents.versioning import CapturedPage
 from getinfo.sources.identity import canonicalize_url
 from getinfo.storage.sqlite_capsule import init_sqlite
 from getinfo.utils import utc_now
+from getinfo.workbench import library
 
 SOURCES = (
     {
@@ -99,6 +100,7 @@ class WorkbenchStore:
         init_sqlite(self.db)
         with self.connection() as conn:
             conn.executescript(SCHEMA)
+            conn.executescript(library.SCHEMA)
             for source in SOURCES:
                 conn.execute(
                     "INSERT OR IGNORE INTO sources(id,name,type,platform,status,raw_json) VALUES(?,?,'official_blog','web','candidate',?)",
@@ -128,6 +130,12 @@ class WorkbenchStore:
 
     def repository(self, conn):
         return SourceDocumentRepository(conn, object_root=self.objects, dialect="sqlite")
+
+    def import_library(self, *, records=None, repo_root=None):
+        return library.import_records(self, records=records, repo_root=repo_root)
+
+    def library(self, **filters):
+        return library.query(self, **filters)
 
     def save_article(
         self,
@@ -410,8 +418,9 @@ class WorkbenchStore:
                 (entity_id,),
             ).fetchall()
             source_rows = conn.execute(
-                """SELECT DISTINCT s.id,s.name,s.raw_json FROM sources s
+                """SELECT DISTINCT s.id,s.name,s.raw_json,h.last_success FROM sources s
                 JOIN wb_items i ON i.source_id=s.id
+                LEFT JOIN wb_source_health h ON h.source_id=s.id
                 WHERE EXISTS(SELECT 1 FROM json_each(i.entities_json) e
                   WHERE json_extract(e.value,'$.id')=?) ORDER BY s.name""",
                 (entity_id,),
@@ -439,20 +448,20 @@ class WorkbenchStore:
         for source in source_rows:
             url = json.loads(source["raw_json"] or "{}").get("url")
             if url and not any(c["url"] == url for c in verified_channels):
-                verified_channels.append({"type": source["name"], "url": url, "status": "tracked_source"})
+                verified_channels.append({"type": source["name"], "url": url, "status": "tracked_source", "lastSuccess": source["last_success"]})
         gaps = []
         if not identity["canonicalUrl"]:
-            gaps.append("身份官网尚未核实")
+            gaps.append("Official identity page has not been confirmed.")
         if not topics:
-            gaps.append("研究方向尚未核实")
+            gaps.append("Research directions have not been confirmed.")
         if not verified_channels:
-            gaps.append("尚未记录目标官方渠道")
-        return {
+            gaps.append("No official channels have been recorded.")
+        return library.extend_profile(self, {
             "identity": identity, "topics": topics,
             "whyTracked": profile["why_tracked"] if profile else None,
             "channels": verified_channels, "activity": [self.item(row) for row in rows],
             "gaps": gaps, "profileStatus": "profiled" if profile else "partial",
-        }
+        })
 
     @staticmethod
     def _annotation(row):

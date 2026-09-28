@@ -1,4 +1,8 @@
-import type { Annotation, ReaderEntry, WorkbenchClient } from "../api/workbench";
+import type {
+  Annotation,
+  ReaderEntry,
+  WorkbenchClient,
+} from "../api/workbench";
 import type { WorkbenchEvent } from "../data/types";
 import { exampleEvents } from "../data/exampleEvents";
 
@@ -58,34 +62,83 @@ export function fixtureClient(
     },
     evidence: async (id) => {
       const item = items.find((i) => i.id === id)!;
-      return { eventId: id, versionId: item.versionId, contentHash: item.contentHash,
-        bodyStatus: item.bodyStatus, sourceUrl: item.sourceUrl, sourceLabel: item.sourceLabel,
-        capturedAt: item.capturedAt, publishedAt: item.publishedAt,
-        excerpt: item.body?.slice(0, 500) ?? null, status: "unavailable", claims: [] };
+      return {
+        eventId: id,
+        versionId: item.versionId,
+        contentHash: item.contentHash,
+        bodyStatus: item.bodyStatus,
+        sourceUrl: item.sourceUrl,
+        sourceLabel: item.sourceLabel,
+        capturedAt: item.capturedAt,
+        publishedAt: item.publishedAt,
+        excerpt: item.body?.slice(0, 500) ?? null,
+        status: "unavailable",
+        claims: [],
+      };
     },
     targetProfile: async (id) => {
-      const entity = items.flatMap((item) => item.entities).find((e) => e.id === id)!;
-      return { identity: { id, name: entity.name, kind: entity.kind, canonicalUrl: null },
-        topics: [], whyTracked: null, channels: [],
-        activity: items.filter((item) => item.entities.some((e) => e.id === id)),
-        gaps: ["身份官网尚未核实"], profileStatus: "partial" };
+      const entity = items
+        .flatMap((item) => item.entities)
+        .find((e) => e.id === id)!;
+      return {
+        identity: {
+          id,
+          name: entity.name,
+          kind: entity.kind,
+          canonicalUrl: null,
+        },
+        topics: [],
+        whyTracked: null,
+        channels: [],
+        activity: items.filter((item) =>
+          item.entities.some((e) => e.id === id),
+        ),
+        gaps: ["Official identity page has not been confirmed."],
+        profileStatus: "partial",
+        concepts: [],
+        works: [],
+        directory: null,
+      };
     },
-    annotations: async (id) => ({ active: structuredClone(annotations.get(id) || []), stale: [], staleCount: 0 }),
+    library: async () => ({
+      items: [],
+      total: 0,
+      nextOffset: null,
+      kinds: [],
+      concepts: [],
+    }),
+    annotations: async (id) => ({
+      active: structuredClone(annotations.get(id) || []),
+      stale: [],
+      staleCount: 0,
+    }),
     createAnnotation: async (id, input) => {
       const item = items.find((i) => i.id === id)!;
-      const saved: Annotation = { ...input, id: `annotation-${Date.now()}`, eventId: id,
-        documentId: item.documentId, note: input.note ?? null,
-        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+      const saved: Annotation = {
+        ...input,
+        id: `annotation-${Date.now()}`,
+        eventId: id,
+        documentId: item.documentId,
+        note: input.note ?? null,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
       annotations.set(id, [...(annotations.get(id) || []), saved]);
       return saved;
     },
     updateAnnotation: async (id, note) => {
-      const annotation = [...annotations.values()].flat().find((a) => a.id === id)!;
+      const annotation = [...annotations.values()]
+        .flat()
+        .find((a) => a.id === id)!;
       annotation.note = note;
       return structuredClone(annotation);
     },
     deleteAnnotation: async (id) => {
-      for (const [eventId, rows] of annotations) annotations.set(eventId, rows.filter((a) => a.id !== id));
+      for (const [eventId, rows] of annotations)
+        annotations.set(
+          eventId,
+          rows.filter((a) => a.id !== id),
+        );
     },
     state: async (id, patch) => {
       const item = items.find((i) => i.id === id)!;
