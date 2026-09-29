@@ -528,3 +528,31 @@ This file preserves the actionable project context and rationale at high fidelit
 
 For a lossless archive of every user question, complete assistant answer, link and supported attachment, import a ChatGPT shared-conversation snapshot or official account data export and store a sanitized transcript separately. See `docs/context/README.md`.
 
+
+
+## Product-feel design checkpoint — 2026-09-29
+
+A dedicated design diagnosis concluded that the current prototype is structurally strong but still feels unfinished because it lacks screen-level art direction and optical polish.
+
+Key gaps:
+
+- visual hierarchy;
+- optical spacing/rhythm;
+- restraint / excessive chrome;
+- icon consistency;
+- motion choreography;
+- content realism;
+- signature-interaction emphasis;
+- removal of implementation/debug language.
+
+The two intended signature interactions are:
+
+1. Entity Timeline;
+2. Local Semantic Space.
+
+Feature expansion should pause while Home + Library receive a dedicated V0.3 Product Feel Pass.
+
+Read:
+
+- `docs/context/records/2026-09-29-product-feel-diagnosis.md` — preserved question + full design diagnosis;
+- `docs/design/getinformation-product-feel-v0.3.md` — actionable art-direction brief.
