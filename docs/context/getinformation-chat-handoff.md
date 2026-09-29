@@ -236,19 +236,17 @@ Make does not replace the GitHub production app and does not automatically becom
 
 ### Current Make status
 
-The Make project has moved beyond the original Plan-only state.
+The **intended/current working mode is Plan**.
 
-The Plan amendment has been applied, and Make has started generating the actual React prototype source. The live Make source now includes:
+The amended Plan is now complete and is the current decision surface. The user briefly clicked Build by accident, which produced a generated React source snapshot / later Make version, then switched back to Plan mode. That generated code should be treated as an **unreviewed accidental build artifact**, not as an approved or completed UX prototype.
 
-- App shell and global state;
-- Stream components and timeline;
-- Reader / Context / Evidence / annotation components;
-- Library Graph/List, Target Profile and Target Context;
-- Operations Drawer;
-- pane resize hook;
-- demo data.
+Important distinction:
 
-This means the Make file is now in an early **Build / implementation** state rather than a blank scaffold. Interactive correctness and visual fidelity still need review before any Make result is treated as approved product behavior.
+- Plan: current authoritative Make work state;
+- generated React source: useful evidence of what Make attempted during the accidental Build;
+- visible UX prototype: not yet reviewed/accepted and may not currently be surfaced in the Make UI.
+
+Therefore do not describe Make as having completed Build until the user intentionally starts Build and a visible runnable prototype is reviewed.
 
 The generated plan is detailed and proposes:
 
@@ -273,13 +271,13 @@ The three requested Plan amendments have now been reflected in the live Make Pla
 
 #### A. Library design context
 
-The amended Plan now explicitly forbids approximation and adds a Library gate: the actual `Library / Approved Desktop` must be fetched successfully before Library implementation.
+The amended Plan now explicitly forbids approximation and adds a Library gate: the actual `Library / Approved Desktop` must be fetched successfully before intentional Library Build.
 
-However, the live Make source already contains Library component code while the Plan text still says the Library frame had not yet been fetched during planning. This needs verification before treating the Library prototype as faithful to Figma.
+The accidental generated source already contains Library component code, but because that source came from the accidental Build and the Plan still says the Library frame was not fetched during planning, it must be ignored as a visual authority artifact.
 
-Review rule:
+Intentional Build rule:
 
-> Confirm whether Make actually resolved the canonical Library frame before generating the current Library source. If not, treat the current Library implementation as provisional and re-run/refine it after the correct Figma context is attached.
+> Before writing/accepting Library UI, Make must successfully load the canonical Library frame. If it cannot, halt the Library portion rather than approximate it.
 
 #### B. Demo relationship safety
 
