@@ -11,9 +11,11 @@ This directory exists so a new ChatGPT chat, Work/Codex session, or human collab
 Read these in order:
 
 1. `getinformation-chat-handoff.md` — current high-fidelity semantic handoff.
-2. `../architecture/figma-visual-source-of-truth.md` — visual authority.
-3. `../architecture/figma-workbench-alignment.md` — implementation/design alignment.
-4. `../architecture/ui-backend-contract-v0.2.md` — behavior/data semantics.
+2. `getinformation-source-index.md` — links to current Figma Design, Figma Make, repo authority and historical sources.
+3. `conversation-preservation.md` — how this long-running chat is archived and refreshed.
+4. `../architecture/figma-visual-source-of-truth.md` — visual authority.
+5. `../architecture/figma-workbench-alignment.md` — implementation/design alignment.
+6. `../architecture/ui-backend-contract-v0.2.md` — behavior/data semantics.
 
 The handoff is a **living context snapshot**, not a replacement for source artifacts.
 
