@@ -24,6 +24,13 @@
   direction in `docs/architecture/adaptive-intelligence-graph-v2.md`.
 
 
+
+## Conversation / Handoff Context
+
+- For GetInformation product-design, Figma, Figma Make, or long-running WebUI continuation work, read `docs/context/getinformation-chat-handoff.md` before proposing changes.
+- Treat `docs/context/getinformation-chat-handoff.md` as the current semantic handoff, not as a verbatim transcript. Follow its linked Figma/architecture authority docs for the actual approved state.
+- When a meaningful design/Make/implementation checkpoint is approved, refresh the handoff and source index so a new chat can resume without reconstructing the discussion from memory.
+
 ## Figma Visual Authority
 
 - Before any GetInformation WebUI visual/layout change, read `docs/architecture/figma-visual-source-of-truth.md`.
