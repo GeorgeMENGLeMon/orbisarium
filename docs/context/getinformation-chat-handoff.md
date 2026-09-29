@@ -236,9 +236,19 @@ Make does not replace the GitHub production app and does not automatically becom
 
 ### Current Make status
 
-The Make project is still in **Plan** stage.
+The Make project has moved beyond the original Plan-only state.
 
-The current Make source scaffold has not built the prototype yet; its `src/App.tsx` is effectively blank.
+The Plan amendment has been applied, and Make has started generating the actual React prototype source. The live Make source now includes:
+
+- App shell and global state;
+- Stream components and timeline;
+- Reader / Context / Evidence / annotation components;
+- Library Graph/List, Target Profile and Target Context;
+- Operations Drawer;
+- pane resize hook;
+- demo data.
+
+This means the Make file is now in an early **Build / implementation** state rather than a blank scaffold. Interactive correctness and visual fidelity still need review before any Make result is treated as approved product behavior.
 
 The generated plan is detailed and proposes:
 
@@ -257,33 +267,33 @@ The generated plan is detailed and proposes:
 - restrained motion;
 - demo entities/events/edges.
 
-### Important Build blockers / amendments
+### Important amendment status / remaining review gates
 
-Do not approve Build until these are addressed:
+The three requested Plan amendments have now been reflected in the live Make Plan/source. Remaining work is review/QA rather than merely amending the old Plan:
 
 #### A. Library design context
 
-The plan explicitly says it failed to fetch the actual `Library / Approved Desktop` and would approximate Library from Stream/spec.
+The amended Plan now explicitly forbids approximation and adds a Library gate: the actual `Library / Approved Desktop` must be fetched successfully before Library implementation.
 
-That is not acceptable for final visual fidelity.
+However, the live Make source already contains Library component code while the Plan text still says the Library frame had not yet been fetched during planning. This needs verification before treating the Library prototype as faithful to Figma.
 
-Build rule:
+Review rule:
 
-> Load the actual Library Approved Desktop frame successfully before implementing Library. If it cannot be read, stop the Library portion rather than approximate the visual layout.
+> Confirm whether Make actually resolved the canonical Library frame before generating the current Library source. If not, treat the current Library implementation as provisional and re-run/refine it after the correct Figma context is attached.
 
 #### B. Demo relationship safety
 
-The plan includes questionable factual demo edges between real entities.
+This amendment has been applied.
 
-Build rule:
+The live demo data now states that prototype-only relationships between real entities must not be labeled factual. Current graph edges are similarity/hypothesis and relationship detail surfaces mark them as demo.
 
-> Do not present invented or unverified real-world relationships as factual. Use grounded relations, clearly synthetic demo entities, or label prototype-only links as similarity/hypothesis/demo.
+Continue to preserve this rule in all later prototype iterations.
 
 #### C. Palette exploration
 
-The current approved visual uses cool gray surfaces such as `#F9FAFB` / `#F3F4F6`, which felt too blue/cold in discussion.
+This amendment has been applied in the live Make source.
 
-Exploratory Make palette proposed:
+The Make prototype now uses the exploratory warmer-neutral palette instead of the original cool gray surfaces:
 
 - main: `#FFFFFF`
 - subtle: `#FAFAF9`
