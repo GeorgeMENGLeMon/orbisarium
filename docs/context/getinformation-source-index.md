@@ -84,3 +84,9 @@ Store imported/sanitized raw transcripts under:
 `docs/context/transcripts/YYYY-MM-DD-getinformation-chat.md`
 
 Do not commit unrelated private account data, secrets, credentials, or sensitive exports.
+
+
+## Design records
+
+- `docs/context/records/2026-09-29-product-feel-diagnosis.md` — full preserved discussion explaining why the prototype still feels unfinished and what mature-product polish requires.
+- `docs/design/getinformation-product-feel-v0.3.md` — current V0.3 product-feel / art-direction brief.
