@@ -23,6 +23,13 @@
 - For system architecture changes, prefer the Adaptive Intelligence Graph V2
   direction in `docs/architecture/adaptive-intelligence-graph-v2.md`.
 
+
+## Figma Visual Authority
+
+- Before any GetInformation WebUI visual/layout change, read `docs/architecture/figma-visual-source-of-truth.md`.
+- The approved Figma page `07 — Approved Visual Spec` is the visual source of truth for Stream and Library. Work/Codex must not silently reinterpret approved spacing, layout, hierarchy, borders, density, typography, pane widths, or motion.
+- If engineering constraints require a visible deviation, update/approve the Figma design first, then implement it. Do not let implementation-side convenience redefine the product visual without prior design approval.
+
 ## Safety
 
 - Never commit secrets, `.env`, `auth.json`, rclone credentials, database dumps, or run capsules.
