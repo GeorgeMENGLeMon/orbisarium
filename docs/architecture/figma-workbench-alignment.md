@@ -80,11 +80,34 @@ Figma 中的 baseline、design、prototype 分别用于保留起点、确定视�
 批注写入仍受本机会话与同源校验；只有正文版本和指纹同时匹配才作为当前高亮恢复。
 在新版本中只报告旧批注数量，不猜测新位置。页面不会执行外部 HTML，也不自动请求外部图片。
 
+
+## Visual authority update — 2026-09-29
+
+From this point forward, approved Figma design is the **visual source of truth** for WebUI implementation. The running WebUI remains the factual record of what is currently shipped, but Work/Codex must not use the existing implementation as permission to visually override an approved Figma state.
+
+Approved implementation page:
+
+- `07 — Approved Visual Spec` — page node `70:2`
+- Stream canonical node: `70:7` — `Stream / Approved Desktop`
+- Library canonical node: `70:123` — `Library / Approved Desktop`
+- visual rules node: `70:242` — `Approved Visual Rules`
+
+See [Figma Visual Source of Truth](figma-visual-source-of-truth.md) for the implementation-fidelity protocol.
+
+The latest approved visual changes are:
+
+- Stream becomes a continuous chronological timeline with a light vertical spine through avatar/event nodes; normal events lose enclosing card borders and selected state uses subtle background instead.
+- Library uses an Obsidian-like local point graph for semantic exploration, with Graph/List as alternate projections over the same objects.
+- Library Target Context rail is widened to 320px and contains relationship context plus a compact Recent Activity event timeline.
+- Sources + Activity are consolidated under one Operations utility entry; Stream and Library remain the two primary workspaces.
+
+`05 — Current Product` remains an implementation snapshot/comparison surface and `06 — Library Exploration` remains exploration history. `07` is the visual implementation authority.
+
 ## 设计与工程怎么配合
 
 1. 设计 chat + Figma 讨论并验证布局、组件和交互；为确定的修改附具体节点链接。
 2. 影响行为或数据的决定更新同一份 [V0.2 约定](ui-backend-contract-v0.2.md)；纯视觉变化更新节点和本表，不反复创建相互竞争的规格。
-3. Work 读取节点、截图和现有代码，在原有数据/API 上实现；若为可用性暂时偏离设计，列明原因与差异。
+3. Work 读取批准 Figma 节点、截图和现有代码，在原有数据/API 上实现；视觉不得自行偏离批准节点。若工程约束要求可见改动，必须先回 Figma 更新/批准，再实现。
 4. 测试行为，再比较同宽截图；区分设计一致性、受控测试通过、真实外网获取成功。
 5. 提交并同步到 GitHub 后，另一个 chat 才能从仓库读到这一轮代码。Figma、聊天和本地 Git 不会自动相互同步。
 
