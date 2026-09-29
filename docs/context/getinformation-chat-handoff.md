@@ -373,6 +373,96 @@ Not:
 
 > I navigated to an unrelated page.
 
+## 15. Latest UX review — Make exploratory direction
+
+The current Make preview exposed several important UX changes to test next. These are exploratory until they are reviewed in Make and then back-ported to Approved Figma.
+
+### Home / temporal timeline
+
+Current Make implementation separates the vertical spine from entity/avatar circles. The intended model is:
+
+- the entity circle is the actual temporal node;
+- the vertical line passes through entity-node centers;
+- timestamp sits beside the node;
+- event title/content sits to the right;
+- lightweight date labels remain on the far left;
+- unread remains a separate state marker.
+
+Home should show a sliding three-day window:
+
+- latest = Today / Yesterday / Day -2;
+- previous window shifts by one day;
+- “Latest” returns to newest three days.
+
+### Library graph
+
+The current Make graph uses whole-canvas pan on normal drag. Desired behavior:
+
+- local force-directed spatial graph;
+- selected entity anchored near center;
+- drag individual node to reposition/pin;
+- neighbors react with force/spring motion;
+- normal node drag does not translate the whole graph;
+- canvas pan, if retained, is secondary;
+- 2D force graph is preferred unless 3D materially improves usability.
+
+### Person identity profile
+
+Person pages should become LinkedIn/Scholar-like research identity pages, while preserving GetInformation’s editorial visual style.
+
+Include:
+
+- real portrait when reliably sourced;
+- current title and organization;
+- concise research identity;
+- homepage / Scholar / GitHub / LinkedIn / social/blog/ORCID-type external links;
+- biography;
+- career/affiliation timeline;
+- research directions;
+- representative works;
+- recent signals;
+- related entities;
+- open questions.
+
+Remove debug-like subtitles such as “Person selected from local semantic graph.”
+
+Same-name people must remain distinct identities using role/org/background/source-based disambiguation.
+
+### Recent Activity
+
+Recent Activity items should link directly to the corresponding Reader item and preserve a return path to the entity profile.
+
+### Verification / evidence presentation
+
+Raw operational fields such as Evidence / Valid range / Review state should not dominate normal profile/reading surfaces.
+
+Desired split:
+
+- front-end Library surfaces show reviewed/high-confidence information and natural source/provenance links;
+- detailed confidence, review, source health, freshness, capture quality and unresolved evidence move into Dashboard;
+- “Why connected?” / source drill-down remains available on demand.
+
+### Primary navigation exploration
+
+Proposed five primary areas:
+
+1. Home — temporal three-day timeline;
+2. Library — people/labs/concepts/works + semantic graph;
+3. Signals — durable archive of collected information/events with tags;
+4. Research — generated research, relationship investigations, synthesis and potential connections;
+5. Dashboard — pipeline/quality/verification/source-health/score backend.
+
+Bottom rail:
+
+- Help;
+- Profile → Settings/account/personalization.
+
+Current Operations should likely be absorbed into Dashboard.
+
+Reusable Make prompt:
+
+- `docs/context/prompts/figma-make-ux-revision-timeline-library.md`
+
 ## 15. Current unresolved questions
 
 - Does the neutral/warm-gray Make palette feel better in a runnable prototype?
