@@ -471,6 +471,79 @@ Two further destinations remain reserved product directions, not navigation:
 **Opportunities** for admissions, jobs and competitions. Add their navigation
 only when each has a usable workflow.
 
+
+## 22. Figma visual authority and implementation fidelity
+
+Approved Figma design is the visual source of truth for WebUI implementation.
+
+Current approved page:
+
+- Figma page: `07 — Approved Visual Spec`
+- page node: `70:2`
+- Stream desktop node: `70:7`
+- Library desktop node: `70:123`
+- visual rules node: `70:242`
+
+Work/Codex must not silently reinterpret approved visual layout, spacing, density, borders, radii, typography hierarchy, pane widths, component composition, or motion intent.
+
+If a production constraint requires a visible deviation, the design must be changed/approved in Figma first. The implementation then follows the revised node.
+
+Figma controls visual form; real data and this contract control truth semantics. No visual mock authorizes fabricated verification, evidence, relationship, or collection state.
+
+The detailed implementation protocol lives in `docs/architecture/figma-visual-source-of-truth.md`.
+
+## 23. Approved Stream visual language
+
+Stream is a temporal exploration surface.
+
+Approved desktop visual rules:
+
+- global rail remains 64px;
+- Stream column remains 340px;
+- events participate in one continuous chronological timeline;
+- a light vertical spine connects avatar/event nodes;
+- the spine means chronology only, not causality;
+- ordinary Event rows have no enclosing card border;
+- hover uses a subtle background;
+- selected Event uses subtle selected background with a small radius rather than a strong outline;
+- unread remains a small blue indicator;
+- date groups may segment the timeline;
+- Reader remains the dominant workspace.
+
+The existing bordered Event-card implementation is now an implementation state to migrate from, not the approved next visual target.
+
+## 24. Approved Library semantic-exploration visual language
+
+Library is a semantic exploration surface.
+
+Approved desktop layout:
+
+- 64px global rail;
+- 340px local Graph/List pane;
+- flexible selected-object main pane;
+- 320px Target Context rail.
+
+Graph and List are alternate projections over the same Library objects.
+
+Graph rules:
+
+- local graph centered on a selected person, lab/team, concept, or work;
+- graph uses point nodes and lightweight labels, not flowchart cards;
+- selected node is visually emphasized;
+- factual edges, similarity edges, and hypothesis edges remain distinct;
+- relationship labels should appear on demand rather than clutter every edge;
+- selecting an edge opens/exposes `Why connected?` context in the right rail;
+- graph is navigation context, not the canonical data store.
+
+Target Context rail may contain:
+
+- selected relationship summary and evidence requirements;
+- Recent Activity rendered as a compact vertical event timeline;
+- source-channel and coverage state.
+
+Primary navigation remains Stream and Library. Sources + Activity are consolidated under one Operations utility entry. Context/Evidence remains Reader-local.
+
+
 ## Related
 
 - `docs/architecture/ui-backend-contract-v0.1.md`
