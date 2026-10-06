@@ -2,9 +2,28 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-06 (final architecture/contract amendments; runtime unchanged).
+Updated: 2026-10-06 (approved minimal offline backend slice; production runtime and visuals unchanged).
 
 Repository: https://github.com/GeorgeMENGLeMon/my-information-research-lab
+
+## Approved Minimal Backend Slice
+
+Architecture V0.1 is now approved. The newest authorization is **one deterministic
+backend vertical slice**, not broad production implementation. See the
+[implementation and reading guide](research-read-slice-v0.1/README.md) and
+[scoped plan](../superpowers/plans/2026-10-06-research-slice.md).
+
+The opt-in `getinfo.research_slice` adapter reuses SQLite, source-document versions
+and Dossier storage. Immutable assertions and monitoring commands derive the
+frozen read models; real ReAct inputs and fictional monitoring/research scenarios
+use separate databases and exports. No new API, migration, collector, model call,
+timer, graph database or frontend/Figma integration is part of this slice.
+An explicit review gates the Signal and a separately approved assertion revision.
+This does not make the production monitoring system complete.
+
+No commit/push is requested for the new implementation in this turn. The following
+Architecture Freeze section describes the earlier documentation-only checkpoint,
+not the current implementation authorization.
 
 ## Architecture Freeze Review Checkpoint
 
@@ -16,7 +35,7 @@ AssertionRevision; explained search fields; and per-neighbor relation/evidence/
 verification/history context. Offline fixture regeneration does not redate source
 observations. See the fixture validation receipt for checks, not deployment proof.
 
-The latest user scope is documentation and offline fixtures only: **do not begin
+At that earlier checkpoint the scope was documentation and offline fixtures only: **do not begin
 broad implementation or database migration until the model is approved**.
 Read [Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md),
 [UI read contracts](../contracts/ui-read-model-v0.1.md) and

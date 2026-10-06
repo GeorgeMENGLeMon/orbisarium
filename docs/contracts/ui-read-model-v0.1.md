@@ -64,6 +64,8 @@ Node group memberships are read-query metadata, can overlap and do not fix geome
 
 Each neighborhood entry exposes its layer through `primaryGroup`/`memberships`, its `inclusionReason`, and `relationContext` for every incident included relation. Each context contains `relationId`, the exact assertion revision, `evidenceIds`, `verification`, and `temporalStatus` (`current`, `historical`, `atemporal`, `unknown`). Parallel current/past connections retain separate contexts; a node does not get one misleading global career status. The selected center in an edgeless graph has an explicit selection reason and an empty context, not invented evidence.
 
+The approved minimal backend slice also populates `epistemicCategory` inside each relation context. This field is optional in the V0.1 TypeScript contract for compatibility with the already frozen fixtures; runtime slice responses always include it. It is the referenced assertion's category, not a category inferred from a node's group.
+
 ## Frozen Monitoring Sequence
 
 `CaptureResult → Observation → CandidateChange → verified Signal → optional AssertionRevision`

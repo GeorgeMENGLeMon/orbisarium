@@ -167,6 +167,7 @@ export interface LocalNeighborhood {
     memberships: ViewGroup[]; hopCount: number; inclusionReason: string;
     relationContext: {
       relationId: Id; assertion: RevisionRef;
+      epistemicCategory?: EpistemicCategory;
       evidenceIds: Id[]; verification: Verification;
       temporalStatus: "current" | "historical" | "atemporal" | "unknown";
     }[];
