@@ -4,6 +4,11 @@ Prepared: **2026-10-05**; final amendments and validation: **2026-10-06**. Statu
 
 ## Read in This Order
 
+For frontend/Make consumption after contract acceptance, use the
+[portable UI export and coverage guide](design-handoff/README.md). Its single
+packet includes all view-required resources in separate grounded/fictional
+namespaces; the frozen files below are unchanged historical inputs.
+
 1. [Research Intelligence Model](../../../architecture/research-intelligence-model-v0.1.md): two peer axes, temporal assertions, relation dimensions, questions/threads, explicit decisions and unresolved persistence choices.
 2. [UI Read Model](../../../contracts/ui-read-model-v0.1.md) and [TypeScript contract](../../../contracts/ui-read-model-v0.1.ts): versioned read boundary, not deployed endpoints or tables.
 3. [Search semantics](../../../architecture/search-semantics-v0.1.md): Matches / Related / Mentioned in and Graph Find intent.

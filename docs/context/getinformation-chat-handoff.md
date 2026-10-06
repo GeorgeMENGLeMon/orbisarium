@@ -2,9 +2,23 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-06 (approved minimal offline backend slice; production runtime and visuals unchanged).
+Updated: 2026-10-06 (portable UI fixture export; production runtime and visuals unchanged).
 
 Repository: https://github.com/GeorgeMENGLeMon/my-information-research-lab
+
+## UI Fixture Export Completion
+
+UI Contract Acceptance passed; the frozen architecture/read contracts are not
+reopened. The latest pass supplies a [portable fixture packet and consumption
+guide](ui-grounded-fixtures/model-v0.1/design-handoff/README.md): normalized views,
+resources, inline provenance, document excerpts and separate GROUNDED/SYNTHETIC
+namespaces. It adds fictional positive Network/canonical-profile coverage and
+retains genuine entity-bound grounded Signals without inventing bindings.
+
+The packet is versioned and deterministic. Full article bodies remain explicitly
+omitted; no API endpoints, frontend/Figma edits, monitoring, runtime database
+changes or new migrations are included. This pass stops at fixtures/validation;
+no new commit/push is requested.
 
 ## Approved Minimal Backend Slice
 

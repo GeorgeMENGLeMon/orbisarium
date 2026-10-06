@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-06 (approved minimal offline backend slice).
+Updated: 2026-10-06 (portable UI fixture export after contract acceptance).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -12,6 +12,8 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 ## Current architecture review and grounded data
 
+- [Portable UI export: packet, coverage and replay](ui-grounded-fixtures/model-v0.1/design-handoff/README.md)
+- [Self-contained GROUNDED / SYNTHETIC design packet](ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json)
 - [Minimal backend slice: implementation, local runner and read models](research-read-slice-v0.1/README.md)
 - [Scoped implementation plan](../superpowers/plans/2026-10-06-research-slice.md)
 - [Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md)
