@@ -2,7 +2,7 @@
 
 Status: active living context for long-running design/research conversations.
 
-Updated: 2026-09-29.
+Updated: 2026-10-06 (final architecture/contract amendments; runtime/design unchanged).
 
 ## Purpose
 
@@ -18,6 +18,22 @@ Read these in order:
 6. `../architecture/ui-backend-contract-v0.2.md` — behavior/data semantics.
 
 The handoff is a **living context snapshot**, not a replacement for source artifacts.
+
+## Current data grounding
+
+[Current UI Data Grounding Report (2026-10-04)](ui-grounded-fixtures/README.md)
+maps the real local backend to Make/UI fields and supplies offline, provenance-bearing
+fixtures. It separates actual records from demo values, documents missing profile/
+graph/evidence data, and does not change the Approved Figma design.
+
+## Architecture contract review
+
+[Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md)
+and its [offline contract fixtures](ui-grounded-fixtures/model-v0.1/README.md)
+define two peer axes: tracked objects and research questions/threads. They refine
+temporal facts, relations, search and monitoring without changing the database.
+Status: **frozen artifact contract; production implementation not authorized**. Do not infer that
+these contracts are shipped APIs, active tracking, or newly approved Figma visuals.
 
 ## What this archive can preserve well
 
@@ -70,4 +86,3 @@ At meaningful checkpoints (approved visual revision, Make prototype iteration, p
 A new chat should be able to start with:
 
 > Read `docs/context/getinformation-chat-handoff.md` and the linked authority docs first. Treat them as the current project handoff, then inspect the current Figma/Make/repo state before proposing changes.
-

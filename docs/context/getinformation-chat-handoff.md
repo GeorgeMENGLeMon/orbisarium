@@ -2,9 +2,40 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-09-29.
+Updated: 2026-10-06 (final architecture/contract amendments; runtime unchanged).
 
 Repository: https://github.com/GeorgeMENGLeMon/my-information-research-lab
+
+## Architecture Freeze Review Checkpoint
+
+The 2026-10-06 user authorization is to commit/push these artifacts on the existing
+branch, not to start production implementation. The final contract includes
+snapshot/fact cutoff and freshness; explicit correction/retraction/supersession;
+CaptureResult → Observation → CandidateChange → verified Signal → optional
+AssertionRevision; explained search fields; and per-neighbor relation/evidence/
+verification/history context. Offline fixture regeneration does not redate source
+observations. See the fixture validation receipt for checks, not deployment proof.
+
+The latest user scope is documentation and offline fixtures only: **do not begin
+broad implementation or database migration until the model is approved**.
+Read [Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md),
+[UI read contracts](../contracts/ui-read-model-v0.1.md) and
+[contract fixtures](ui-grounded-fixtures/model-v0.1/README.md) first for this pass.
+
+The proposed semantics have two peer axes: what the user tracks, and why they
+investigate through questions/threads. Generic assertions adapt existing profile,
+relation, document and Dossier records; no universal ProfileClaim table is assumed.
+Core/Network/Context/History are query groups, not confidence rings. Evidence acts
+on answers/claims/hypotheses, not questions. Discovery never implies tracking.
+
+The [2026-10-04 data audit](ui-grounded-fixtures/README.md) found useful local
+reading/directory records but no populated career-fact/research/evidence graph.
+Grounded and fictional design cases are separate. Existing visuals, code,
+runtime database, timers and cloud resources were not changed by this checkpoint.
+No commit/push or live Make/Figma inspection is claimed for 2026-10-05.
+
+The following September design history remains useful but is not a fresh runtime
+or Make-status verification. Approved Figma visual authority remains unchanged.
 
 ## 1. Product identity
 

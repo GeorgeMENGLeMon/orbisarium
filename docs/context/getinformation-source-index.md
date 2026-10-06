@@ -2,13 +2,28 @@
 
 Status: active.
 
-Updated: 2026-09-29.
+Updated: 2026-10-06 (final architecture/data contract amendments).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff
 
 - `docs/context/getinformation-chat-handoff.md`
+
+## Current architecture review and grounded data
+
+- [Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md)
+- [Search semantics V0.1](../architecture/search-semantics-v0.1.md)
+- [Entity monitoring V0.1](../architecture/entity-monitoring-v0.1.md)
+- [UI read contract](../contracts/ui-read-model-v0.1.md) and [TypeScript DTOs](../contracts/ui-read-model-v0.1.ts)
+- [Architecture contract fixtures](ui-grounded-fixtures/model-v0.1/README.md)
+- [Current UI Data Grounding Report, 2026-10-04](ui-grounded-fixtures/README.md)
+
+These are frozen semantic contracts and offline source-backed examples,
+not approved migrations or shipped queries. The original paper metadata used for
+the new ReAct fixture was checked against [arXiv](https://arxiv.org/abs/2210.03629);
+it was not imported into production. Prior Make observations are dated below;
+this pass makes no current Make inspection claim.
 
 ## Repository authority
 
