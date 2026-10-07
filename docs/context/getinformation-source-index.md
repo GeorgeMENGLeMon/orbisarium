@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-06 (portable UI fixture export after contract acceptance).
+Updated: 2026-10-07 (application-service/tool foundation after portable export).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -12,6 +12,8 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 ## Current architecture review and grounded data
 
+- [Application service, read API, safe tools and SDK offline trace](application-tool-foundation-v0.1/README.md)
+- [Application foundation execution ledger](../superpowers/plans/2026-10-06-application-tool-foundation.md)
 - [Portable UI export: packet, coverage and replay](ui-grounded-fixtures/model-v0.1/design-handoff/README.md)
 - [Self-contained GROUNDED / SYNTHETIC design packet](ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json)
 - [Minimal backend slice: implementation, local runner and read models](research-read-slice-v0.1/README.md)

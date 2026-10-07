@@ -2,7 +2,33 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-06 (portable UI fixture export; production runtime and visuals unchanged).
+Updated: 2026-10-07 (application-service/tool foundation; production runtime and visuals unchanged).
+
+## Application Service / AI Tool Foundation
+
+The approved next phase adds an opt-in `ResearchApplication` over existing
+SQLite/Dossier/read-slice storage, thin read API and safe typed tool registry.
+See the [implementation, endpoints, permissions and offline trace guide](application-tool-foundation-v0.1/README.md).
+HTTP and tools consume the same operations; frozen `ui-read.v0.1` is unchanged.
+The default Workbench API/UI remains unchanged. No collector/timer is enabled.
+
+Portable fixture checkpoint `b2aff1a` is pushed on `codex/workbench-learning-01`.
+The one Research Agent spike uses Agents SDK with an injected deterministic
+model, never a live CPA/OpenAI request. Grounded ReAct has no existing question:
+the run records that gap, stores draft analysis and proposes a pending inquiry.
+Canonical facts/questions/threads remain unchanged until trusted-host approval.
+Identity/destructive tools are unavailable to the model. SDK dependency conflict
+with FastAPI is contained in a clean separate test environment, not a backend
+upgrade. Live reasoning quality/authentication and real monitoring remain future
+acceptance gates, not inferred from successful offline orchestration.
+Approval grants bind the exact operation and full review payload, not just a
+proposal ID. Both assertion endpoints and final answer citations are checked.
+Final foundation validation: 2684 backend tests passed, 40 optional cases
+skipped; six SDK tests and 80 fixture tests passed separately. The foundation's
+21 intended repository files form the application/tool foundation checkpoint on
+`codex/workbench-learning-01`, separate from the earlier export checkpoint.
+Exact files and receipts are in the linked guide; live provider integration,
+frontend integration and production monitoring are not included.
 
 Repository: https://github.com/GeorgeMENGLeMon/my-information-research-lab
 
@@ -15,10 +41,10 @@ resources, inline provenance, document excerpts and separate GROUNDED/SYNTHETIC
 namespaces. It adds fictional positive Network/canonical-profile coverage and
 retains genuine entity-bound grounded Signals without inventing bindings.
 
-The packet is versioned and deterministic. Full article bodies remain explicitly
+At that export-only pass, the packet was versioned and deterministic. Full article bodies remain explicitly
 omitted; no API endpoints, frontend/Figma edits, monitoring, runtime database
-changes or new migrations are included. This pass stops at fixtures/validation;
-no new commit/push is requested.
+changes or new migrations were included. It stopped at fixtures/validation.
+The subsequent application foundation above checkpointed that packet as `b2aff1a`.
 
 ## Approved Minimal Backend Slice
 
