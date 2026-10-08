@@ -2,7 +2,27 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-08 (bounded CPA generation recovery and Make handoff; frozen contracts and visuals unchanged).
+Updated: 2026-10-09 (Make source recovery and engineering handoff; frozen contracts and visuals unchanged).
+
+## Latest Make To Work Engineering Handoff
+
+The [recovery/comparison report](figma-make-engineering-handoff-v0.1.md) pins the
+uploaded ZIP and Make Git revision `3fa2d6a69906bacbe331e616407b04198f38743e`;
+all 59 files match byte-for-byte. The isolated export builds and its desktop
+ReAct/evidence journey runs. Four-width screenshots expose severe narrow-screen
+Reader clipping, lost workspace scroll and an Escape/Operations bug; recovery
+PASS is explicitly not integrated-product acceptance.
+
+Production feature branch: `codex/make-engineering-handoff-v01`, based on
+`61af9be`. Keep the Make repository as a pristine historical source. This pass
+adds a handoff and reproducible browser probe, not a WebUI replacement, API
+integration, commit/push or main merge. Existing Workbench DB and frozen fixtures
+remain unchanged. Live approved Stream/Library were inspected; later Make plans
+record visual differences that require precedence review, not silent redesign.
+Next: typed research GET adapter -> grouped Library search/snapshot -> filtered
+neighborhood/evidence -> contextual AI transport -> trusted approval transport.
+Existing Workbench persistence/annotations/manual acquisition remain reusable;
+monitoring and autonomous canonical writes stay off.
 
 ## Latest Bounded Recovery And Make Handoff
 

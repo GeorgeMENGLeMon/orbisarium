@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-08 (bounded generation recovery and existing-design Make handoff).
+Updated: 2026-10-09 (Make source recovery and engineering handoff).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -12,6 +12,8 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 ## Current architecture review and grounded data
 
+- [Make to Work: pinned source recovery, component comparison and integration gates](figma-make-engineering-handoff-v0.1.md)
+- [Reproducible recovered-export browser probe](../../webui/scripts/verify-make-recovery.mjs)
 - [Latest bounded CPA final-generation recovery and limits](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.md)
 - [Sanitized recovery receipt and actual final answer](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.json)
 - [Make: approved read-only journey and minimal AI interaction plan](prompts/figma-make-read-research-bridge-v0.1.md)
@@ -78,7 +80,19 @@ Purpose:
 
 Interactive UX laboratory between Figma Design and production WebUI.
 
-Current status on 2026-09-29:
+Current verified status on 2026-10-09:
+
+- The uploaded Make export and [Make repository revision 3fa2d6a](https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype/tree/3fa2d6a69906bacbe331e616407b04198f38743e) match across all 59 files.
+- React implementation now exists; it is no longer a blank scaffold.
+- Grounded portable packet/DTOs are identical to the frozen production fixtures/contracts.
+- Isolated install, typecheck, build and desktop interaction recovery passed; four-width review found outstanding responsive/state defects.
+- Hosted Make preview was not independently replayed; ZIP/Git parity and local screenshots are the verified scope.
+- Production WebUI has not been replaced or connected to the new read models. The historical source remains read-only; no demo facts were imported.
+
+See the [engineering handoff](figma-make-engineering-handoff-v0.1.md) before
+implementation. The older planning note below is preserved, not current status.
+
+Historical status on 2026-09-29:
 
 - still in Plan stage;
 - generated implementation plan exists;
@@ -88,7 +102,8 @@ Current status on 2026-09-29:
 - plan still says the Library Approved frame was not fetched successfully;
 - plan still contains questionable factual demo edges between real entities.
 
-Therefore: amend Plan before Build.
+At that historical checkpoint: amend Plan before Build. That scaffold assessment
+is superseded by the pinned 2026-10-09 recovery above.
 
 Reusable amendment prompt:
 
