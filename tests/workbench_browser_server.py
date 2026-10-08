@@ -2,6 +2,7 @@
 
 import sys
 import tempfile
+import json
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -9,6 +10,7 @@ import uvicorn
 
 from getinfo.workbench.app import create_workbench_app
 from getinfo.workbench.ingest import Article
+from getinfo.application.research import ResearchApplication
 
 
 def article(url, title):
@@ -21,7 +23,15 @@ def article(url, title):
 
 
 with tempfile.TemporaryDirectory(prefix="getinfo-browser-") as directory:
-    app = create_workbench_app(Path(directory))
+    research_root = Path(directory) / "research"
+    packet = json.loads((Path(__file__).resolve().parents[1] / "docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json").read_text())
+    for dataset in ("grounded", "synthetic"):
+        prepared = ResearchApplication.prepare_export(research_root / dataset, packet, dataset)
+        prepared.close()
+    app = create_workbench_app(Path(directory) / "workbench", research_services={
+        dataset: (lambda d=dataset: ResearchApplication.connect(research_root / d, d))
+        for dataset in ("grounded", "synthetic")
+    })
     for i in range(3):
         app.state.workbench.save_article(
             article(f"https://example.com/test-{i}", f"测试资料 {i + 1}: Research reading fixture"),

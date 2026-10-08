@@ -13,6 +13,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 1024 } } },
+    { name: "tablet", use: { viewport: { width: 1024, height: 768 } } },
     { name: "compact", use: { viewport: { width: 876, height: 820 } } },
     { name: "narrow", use: { viewport: { width: 390, height: 844 } } },
   ],

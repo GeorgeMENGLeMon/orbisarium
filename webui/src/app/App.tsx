@@ -43,6 +43,8 @@ import { TargetProfile } from "../features/targets/TargetProfile";
 import { FocusLens } from "../features/timeline/FocusLens";
 import { LibraryWorkspace } from "../features/library/LibraryWorkspace";
 import type { Entity } from "../api/workbench";
+import { researchApi, type ResearchClient } from "../api/research";
+import { ResearchLibraryWorkspace } from "../features/library/ResearchLibraryWorkspace";
 
 const empty: Timeline = {
   items: [],
@@ -60,7 +62,7 @@ const statuses: Record<string, string> = {
   interrupted: "Interrupted",
   never: "Not fetched",
 };
-export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
+export function App({ client = workbenchApi, researchClient = researchApi }: { client?: WorkbenchClient; researchClient?: ResearchClient }) {
   const [timeline, setTimeline] = useState<Timeline>(empty);
   const [selected, setSelected] = useState<string | null>(null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
@@ -72,6 +74,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
   const [workspace, setWorkspace] = useState<"stream" | "library">("stream");
   const [libraryOrigin, setLibraryOrigin] = useState(false);
   const [libraryConcept, setLibraryConcept] = useState<ConceptRef | null>(null);
+  const [libraryScope, setLibraryScope] = useState<"research" | "directory">("research");
   const streamPosition = useRef(0);
   const [view, setView] = useState("all");
   const [entities, setEntities] = useState<string[]>([]);
@@ -316,6 +319,7 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
     setWorkspace(next);
   }
   function openConcept(concept: ConceptRef) {
+    setLibraryScope("directory");
     setLibraryConcept({ ...concept });
     switchWorkspace("library");
   }
@@ -955,9 +959,15 @@ export function App({ client = workbenchApi }: { client?: WorkbenchClient }) {
           )}
         </div>
       </main>
+      <ResearchLibraryWorkspace
+        client={researchClient}
+        active={workspace === "library" && libraryScope === "research"}
+        onDirectory={() => setLibraryScope("directory")}
+      />
       <LibraryWorkspace
         client={client}
-        active={workspace === "library"}
+        active={workspace === "library" && libraryScope === "directory"}
+        onResearch={() => setLibraryScope("research")}
         requestedConcept={libraryConcept}
         onSelectEvent={(id) => {
           setLibraryOrigin(true);

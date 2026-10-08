@@ -2,7 +2,36 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-09 (Make source recovery and engineering handoff; frozen contracts and visuals unchanged).
+Updated: 2026-10-09 (Library read-API integration; frozen domain/contracts and Approved Figma unchanged).
+
+## Latest Library Integration V0.1
+
+The [integration and validation guide](library-integration-v0.1.md) records the
+first existing-WebUI research read journey: grouped ReAct search -> snapshot ->
+filtered neighborhood -> relation/assertion -> evidence -> original/version or
+repository excerpt. Workbench Stream/Directory and persistent reading/annotations
+remain separate and intact. Prepared GROUNDED research is explicit, not live
+monitoring. SYNTHETIC coverage is test-only; the preview does not expose it.
+
+Branch: `codex/library-integration-v01`, from the separately pushed Make handoff
+checkpoint `24fa0da`. Local integrated preview: `http://127.0.0.1:5177/`; 5176 is
+the historical Make export. The preview has independent stores, 100 hash-checked
+public archive documents and the audited research packet, not the live Workbench
+database. No new migration, model call, timer, monitoring or canonical write.
+
+The client uses frozen DTOs and existing application GETs. One concrete HTTP gap
+was filled: an existing repository SourceRef can now be resolved through a thin
+read-only `/sources/resolve` adapter, not arbitrary filesystem access. Search,
+profile, context and source errors have explicit retry/omission states. Four-width
+checks cover 1440/1024/876/390, preserved scroll and existing annotation persistence.
+The full regression also found/fixed Markdown component remounts clearing text
+selection when the annotation toolbar opened; visuals/storage did not change.
+
+The graph remains a small locator preview awaiting final visual review, not a
+new ontology or a permanent semantic layout. Read the guide for exact files,
+scope, screenshots and remaining gates. No main merge is authorized. Next:
+review this working Library with the user; AI Session/approval transport and
+fresh live CPA acceptance remain later, separately scoped work.
 
 ## Latest Make To Work Engineering Handoff
 
@@ -13,10 +42,10 @@ ReAct/evidence journey runs. Four-width screenshots expose severe narrow-screen
 Reader clipping, lost workspace scroll and an Escape/Operations bug; recovery
 PASS is explicitly not integrated-product acceptance.
 
-Production feature branch: `codex/make-engineering-handoff-v01`, based on
-`61af9be`. Keep the Make repository as a pristine historical source. This pass
+Historical recovery branch: `codex/make-engineering-handoff-v01`, based on
+`61af9be`, now checkpointed as `24fa0da`. Keep the Make repository as a pristine historical source. That pass
 adds a handoff and reproducible browser probe, not a WebUI replacement, API
-integration, commit/push or main merge. Existing Workbench DB and frozen fixtures
+integration or main merge. Existing Workbench DB and frozen fixtures
 remain unchanged. Live approved Stream/Library were inspected; later Make plans
 record visual differences that require precedence review, not silent redesign.
 Next: typed research GET adapter -> grouped Library search/snapshot -> filtered
@@ -38,9 +67,10 @@ resolved. No reasoning was reduced and no hidden reasoning was exported.
 
 Use the [Make continuation prompt](prompts/figma-make-read-research-bridge-v0.1.md)
 for the existing approved surfaces. Read-only fixture navigation and a plan-only
-contextual AI interaction are separate scopes. The production frontend still
-uses Workbench data; new research read-model integration and HTTP AI run/approval
-commands are not implemented. No monitoring or visual redesign is enabled.
+contextual AI interaction are separate scopes. At that recovery checkpoint the
+frontend still used Workbench data only. Library read-model integration is now
+recorded above; HTTP AI run/approval commands remain unimplemented. No monitoring
+or Approved Figma redesign is enabled.
 
 ## Prior CPA Operational Check (2026-10-07)
 

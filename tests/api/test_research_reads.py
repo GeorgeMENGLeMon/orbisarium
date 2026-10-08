@@ -73,3 +73,19 @@ def test_api_has_no_commands_and_does_not_write(prepared):
         assert client.get("/api/v1/research/grounded/search?query=ReAct").status_code == 200
     assert client.post("/api/v1/research/grounded/search", json={"query": "ReAct"}).status_code == 405
     assert hashlib.sha256(db.read_bytes()).hexdigest() == before
+
+
+def test_source_pointer_resolves_only_stored_provenance(prepared):
+    client, root = prepared
+    db = root / "grounded/data/slice.sqlite"
+    before = hashlib.sha256(db.read_bytes()).hexdigest()
+    base = "/api/v1/research/grounded"
+    pointer = client.get(base + "/repository-documents/fixture_document_react_guide").json()
+    response = client.get(base + "/sources/resolve", params=pointer)
+    assert response.status_code == 200
+    assert "ReAct" in response.json()["value"]
+    assert response.json()["ref"] == pointer
+    assert client.get(base + "/sources/resolve", params={"record": "/etc/passwd"}).status_code == 404
+    assert client.get(base + "/sources/resolve", params={"record": pointer["record"], "path": "../../secret"}).status_code == 400
+    assert client.get(base + "/sources/resolve", params={"record": pointer["record"], "path": "/absent"}).status_code == 404
+    assert hashlib.sha256(db.read_bytes()).hexdigest() == before

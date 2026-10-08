@@ -48,11 +48,13 @@ export function LibraryWorkspace({
   active,
   onSelectEvent,
   requestedConcept,
+  onResearch,
 }: {
   client: WorkbenchClient;
   active: boolean;
   onSelectEvent: (id: string) => void;
   requestedConcept?: ConceptRef | null;
+  onResearch?: () => void;
 }) {
   const [category, setCategory] = useState("all");
   const [q, setQ] = useState("");
@@ -239,7 +241,7 @@ export function LibraryWorkspace({
       <section className="library-index" aria-label="Library index">
         <header className="library-heading">
           <h1>Library</h1>
-          <Library size={18} aria-hidden="true" />
+          {onResearch ? <button className="text-button" onClick={onResearch}>Research</button> : <Library size={18} aria-hidden="true" />}
         </header>
         <div
           className="library-categories"

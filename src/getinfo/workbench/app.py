@@ -45,7 +45,7 @@ class AnnotationUpdate(BaseModel):
     note: str | None = Field(default=None, max_length=4000)
 
 
-def create_workbench_app(root: Path, *, start_worker=True):
+def create_workbench_app(root: Path, *, start_worker=True, research_services=None):
     store = WorkbenchStore(root)
     repo = Path(__file__).resolve().parents[3]
     context = RuntimeContext.from_environment(
@@ -59,7 +59,7 @@ def create_workbench_app(root: Path, *, start_worker=True):
             "GETINFO_RUNTIME_STATE_DB": str(store.db),
         },
     )
-    app = create_app(context)
+    app = create_app(context, research_services=research_services or {})
     app.state.workbench = store
     app.state.runner = runner = JobRunner(store)
     token = secrets.token_urlsafe(32)

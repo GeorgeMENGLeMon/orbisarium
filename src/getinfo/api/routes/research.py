@@ -102,6 +102,14 @@ async def repository_document(document_id: str, app: App):
     return read(app.get_repository_document, document_id)
 
 
+@router.get("/sources/resolve")
+async def source_pointer(app: App, record: Annotated[str, Query(min_length=1, max_length=2048)],
+                         path: Annotated[str, Query(max_length=2048)] = ""):
+    # Resolves only stored provenance, never a caller-selected filesystem path.
+    ref = {"record": record, "path": path}
+    return {"ref": ref, "value": read(app.resolve_source, ref)}
+
+
 @router.get("/evidence/{evidence_id}")
 async def evidence(evidence_id: str, app: App):
     return read(app.get_evidence, evidence_id)

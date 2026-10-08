@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, Highlighter, StickyNote, X } from "lucide-react";
-import Markdown from "react-markdown";
+import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type {
   AnnotationInput,
@@ -48,6 +48,40 @@ function rangeFor(block: Element, start: number, end: number): Range | null {
   }
   return null;
 }
+
+function annotatable(tag: "p" | "h2" | "h3") {
+  return ({ node, children, ...props }: any) => {
+    const id = node?.position?.start?.line;
+    const TagName = tag;
+    return (
+      <TagName {...props} data-annotation-block={id ? `line:${id}` : undefined}>
+        {children}
+      </TagName>
+    );
+  };
+}
+
+// Stable component identities keep the browser selection attached during toolbar updates.
+const sourceComponents: Components = {
+  p: annotatable("p"),
+  h2: annotatable("h2"),
+  h3: annotatable("h3"),
+  a: (props) => <a {...props} target="_blank" rel="noreferrer" />,
+  img: ({ alt, src }) => (
+    <span className="image-reference">
+      {alt || "Source illustration"}
+      {src?.startsWith("http") && (
+        <>
+          {" "}
+          ·{" "}
+          <a href={src} target="_blank" rel="noreferrer">
+            View image
+          </a>
+        </>
+      )}
+    </span>
+  ),
+};
 
 export function AnnotatedSource({
   entry,
@@ -221,20 +255,6 @@ export function AnnotatedSource({
     }
   }
 
-  function annotatable(tag: "p" | "h2" | "h3") {
-    return ({ node, children, ...props }: any) => {
-      const id = node?.position?.start?.line;
-      const TagName = tag as string;
-      return (
-        <TagName
-          {...props}
-          data-annotation-block={id ? `line:${id}` : undefined}
-        >
-          {children}
-        </TagName>
-      );
-    };
-  }
   return (
     <div
       className="annotation-surface"
@@ -268,29 +288,7 @@ export function AnnotatedSource({
         ))}
       </div>
       <div className="prose">
-        <Markdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            p: annotatable("p"),
-            h2: annotatable("h2"),
-            h3: annotatable("h3"),
-            a: (props) => <a {...props} target="_blank" rel="noreferrer" />,
-            img: ({ alt, src }) => (
-              <span className="image-reference">
-                {alt || "Source illustration"}
-                {src?.startsWith("http") && (
-                  <>
-                    {" "}
-                    ·{" "}
-                    <a href={src} target="_blank" rel="noreferrer">
-                      View image
-                    </a>
-                  </>
-                )}
-              </span>
-            ),
-          }}
-        >
+        <Markdown remarkPlugins={[remarkGfm]} components={sourceComponents}>
           {entry.body}
         </Markdown>
       </div>

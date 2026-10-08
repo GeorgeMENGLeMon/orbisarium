@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-09 (Make source recovery and engineering handoff).
+Updated: 2026-10-09 (Library read-API integration and review preview).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -12,6 +12,8 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 ## Current architecture review and grounded data
 
+- [Library integration: APIs, provenance, screenshots, scope and exact changed files](library-integration-v0.1.md)
+- [Reproducible four-width prepared-public-preview check](../../webui/scripts/verify-library-integration.mjs)
 - [Make to Work: pinned source recovery, component comparison and integration gates](figma-make-engineering-handoff-v0.1.md)
 - [Reproducible recovered-export browser probe](../../webui/scripts/verify-make-recovery.mjs)
 - [Latest bounded CPA final-generation recovery and limits](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.md)
@@ -34,8 +36,10 @@ This index points to the source artifacts behind the living handoff. It is inten
 - [Architecture contract fixtures](ui-grounded-fixtures/model-v0.1/README.md)
 - [Current UI Data Grounding Report, 2026-10-04](ui-grounded-fixtures/README.md)
 
-These are frozen semantic contracts and offline source-backed examples,
-not production migrations or deployed APIs. The minimal slice above now executes
+The architecture/fixture records are frozen semantic contracts and offline
+source-backed examples, not production migrations. The application GETs now
+have an opt-in local Library integration, documented first above; they are not
+cloud deployment or live monitoring. The minimal slice above executes
 local queries in isolated databases; it does not change Approved Figma or enable
 production monitoring. The original paper metadata used for
 the new ReAct fixture was checked against [arXiv](https://arxiv.org/abs/2210.03629);
@@ -87,7 +91,7 @@ Current verified status on 2026-10-09:
 - Grounded portable packet/DTOs are identical to the frozen production fixtures/contracts.
 - Isolated install, typecheck, build and desktop interaction recovery passed; four-width review found outstanding responsive/state defects.
 - Hosted Make preview was not independently replayed; ZIP/Git parity and local screenshots are the verified scope.
-- Production WebUI has not been replaced or connected to the new read models. The historical source remains read-only; no demo facts were imported.
+- The Make recovery checkpoint did not replace/connect production WebUI. The subsequent Library integration above now uses real read APIs with an explicit prepared GROUNDED namespace. The Make historical source remains read-only; no synthetic demo facts were imported into the live database.
 
 See the [engineering handoff](figma-make-engineering-handoff-v0.1.md) before
 implementation. The older planning note below is preserved, not current status.

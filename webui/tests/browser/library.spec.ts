@@ -29,6 +29,7 @@ test("compact English Stream and Library exploration preserve both contexts", as
     element.scrollTop = 350;
   });
   await page.getByRole("button", { name: "Library", exact: true }).click();
+  await page.getByRole("button", { name: "Directory", exact: true }).click();
   const index = page.getByRole("region", { name: "Library index" });
   await expect(
     index.getByRole("button", { name: /Fixture Researcher/ }),
@@ -39,7 +40,7 @@ test("compact English Stream and Library exploration preserve both contexts", as
     .fill("Fixture Researcher");
   await expect(index.getByText("1 entry", { exact: true })).toBeVisible();
   await index.getByRole("button", { name: /Fixture Researcher/ }).click();
-  const detail = page.locator(".library-detail");
+  const detail = page.getByLabel("Library detail", { exact: true });
   await expect(
     detail.getByRole("heading", { name: "Fixture Researcher", exact: true }),
   ).toBeVisible();
