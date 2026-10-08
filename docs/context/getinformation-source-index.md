@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-07 (live CPA Responses/model-routing update after application foundation).
+Updated: 2026-10-08 (bounded generation recovery and existing-design Make handoff).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -12,6 +12,9 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 ## Current architecture review and grounded data
 
+- [Latest bounded CPA final-generation recovery and limits](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.md)
+- [Sanitized recovery receipt and actual final answer](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.json)
+- [Make: approved read-only journey and minimal AI interaction plan](prompts/figma-make-read-research-bridge-v0.1.md)
 - [Current CPA model routing, Responses migration and live limitations](model-tool-acceptance-v0.1/cpa-responses-update.md)
 - [Sanitized current CPA update receipt](model-tool-acceptance-v0.1/cpa-responses-update.json)
 - [Historical CPA v8 Sol/Luna Chat Completions recheck](model-tool-acceptance-v0.1/cpa-v8-recheck.md)

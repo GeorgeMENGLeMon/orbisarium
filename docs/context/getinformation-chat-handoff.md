@@ -2,9 +2,27 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-07 (CPA model/Responses update; domain contracts and visuals unchanged).
+Updated: 2026-10-08 (bounded CPA generation recovery and Make handoff; frozen contracts and visuals unchanged).
 
-## Latest CPA Operational Check
+## Latest Bounded Recovery And Make Handoff
+
+CPA Responses checkpoint **`ecfa7ea`** is pushed to **`codex/workbench-learning-01`**,
+not merged to `main`. The [generation diagnostic](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.md)
+then compared the same failed final-stage input: nonstream returned 408, SSE
+completed. An opt-in SSE acceptance adapter was tested and the old isolated run
+resumed with two model requests: one successful draft write, then a complete
+answer passing the existing citation checks. Prior proposals, canonical state,
+Workbench DB and frozen packet remain unchanged. This is **saved-context recovery
+PASS**, not a fresh full acceptance or proof that the upstream timeout cause is
+resolved. No reasoning was reduced and no hidden reasoning was exported.
+
+Use the [Make continuation prompt](prompts/figma-make-read-research-bridge-v0.1.md)
+for the existing approved surfaces. Read-only fixture navigation and a plan-only
+contextual AI interaction are separate scopes. The production frontend still
+uses Workbench data; new research read-model integration and HTTP AI run/approval
+commands are not implemented. No monitoring or visual redesign is enabled.
+
+## Prior CPA Operational Check (2026-10-07)
 
 The [Responses/model-routing update](model-tool-acceptance-v0.1/cpa-responses-update.md)
 supersedes the old active mini override. Primary CPA routing is now

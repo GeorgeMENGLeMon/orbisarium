@@ -1,6 +1,7 @@
 """Opt-in CPA/Agents SDK boundary for acceptance, not production model routing."""
 from __future__ import annotations
 
+import asyncio
 import json
 import time
 from dataclasses import dataclass, field
@@ -98,7 +99,10 @@ class CpaSdkRuntime:
     """
 
     def __init__(self, config: CpaRuntimeConfig, *, max_requests: int = 32, timeout_seconds: float = 90,
-                 on_receipt: Callable[[list[dict]], None] | None = None):
+                 on_receipt: Callable[[list[dict]], None] | None = None,
+                 stream_responses: bool = False):
+        if stream_responses and config.api_style != "responses":
+            raise ValueError("buffered SSE requires Responses")
         self.config = config
         self.calls: list[dict] = []
         self.phase = "capability_probe"
@@ -114,6 +118,9 @@ class CpaSdkRuntime:
         async def create(**kwargs):
             if len(self.calls) >= self.max_requests:
                 raise RuntimeError("acceptance request budget exhausted")
+            buffered = stream_responses and responses and kwargs.get("stream") is not True
+            if buffered:
+                kwargs = {**kwargs, "stream": True}
             messages = kwargs.get("input" if responses else "messages", [])
             if not isinstance(messages, list):
                 messages = []
@@ -129,13 +136,36 @@ class CpaSdkRuntime:
                        "messageRoles": [m.get("role") for m in messages if "role" in m],
                        "toolResultCount": sum(m.get("type") == "function_call_output" if responses else m.get("role") == "tool" for m in messages),
                        "status": "started"}
+            if buffered:
+                receipt["streamMode"] = "buffered_sse"
+                receipt["streamEvents"] = {}
             self.calls.append(receipt)
             start = time.monotonic()
             try:
-                response = await original(**kwargs)
-                if receipt["stream"]:
-                    receipt["status"] = "stream_opened"
+                if buffered:
+                    # Keep native continuation in memory; only a completed response
+                    # may enter the SDK tool loop. Never export incremental reasoning.
+                    async with asyncio.timeout(timeout_seconds):
+                        stream = await original(**kwargs)
+                        response = None
+                        async with stream:
+                            async for event in stream:
+                                counts = receipt["streamEvents"]
+                                counts[event.type] = counts.get(event.type, 0) + 1
+                                if "firstEventMs" not in receipt:
+                                    receipt["firstEventMs"] = round((time.monotonic() - start) * 1000, 3)
+                                if event.type == "response.completed":
+                                    response = event.response
+                                elif event.type in {"error", "response.failed", "response.incomplete"}:
+                                    raise RuntimeError("Responses stream failed or incomplete")
+                        if response is None or response.status != "completed":
+                            raise RuntimeError("Responses stream ended without valid completion")
+                    receipt.update(self.response_summary(response), status="completed")
                 else:
+                    response = await original(**kwargs)
+                if receipt["stream"] and not buffered:
+                    receipt["status"] = "stream_opened"
+                elif not buffered:
                     receipt.update(self.response_summary(response), status="completed")
                 return response
             except BaseException as exc:

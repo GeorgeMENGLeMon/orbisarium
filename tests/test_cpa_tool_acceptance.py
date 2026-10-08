@@ -166,6 +166,94 @@ def test_responses_transport_keeps_continuation_but_never_exports_reasoning(monk
     assert requests[0]["store"] is False
 
 
+def test_buffered_sse_returns_completed_native_response_to_sdk(monkeypatch):
+    requests, closed = [], []
+    completed = SimpleNamespace(id="stream-result", model="gpt-6.1-sol", status="completed",
+        incomplete_details=None, usage=SimpleNamespace(input_tokens=5, output_tokens=7, total_tokens=12),
+        output=[SimpleNamespace(type="reasoning", encrypted_content="PRIVATE", summary=["HIDDEN"]),
+                SimpleNamespace(type="function_call", call_id="native-call", name="store_analysis", arguments='{"draft":{}}')])
+
+    class Stream:
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): closed.append(True)
+        def __aiter__(self):
+            async def events():
+                yield SimpleNamespace(type="response.reasoning_text.delta", delta="HIDDEN")
+                yield SimpleNamespace(type="response.completed", response=completed)
+            return events()
+
+    async def create(**kwargs):
+        requests.append(kwargs)
+        return Stream()
+
+    async def close(): pass
+
+    monkeypatch.setattr("getinfo.ai_tools.cpa_runtime.AsyncOpenAI", lambda **kwargs:
+        SimpleNamespace(responses=SimpleNamespace(create=create), close=close))
+    runtime = CpaSdkRuntime(CpaRuntimeConfig("gpt-6.1-sol", "http://localhost/v1", "secret", "responses"),
+                            max_requests=1, stream_responses=True)
+
+    async def run():
+        result = await runtime.client.responses.create(model="gpt-6.1-sol", stream=False,
+            input=[{"type": "reasoning", "encrypted_content": "PRIVATE"}],
+            reasoning={"effort": "xhigh"}, store=False)
+        assert result is completed
+        assert result.output[0].encrypted_content == "PRIVATE"
+        await runtime.close()
+
+    asyncio.run(run())
+    assert len(requests) == 1 and requests[0]["stream"] is True
+    assert requests[0]["reasoning"] == {"effort": "xhigh"}
+    assert requests[0]["input"][0]["encrypted_content"] == "PRIVATE"
+    assert closed == [True]
+    receipt = runtime.calls[0]
+    assert receipt["status"] == "completed" and receipt["streamMode"] == "buffered_sse"
+    assert receipt["streamEvents"]["response.completed"] == 1
+    assert receipt["nativeToolCalls"][0]["callId"] == "native-call"
+    assert receipt["usage"]["totalTokens"] == 12
+    assert "HIDDEN" not in str(runtime.calls) and "PRIVATE" not in str(runtime.calls)
+
+
+@pytest.mark.parametrize("ending", ["missing", "response.failed", "response.incomplete", "error", "deadline", "bad_status"])
+def test_buffered_sse_never_promotes_partial_output_to_success(monkeypatch, ending):
+    closed = []
+
+    class Stream:
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): closed.append(True)
+        def __aiter__(self):
+            async def events():
+                yield SimpleNamespace(type="response.output_text.delta", delta="partial secret")
+                if ending == "deadline": await asyncio.sleep(1)
+                elif ending == "bad_status":
+                    yield SimpleNamespace(type="response.completed", response=SimpleNamespace(status="incomplete"))
+                elif ending != "missing": yield SimpleNamespace(type=ending, message="secret")
+            return events()
+
+    async def create(**kwargs): return Stream()
+    async def close(): pass
+
+    monkeypatch.setattr("getinfo.ai_tools.cpa_runtime.AsyncOpenAI", lambda **kwargs:
+        SimpleNamespace(responses=SimpleNamespace(create=create), close=close))
+    runtime = CpaSdkRuntime(CpaRuntimeConfig("gpt-6.1-sol", "http://localhost/v1", "secret", "responses"),
+        stream_responses=True, timeout_seconds=0.01 if ending == "deadline" else 1)
+
+    async def run():
+        with pytest.raises((RuntimeError, TimeoutError)):
+            await runtime.client.responses.create(model="gpt-6.1-sol", input=[], store=False)
+        await runtime.close()
+
+    asyncio.run(run())
+    assert closed == [True]
+    assert runtime.calls[0]["status"] == "failed"
+    assert "visibleText" not in runtime.calls[0] and "secret" not in str(runtime.calls)
+
+
+def test_buffered_sse_rejects_legacy_chat_transport():
+    with pytest.raises(ValueError, match="requires Responses"):
+        CpaSdkRuntime(CpaRuntimeConfig("legacy", "http://localhost/v1", "secret"), stream_responses=True)
+
+
 def test_responses_protocol_probe_uses_native_call_ids_and_continuation():
     import runpy
     from pathlib import Path
