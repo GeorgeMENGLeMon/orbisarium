@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import asyncio
 import json
 
 from agents import Agent, FunctionTool, ModelSettings, RunConfig, Runner, set_trace_provider
 from agents.models.interface import Model
 from agents.testing import ModelStep, ScriptedModel, assistant_message, function_call
 from agents.tracing.provider import DefaultTraceProvider
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from getinfo.ai_tools.research import ResearchTools, RunAudit
 from getinfo.application.contracts import Dataset
@@ -32,14 +33,43 @@ Read exact evidence before interpreting it. If no existing question is stored, s
 and propose a new inquiry; do not claim it already exists. Store analysis as a draft. Proposals
 require human approval and never certify canonical truth. Do not request raw database, filesystem
 or shell access. Return JSON with datasetClass, text, evidenceIds, sourceRefs, existingQuestionIds,
-proposalIds and analysisArtifactId, all bound to successful tool results."""
+proposalIds and analysisArtifactId, all bound to successful tool results. Copy complete source
+pointers verbatim, including transform when present. A failed store_analysis is not a stored draft:
+correct its arguments and retry within the run budget before answering. Never use a null or invented
+analysisArtifactId. No hidden reasoning belongs in the answer or draft."""
+
+
+def _tool_error(exc, arguments, audit):
+    error = {"type": type(exc).__name__, "retryable": isinstance(exc, TimeoutError)}
+    if isinstance(exc, ValidationError):
+        error["issues"] = [{"code": item["type"], "field": ".".join(map(str, item["loc"]))}
+                           for item in exc.errors(include_input=False, include_context=False)][:10]
+    elif isinstance(exc, PermissionError) and isinstance(arguments, dict):
+        draft = arguments.get("draft", {})
+        if isinstance(draft, dict):
+            issues = []
+            for index, ref in enumerate(draft.get("sourceRefs", [])):
+                if json.dumps(ref, sort_keys=True) not in audit.source_refs:
+                    issues.append({"code": "unaccessed_source_ref", "field": f"draft.sourceRefs[{index}]",
+                                   "hint": "Copy the complete source pointer from a successful tool result, including transform when present."})
+            if issues:
+                error["issues"] = issues[:10]
+    return {"ok": False, "error": error}
 
 
 def sdk_tools(registry: ResearchTools, audit: RunAudit) -> list[FunctionTool]:
     tools = []
     for name, operation in registry.operations.items():
         async def invoke(context, arguments, *, name=name):
-            return json.dumps(registry.invoke(name, json.loads(arguments), audit), ensure_ascii=False)
+            parsed = None
+            try:
+                parsed = json.loads(arguments)
+                result = registry.invoke(name, parsed, audit)
+            except (ValueError, LookupError, PermissionError, TimeoutError) as exc:
+                # Expected tool failures are data for the next model turn. Never
+                # expose exception messages, which may contain local paths or secrets.
+                result = _tool_error(exc, parsed, audit)
+            return json.dumps(result, ensure_ascii=False)
         tools.append(FunctionTool(
             name=name, description=operation.description,
             params_json_schema=operation.input_type.model_json_schema(),
@@ -48,7 +78,8 @@ def sdk_tools(registry: ResearchTools, audit: RunAudit) -> list[FunctionTool]:
 
 
 async def run_research_agent(registry: ResearchTools, *, model: Model, provider: str,
-                             model_name: str, run_id: str, question: str = QUESTION) -> dict:
+                             model_name: str, run_id: str, question: str = QUESTION,
+                             model_settings: ModelSettings | None = None) -> dict:
     """Caller injects the model. This module never discovers credentials or a provider."""
     if not run_id.strip() or len(run_id) > 128 or len(question) > 12000:
         raise ValueError("bounded run identity and question required")
@@ -61,34 +92,64 @@ async def run_research_agent(registry: ResearchTools, *, model: Model, provider:
     local_tracing.set_disabled(True)
     set_trace_provider(local_tracing)
     agent = Agent(name="GetInformation Research Agent", instructions=INSTRUCTIONS,
-                  model=model, model_settings=ModelSettings(parallel_tool_calls=False),
+                  model=model, model_settings=model_settings or ModelSettings(parallel_tool_calls=False),
                   tools=sdk_tools(registry, audit))
     try:
-        result = await Runner.run(agent, question, max_turns=12,
-                                  run_config=RunConfig(tracing_disabled=True))
-        answer = ResearchAnswer.model_validate_json(result.final_output).model_dump()
-        if answer["datasetClass"] != registry.service.dataset:
-            raise ValueError("answer dataset mismatch")
-        if set(answer["proposalIds"]) != set(audit.proposal_ids):
-            raise ValueError("answer proposal provenance mismatch")
-        if not set(answer["evidenceIds"]) <= audit.evidence_ids:
-            raise ValueError("answer cites unread evidence")
-        for ref in answer["sourceRefs"]:
-            if json.dumps(ref, sort_keys=True) not in audit.source_refs:
-                raise ValueError("answer cites unread source")
-        if answer["analysisArtifactId"] not in audit.analysis_ids:
-            raise ValueError("answer cites an absent draft analysis")
-        if not set(answer["existingQuestionIds"]) <= audit.question_ids:
-            raise ValueError("answer cites an unread research question")
-        usage = result.context_wrapper.usage
+        remaining_turns = 12
+        input_ = question
+        totals = {"requests": 0, "inputTokens": 0, "outputTokens": 0, "totalTokens": 0}
+        for repairs in range(2):
+            result = await Runner.run(agent, input_, max_turns=remaining_turns,
+                run_config=RunConfig(tracing_disabled=True, trace_include_sensitive_data=False))
+            remaining_turns -= len(result.raw_responses)
+            usage = result.context_wrapper.usage
+            for key, attribute in (("requests", "requests"), ("inputTokens", "input_tokens"),
+                                   ("outputTokens", "output_tokens"), ("totalTokens", "total_tokens")):
+                totals[key] += getattr(usage, attribute)
+            try:
+                answer = _validated_answer(result.final_output, registry, audit)
+                break
+            except ValueError as exc:
+                if repairs or remaining_turns <= 0:
+                    raise
+                issues = ([{"code": e["type"], "field": ".".join(map(str, e["loc"]))}
+                           for e in exc.errors(include_input=False, include_context=False)][:10]
+                          if isinstance(exc, ValidationError) else [{"code": str(exc)}])
+                input_ = result.to_input_list() + [{"role": "user", "content": json.dumps({
+                    "validation": "final_answer_rejected", "issues": issues,
+                    "instruction": "Repair the answer using only successful tool results in this conversation. "
+                    "If no draft was stored, correct and retry store_analysis first. Do not invent IDs, refs or approval. "
+                    "Return the complete required JSON, not a patch.",
+                    "schema": ResearchAnswer.model_json_schema()})}]
         receipt = audit.finish(registry.service, status="completed", usage={
-            "requests": usage.requests, "inputTokens": usage.input_tokens,
-            "outputTokens": usage.output_tokens, "totalTokens": usage.total_tokens,
-            "providerUsageVerified": provider != "offline"})
-        return {"answer": answer, "audit": receipt}
+            **totals,
+            "providerUsageVerified": False,
+            "usageBasis": "SDK aggregate; verify against transport receipts separately"})
+        return {"answer": answer, "audit": receipt, "validationRepairs": repairs}
+    except asyncio.CancelledError:
+        audit.finish(registry.service, status="failed", error_type="CancelledError")
+        raise
     except Exception as exc:
         audit.finish(registry.service, status="failed", error_type=type(exc).__name__)
         raise
+
+
+def _validated_answer(output, registry, audit):
+    answer = ResearchAnswer.model_validate_json(output).model_dump()
+    if answer["datasetClass"] != registry.service.dataset:
+        raise ValueError("answer_dataset_mismatch")
+    if set(answer["proposalIds"]) != set(audit.proposal_ids):
+        raise ValueError("answer_proposal_provenance_mismatch")
+    if not set(answer["evidenceIds"]) <= audit.evidence_ids:
+        raise ValueError("answer_unread_evidence")
+    for ref in answer["sourceRefs"]:
+        if json.dumps(ref, sort_keys=True) not in audit.source_refs:
+            raise ValueError("answer_unread_source")
+    if answer["analysisArtifactId"] not in audit.analysis_ids:
+        raise ValueError("answer_absent_draft_analysis")
+    if not set(answer["existingQuestionIds"]) <= audit.question_ids:
+        raise ValueError("answer_unread_research_question")
+    return answer
 
 
 def _results(call):

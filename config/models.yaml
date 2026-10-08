@@ -30,7 +30,7 @@
       "base_url_env": "CPA_BASE_URL",
       "model_env": "GETINFO_CPA_MODEL",
       "api_style_env": "GETINFO_CPA_API_STYLE",
-      "default_model": "gpt-5.6-sol",
+      "default_model": "gpt-6.1-sol",
       "default_ai_mode": "dynamic",
       "purpose": ["dynamic_research_agents", "deep_analysis", "critique", "synthesis", "research_invention"],
       "notes": "OpenAI-compatible CPA endpoint. API keys are read from environment variables only and must not be committed or archived."
@@ -96,7 +96,7 @@
       "ai_mode": "dynamic",
       "config_path": "config/research-agents.yaml",
       "model_env": "GETINFO_CPA_MODEL",
-      "default_model": "gpt-5.6-sol"
+      "default_model": "gpt-6.1-sol"
     },
     "workflow_comparison_review": {
       "providers": ["cpa_chatgpt_api", "deepseek_api"],

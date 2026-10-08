@@ -2,7 +2,23 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-07 (application-service/tool foundation; production runtime and visuals unchanged).
+Updated: 2026-10-07 (CPA model/Responses update; domain contracts and visuals unchanged).
+
+## Latest CPA Operational Check
+
+The [Responses/model-routing update](model-tool-acceptance-v0.1/cpa-responses-update.md)
+supersedes the old active mini override. Primary CPA routing is now
+`gpt-6.1-sol` at requested `xhigh`; bounded extraction uses `gpt-6-luna` at `max`.
+Native tools use Responses, not Chat Completions. Exact citation checks remain
+strict, with safe tool feedback and one bounded final-answer repair. CPA was
+upgraded to Homebrew 8.0.15, with private rollback backups; upstream 8.0.17 was
+ahead of the formula. Both models pass the post-upgrade protocol recheck, which
+does not itself establish full autonomous research reliability. The linked
+report distinguishes protocol checks from complete tasks. The post-upgrade Sol
+task created two pending proposals and passed a real approval pause, but its
+final-analysis request still returned upstream HTTP 408: overall PARTIAL, not
+an accepted research report. Deterministic regressions pass. No frontend, frozen contract, canonical fact,
+production monitoring or Workbench database change is included.
 
 ## Application Service / AI Tool Foundation
 
@@ -13,14 +29,16 @@ HTTP and tools consume the same operations; frozen `ui-read.v0.1` is unchanged.
 The default Workbench API/UI remains unchanged. No collector/timer is enabled.
 
 Portable fixture checkpoint `b2aff1a` is pushed on `codex/workbench-learning-01`.
-The one Research Agent spike uses Agents SDK with an injected deterministic
-model, never a live CPA/OpenAI request. Grounded ReAct has no existing question:
+The original Research Agent spike used Agents SDK with an injected deterministic
+model, not a live CPA/OpenAI request. Later live CPA checks are recorded above;
+the following foundation results remain historical. Grounded ReAct has no existing question:
 the run records that gap, stores draft analysis and proposes a pending inquiry.
 Canonical facts/questions/threads remain unchanged until trusted-host approval.
 Identity/destructive tools are unavailable to the model. SDK dependency conflict
 with FastAPI is contained in a clean separate test environment, not a backend
-upgrade. Live reasoning quality/authentication and real monitoring remain future
-acceptance gates, not inferred from successful offline orchestration.
+upgrade. Successful offline orchestration did not verify live authentication or
+reasoning quality. Later live checks verify basic protocol/auth availability,
+not full research reliability or production monitoring.
 Approval grants bind the exact operation and full review payload, not just a
 proposal ID. Both assertion endpoints and final answer citations are checked.
 Final foundation validation: 2684 backend tests passed, 40 optional cases

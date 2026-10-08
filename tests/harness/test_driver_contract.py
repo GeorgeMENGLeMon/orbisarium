@@ -660,7 +660,7 @@ def test_production_research_agents_keep_spark_debug_only() -> None:
         "expert_lens_cross_debate_critic",
         "research_do_orchestrator_agent",
     ):
-        assert agents[agent_id]["model"] == "gpt-5.6-sol"
+        assert agents[agent_id]["model"] == "gpt-6.1-sol"
         assert agents[agent_id]["reasoning_effort"] == "xhigh"
 
 

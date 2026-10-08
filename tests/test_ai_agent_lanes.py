@@ -35,7 +35,7 @@ from getinfo.utils import utc_now
 
 
 def test_cpa_default_model_is_current_verified_frontier_route() -> None:
-    assert _cpa_model(env={}) == "gpt-5.6-sol"
+    assert _cpa_model(env={}) == "gpt-6.1-sol"
 
 
 def test_deepseek_mode_requires_its_own_key_and_can_be_selected_explicitly() -> None:
@@ -55,7 +55,7 @@ def test_record_research_batch_has_an_explicit_frontier_route_and_timeout() -> N
     config = json.loads(Path("config/research-agents.yaml").read_text(encoding="utf-8"))
     route = config["agents"]["record_research_invention_agent"]
 
-    assert route["model"] == "gpt-5.6-sol"
+    assert route["model"] == "gpt-6.1-sol"
     assert route["reasoning_effort"] == "xhigh"
     assert route["timeout"] >= 600
 
@@ -130,7 +130,7 @@ def test_deep_loop_synthesis_stays_within_sol_xhigh_ceiling() -> None:
     config = json.loads(Path("config/research-agents.yaml").read_text(encoding="utf-8"))
     route = config["agents"]["deep_loop_synthesis_agent"]
 
-    assert route["model"] == "gpt-5.6-sol"
+    assert route["model"] == "gpt-6.1-sol"
     assert route["reasoning_effort"] == "xhigh"
     assert route["timeout"] >= 300
 
@@ -140,11 +140,33 @@ def test_model_reasoning_policy_documents_runtime_ranges() -> None:
     policy = config["model_usage_policy"]["model_reasoning_ranges"]
 
     assert policy == {
+        "gpt-6.1-sol": {"minimum": "medium", "maximum": "xhigh"},
+        "gpt-6-sol": {"minimum": "medium", "maximum": "xhigh"},
+        "gpt-6-luna": {"minimum": "max", "maximum": "max"},
         "gpt-5.6-sol": {"minimum": "medium", "maximum": "xhigh"},
         "gpt-5.6-terra": {"minimum": "high", "maximum": "xhigh"},
         "gpt-5.6-luna": {"minimum": "max", "maximum": "max"},
         "default": {"minimum": "high", "maximum": "max"},
     }
+
+
+def test_active_cpa_routes_exclude_mini_and_expose_current_pair():
+    from getinfo.intelligence.ai_agents import _cpa_model_aliases
+    config = json.loads(Path("config/research-agents.yaml").read_text())
+    overrides = config["operator_model_overrides"]["cpa_chatgpt"]["models"]
+    assert "gpt-5.4-mini" not in overrides
+    assert "gpt-5.4-mini" not in config["model_usage_policy"]["mechanical_models"]
+    assert "gpt-5.4-mini" not in _cpa_model_aliases(env={}).values()
+    assert overrides["gpt-6.1-sol"]["reasoning_effort"] == "xhigh"
+    assert overrides["gpt-6-luna"]["reasoning_effort"] == "max"
+    assert config["default"]["model"] == "gpt-6.1-sol"
+    assert config["default"]["models"]["cpa_chatgpt"] == "gpt-6.1-sol"
+    assert config["default"]["api_style"] == "responses"
+    for name, route in config["agents"].items():
+        if route.get("provider") == "cpa_chatgpt" and not name.startswith("role_experiment_"):
+            assert route["api_style"] == "responses"
+    assert config["agents"]["mid_extraction_worker"]["model"] == "gpt-6-luna"
+    assert config["agents"]["mid_extraction_worker"]["reasoning_effort"] == "max"
 
 
 def test_daily_forecast_synthesis_is_reviewed_as_a_bounded_lane() -> None:

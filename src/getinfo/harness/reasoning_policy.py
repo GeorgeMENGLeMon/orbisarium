@@ -17,11 +17,11 @@ def normalize_reasoning_effort(value: str) -> str:
 def enforce_model_reasoning_effort(model: str, requested: str) -> str:
     effort = normalize_reasoning_effort(requested)
     normalized_model = str(model or "").strip().lower()
-    if normalized_model == "gpt-5.6-sol":
+    if normalized_model in {"gpt-5.6-sol", "gpt-6-sol", "gpt-6.1-sol"}:
         minimum, maximum = "medium", "xhigh"
     elif normalized_model == "gpt-5.6-terra":
         minimum, maximum = "high", "xhigh"
-    elif normalized_model == "gpt-5.6-luna":
+    elif normalized_model in {"gpt-5.6-luna", "gpt-6-luna"}:
         minimum = maximum = "max"
     else:
         minimum, maximum = "high", "max"

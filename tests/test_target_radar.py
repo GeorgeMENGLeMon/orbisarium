@@ -1169,9 +1169,9 @@ def test_target_radar_model_routes_are_provider_locked() -> None:
         "capability_route": "basic_json",
         "provider": "cpa_chatgpt",
         "provider_chain": ["cpa_chatgpt"],
-        "model": "gpt-5.6-sol",
+        "model": "gpt-6.1-sol",
         "reasoning_effort": "xhigh",
-        "api_style": "auto",
+        "api_style": "responses",
         "timeout": 900,
     }
     assert review["provider"] == "deepseek"

@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-07 (application-service/tool foundation after portable export).
+Updated: 2026-10-07 (live CPA Responses/model-routing update after application foundation).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -12,6 +12,10 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 ## Current architecture review and grounded data
 
+- [Current CPA model routing, Responses migration and live limitations](model-tool-acceptance-v0.1/cpa-responses-update.md)
+- [Sanitized current CPA update receipt](model-tool-acceptance-v0.1/cpa-responses-update.json)
+- [Historical CPA v8 Sol/Luna Chat Completions recheck](model-tool-acceptance-v0.1/cpa-v8-recheck.md)
+- [Original real model tool-calling acceptance](model-tool-acceptance-v0.1/README.md)
 - [Application service, read API, safe tools and SDK offline trace](application-tool-foundation-v0.1/README.md)
 - [Application foundation execution ledger](../superpowers/plans/2026-10-06-application-tool-foundation.md)
 - [Portable UI export: packet, coverage and replay](ui-grounded-fixtures/model-v0.1/design-handoff/README.md)

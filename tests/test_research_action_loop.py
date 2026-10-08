@@ -418,12 +418,12 @@ def test_research_action_agents_are_explicitly_routed() -> None:
     agents = config["agents"]
     workers = config["worker_registry"]
 
-    assert agents["research_do_orchestrator_agent"]["model"] == "gpt-5.6-sol"
+    assert agents["research_do_orchestrator_agent"]["model"] == "gpt-6.1-sol"
     assert agents["research_do_orchestrator_agent"]["timeout"] >= 300
-    assert agents["research_do_source_worker"]["model"] == "gpt-5.6-sol"
+    assert agents["research_do_source_worker"]["model"] == "gpt-6.1-sol"
     assert agents["research_do_source_worker"]["reasoning_effort"] == "high"
-    assert agents["research_do_invention_worker"]["model"] == "gpt-5.6-sol"
-    assert agents["mid_extraction_worker"]["model"] == "gpt-5.6-sol"
+    assert agents["research_do_invention_worker"]["model"] == "gpt-6.1-sol"
+    assert agents["mid_extraction_worker"]["model"] == "gpt-6-luna"
     assert workers["research_do_source_worker"]["allowed_tools"] == ["read", "search"]
     assert "graph" in workers["research_do_graph_worker"]["allowed_tools"]
 

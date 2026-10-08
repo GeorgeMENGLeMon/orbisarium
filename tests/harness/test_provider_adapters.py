@@ -303,6 +303,10 @@ def test_cpa_driver_caps_sol_execution_effort_at_xhigh() -> None:
         ("gpt-5.6-terra", "high", "high"),
         ("gpt-5.6-terra", "max", "xhigh"),
         ("gpt-5.6-luna", "high", "max"),
+        ("gpt-6.1-sol", "low", "medium"),
+        ("gpt-6.1-sol", "max", "xhigh"),
+        ("gpt-6-sol", "medium", "medium"),
+        ("gpt-6-luna", "high", "max"),
         ("gpt-5.4-mini", "medium", "high"),
     ],
 )
