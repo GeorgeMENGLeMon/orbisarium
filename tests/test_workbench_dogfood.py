@@ -350,6 +350,40 @@ def test_rss_failure_falls_back_to_official_page(monkeypatch):
     assert len(list(ingest.refresh_source(SOURCES[0]))) == 1
 
 
+def test_anthropic_refresh_does_not_choose_team_pages_as_news(monkeypatch):
+    from getinfo.workbench import ingest
+    from getinfo.workbench.network import Response
+    from getinfo.workbench.store import SOURCES
+
+    index = b'<html><a href="/research/team">Teams</a><a href="/research/team/alignment">Alignment</a><a href="/research/actual-article">Article</a></html>'
+    monkeypatch.setattr(ingest, "fetch", lambda url: Response(url, index, "text/html"))
+    captured = []
+
+    def capture(url):
+        captured.append(url)
+        article = page()
+        article.url = url
+        return article
+
+    monkeypatch.setattr(ingest, "capture", capture)
+    source = next(s for s in SOURCES if s["id"] == "src_anthropic_research")
+    result = list(ingest.refresh_source(source))
+    assert captured == ["https://www.anthropic.com/research/actual-article"]
+    assert len(result) == 1 and not isinstance(result[0], Exception)
+
+
+def test_anthropic_team_only_index_is_not_reported_as_fresh_news(monkeypatch):
+    from getinfo.workbench import ingest
+    from getinfo.workbench.network import Response
+    from getinfo.workbench.store import SOURCES
+
+    index = b'<html><a href="/research/team/alignment">Alignment</a></html>'
+    monkeypatch.setattr(ingest, "fetch", lambda url: Response(url, index, "text/html"))
+    source = next(s for s in SOURCES if s["id"] == "src_anthropic_research")
+    with pytest.raises(ValueError, match="No article links found"):
+        list(ingest.refresh_source(source))
+
+
 def test_truncated_html_is_not_accepted():
     from getinfo.workbench.ingest import extract_article
 
@@ -457,7 +491,7 @@ def test_refresh_rejects_final_redirect_off_official_domain(monkeypatch):
         "fetch",
         lambda url: Response(
             url,
-            b"<rss><channel><item><link>https://openai.com/index/article</link></item></channel></rss>",
+            b"<rss><channel><item><link>https://openai.com/index/article</link><category>Research</category></item></channel></rss>",
             "application/xml",
         ),
     )
@@ -474,6 +508,8 @@ def test_network_rejects_unsafe_and_incomplete_responses(monkeypatch, scenario):
     from getinfo.workbench import network
 
     monkeypatch.setattr(network, "validate_public_http_url", lambda url: url)
+    monkeypatch.setattr(network.urllib.request, "getproxies", lambda: {})
+    monkeypatch.delenv("GETINFO_PUBLIC_HTTP_PROXY", raising=False)
 
     def addresses(host, *args, **kwargs):
         values = ["127.0.0.1"] if host == "127.0.0.1" else ["93.184.216.34"]
