@@ -1,0 +1,30 @@
+{
+  "inventory_version": "collector-source-expansion.v0.2",
+  "automatic_scheduling": false,
+  "organization": {
+    "id": "org_openai",
+    "name": "OpenAI",
+    "sources": [
+      {"id": "src_openai_news", "url": "https://openai.com/news/rss.xml", "registered_source_id": "src_openai_news", "adapter": "feed", "classification": "unclassified"},
+      {"id": "src_openai_research", "url": "https://openai.com/research/index/", "registered_source_id": "src_openai_research", "adapter": "index", "classification": "research"},
+      {"id": "src_openai_developer_blog", "url": "https://developers.openai.com/blog", "adapter": "index", "classification": "engineering"},
+      {"id": "src_openai_api_changelog", "url": "https://developers.openai.com/api/docs/changelog.md", "adapter": "changelog", "classification": "product"},
+      {"id": "src_openai_github_repositories", "url": "https://api.github.com/orgs/openai/repos?per_page=5&sort=updated", "adapter": "github_repositories", "classification": "engineering"},
+      {"id": "src_openai_cookbook", "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/registry.yaml", "adapter": "cookbook", "classification": "engineering"},
+      {"id": "src_openai_cookbook_commits", "url": "https://api.github.com/repos/openai/openai-cookbook/commits?per_page=2", "adapter": "github_commits", "classification": "engineering"},
+      {"id": "src_openai_cookbook_releases", "url": "https://api.github.com/repos/openai/openai-cookbook/releases?per_page=2", "adapter": "github_releases", "classification": "engineering"},
+      {"id": "src_openai_math_repository", "url": "https://raw.githubusercontent.com/openai/math/main/README.md", "adapter": "markdown", "classification": "research"},
+      {"id": "src_openai_release_notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "registered_source_id": "src_openai_release_notes", "adapter": "article", "classification": "product"},
+      {"id": "src_openai_podcast", "url": "https://openai.com/podcast/", "adapter": "index", "classification": "people_talks"},
+      {"id": "src_openai_youtube_metadata", "url": "https://www.youtube.com/@OpenAI", "adapter": "index", "classification": "people_talks"}
+    ]
+  },
+  "people": [
+    {"key": "noam-brown", "name": "Noam Brown", "entity_id": null, "homepage": "https://noambrown.com/", "identity_state": "verified_homepage_candidate_entity"},
+    {"key": "shunyu-yao", "name": "Shunyu Yao", "entity_id": "person_shunyu_yao", "homepage": "https://ysymyth.github.io/", "identity_state": "existing_roster_verified_homepage"},
+    {"key": "lilian-weng", "name": "Lilian Weng", "entity_id": "person_lilian_weng", "homepage": "https://lilianweng.github.io/", "identity_state": "existing_roster_verified_homepage"},
+    {"key": "andrej-karpathy", "name": "Andrej Karpathy", "entity_id": "person_andrej_karpathy", "homepage": "https://karpathy.ai/", "identity_state": "existing_roster_verified_homepage"}
+  ],
+  "discovery": {"max_depth": 1, "max_candidates_per_target": 20, "max_followed_articles": 2, "max_author_candidates_per_provider": 3, "max_papers_per_author": 10},
+  "access_policy": {"linkedin": "link_only", "scholar": "link_only", "x": "link_only", "new_sources": "candidate_not_activated", "paid_api_calls": false}
+}
