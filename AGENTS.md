@@ -25,6 +25,19 @@
 
 
 
+## Work / GitHub / ChatGPT Collaboration
+
+For substantial Work tasks:
+
+- Inspect git status, current worktree, upstream and main ancestry before editing; read `docs/context/current-progress.md` for the latest implementation branch. Do not assume `main` is current.
+- Use the appropriate feature branch and preserve unrelated/user changes. Branch from the verified implementation baseline, not an outdated `main`.
+- Run relevant tests and review an explicit staging allowlist for secrets, private data, databases, caches and downloaded bodies before committing coherent verified changes.
+- Push at meaningful milestones and task completion, without force-pushing. Avoid unnecessary commits for trivial changes.
+- Update the single concise `docs/context/current-progress.md` when status changes; link detailed reports instead of duplicating them. Its verified SHA identifies the tested implementation checkpoint; subsequent documentation commits are visible in the branch/PR head.
+- Create or update a PR when appropriate; keep incomplete features Draft. Report the exact remote branch, commit SHA and PR URL.
+- Verify the remote ref and intended files after pushing before claiming GitHub synchronization. If access/push fails, report the local checkpoint and blocker honestly.
+- Never automatically merge into `main`, change repository visibility, or publish sensitive/local-only artifacts. Private-repository access must be separately available to the receiving ChatGPT conversation; include an explicit branch/ref in the handoff.
+
 ## Conversation / Handoff Context
 
 - For GetInformation product-design, Figma, Figma Make, or long-running WebUI continuation work, read `docs/context/getinformation-chat-handoff.md` before proposing changes.

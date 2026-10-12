@@ -168,20 +168,48 @@ class WorkbenchStore:
                     article.content_type,
                     "public",
                     "private_review_required",
-                    "archive_import" if origin == "archive" else "public_html",
+                    "archive_import" if origin == "archive" else (
+                        "public_markdown" if "markdown" in article.content_type else "public_html"),
                     article.author,
                     source["name"] if source else None,
                     now,
-                    {"legacy_document_id": legacy_id, "event_id": event_id},
+                    {"legacy_document_id": legacy_id, "event_id": event_id,
+                     "article_metadata": {
+                         "published_at": article.published_at,
+                         "updated_at": getattr(article, "updated_at", None),
+                         "publication_source": getattr(article, "publication_source", None),
+                         "images": getattr(article, "images", []),
+                         "links": getattr(article, "links", []),
+                         "content_kind": getattr(article, "content_kind", "article"),
+                     }},
                 )
             )
             duplicate = old and old["version_id"] == version.id
-            if not duplicate:
-                repo.store_clean_representation(
-                    document_id=version.document_id,
-                    original_version_id=version.id,
-                    cleaner_version="workbench-1",
-                    markdown=article.body,
+            previous_rep = repo.latest_clean_representation(version.document_id, version_id=version.id)
+            rep = repo.store_clean_representation(
+                document_id=version.document_id,
+                original_version_id=version.id,
+                cleaner_version="workbench-3",
+                markdown=article.body,
+            )
+            metadata = {"published_at": article.published_at,
+                        "updated_at": getattr(article, "updated_at", None),
+                        "publication_source": getattr(article, "publication_source", None),
+                        "images": getattr(article, "images", []),
+                        "links": getattr(article, "links", []),
+                        "content_kind": getattr(article, "content_kind", "article")}
+            conn.execute("UPDATE source_document_representations_v2 SET raw_json=? WHERE id=?",
+                         (encode({"article_metadata": metadata}), rep.id))
+            for image in metadata["images"]:
+                image_id = "media_wb_" + hashlib.sha256(
+                    (version.id + "\0" + image["url"]).encode()).hexdigest()[:24]
+                conn.execute(
+                    """INSERT OR IGNORE INTO media_assets
+                    (id,owner_type,owner_id,media_type,source_url,alt_text,caption,
+                     extraction_method,created_at,raw_json)
+                    VALUES(?,'source_document_version',?,'image',?,?,?,?,?,?)""",
+                    (image_id, version.id, image["url"], image.get("alt"), image.get("caption"),
+                     image["extraction_method"], now, encode(image)),
                 )
             if entities is None:
                 entities = json.loads(old["entities_json"]) if old else []
@@ -233,10 +261,15 @@ class WorkbenchStore:
                 (source_id, event_id),
             )
             if duplicate:
+                reprocessed = previous_rep and previous_rep.representation_sha256 != rep.representation_sha256
                 conn.execute(
-                    "UPDATE wb_items SET source_id=?,source_label=?,entities_json=? WHERE id=?",
-                    (source_id, source_label, encode(entities), event_id),
+                    "UPDATE wb_items SET source_id=?,source_label=?,entities_json=?,title=?,author=?,published_at=?,"
+                    "analysis_json=CASE WHEN ? THEN NULL ELSE analysis_json END WHERE id=?",
+                    (source_id, source_label, encode(entities), article.title, article.author,
+                     article.published_at, bool(reprocessed), event_id),
                 )
+                if reprocessed:
+                    conn.execute("UPDATE wb_read_state SET position=0 WHERE event_id=?", (event_id,))
                 return {"id": event_id, "outcome": "duplicate"}
             # Historical analyses require exact version/hash binding, never a topic-name match.
             if analysis and (
@@ -349,11 +382,16 @@ class WorkbenchStore:
                 raise KeyError(event_id)
             item = self.item(row)
             repo = self.repository(conn)
-            item.update(body=None, bodyStatus="missing", contentHash=None, bodyHash=None)
+            item.update(body=None, bodyStatus="missing", contentHash=None, bodyHash=None,
+                        images=[], links=[], updatedAt=None, publicationSource=None, contentKind="article")
             try:
                 version = repo.get_original(row["version_id"])
                 repo.read_original_bytes(version.id)
                 rep = repo.latest_clean_representation(row["document_id"], version_id=version.id)
+                metadata = (rep.raw.get("article_metadata") if rep else None) or version.raw.get("article_metadata", {})
+                item.update(images=metadata.get("images", []), links=metadata.get("links", []),
+                            updatedAt=metadata.get("updated_at"), publicationSource=metadata.get("publication_source"),
+                            contentKind=metadata.get("content_kind", "article"))
                 item["body"] = repo.read_representation(rep.id) if rep else None
                 item["contentHash"] = version.content_sha256
                 item["bodyStatus"] = "available" if item["body"] else "missing"
