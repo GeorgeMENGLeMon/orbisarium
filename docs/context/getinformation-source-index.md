@@ -2,16 +2,26 @@
 
 Status: active.
 
-Updated: 2026-10-09 (Library read-API integration and review preview).
+Updated: 2026-10-12 (Collector V0.2 source coverage and manual acceptance; prior backfill and Library read-API integration preserved).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff
 
+- [Current progress: verified implementation branch, checkpoint, limitations and next task](current-progress.md)
 - `docs/context/getinformation-chat-handoff.md`
 
 ## Current architecture review and grounded data
 
+- [Collector V0.2: source/identity evidence, explained dedup, coverage, bounded pilot, pending paper identity gap and exact changed files](openai-source-expansion-v0.2.md)
+- [Inactive official/person inventory overlay](../../config/collector-source-expansion-v0.2.json)
+- [Explicit manual collector pilot and read-only replay](../../scripts/collect_source_expansion.py)
+- [Offline original/provenance/acceptance validator](../../scripts/validate_source_expansion.py)
+- [OpenAI/public-person exploration: accessible official channels, identity freshness, actual X limits and JSON negotiation fix](openai-x-access-exploration-v0.1.md)
+- [Official collector backfill: actual article/doc/image counts, provenance, tests and remaining OpenAI 403](official-collector-backfill-v0.1.md)
+- [Source-channel recovery: safe proxy, phase errors, arXiv/Neo Lab/X live checks and remaining gates](source-channel-recovery-v0.1.md)
+- [System map: naming, architectural layers, current position, reuse and next gates](getinformation-system-map.md)
+- [Bounded collector verification: fresh tests, live probe, concrete gaps and limits](collector-verification-v0.1.md)
 - [Library integration: APIs, provenance, screenshots, scope and exact changed files](library-integration-v0.1.md)
 - [Reproducible four-width prepared-public-preview check](../../webui/scripts/verify-library-integration.mjs)
 - [Make to Work: pinned source recovery, component comparison and integration gates](figma-make-engineering-handoff-v0.1.md)

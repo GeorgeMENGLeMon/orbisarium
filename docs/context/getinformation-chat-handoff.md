@@ -2,7 +2,155 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-09 (Library read-API integration; frozen domain/contracts and Approved Figma unchanged).
+Updated: 2026-10-12 (Collector source expansion V0.2; bounded manual pilot, pending identity gap; frozen domain/contracts and Approved Figma unchanged).
+
+Start with [current-progress.md](current-progress.md) for the verified GitHub
+implementation checkpoint, latest feature branch, Draft PR and next task. This
+longer handoff preserves detailed context; it is not a second progress tracker.
+
+## Latest OpenAI / Researcher Source Expansion V0.2
+
+The [Collector V0.2 report](openai-source-expansion-v0.2.md) adds inactive official
+channel inventory, small public-source adapters, evidence-preserving personal
+profile discovery, explicit event dedup, coverage and a trusted-host observation
+bridge. One bounded local pilot has 21 usable source captures, 7 readable-text
+sources, 9 blocked/failed/unattempted sources and 65 inactive discoveries. There
+are 322 candidate projections (234 dated in the 90-day window, 88 undated), not
+322 research articles. Main-site 403, S2 429, Karpathy robots unavailable and
+YouTube RSS robots exclusion remain explicit; inaccessible never means inactive.
+
+Four of five acceptance cases pass. RSS/Changelog retain two versions for one
+GPT-6.1 Sol release; three public homepages support nine deduplicated profile
+links; two public-version observations produce pending SignalViews, no canonical
+writes. The new-paper exact-author case remains GAP: a historical homepage-owned
+tau-bench linkage is supported per-work, but OpenAlex's recent XMPIaaS result
+shares a possibly mixed author cluster. It stays a candidate, excluded from
+supported entity timelines/coverage, until it has per-paper identity evidence.
+No current employment, global author identity, or independent corroboration is
+inferred from those records.
+
+Final data lives in ignored `artifacts/runs/2026-10-12/collector-source-expansion-v02/final/`;
+earlier `live/` and `validated/` derived drafts are not current results. The manual
+transport used 36 of 48 top-level attempts; completion reused verified originals.
+Zero-network replay and hash/integrity checks keep first drafts and source
+receipts intact. USD 0 cash estimate, no keys/models/cloud; OpenAlex separately
+reports USD 0.0041 quota-priced usage. Frozen DTO, design packet, live DB, active
+source/people registries and frontend tree stay unchanged. No schedule/monitoring,
+new API, migration or WebUI/Figma change; existing Library integration remains.
+
+Final validation: 2,853 backend tests passed / 41 optional skips, 146 scoped tests
+passed, Python/strict TypeScript passed; 62 guide/plan local links resolve. Saved
+version/transport/source hashes and SQLite integrity pass. Frozen export has no
+dangling object/revision/provenance refs. Independent empty-archive replay uses
+zero network calls and matches the final data exactly.
+
+Next is scoped per-work identity proof and compliant blocked-channel access, not
+broad crawling or automatic canonical promotion. See the report for exact files,
+coverage dimensions, adapters, tests, receipts and remaining gaps.
+
+## Latest OpenAI / Public Person Source Exploration V0.1
+
+The [public-source exploration](openai-x-access-exploration-v0.1.md) adds real
+Developer Blog, Markdown Changelog, revision-pinned Cookbook/math and historical
+official CDN PDF captures. The isolated archive has 13 readable texts (including
+indexes/profiles, not 13 news items), 28 received-response hashes and 13 image URL
+references. Official RSS yielded 1,287 entries; 180 metadata items fall within
+2026-07-11 through 10-11 Shanghai dates. Main-site article capture still returns
+403. Manual web-tool readability is not counted as local collector recovery.
+
+A narrowly tested Accept-media fix added JSON/plain text: two public GitHub API
+calls initially returned 415, then succeeded in a new preserved receipt. The
+existing Developer Blog extractor misses visible publication dates; this probe's
+offline manifest carries DOM-derived dates without modifying the old receipts.
+
+Four personal sites confirm canonical X links; eight person/author candidates
+retain dated/unknown affiliations, with three existing roster IDs reused. Fresh
+X/FxEmbed/oEmbed automated requests were robots-policy excluded; new post bodies
+and timeline content remain zero. This scoped policy check does not invalidate
+the earlier 10-09 FxEmbed response receipts or prove the service has stopped.
+
+102 focused regression tests and offline hashes passed. Live Workbench DB,
+frozen DTO/packet, frontend/Figma and active source registry are unchanged; no
+preview restart, timers, model/paid API calls or domain promotion. The artifacts
+are ignored local files. Next is bounded official-channel/date adaptation and
+a separately validated, compliant X access path, not broad monitoring.
+
+## Latest Official Collector Backfill V0.1
+
+The [official collection report](official-collector-backfill-v0.1.md) supersedes
+the earlier DeepMind timeout result below: an opt-in host-configured public DNS
+route, preserving public-IP pinning/TLS validation, now retrieved real article
+bodies. Official RSS/sitemap/list/document adapters, source-bound Markdown,
+publication precision, canonical URLs and image metadata are covered by tests.
+
+One isolated local archive contains 1,066 unique documents: 61 dated articles
+in 2026-07-09 through 2026-10-09 (Shanghai), 24 older Engineering classics and
+981 current Claude Developer/Code documentation snapshots. There are 527 unique
+image URL references and 16 downloaded/hash-checked bitmap samples. OpenAI
+remains PARTIAL: 14 recent RSS metadata records, zero article bodies (403).
+Four stale Anthropic addresses redirected outside their channel allowlist.
+Known candidate handling does not certify whole-site, all-language or media
+completeness; documentation snapshots are not newly published news.
+
+Latest full regressions: 2,768 passed / 41 optional skips; scoped capture,
+network, storage and reading checks: 116 passed. Original/body/image hashes,
+SQLite integrity and zero-network receipt replay passed. The readable local
+archive and response receipts are ignored artifacts, not GitHub publications.
+Live Workbench DB, frozen DTO/packet and frontend/Figma remain unchanged; no
+timers, model calls, monitoring, cloud resources or preview restart. These are
+public captures, not verified Signals or AI research conclusions. Next remains
+the narrow capture -> Observation/CandidateChange bridge with explicit review,
+and a separately scoped compliant OpenAI body-access gate.
+
+## Latest Source Channel Recovery V0.1
+
+The [channel report](source-channel-recovery-v0.1.md) records a bounded transport
+repair: host-configured loopback proxy with public-IP pinning, phase-labelled
+errors and bounded gzip decoding. Anthropic team pages are excluded from news
+selection. No arbitrary proxy input, access-control bypass or unlimited retries.
+The original OpenAI direct/proxy comparison succeeded on both routes, so proxy
+omission is not claimed as the sole cause of prior timeouts.
+
+Fresh public probes obtained exact ReAct metadata and cs.AI RSS, readable pages
+at 9/10 existing Neo Lab/Atlas entrances, and a known X post plus two public
+timeline items through third-party FxEmbed. These are not verified domain facts,
+complete timelines or today's news. RSSHub/DeepMind body connections still failed;
+OpenAI's candidate body returned 403, and Physical Intelligence/OpenAlex returned
+429. Google Scholar bulk capture was not attempted or claimed implemented.
+
+Separate bounded article reads saved Thinking Machines and a dated Anthropic
+research article only in new isolated stores, with duplicate/body round-trip
+checks. A Kyutai shell was rejected. The repaired official selection was replayed
+against those saved real Anthropic responses without another network call.
+All 164 scoped regressions passed, including 27 network cases and two new
+Anthropic selection regressions; no skips.
+Protected Workbench DB/DTO/packet hashes remain unchanged. The runtime/backend
+preview has not been restarted; implementation validation is not deployment.
+No UI, domain, schema, model, monitoring, timer or cloud-resource changes.
+
+Next remains the allowlisted real capture -> DocumentVersion -> Observation /
+CandidateChange bridge, with explicit review before Signals/assertion revisions.
+Per-site body/date adapters, arXiv shared rate controls and honest X-cache dates
+are separate remaining gates, not solved by enabling all legacy collectors.
+
+## Latest System Map And Collector Audit
+
+The [system map](getinformation-system-map.md) distinguishes the Research Workbench
+Web Frontend / Presentation Layer from application, domain, collectors and storage.
+Current position is the Library read-only integration milestone, not an automatic
+research-monitoring product. A separate [collector audit](collector-verification-v0.1.md)
+reran 127 focused tests (all passed) and attempted one candidate from each of the
+three manual-refresh sources in an isolated store: OpenAI timed out, DeepMind feed
+worked but its first article timed out, and Anthropic captured a team page rather
+than dated news. Technical capture PASS is not news-acceptance PASS.
+
+The next data gate is article-level selection/network diagnosis, then a narrow
+real collector -> DocumentVersion -> Observation/CandidateChange bridge. The
+existing deterministic research capture tool is not a web fetch. Reuse the frozen
+workflow and explicit approval; do not import captures as supported facts. AI
+session/approval transport remains a separate next gate. This audit does not
+change UI/domain/collector code, enable timers/model/cloud jobs, or certify current
+X/Scholar/private-feed access. Protected live DB/DTO/packet hashes are unchanged.
 
 ## Latest Library Integration V0.1
 
