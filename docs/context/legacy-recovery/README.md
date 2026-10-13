@@ -1,5 +1,14 @@
 # Legacy Knowledge Recovery
 
+## Start With Recovered Research
+
+The earlier eight entries are engineering lessons, not a sufficient research
+recovery deliverable. [V0.2 research sample](research-sample-v0.2.md) now leads to
+three public-reference mechanism summaries and a **private local five-item digest**,
+source reading companions and two restored Briefs. Private question text and
+personal research proposals are not in Git. The new [public source index](research-sample-v0.2.json)
+is separate from the engineering index below; neither is a canonical Library import.
+
 核查日期：2026-10-13。这里是旧系统知识的导读，不是新 Library 的批量导入。
 
 ## 先看什么
