@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "purpose": "legacy_knowledge_index_not_canonical_import",
+  "checked_on": "2026-10-13",
+  "canonical_writes": 0,
+  "private_records_included": false,
+  "sources": [
+    {
+      "id": "azure-getinformation-dump",
+      "kind": "historical_database",
+      "locator": "LOCAL_ONLY:azure-exit-20260909/getinformation.pgdump",
+      "content_sha256": "503e8908c7cfd0c1f48fdf61028f8e4fb3244c3ed326815c5cdd05ad30b5080c",
+      "restore_status": "isolated_restore_passed",
+      "table_count": 142,
+      "source_table_counts_match": true,
+      "independent_backup_verified": false
+    },
+    {
+      "id": "local-legacy-sqlite",
+      "kind": "historical_database",
+      "locator": "LOCAL_ONLY:getinformation-codex/data/runtime.sqlite",
+      "quick_check": "ok",
+      "source_document_count": 4946,
+      "evidence_boundary": "different historical state, not equivalent to Azure dump"
+    },
+    {
+      "id": "archive-dispatcher",
+      "kind": "git_revision",
+      "repository": "GeorgeMENGLeMon/my-information-research-lab",
+      "commit": "975b3dc061577f2ad4c7c80ff0cbb98970700140",
+      "path": "src/getinfo/sources/dispatcher.py"
+    },
+    {
+      "id": "current-storage",
+      "kind": "repository_source",
+      "path": "../../../src/getinfo/source_documents/repository.py"
+    },
+    {
+      "id": "retention-contract",
+      "kind": "repository_document",
+      "path": "../../operations/runtime-retention.md"
+    },
+    {
+      "id": "collector-v02",
+      "kind": "repository_document",
+      "path": "../openai-source-expansion-v0.2.md"
+    }
+  ],
+  "entries": [
+    {
+      "id": "legacy-version-preservation",
+      "title": "Original evidence and cleaned reading content have different lifecycles",
+      "classification": "KEEP_ACTIVE",
+      "claim_category": "engineering_design",
+      "source_refs": ["current-storage", "retention-contract"],
+      "guide": "architecture-decisions.md",
+      "takeaway": "Preserve immutable original/version/hash links when adding a bounded cache or remote object store.",
+      "limits": "Cloud hydration has not been implemented or accepted."
+    },
+    {
+      "id": "legacy-provenance-canary",
+      "title": "Typed-provenance replay is implementation validation, not domain research efficacy",
+      "classification": "EXTRACT_AND_COMPACT",
+      "claim_category": "historical_record_plus_current_review",
+      "source_refs": ["azure-getinformation-dump"],
+      "record_refs": [
+        {"table": "research_dossiers", "id": "dossier_0e093fbc1e09444a832388329058d8ea", "revision": 11, "privacy_scope": "public"}
+      ],
+      "time_basis": "recorded_updated_at",
+      "recorded_updated_at": "2026-07-29T15:36:30.990988+00:00",
+      "guide": "research-findings.md",
+      "takeaway": "An integrity metric over perturbation cases does not demonstrate a topic-specific research benefit.",
+      "limits": "The historical research_outcome label was not promoted or edited; programs were not rerun."
+    },
+    {
+      "id": "legacy-public-smoke-examples",
+      "title": "Public smoke-test dossiers worth reducing to focused regression references",
+      "classification": "EXTRACT_AND_COMPACT",
+      "claim_category": "historical_record",
+      "source_refs": ["azure-getinformation-dump"],
+      "record_refs": [
+        {"table": "research_dossiers", "id": "dossier_8105fdd0ffc847e5b3d3fa3416969df9", "privacy_scope": "public"},
+        {"table": "research_dossiers", "id": "dossier_d8483b922bfd47328c38c76bc54b060d", "privacy_scope": "public"},
+        {"table": "research_dossiers", "id": "dossier_35f345d1629b47a39d008252283835ab", "privacy_scope": "public"}
+      ],
+      "guide": "experiments-and-results.md",
+      "takeaway": "Keep synthetic smoke, proposed domain experiment, execution and evaluation separate.",
+      "limits": "No claim of independently replicated GQA, MoE or event-study performance."
+    },
+    {
+      "id": "legacy-migration-triage",
+      "title": "Read-only research-state migration preview",
+      "classification": "EXTRACT_AND_COMPACT",
+      "claim_category": "current_engineering_observation",
+      "source_refs": ["local-legacy-sqlite"],
+      "guide": "reusable-assets.md",
+      "preview": {"planned_dossiers": 29, "planned_imports": 6017, "quarantined": 538, "imported": 0},
+      "takeaway": "Use the existing isolated migration preview, then admit individually reviewed records.",
+      "limits": "A planned import is not a verified factual assertion. Private previews stay local."
+    },
+    {
+      "id": "legacy-document-path-gaps",
+      "title": "Missing paths and hash conflicts block blanket article intake",
+      "classification": "QUARANTINE_UNKNOWN",
+      "claim_category": "current_engineering_observation",
+      "source_refs": ["local-legacy-sqlite"],
+      "guide": "collector-lessons.md",
+      "preview": {"scanned": 4946, "located": 1105, "hash_valid": 1097, "duplicate_payloads": 606, "planned_versions": 491, "missing_paths": 3841, "hash_conflicts": 8, "imported": 0},
+      "takeaway": "Resolve bounded legacy paths and verify original hashes before import or deletion.",
+      "limits": "Missing filesystem paths do not prove missing content in every archive."
+    },
+    {
+      "id": "legacy-adaptive-dispatch",
+      "title": "Recover existing adaptive dispatch instead of inventing a second scheduler",
+      "classification": "EXTRACT_AND_COMPACT",
+      "claim_category": "source_code_review",
+      "source_refs": ["archive-dispatcher"],
+      "guide": "architecture-decisions.md",
+      "takeaway": "Lease, interval adjustment, conditional headers and Retry-After already have historical implementations.",
+      "limits": "Archived code is not active; failure validator updates require a regression gate before reuse."
+    },
+    {
+      "id": "legacy-source-access-boundaries",
+      "title": "Blocked access, metadata, identity and evidence remain independent axes",
+      "classification": "KEEP_ACTIVE",
+      "claim_category": "historical_validation_reference",
+      "source_refs": ["collector-v02"],
+      "guide": "collector-lessons.md",
+      "takeaway": "No source access must not become a no-activity statement or an identity match.",
+      "limits": "Collector captures were not repeated during the storage audit."
+    },
+    {
+      "id": "legacy-recovery-gate",
+      "title": "A readable backup on the same Mac is not an independent recovery point",
+      "classification": "PROTECTED",
+      "claim_category": "current_engineering_observation",
+      "source_refs": ["azure-getinformation-dump", "retention-contract"],
+      "guide": "architecture-decisions.md",
+      "takeaway": "Keep a complete recovery manifest, off-host full restore proof and exact short-lived approval before cleanup.",
+      "limits": "Fresh isolated PostgreSQL restore passed; independent/off-host full-runtime recovery is still unverified."
+    }
+  ]
+}

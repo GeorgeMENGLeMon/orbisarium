@@ -2,7 +2,7 @@
 
 Status: active.
 
-Updated: 2026-10-12 (Collector V0.2 source coverage and manual acceptance; prior backfill and Library read-API integration preserved).
+Updated: 2026-10-13 (private research digest, exact T1-T6 file actions and regeneration proof; prior Collector/Library integration preserved).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
@@ -10,6 +10,13 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 - [Current progress: verified implementation branch, checkpoint, limitations and next task](current-progress.md)
 - `docs/context/getinformation-chat-handoff.md`
+- [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
+- [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)
+- [Recovered research: source-bound mechanisms and private readable packet locations](legacy-recovery/research-sample-v0.2.md)
+- [Public-reference research sample index](legacy-recovery/research-sample-v0.2.json)
+- [Legacy Knowledge Index: compact guides, public record provenance and private-data limits](legacy-recovery/README.md)
+- [Sanitized machine-readable legacy index](legacy-recovery/index.json)
+- [Explicitly SYNTHETIC collector recovery examples](../operations/fixtures/collector-recovery-v0.1.json)
 
 ## Current architecture review and grounded data
 

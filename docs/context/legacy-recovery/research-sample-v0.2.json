@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-10-13",
+  "scope": "public-reference paraphrases only; raw and private records remain local",
+  "canonicalLibraryImport": false,
+  "freshNetworkVerification": false,
+  "entries": [
+    {
+      "id": "legacy-public-kda-workflow",
+      "title": "Kernel Design Agents: task contract and evidence-governed promotion",
+      "classification": "historical_primary_source_workflow_documentation",
+      "sourceUrl": "https://github.com/mit-han-lab/kernel-design-agents/blob/main/docs/agent-flow.md",
+      "sourceDocumentId": "doc_9f60fa1d8b63c778",
+      "sourceChunkIds": ["chunk_9316ed03b0f0db7d"],
+      "locatorBasis": "capture repair_source_url and body Source line; outer aliased locator not reused",
+      "investigated": "How task contracts, correctness validation, measurement and candidate decisions form a repeatable loop.",
+      "sourceReportedResult": "Workflow documentation; no benchmark efficacy result adopted.",
+      "localResearchResult": "not_replicated",
+      "reuse": "Separate a generic workflow from its task-specific executable package.",
+      "limits": ["Exact Git revision not pinned in the recorded URL", "No contest result or identity relationship admitted", "Task data, validator and measurement package required"],
+      "guide": "research-sample-v0.2.md"
+    },
+    {
+      "id": "legacy-public-a-sr",
+      "title": "A-SR: role-conditioned evidence and process-memory routing",
+      "classification": "historical_primary_source_paper_author_report",
+      "sourceUrl": "https://arxiv.org/abs/2608.04872v2",
+      "sourceDocumentId": "doc_pub_fulltext_c3af8d399788088d",
+      "sourceChunkIds": ["chunk_eab5b0959576211e", "chunk_cc5e88198e05870f", "chunk_ed861f16d1b49e0a"],
+      "locatorBasis": "stored public full-text document and hash-checked chunks",
+      "investigated": "How executable feedback selects agent roles, coordination protocols and memory views in symbolic regression.",
+      "sourceReportedResult": {"table": "Table 3, mixed 45-task subset", "metric": "validation/OOD Acc percentages", "fixedRoleRotation": [24.44, 24.44], "static": [28.89, 33.33], "online": [31.11, 35.56]},
+      "localResearchResult": "not_replicated",
+      "reuse": "Distinguish training-free runtime adaptation from trajectory distillation; retain heterogeneous execution feedback.",
+      "limits": ["Source results are not local measurements", "No uniform dominance on NMSE or OOD", "Cost parity, uncertainty and unified-feedback baseline need checking"],
+      "guide": "research-sample-v0.2.md"
+    },
+    {
+      "id": "legacy-public-av-aivat",
+      "title": "AV-AIVAT: variance reduction, sequential stopping and guarantee scope",
+      "classification": "historical_primary_source_paper_author_report",
+      "sourceUrl": "https://arxiv.org/abs/2608.06362v1",
+      "sourceDocumentId": "doc_pub_fulltext_ac033c3bd8950754",
+      "sourceChunkIds": ["chunk_79312dc7e4d85ba5", "chunk_c676a6abc866bbe8", "chunk_66ea71bab52b7f76", "chunk_e18e1a206f2247fe"],
+      "locatorBasis": "stored public paper and archive text; 17 original truncated chunk hashes replay",
+      "investigated": "When AIVAT correction permits earlier stopping and what exact versus asymptotic confidence sequences certify.",
+      "sourceReportedResult": {"scope": "HUNL Table 1, author-reported", "medianVarianceRatio": 54.4, "asympCSStoppingRatio": 74.17, "asympCSEvaluableRuns": 15, "descriptiveEBCSStoppingRatio": 1.365, "ebCSEvaluableRuns": 14},
+      "localResearchResult": "not_replicated",
+      "reuse": "Preserve predictable corrections, explicit stopping rules, bound provenance and released outcome prefixes.",
+      "limits": ["HUNL corrected-payoff bound not certified by raw stack bound", "Three PG chunk projections replaced NUL with U+FFFD; archival hash recovery does not mutate those rows", "Original PDF bytes and official executable trajectories not recovered", "No independent theorem or efficacy validation"],
+      "guide": "research-sample-v0.2.md"
+    }
+  ]
+}
