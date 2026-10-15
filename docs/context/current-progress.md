@@ -6,8 +6,8 @@ Updated: 2026-10-15. [Repository](https://github.com/GeorgeMENGLeMon/my-informat
 
 - **Phase:** bounded manual discovery, controlled continuation and explicit execution ownership in the existing Workbench.
 - **Working branch:** `codex/agent-native-discovery-v01`, based on verified storage/recovery implementation, not old `main`.
-- **Implementation checkpoint:** local acceptance complete; safe commit/push pending. Baseline: `56418c14aae2de90f575431519a7107025f1daae`.
-- **PR:** new Draft pending; parent [PR #2](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/2), itself stacked on [PR #1](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/1). No main merge.
+- **Verified implementation:** [`f58443a244f76b9f8018ba0248d11347dbf4b42b`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/f58443a244f76b9f8018ba0248d11347dbf4b42b), pushed and remote-ref verified. Following documentation commits are visible in the PR head.
+- **PR:** [Draft #3](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/3); parent [PR #2](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/2), itself stacked on [PR #1](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/1). No main merge.
 
 ## Completed
 
@@ -44,11 +44,11 @@ Updated: 2026-10-15. [Repository](https://github.com/GeorgeMENGLeMon/my-informat
 
 ## Next
 
-Finish the safe checkpoint/push and Draft PR (no main merge). Then continue the
-user-selected version/evidence audit manually through the latest compatible run;
+Continue the user-selected version/evidence audit manually through the latest compatible run;
 historical source-coverage/run manifests remain unverified. Low-frequency scheduling
 requires a separately approved owner, scope, budget and first-run receipt; the new
-registry alone enables nothing.
+registry alone enables nothing. Unbound/archived legacy native sessions require an
+explicit fresh Start with product handoff, not automatic unarchive or fallback.
 
 ## Read Next
 
