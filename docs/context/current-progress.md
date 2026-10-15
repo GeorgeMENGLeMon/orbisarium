@@ -1,62 +1,46 @@
 # Current Progress
 
-Updated: 2026-10-15. [Repository](https://github.com/GeorgeMENGLeMon/my-information-research-lab) is private.
+Updated: 2026-10-15. Repository is private; receiving chats need authorized access.
 
 ## Checkpoint
 
-- **Phase:** bounded manual discovery, controlled continuation and explicit execution ownership in the existing Workbench.
-- **Working branch:** `codex/agent-native-discovery-v01`, based on verified storage/recovery implementation, not old `main`.
-- **Verified implementation:** [`f58443a244f76b9f8018ba0248d11347dbf4b42b`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/f58443a244f76b9f8018ba0248d11347dbf4b42b), pushed and remote-ref verified. Following documentation commits are visible in the PR head.
-- **PR:** [Draft #3](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/3); parent [PR #2](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/2), itself stacked on [PR #1](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/1). No main merge.
+- **Phase:** Lean Core M1/M2 delivered; M3 physical reclamation awaits approval.
+- **Branch:** `codex/lean-core-consolidation-v01`, from PR #3 `aa6b9d1`, not old main.
+- **Verified implementation:** [`16e784033b3f782a993ef01ccf9dda2d43a1578a`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/16e784033b3f782a993ef01ccf9dda2d43a1578a), pushed and remote-ref verified. Runtime commit: `44cd4ee`. Following documentation commits are visible in the PR head.
+- **PR:** [Draft #4](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/4), stacked on [Draft #3](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/3) → #2 → #1. No main merge.
 
-## Completed
+## Delivered
 
-- Frozen identity/temporal facts, evidence, questions/threads and UI read contracts remain unchanged. GROUNDED and SYNTHETIC records remain separate.
-- Existing Stream, Library grouped search, snapshots, local neighborhoods, evidence, annotations and Collector infrastructure are reused.
-- An isolated official Codex Python worker uses 23 noncanonical application tools through MCP. Existing ChatGPT auth only; no silent CPA/API-key fallback.
-- Durable goals, public source versions, exact quotations, draft analyses, proposals, continuation, cancellation and local session-protected review use existing storage/services.
-- Approved minimal Activity/Reader/Context interactions are implemented without a visual redesign; no additional navigation/pane dimensions.
-- Three genuine runs completed: initial, continuation and post-restart recovery. The continuation narrowed an initial novelty idea; recovery checked three quotes in two retained versions without new captures. The user selected version/evidence auditing as worth continuing.
-- Verified local backup/restore: SQLite integrity/foreign keys and 219 referenced objects. Protected original Workbench hash unchanged; this is not independent/off-host deletion proof.
-- Review fixes cover private raw-body access, child-process cleanup, atomic proposal/run links, cited ancestor navigation, approval concurrency and narrow-screen/scroll behavior.
-- A1 retired the pre-existing macOS `com.getinformation.private-sources` trigger: disabled/unloaded, with plist/script/log hashes unchanged. A3 records actual ownership/states in the [Automation Registry](../operations/automation-registry.md); old Codex heartbeat remains paused.
-- A2 Continue reuses only a compatible, journal-bound native session, with separate product run/audit, fresh tool binding and history checkpoints. Unbound legacy history requires an explicit fresh Start, never silent chat creation.
+- A fresh wheel/venvs/static-UI bundle starts outside the repository without Node, VPS or database server. SQL schema + 28 migrations packaged; no new migrations.
+- Workbench-only API profile excludes legacy experiment/operations/control-plane routes. Explicit old tooling remains compatible; not all legacy source is proven removable.
+- HTML reading no longer loads mandatory PDF/Pillow; optional extras preserve those facilities.
+- Actual verified data clone: 122 retained records/243 document objects. One genuine HTML capture added a 2023 article (123 records), with correct publication/capture dates.
+- Reader/source/evidence navigation, saved version-bound annotation and server-restart persistence checked. Four analyses and three evidence-bound question proposals preserved; no approved formal question/thread exists in this pilot.
+- Saved-draft Markdown handoff uses the existing application service. User prohibited new native sessions: executor disabled, Start returns 503, unbound continuation fails closed. **Fresh live Start/Continue NOT RUN**, not falsely passed.
+- Product decisions/engineering lessons consolidated in existing recovery guides; a private short research-continuity digest explains useful mechanisms and limitations. No private question text, raw articles or DBs uploaded.
+- T1-T6 exact cleanup proposal: **13,051 files / 2,400,550,912 allocated bytes**. Fourteen validator cases cover replay revisions/XML/counts/nodes, stale hashes, roots and links. Thirty ambiguous files plus negative DB samples remain held. Proposed policy is unapproved; review has no deletion mode.
 
-## Verification
+## Measurements And Verification
 
-- Final frozen-code backend: **2,937 passed / 44 optional skips**. Skipped SDK boundary tests are exercised in the separate worker environment, not counted as backend passes.
-- Existing application/tool/Agents SDK deterministic regressions: **39 passed**, no CPA provider call. Separate Codex worker: **29 passed**.
-- Frontend: **41 passed**; TypeScript/build pass. Browser regression: **24 passed**, plus live desktop/narrow source-navigation checks.
-- Frozen actual API exports pass strict TypeScript validation; prepared databases unchanged. Source versions/evidence navigation also checked in the live local App.
-- Real interruption retained parent results. Two contention failures were reproduced/fixed; final recovery succeeded with 15 calls, three exact quotes/five resolved source pointers and unchanged canonical facts. Failures remain separate.
-- Final real continuation check: one native ID, two product runs/audits, fresh MCP bindings and terminal checkpoints; **7 then 4 calls**, zero captures/proposals/approvals/canonical mutations. External-history/legacy rejection and Darwin cancellation fixes passed review and regression.
-- 99 local documentation links pass. Explicit 46-text-file staging review and Gitleaks pass; frozen contracts/design packet and original Workbench hash unchanged. Superseded mid-edit/failed test receipts remain local, not relabelled as passes.
+- Initial clean runtime: **493,125,632 allocated bytes (~470.3 MiB)**; after capture/acceptance **482,784 KiB (~471.5 MiB)**, including backend, isolated SDK/native binary, UI and state.
+- All tracked backend source (including legacy compatibility): 391 files / 7,065,344 logical bytes / 7,933,952 allocated bytes. Developer frontend dependencies: 196,236 KiB, unnecessary to serve.
+- Project parent: 23,920,412 → 23,941,976 KiB at final measurement. Separate runtime is additional storage. **Old-data reclaimed: 0 bytes.** Base Python/OS and pre-existing account/native history are external shared dependencies, not silently counted as zero.
+- Runtime full backend checkpoint: **2,952 passed /44 optional skips**. After proof-review corrections: final scoped regression **48 passed /2 optional skips**, including 14 disposal-validator cases. Existing 3 warnings remain.
+- Separate Codex worker: **29 passed**. Fresh deterministic SDK regeneration from exact historical Git ref: **34 passed**, zero skipped/provider/native sessions. Earlier wrong-interpreter skips remain failed diagnostics.
+- Frontend **41 passed**, TypeScript/build pass; browser **24 passed** at four widths. Live 1440/390 screenshots: no page overflow; existing missing favicon 404 only.
+- Original protected Workbench SHA unchanged. Pilot/clean-copy canonical fact/question/revision/thread/signal hashes match. Clean backend and worker dependency checks pass.
+- 110 local documentation links, explicit source staging allowlist and Gitleaks pass. Frozen contracts, Figma, active registries, schema and Automation Registry unchanged.
 
-## Limits And Blockers
+## Limits / Next
 
-- Manual isolated pilot only, not continuous monitoring or complete Library coverage. No new timers, broad crawl, experiments, graph DB, cloud resource, self-modification or main merge. A1 corrects a previously missed, pre-existing active local trigger; no blanket claim about remote scheduler state.
-- Native deny/config/catalog/canary checks are bounded runtime evidence, not a formal proof against every behavior of the pinned SDK/account environment.
-- Tool/time limits are not a monetary cap. Reported usage can be large; unattested cost remains unknown. CPA remains a separate provider path.
-- Native thread counters are cumulative, not additive per-run billing. Archived/active/missing sessions, mismatched scopes, unexpected native history and stale parent branches fail closed; explicit fresh Start is needed when compatibility cannot be established.
-- Raw questions, drafts, source bodies, native traces, databases, environments and account material remain local-only.
-- Collector V0.2 remains PARTIAL 4/5: exact newer-paper authorship and blocked sources still need work. Metadata/access errors are not full text or inactivity.
-- Storage cleanup remains unapproved; execution-ready/reclaimed bytes are zero. Independent recovery target and explicit action approval remain required. No historical claims imported.
-
-## Next
-
-Continue the user-selected version/evidence audit manually through the latest compatible run;
-historical source-coverage/run manifests remain unverified. Low-frequency scheduling
-requires a separately approved owner, scope, budget and first-run receipt; the new
-registry alone enables nothing. Unbound/archived legacy native sessions require an
-explicit fresh Start with product handoff, not automatic unarchive or fallback.
+1. Review the [proposed policy + exact batch](../operations/disposable-test-retention-v0.1.md). Approval must bind the final file hashes and short execution window; no deletion before explicit policy/batch approval and separate execution. Unique backups/private state still need independent recovery.
+2. Use the clean Reader and private handoff to continue the already-selected version/evidence audit. No new native session, scheduling, cloud/GPU work or canonical promotion is authorized by this checkpoint.
+3. The earlier real-model pilot remains documented, but the new runtime intentionally validates safe handoff only. Current work does not resolve Collector V0.2's authorship/access gaps or make the entire historical system production-complete.
+4. Unrelated pre-existing `src/getinformation_codex.egg-info/`, local environments, DBs, source bodies, private digests, traces and proof packets stay uncommitted.
 
 ## Read Next
 
-- [Agent-native implementation, setup, security and acceptance](agent-native-discovery-v0.1.md).
-- [Detailed handoff](getinformation-chat-handoff.md) and [source index](getinformation-source-index.md).
-- [Approved implementation scope](../superpowers/plans/2026-10-15-agent-native-discovery-v01.md).
-- [Collector V0.2 and remaining gaps](openai-source-expansion-v0.2.md), [Library integration](library-integration-v0.1.md), [Application/AI Tool foundation](application-tool-foundation-v0.1/README.md).
-- [Exact cleanup readiness](../operations/test-output-cleanup-readiness-v0.2.md) and [private recovery/public-safe summaries](legacy-recovery/research-sample-v0.2.md).
-
-Other ChatGPT conversations need authorized GitHub access and this feature ref,
-not default `main`. A push does not grant private-repository access.
+- [Lean runtime, actual outcomes, footprint and retirement boundaries](lean-core-v0.1.md)
+- [Product decision evolution and engineering playbooks](legacy-recovery/architecture-decisions.md)
+- [Historical research summaries and private reading locations](legacy-recovery/research-sample-v0.2.md)
+- [Automation Registry](../operations/automation-registry.md), [detailed handoff](getinformation-chat-handoff.md), [source index](getinformation-source-index.md)

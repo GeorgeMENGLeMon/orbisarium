@@ -39,7 +39,7 @@ knowledge from existing records, and an exact approval-gated disposable cleanup.
   links, roots, hashes, exact passing test nodes, revisions and replay coverage.
   Production retention stays untouched. Exact batch is ready for review; physical
   execution remains unimplemented/unapproved pending user policy + batch approval.
-- [ ] **4. Acceptance and checkpoint.** Run core/full regression once after code is
+- [x] **4. Acceptance and checkpoint.** Run core/full regression once after code is
   frozen, independent worker regressions and desktop/narrow browser checks. Measure
   active vs development vs total footprint separately, note APFS/shared dependencies.
   Update README/AGENTS/progress/source index, review, push and open stacked Draft PR.
@@ -80,3 +80,6 @@ knowledge from existing records, and an exact approval-gated disposable cleanup.
 - Full runtime regression: 2,952/44 skips; final scoped proof/runtime tests: 48/2
   skips; separate worker 29; frontend 41 + type/build; browser 24. No UI changes,
   migrations, timers or new native sessions. Original protected DB hash unchanged.
+- Source/proof checkpoints `44cd4ee` and `16e7840` are pushed and remote-ref verified.
+  Draft PR #4 stacks on PR #3; no merge. Physical cleanup remains awaiting approval,
+  not marked complete. A follow-up docs commit records this verified checkpoint.
