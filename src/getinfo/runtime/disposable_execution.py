@@ -150,12 +150,98 @@ def _unlink_exact(repo_fd, action):
             os.close(descriptor)
 
 
-def run(repo, batch, approval, policy, packet, sdk, output, *, execute=False):
+def _resume_state(repo, batch, previous):
+    if previous is None:
+        return set(), None
+    previous = Path(previous)
+    receipt = json.loads((previous / "receipt.private.json").read_text())
+    if (receipt.get("batchSha256") != batch["batchSha256"] or receipt.get("status") != "partial_failure"
+            or receipt.get("execute") is not True or receipt.get("resumedFrom")):
+        raise ValueError("Only an explicit, matching first partial execution can resume")
+    journal = previous / "actions.private.jsonl"
+    actions = {a["actionId"]: a for a in batch["actions"]}
+    pending, completed = set(), set()
+    for line in journal.read_text().splitlines():
+        event = json.loads(line)
+        action = actions.get(event.get("actionId"))
+        if not action or event.get("path") != action["path"] or event.get("sha256") != action["sha256"]:
+            raise ValueError("Prior journal contains an unknown/mismatched action")
+        id_ = action["actionId"]
+        if event.get("phase") == "intent" and id_ not in pending | completed:
+            pending.add(id_)
+        elif event.get("phase") == "completed" and id_ in pending and event.get("unlinked") is True:
+            pending.remove(id_)
+            completed.add(id_)
+        else:
+            raise ValueError("Prior journal ordering is invalid; manual reconciliation required")
+    prefix = {a["actionId"] for a in batch["actions"][:len(completed)]}
+    removed = sum(actions[id_]["allocatedBytes"] for id_ in completed)
+    if completed != prefix or len(completed) != receipt["deletedFiles"] or removed != receipt["removedAllocatedBytes"]:
+        raise ValueError("Prior receipt and completed prefix disagree")
+    for id_, action in actions.items():
+        exists = os.path.lexists(repo / action["path"])
+        if (id_ in completed and exists) or (id_ not in completed and not exists):
+            raise ValueError("Prior completed/remaining files do not reconcile; no silent retry")
+    return completed, {"receiptSha256": sha(previous / "receipt.private.json"),
+                       "journalSha256": sha(journal), "deletedFiles": len(completed),
+                       "removedAllocatedBytes": removed}
+
+
+def _readonly_parents(repo, actions, *, allow):
+    parents = {}
+    for action in actions:
+        directory = str(Path(action["path"]).parent)
+        info = (repo / directory).stat()
+        mode = stat.S_IMODE(info.st_mode)
+        if mode & stat.S_IWUSR:
+            continue
+        if not allow:
+            raise PermissionError("read-only test parent requires explicit temporary-owner-write flag")
+        if info.st_uid != os.getuid() or mode != 0o550 or getattr(info, "st_flags", 0):
+            raise PermissionError("Only owned, flag-free 0550 frozen test parents can be temporarily enabled")
+        parents[directory] = {"mode": mode, "device": info.st_dev, "inode": info.st_ino}
+    return parents
+
+
+@contextmanager
+def _temporary_owner_write(repo_fd, parents, audit, expires_at):
+    opened = []
+    try:
+        for directory, original in sorted(parents.items()):
+            with _parent(repo_fd, directory + "/placeholder") as parent:
+                info = os.fstat(parent)
+                if ((info.st_dev, info.st_ino, stat.S_IMODE(info.st_mode)) !=
+                        (original["device"], original["inode"], original["mode"])):
+                    raise ValueError("Frozen parent identity/permissions changed")
+                descriptor = os.dup(parent)
+                opened.append((directory, descriptor, original["mode"]))
+                audit({"phase": "parent_write_intent", "directory": directory, **original})
+                if datetime.now(UTC) >= expires_at:
+                    raise PermissionError("Approval expired before enabling parent write")
+                os.fchmod(descriptor, original["mode"] | stat.S_IWUSR)
+        yield
+    finally:
+        failures = []
+        for directory, descriptor, mode in reversed(opened):
+            try:
+                os.fchmod(descriptor, mode)
+                audit({"phase": "parent_mode_restored", "directory": directory, "mode": mode})
+            except (OSError, ValueError) as exc:
+                failures.append(str(exc))
+            finally:
+                os.close(descriptor)
+        if failures:
+            raise RuntimeError("Parent restoration failed; inspect permission intents: " + "; ".join(failures))
+
+
+def run(repo, batch, approval, policy, packet, sdk, output, *, execute=False,
+        resume_from=None, allow_owner_write=False):
     repo, output = Path(repo).resolve(), Path(output).absolute()
     _authorization(batch, approval, policy)
     scopes, manifest, preserved = _proofs(batch, packet, sdk)
-    actions = batch["actions"]
-    for action in actions:
+    completed, previous = _resume_state(repo, batch, resume_from)
+    actions = [a for a in batch["actions"] if a["actionId"] not in completed]
+    for action in batch["actions"]:
         path = action["path"]
         item = manifest.get(path)
         if not item or path in preserved or item["group"] != action["group"] or action["group"] not in ROOTS:
@@ -163,14 +249,21 @@ def run(repo, batch, approval, policy, packet, sdk, output, *, execute=False):
         expected_id = hashlib.sha256((path + "\0" + action["sha256"]).encode()).hexdigest()[:24]
         if action["actionId"] != expected_id:
             raise ValueError("Action ID mismatch")
+        if action["actionId"] in completed:
+            continue
         fresh = review_file(repo, item, allowed_root=ROOTS[action["group"]], regenerated_scopes=scopes[action["group"]])
         if any(fresh[key] != action[key] for key in fresh):
             raise ValueError("Approved file metadata changed")
     preserved_before = {path: sha(repo / path) for path in sorted(preserved)}
+    writable = _readonly_parents(repo, actions, allow=allow_owner_write) if execute else {}
     output.mkdir(parents=True, exist_ok=False, mode=0o700)
     result = {"schema": "disposable-test-execution.v0.1", "batchSha256": batch["batchSha256"],
-              "execute": execute, "status": "verified_preview", "verifiedFiles": len(actions),
-              "deletedFiles": 0, "removedAllocatedBytes": 0, "wholeDirectoriesRemoved": 0,
+              "execute": execute, "status": "verified_preview", "verifiedFiles": len(batch["actions"]),
+              "remainingFiles": len(actions), "resumedFrom": previous,
+              "deletedFiles": len(completed), "removedAllocatedBytes": previous["removedAllocatedBytes"] if previous else 0,
+              "newlyDeletedFiles": 0, "newlyRemovedAllocatedBytes": 0,
+              "temporaryWritableParents": [{"directory": p, **v} for p, v in sorted(writable.items())],
+              "wholeDirectoriesRemoved": 0,
               "startedAt": datetime.now(UTC).isoformat()}
 
     def save():
@@ -199,23 +292,25 @@ def run(repo, batch, approval, policy, packet, sdk, output, *, execute=False):
         try:
             with (output / "actions.private.jsonl").open("x", encoding="utf-8") as journal:
                 (output / "actions.private.jsonl").chmod(0o600)
-                for index, action in enumerate(actions):
-                    if datetime.now(UTC) >= datetime.fromisoformat(approval["expiresAt"]):
-                        raise PermissionError("Approval expired during execution")
-                    result["uncertainAction"] = {"actionId": action["actionId"], "path": action["path"]}
-                    journal.write(json.dumps({**result["uncertainAction"], "phase": "intent",
-                                              "sha256": action["sha256"]}) + "\n")
+                def audit(event):
+                    journal.write(json.dumps(event) + "\n")
                     journal.flush()
                     os.fsync(journal.fileno())
-                    _unlink_exact(repo_fd, action)
-                    result["deletedFiles"] += 1
-                    result["removedAllocatedBytes"] += action["allocatedBytes"]
-                    journal.write(json.dumps({"actionId": action["actionId"], "path": action["path"],
-                                              "phase": "completed", "sha256": action["sha256"], "unlinked": True}) + "\n")
-                    journal.flush()
-                    os.fsync(journal.fileno())
-                    result.pop("uncertainAction")
-                os.fsync(journal.fileno())
+
+                with _temporary_owner_write(repo_fd, writable, audit, datetime.fromisoformat(approval["expiresAt"])):
+                    for action in actions:
+                        if datetime.now(UTC) >= datetime.fromisoformat(approval["expiresAt"]):
+                            raise PermissionError("Approval expired during execution")
+                        result["uncertainAction"] = {"actionId": action["actionId"], "path": action["path"]}
+                        audit({**result["uncertainAction"], "phase": "intent", "sha256": action["sha256"]})
+                        _unlink_exact(repo_fd, action)
+                        result["deletedFiles"] += 1
+                        result["removedAllocatedBytes"] += action["allocatedBytes"]
+                        result["newlyDeletedFiles"] += 1
+                        result["newlyRemovedAllocatedBytes"] += action["allocatedBytes"]
+                        audit({"actionId": action["actionId"], "path": action["path"],
+                               "phase": "completed", "sha256": action["sha256"], "unlinked": True})
+                        result.pop("uncertainAction")
             if any(sha(repo / path) != value for path, value in preserved_before.items()):
                 raise ValueError("A preserved guard changed during execution")
             result.update(status="completed", preservedGuardFiles=len(preserved_before), preservedGuardHashesUnchanged=True)

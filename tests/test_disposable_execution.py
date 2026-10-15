@@ -198,3 +198,79 @@ def test_telemetry_failure_cannot_suppress_completed_receipt(tmp_path, monkeypat
     assert result["status"] == "completed" and result["deletedFiles"] == 2
     receipt = json.loads((tmp_path / "execute/receipt.private.json").read_text())
     assert receipt["status"] == "completed" and receipt["telemetryErrors"]
+
+
+def test_explicit_resume_keeps_original_batch_and_restores_frozen_parent_permissions(tmp_path, monkeypatch):
+    from getinfo.runtime import disposable_execution as executor
+    repo, packet, sdk, policy, batch, approval, kept = prepare(tmp_path, monkeypatch)
+    original = executor._unlink_exact
+    calls = 0
+
+    def fail_second(repo_fd, action):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise OSError("simulated interrupted batch")
+        return original(repo_fd, action)
+
+    monkeypatch.setattr(executor, "_unlink_exact", fail_second)
+    previous = tmp_path / "first"
+    with pytest.raises(OSError):
+        executor.run(repo, batch, approval, policy, packet, sdk, previous, execute=True)
+    monkeypatch.setattr(executor, "_unlink_exact", original)
+    kept.parent.chmod(0o550)
+    try:
+        result = executor.run(repo, batch, approval, policy, packet, sdk, tmp_path / "resume", execute=True,
+                              resume_from=previous, allow_owner_write=True)
+        assert result["deletedFiles"] == 2 and result["newlyDeletedFiles"] == 1
+        assert result["removedAllocatedBytes"] == approval["allocatedBytes"]
+        assert result["batchSha256"] == batch["batchSha256"]
+        assert kept.is_file() and kept.parent.stat().st_mode & 0o777 == 0o550
+        assert len(result["temporaryWritableParents"]) == 1
+    finally:
+        kept.parent.chmod(0o700)
+
+
+def test_frozen_parent_requires_explicit_flag_before_any_unlink(tmp_path, monkeypatch):
+    from getinfo.runtime.disposable_execution import run
+    repo, packet, sdk, policy, batch, approval, kept = prepare(tmp_path, monkeypatch)
+    kept.parent.chmod(0o550)
+    try:
+        with pytest.raises(PermissionError, match="read-only"):
+            run(repo, batch, approval, policy, packet, sdk, tmp_path / "execute", execute=True)
+        assert all((repo / action["path"]).is_file() for action in batch["actions"])
+    finally:
+        kept.parent.chmod(0o700)
+
+
+def test_resume_rejects_forged_prior_journal(tmp_path, monkeypatch):
+    from getinfo.runtime import disposable_execution as executor
+    repo, packet, sdk, policy, batch, approval, _ = prepare(tmp_path, monkeypatch)
+    previous = tmp_path / "first"
+    original = executor._unlink_exact
+    monkeypatch.setattr(executor, "_unlink_exact", lambda *args: (_ for _ in ()).throw(OSError("interrupted")))
+    with pytest.raises(OSError):
+        executor.run(repo, batch, approval, policy, packet, sdk, previous, execute=True)
+    monkeypatch.setattr(executor, "_unlink_exact", original)
+    (previous / "actions.private.jsonl").write_text(json.dumps({"phase": "completed", "actionId": "invented"}) + "\n")
+    with pytest.raises(ValueError, match="journal"):
+        executor.run(repo, batch, approval, policy, packet, sdk, tmp_path / "resume", execute=True, resume_from=previous)
+    assert all((repo / action["path"]).is_file() for action in batch["actions"])
+
+
+def test_expired_approval_cannot_enable_frozen_parent_write_access(tmp_path, monkeypatch):
+    from getinfo.runtime import disposable_execution as executor
+    repo, _, _, _, batch, _, kept = prepare(tmp_path, monkeypatch)
+    kept.parent.chmod(0o550)
+    info = kept.parent.stat()
+    parents = {str(kept.parent.relative_to(repo)): {"mode": 0o550, "device": info.st_dev, "inode": info.st_ino}}
+    descriptor = os.open(repo, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        with pytest.raises(PermissionError, match="expired"):
+            with executor._temporary_owner_write(descriptor, parents, lambda event: None,
+                                                 datetime.now(UTC) - timedelta(seconds=1)):
+                pytest.fail("expired approval enabled parent write")
+        assert kept.parent.stat().st_mode & 0o777 == 0o550
+    finally:
+        os.close(descriptor)
+        kept.parent.chmod(0o700)
