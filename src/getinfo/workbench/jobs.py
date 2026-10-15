@@ -9,8 +9,9 @@ from getinfo.workbench.store import SOURCES
 
 
 class JobRunner:
-    def __init__(self, store, *, refresh=refresh_source, importer=capture):
+    def __init__(self, store, *, refresh=refresh_source, importer=capture, investigator=None):
         self.store, self.refresh, self.importer = store, refresh, importer
+        self.investigator = investigator
         self.stop = threading.Event()
         self.thread = None
 
@@ -45,7 +46,9 @@ class JobRunner:
                         article = self.importer(job["payload"]["url"])
                         results.append(self.store.save_article(article))
                         status = "success"
-                    else:
+                    elif job["kind"] == "investigation" and self.investigator is not None:
+                        status, results = self.investigator(job, self.stop)
+                    elif job["kind"] == "refresh":
                         for source in SOURCES:
                             if self.stop.is_set():
                                 break
@@ -87,6 +90,8 @@ class JobRunner:
                         )
                         if self.stop.is_set():
                             status = "interrupted"
+                    else:
+                        raise ValueError("Job kind is not enabled; no acquisition fallback")
                     self.store.update_job(job["id"], status, results)
                 except Exception as exc:
                     self.store.update_job(

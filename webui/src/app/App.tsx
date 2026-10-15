@@ -45,6 +45,8 @@ import { LibraryWorkspace } from "../features/library/LibraryWorkspace";
 import type { Entity } from "../api/workbench";
 import { researchApi, type ResearchClient } from "../api/research";
 import { ResearchLibraryWorkspace } from "../features/library/ResearchLibraryWorkspace";
+import { discoveryApi, type DiscoveryClient, type Investigation, type ResearchMaterial } from "../api/discovery";
+import { InvestigationActivity, InvestigationContext, InvestigationReader, useInvestigation } from "../features/discovery/InvestigationPanels";
 
 const empty: Timeline = {
   items: [],
@@ -62,7 +64,7 @@ const statuses: Record<string, string> = {
   interrupted: "Interrupted",
   never: "Not fetched",
 };
-export function App({ client = workbenchApi, researchClient = researchApi }: { client?: WorkbenchClient; researchClient?: ResearchClient }) {
+export function App({ client = workbenchApi, researchClient = researchApi, discoveryClient = discoveryApi }: { client?: WorkbenchClient; researchClient?: ResearchClient; discoveryClient?: DiscoveryClient }) {
   const [timeline, setTimeline] = useState<Timeline>(empty);
   const [selected, setSelected] = useState<string | null>(null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
@@ -93,6 +95,20 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
   );
   const [sources, setSources] = useState<Source[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [investigationId, setInvestigationId] = useState<string | null>(() => {
+    const id = new URLSearchParams(window.location.search).get("investigation");
+    return id && /^[a-zA-Z0-9_-]{1,128}$/.test(id) ? id : null;
+  });
+  const [libraryObject, setLibraryObject] = useState<{id: string; sequence: number} | null>(null);
+  const [researchSource, setResearchSource] = useState<ResearchMaterial | null>(null);
+  const [continueFrom, setContinueFrom] = useState<Investigation | null>(null);
+  const investigation = useInvestigation(discoveryClient, investigationId);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (investigationId) url.searchParams.set("investigation", investigationId);
+    else url.searchParams.delete("investigation");
+    window.history.replaceState(null, "", url);
+  }, [investigationId]);
   const [importUrl, setImportUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [dialogError, setDialogError] = useState("");
@@ -100,6 +116,7 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
   const scroll = useRef<HTMLElement>(null);
   const current = useRef<ReaderEntry | null>(null);
   const pendingRestore = useRef<ReaderEntry | null>(null);
+  const investigationReturn = useRef<ReaderEntry | null>(null);
   const profileReturnPosition = useRef<number | null>(null);
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
@@ -224,6 +241,7 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
       !reading &&
       item &&
       item.id === reader?.id &&
+      item.versionId === reader?.versionId &&
       scroll.current &&
       scroll.current.clientHeight > 0
     ) {
@@ -232,7 +250,7 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
       current.current = item;
       pendingRestore.current = null;
     }
-  }, [reading, reader?.id, reader?.versionId, mobileReader, workspace]);
+  }, [reading, reader?.id, reader?.versionId, mobileReader, workspace, investigationId]);
   useLayoutEffect(() => {
     if (
       workspace === "stream" &&
@@ -299,6 +317,7 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
   }, [panel, client, revision, reportError]);
 
   function select(id: string) {
+    setInvestigationId(null);
     setWorkspace("stream");
     if (target && id !== selected) profileReturnPosition.current = null;
     setTarget(null);
@@ -309,6 +328,24 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
       setSelected(id);
     }
     setMobileReader(true);
+  }
+  function openInvestigation(id: string) {
+    if (!investigationId && reader && scroll.current) {
+      investigationReturn.current = {...reader, state: {...reader.state, position: scroll.current.scrollTop}};
+    }
+    persistPosition();
+    setTarget(null);
+    setInvestigationId(id);
+    setResearchSource(null);
+    switchWorkspace("stream");
+    setPanel("context");
+    setMobileReader(true);
+  }
+  function returnToArticle() {
+    const retained = investigationReturn.current;
+    pendingRestore.current = retained?.id === reader?.id && retained?.versionId === reader?.versionId ? retained : reader;
+    setInvestigationId(null);
+    setPanel("context");
   }
   function switchWorkspace(next: "stream" | "library") {
     navigationChosen.current = true;
@@ -596,7 +633,16 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
           className={`reader-workspace ${panel && !target ? "with-panel" : ""}`}
         >
           <div className="reader-main">
-            {target ? (
+            {investigationId ? (
+              <InvestigationReader
+                run={investigation.run} error={investigation.error} refresh={investigation.refresh}
+                client={discoveryClient} onBack={returnToArticle}
+                onContinue={(run) => {setContinueFrom(run); setPanel("jobs");}}
+                onContext={() => setPanel(panel === "context" ? null : "context")}
+                onList={() => {setPanel("jobs"); setMobileReader(true);}}
+                source={researchSource} onSourceBack={() => setResearchSource(null)}
+              />
+            ) : target ? (
               <TargetProfile
                 entityId={target.id}
                 client={client}
@@ -807,7 +853,18 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
               </>
             )}
           </div>
-          {panel === "context" &&
+          {panel === "context" && investigationId && <InvestigationContext
+            run={investigation.run} client={discoveryClient} researchClient={researchClient}
+            onRefresh={investigation.refresh} onSource={(source) => {
+              setResearchSource(source);
+              if (window.matchMedia?.("(max-width: 1150px)").matches) setPanel(null);
+            }} onClose={() => setPanel(null)}
+            onObject={(id) => {
+              setLibraryScope("research"); setLibraryObject((old) => ({id, sequence: (old?.sequence ?? 0)+1}));
+              switchWorkspace("library");
+            }}
+          />}
+          {!investigationId && panel === "context" &&
             reader &&
             reader.id === selected &&
             !target && (
@@ -821,7 +878,7 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
                 onClose={() => setPanel(null)}
               />
             )}
-          {panel === "evidence" &&
+          {!investigationId && panel === "evidence" &&
             reader &&
             reader.id === selected &&
             !target && (
@@ -872,10 +929,12 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
                 </>
               ) : (
                 <>
+                  <InvestigationActivity client={discoveryClient} jobs={jobs} parent={continueFrom}
+                    onOpen={openInvestigation} onStarted={() => {setContinueFrom(null); setRevision((v) => v + 1);}}/>
                   {!jobs.length && (
                     <p className="muted">No acquisition tasks yet</p>
                   )}
-                  {jobs.map((job) => (
+                  {jobs.filter((job) => job.kind !== "investigation").map((job) => (
                     <section className="job-row" key={job.id}>
                       <h3>
                         {job.kind === "import"
@@ -961,6 +1020,7 @@ export function App({ client = workbenchApi, researchClient = researchApi }: { c
       </main>
       <ResearchLibraryWorkspace
         client={researchClient}
+        openRequest={libraryObject}
         active={workspace === "library" && libraryScope === "research"}
         onDirectory={() => setLibraryScope("directory")}
       />

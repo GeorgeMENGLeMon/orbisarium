@@ -185,7 +185,7 @@ export type Job = {
   id: string;
   kind: string;
   status: string;
-  payload: { url?: string };
+  payload: { url?: string; question?: string; windowDays?: number; previousRunId?: string | null };
   results: JobResult[];
   updated_at: string;
 };
@@ -249,6 +249,7 @@ function write<T>(path: string, method: string, body?: unknown): Promise<T> {
   writes = operation;
   return operation;
 }
+export { write as workbenchCommand };
 export const workbenchApi: WorkbenchClient = {
   timeline: (params) => request(`${base}/timeline?${params}`),
   reader: (id) => request(`${base}/events/${encodeURIComponent(id)}`),

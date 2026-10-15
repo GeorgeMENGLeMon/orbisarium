@@ -954,6 +954,16 @@ button:disabled {
 .job-row strong {
   font-size: 11px;
 }
+.investigation-form { gap: 8px; }
+.investigation-form textarea {
+  width: 100%; min-width: 0; resize: vertical; font: inherit;
+  border: 1px solid var(--gi-border); border-radius: var(--gi-radius);
+  padding: 8px; background: var(--gi-bg); color: var(--gi-text);
+}
+.investigation-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.investigation-source, .investigation-proposal { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; overflow-wrap: anywhere; }
+.investigation-source small { color: var(--gi-text-secondary); }
+.investigation-prose { overflow-wrap: anywhere; }
 .job-status {
   font-size: 11px;
   color: #327151;
