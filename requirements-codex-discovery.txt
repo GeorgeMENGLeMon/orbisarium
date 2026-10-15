@@ -1,0 +1,10 @@
+# Worker-only environment; do not install into the FastAPI environment.
+openai-codex==0.162.1
+mcp==1.30.0
+filelock>=3.16
+markdown-it-py>=3.0,<5
+beautifulsoup4>=4.12,<5
+PyYAML>=6.0
+jsonschema>=4.23
+Pillow>=10.0
+pypdf>=4.0

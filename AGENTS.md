@@ -2,9 +2,26 @@
 
 ## Operating Model
 
-- This repo is Codex-only. Do not introduce OpenClaw runtime dependencies.
-- Deterministic Python owns scheduling, storage, routing, and quality gates.
-- Codex is called only for judgment, writing, repair proposals, and code maintenance.
+- GetInformation is an independent, agent-native research workbench. Codex is its
+  first replaceable investigator runtime, not the owner of its knowledge/state.
+- Agents choose investigation steps and tools within an explicit task. Deterministic
+  Python enforces authorization, budgets, storage, provenance and quality gates.
+- Reuse Application Services/ResearchTools across UI and agents; do not introduce
+  OpenClaw, arbitrary shell/SQL tools or autonomous canonical writes.
+- The default new workstream is bounded discovery and opportunity proposals, not
+  the legacy multi-expert/experiment chain. GPU experiments and timers stay opt-in.
+- Consult `docs/operations/automation-registry.md` before scheduling. One periodic
+  responsibility has one approved owner; retained definitions are not enabled-state
+  evidence. Continue may reuse only a compatible, journal-bound native session;
+  every product run retains fresh audit, permissions, budgets and explicit review.
+
+### Legacy Report Pipeline Scope
+
+The following production/report pipeline rules apply when that legacy pipeline is
+explicitly requested. They do not require the manual agent-native investigator to
+run `research_expansion.mine`, experiments or a fixed expert sequence. Its source
+integrity, stored analysis, explicit uncertainty and approval boundaries still apply.
+
 - Daily production jobs must not mutate production config directly.
 - Repair jobs must write proposal artifacts or worktree branches first.
 - Formal intelligence reports must be analysis-first: create or read an `analysis_artifact`

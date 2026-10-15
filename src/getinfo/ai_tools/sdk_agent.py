@@ -7,22 +7,12 @@ from agents import Agent, FunctionTool, ModelSettings, RunConfig, Runner, set_tr
 from agents.models.interface import Model
 from agents.testing import ModelStep, ScriptedModel, assistant_message, function_call
 from agents.tracing.provider import DefaultTraceProvider
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import ValidationError
 
 from getinfo.ai_tools.research import ResearchTools, RunAudit
 from getinfo.application.contracts import Dataset
+from getinfo.ai_tools.answers import ResearchAnswer, validate_answer as _validated_answer
 
-
-class ResearchAnswer(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-    datasetClass: Dataset
-    text: str = Field(min_length=1, max_length=30000)
-    evidenceIds: list[str] = Field(max_length=50)
-    sourceRefs: list[dict[str, str]] = Field(max_length=100)
-    existingQuestionIds: list[str] = Field(max_length=50)
-    proposalIds: list[str] = Field(max_length=50)
-    analysisArtifactId: str = Field(min_length=1)
-    limitations: list[str] = Field(default_factory=list, max_length=50)
 
 QUESTION = ("Find ReAct, explain what it is connected to in my Library, show the strongest "
             "evidence-backed relations, and identify one unresolved research question.")
@@ -132,24 +122,6 @@ async def run_research_agent(registry: ResearchTools, *, model: Model, provider:
     except Exception as exc:
         audit.finish(registry.service, status="failed", error_type=type(exc).__name__)
         raise
-
-
-def _validated_answer(output, registry, audit):
-    answer = ResearchAnswer.model_validate_json(output).model_dump()
-    if answer["datasetClass"] != registry.service.dataset:
-        raise ValueError("answer_dataset_mismatch")
-    if set(answer["proposalIds"]) != set(audit.proposal_ids):
-        raise ValueError("answer_proposal_provenance_mismatch")
-    if not set(answer["evidenceIds"]) <= audit.evidence_ids:
-        raise ValueError("answer_unread_evidence")
-    for ref in answer["sourceRefs"]:
-        if json.dumps(ref, sort_keys=True) not in audit.source_refs:
-            raise ValueError("answer_unread_source")
-    if answer["analysisArtifactId"] not in audit.analysis_ids:
-        raise ValueError("answer_absent_draft_analysis")
-    if not set(answer["existingQuestionIds"]) <= audit.question_ids:
-        raise ValueError("answer_unread_research_question")
-    return answer
 
 
 def _results(call):

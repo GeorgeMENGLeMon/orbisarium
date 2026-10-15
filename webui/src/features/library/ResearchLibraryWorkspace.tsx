@@ -125,10 +125,12 @@ export function ResearchLibraryWorkspace({
   client,
   active,
   onDirectory,
+  openRequest,
 }: {
   client: ResearchClient;
   active: boolean;
   onDirectory: () => void;
+  openRequest?: {id: string; sequence: number} | null;
 }) {
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
@@ -222,6 +224,10 @@ export function ResearchLibraryWorkspace({
     setActionError("");
     setShowContext(window.matchMedia?.("(min-width: 1300px)").matches || false);
   }
+  useEffect(() => {
+    if (active && openRequest) openEntity(openRequest.id);
+    // A new navigation request selects once; switching workspaces restores state.
+  }, [openRequest]);
   function openSource(next: SourceSelection) {
     profilePosition.current = profileScroll.current?.scrollTop || 0;
     setSource(next);

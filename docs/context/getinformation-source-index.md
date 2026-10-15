@@ -2,13 +2,15 @@
 
 Status: active.
 
-Updated: 2026-10-13 (private research digest, exact T1-T6 file actions and regeneration proof; prior Collector/Library integration preserved).
+Updated: 2026-10-15 (manual agent-native discovery; prior Collector, Library and recovery evidence preserved).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff
 
 - [Current progress: verified implementation branch, checkpoint, limitations and next task](current-progress.md)
+- [Agent-native discovery: local setup, runtime gate, shared sources, approvals and actual acceptance](agent-native-discovery-v0.1.md)
+- [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
 - `docs/context/getinformation-chat-handoff.md`
 - [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
 - [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)
@@ -19,6 +21,10 @@ This index points to the source artifacts behind the living handoff. It is inten
 - [Explicitly SYNTHETIC collector recovery examples](../operations/fixtures/collector-recovery-v0.1.json)
 
 ## Current architecture review and grounded data
+
+- [Approved bounded discovery implementation scope](../superpowers/plans/2026-10-15-agent-native-discovery-v01.md)
+- [Isolated Codex worker requirements](../../requirements-codex-discovery.txt)
+- [Shared-source investigation services](../../src/getinfo/discovery/investigations.py)
 
 - [Collector V0.2: source/identity evidence, explained dedup, coverage, bounded pilot, pending paper identity gap and exact changed files](openai-source-expansion-v0.2.md)
 - [Inactive official/person inventory overlay](../../config/collector-source-expansion-v0.2.json)

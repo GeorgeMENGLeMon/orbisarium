@@ -45,8 +45,23 @@ class AnnotationUpdate(BaseModel):
     note: str | None = Field(default=None, max_length=4000)
 
 
-def create_workbench_app(root: Path, *, start_worker=True, research_services=None):
+def create_workbench_app(root: Path, *, start_worker=True, research_services=None, discovery_worker_python=None):
+    if discovery_worker_python:
+        protected = (Path.home() / ".local/share/getinformation/workbench").resolve()
+        if Path(root).expanduser().resolve().is_relative_to(protected):
+            raise ValueError("Use a verified isolated workspace for discovery acceptance, not the protected Workbench")
+        if research_services:
+            raise ValueError("Discovery uses shared Workbench sources; do not also configure a separate prepared store")
     store = WorkbenchStore(root)
+    investigator = None
+    if discovery_worker_python:
+        from getinfo.discovery.materials import WorkspaceResearch
+        from getinfo.discovery.runner import InvestigationRunner
+        workspace = WorkspaceResearch(store)
+        with workspace.application():
+            pass
+        research_services = {"grounded": lambda: workspace.application(read_only=True)}
+        investigator = InvestigationRunner(store, worker_python=discovery_worker_python)
     repo = Path(__file__).resolve().parents[3]
     context = RuntimeContext.from_environment(
         repo,
@@ -61,7 +76,9 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
     )
     app = create_app(context, research_services=research_services or {})
     app.state.workbench = store
-    app.state.runner = runner = JobRunner(store)
+    app.state.runner = runner = JobRunner(store, investigator=investigator)
+    from getinfo.discovery.routes import install_routes
+    install_routes(app, store, enabled=bool(discovery_worker_python))
     token = secrets.token_urlsafe(32)
     server_lock = FileLock(str(store.root / "server.lock"), timeout=0)
 
@@ -203,6 +220,11 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
         job = store.job(job_id)
         if job["status"] not in ("failed", "partial", "interrupted"):
             raise HTTPException(409, "This job is not retryable")
+        if job["kind"] == "investigation":
+            if not app.state.discovery_enabled:
+                raise HTTPException(503, "Manual discovery is disabled")
+            return app.state.investigations.enqueue(job["payload"]["question"],
+                        window_days=job["payload"]["windowDays"], previous_run_id=job_id)
         return store.enqueue(job["kind"], job["payload"])
 
     @app.get(prefix + "/sources")

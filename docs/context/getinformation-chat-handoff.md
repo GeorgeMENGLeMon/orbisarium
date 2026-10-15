@@ -2,11 +2,51 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-12 (Collector source expansion V0.2; bounded manual pilot, pending identity gap; frozen domain/contracts and Approved Figma unchanged).
+Updated: 2026-10-15 (manual agent-native discovery and approved existing-pane interaction; frozen domain/contracts and Approved Figma unchanged).
 
 Start with [current-progress.md](current-progress.md) for the verified GitHub
 implementation checkpoint, latest feature branch, Draft PR and next task. This
 longer handoff preserves detailed context; it is not a second progress tracker.
+
+## Latest Agent-native Discovery V0.1
+
+The [implementation and acceptance guide](agent-native-discovery-v0.1.md) connects
+the official isolated Python Codex SDK to existing ResearchTools through a narrow
+stdio MCP adapter. GetInformation owns durable investigations, version-bound draft
+analyses, public sources and reviewable proposals. The native thread is replaceable
+execution metadata; CPA is not a silent fallback. First pilot: Agent Memory /
+Context Engineering, manually started, no experiments or active subscriptions.
+
+The first two genuine investigations saved readable source-backed drafts. The
+continuation actually revised the initial novelty assessment using further prior
+work/artifact documentation, rather than just repeating a news summary. Source
+statements remain author-reported; no independent replication or proven innovation
+is claimed. The user judged the continuation worthwhile and selected version and
+evidence-chain auditing. Recovery concurrency failures remain partial/failed, not
+successful acceptance. A final post-restart recovery did succeed: exact source
+quotes and pointers resolve, no new captures or canonical changes. Execution success
+does not resolve the scientific lineage gap. Prior schema/approval failures stay failures. Refer to the concise
+progress file for final tests and current remaining acceptance gates.
+
+The user approved only existing Activity Start/Cancel/Continue, Reader results and
+Context Approve/Reject states. No new navigation, pane widths or Approved Figma
+changes. Related Library objects and exact cited clean versions open using existing
+read APIs, without changing frozen DTOs. Session, Origin, reference and reviewed-hash
+checks remain enforced. Candidate retention is not verification or subscription.
+
+The approved A1-A3 follow-up retires the legacy macOS private-source trigger
+(disabled/unloaded, preserved files), adds scope-checked native continuation with
+independent run audits and records actual owners/states in the
+[Automation Registry](../operations/automation-registry.md). Keep engineering in
+this existing project chat; the ChatGPT discussion remains the learning space.
+The old heartbeat stays paused. Registry installation does not authorize scheduling.
+
+The protected Workbench is a read-only backup source. Pilot writes use its verified
+isolated clone; private raw questions, drafts, source bodies, credentials, databases
+and native runtime files are excluded from GitHub. Local backup does not authorize
+legacy deletion. Old storage/collector gaps below are historical context, not work
+that must run before this now-approved manual discovery path. No old timers, cloud
+resources, graph database, GPU jobs or main merge were enabled.
 
 ## Latest OpenAI / Researcher Source Expansion V0.2
 
