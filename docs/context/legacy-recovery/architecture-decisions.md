@@ -1,5 +1,68 @@
 # Recovered Architecture Decisions
 
+## Current Product Decisions And Their Evolution
+
+Reviewed 2026-10-15 against current code, tests, accessible handoff and recovered
+source records, not an assumed complete chat archive.
+
+**D1: Independent research state, replaceable investigator.** Earlier plans coupled
+daily collection to a large expert/experiment sequence. Execution receipts did not
+reliably establish domain research outcomes. The current choice is a small research
+workbench: capture, read, investigate, retain questions and candidate opportunities.
+Actual GPU experiments move to explicit external workspaces: data, validators,
+hardware, cost and interpretation are separate requirements. Keep novelty checks,
+counterevidence and falsification; retire the mandatory execution chain. See
+[current handoff](../getinformation-chat-handoff.md) and
+[the canary correction](research-sample-v0.2.md).
+
+**D2: Continuity is a product record, not native chat memory.** Product run IDs,
+source versions, drafts and proposal audits remain independent of a native thread.
+Continue requires matching workspace/account/policy/tools, history checkpoints
+and latest-lineage ownership. Each run gets fresh limits and audit. Moving a
+directory changes scope; use explicit handoff, never silent session creation.
+Lean acceptance starts no native session. Code:
+[session selection](../../../src/getinfo/discovery/sessions.py),
+[tests](../../../tests/test_discovery_sessions.py).
+
+**D3: Opportunity is a revisable hypothesis.** A relation proposal or research
+question can be saved without asserting innovation, affiliation or personal fit.
+Formal fact/question promotion still requires review; `answered` means an answer
+exists, not that the problem is solved. Deep derivations, courses and personal
+understanding belong in StudyOS. GetInformation owns source versions, investigation
+continuity and links, not a second learning-note system.
+
+## Engineering Playbooks
+
+**P1: SQLite pollers must not become competing writers.** The real pilot exposed
+deferred read-to-write upgrade contention while receipts were being saved. Read
+projections now use `mode=ro`; writers reserve `BEGIN IMMEDIATE` before journal
+reads. Keep transactions short and approval/run links atomic. A busy timeout alone
+does not repair a deadlocking upgrade pattern. See
+[WorkspaceResearch](../../../src/getinfo/discovery/materials.py) and
+[storage regressions](../../../tests/test_discovery_materials.py).
+
+**P2: Packaging must be tested outside the repository.** Editable installs hide
+missing SQL resources and accidental imports. The Lean wheel includes schema and
+migrations; Workbench loads source/profile/research reads while old control-plane
+imports are lazy. PDF and Pillow no longer load on HTML startup. Test installed
+code from an unrelated directory, then exercise real versions and annotations,
+not just health. See [Lean acceptance](../lean-core-v0.1.md) and
+[import-boundary tests](../../../tests/test_lean_core.py).
+
+**P3: A small recovered distinction can be more valuable than a large trace.**
+A-SR supports routing distinct feedback but has no local experiment results;
+AV-AIVAT separates faster screening from exact certification; the GQA-labelled
+canary measures four engineered provenance cases. Preserve those distinctions
+and exact source-version pointers. Do not migrate old `research_outcome` labels
+as knowledge. [Public summaries](research-sample-v0.2.md) and the private digest
+carry evidence and open questions; they do not establish independent replication.
+
+Ownership: this document owns product decisions and engineering lessons;
+[Collector lessons](collector-lessons.md) owns source access/version recovery;
+[research summaries](research-sample-v0.2.md) own historical interpretations.
+The progress file reports implementation, not scientific truth. Raw chat and
+private-question text are not copied here.
+
 ## 保留什么，不复活什么
 
 旧部署积累了来源覆盖、原文版本、Dossier、研究动作和实验执行的代码。

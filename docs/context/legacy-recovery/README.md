@@ -2,6 +2,11 @@
 
 ## Start With Recovered Research
 
+2026-10-15: [Product decision evolution and engineering playbooks](architecture-decisions.md)
+now connect the recovered findings to the current Lean Core. A private, short
+continuation guide is at `artifacts/recovery/lean-core-v01/research-continuity.private.zh.md`;
+it is not a new knowledge database or a canonical claim import.
+
 The earlier eight entries are engineering lessons, not a sufficient research
 recovery deliverable. [V0.2 research sample](research-sample-v0.2.md) now leads to
 three public-reference mechanism summaries and a **private local five-item digest**,

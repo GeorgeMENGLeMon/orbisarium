@@ -9,6 +9,9 @@ This index points to the source artifacts behind the living handoff. It is inten
 ## Current living handoff
 
 - [Current progress: verified implementation branch, checkpoint, limitations and next task](current-progress.md)
+- [Lean Core: installed runtime, measured footprint, real reading and safe handoff](lean-core-v0.1.md)
+- [Product decision evolution and engineering playbooks](legacy-recovery/architecture-decisions.md)
+- [Proposed disposable-test exception, exact batch and approval boundary](../operations/disposable-test-retention-v0.1.md)
 - [Agent-native discovery: local setup, runtime gate, shared sources, approvals and actual acceptance](agent-native-discovery-v0.1.md)
 - [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
 - `docs/context/getinformation-chat-handoff.md`

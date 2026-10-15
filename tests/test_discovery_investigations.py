@@ -16,6 +16,32 @@ def jobs_at(path):
     return Investigations(WorkbenchStore(path))
 
 
+def test_handoff_reuses_saved_draft_without_starting_or_mutating_a_run(tmp_path):
+    jobs = jobs_at(tmp_path)
+    jobs.research.seed(json.loads(PACKET.read_text()))
+    task = jobs.enqueue("Investigate memory provenance")
+    with jobs.research.application() as app:
+        ref = app.get_entity_snapshot("fixture_concept_react")["ref"]
+        draft = app.store_analysis(task["id"], "Saved interpretation, not a proven finding",
+                                   [ref], ["fixture_evidence_react_method"], [])
+    jobs.store.update_job(task["id"], "success", [])
+    before = jobs.result(task["id"])
+    text = jobs.handoff(task["id"])
+    assert draft["id"] in text and task["id"] in text
+    assert "Saved interpretation" in text
+    assert "fixture_evidence_react_method" in text
+    assert "not a verified" in text
+    assert jobs.result(task["id"]) == before
+    assert len(jobs.store.jobs()) == 1
+
+
+def test_handoff_requires_a_persisted_draft(tmp_path):
+    jobs = jobs_at(tmp_path)
+    task = jobs.enqueue("Investigate memory provenance")
+    with pytest.raises(ValueError, match="No saved research draft"):
+        jobs.handoff(task["id"])
+
+
 def test_investigation_dedup_and_restart_keep_independent_goal(tmp_path):
     jobs = jobs_at(tmp_path)
     first = jobs.enqueue("Investigate Agent Memory correction")

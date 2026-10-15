@@ -10,6 +10,18 @@ longer handoff preserves detailed context; it is not a second progress tracker.
 
 ## Latest Agent-native Discovery V0.1
 
+The [Lean Core follow-up](lean-core-v0.1.md) now provides an installed local
+read/handoff bundle, Workbench-only default API profile and optional media/PDF
+imports. The user explicitly prohibited new native execution sessions this round;
+saved research and safe handoff are validated instead of rerunning Start/Continue.
+Legacy paths remain explicit compatibility tools, not default product execution.
+Knowledge ownership and decision evolution live in the existing
+[recovery decision guide](legacy-recovery/architecture-decisions.md). The
+[disposable-test exception](../operations/disposable-test-retention-v0.1.md) is
+proposed only: no cleanup approval, deletion or independent-backup claim.
+
+The following section records the earlier real-model pilot, not fresh Lean runs.
+
 The [implementation and acceptance guide](agent-native-discovery-v0.1.md) connects
 the official isolated Python Codex SDK to existing ResearchTools through a narrow
 stdio MCP adapter. GetInformation owns durable investigations, version-bound draft

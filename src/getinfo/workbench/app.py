@@ -45,8 +45,9 @@ class AnnotationUpdate(BaseModel):
     note: str | None = Field(default=None, max_length=4000)
 
 
-def create_workbench_app(root: Path, *, start_worker=True, research_services=None, discovery_worker_python=None):
-    if discovery_worker_python:
+def create_workbench_app(root: Path, *, start_worker=True, research_services=None, discovery_worker_python=None,
+                         discovery_read_only=False):
+    if discovery_worker_python or discovery_read_only:
         protected = (Path.home() / ".local/share/getinformation/workbench").resolve()
         if Path(root).expanduser().resolve().is_relative_to(protected):
             raise ValueError("Use a verified isolated workspace for discovery acceptance, not the protected Workbench")
@@ -54,14 +55,15 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
             raise ValueError("Discovery uses shared Workbench sources; do not also configure a separate prepared store")
     store = WorkbenchStore(root)
     investigator = None
-    if discovery_worker_python:
+    if discovery_worker_python or discovery_read_only:
         from getinfo.discovery.materials import WorkspaceResearch
-        from getinfo.discovery.runner import InvestigationRunner
         workspace = WorkspaceResearch(store)
         with workspace.application():
             pass
         research_services = {"grounded": lambda: workspace.application(read_only=True)}
-        investigator = InvestigationRunner(store, worker_python=discovery_worker_python)
+        if discovery_worker_python:
+            from getinfo.discovery.runner import InvestigationRunner
+            investigator = InvestigationRunner(store, worker_python=discovery_worker_python)
     repo = Path(__file__).resolve().parents[3]
     context = RuntimeContext.from_environment(
         repo,
@@ -74,11 +76,11 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
             "GETINFO_RUNTIME_STATE_DB": str(store.db),
         },
     )
-    app = create_app(context, research_services=research_services or {})
+    app = create_app(context, research_services=research_services or {}, profile="workbench")
     app.state.workbench = store
     app.state.runner = runner = JobRunner(store, investigator=investigator)
     from getinfo.discovery.routes import install_routes
-    install_routes(app, store, enabled=bool(discovery_worker_python))
+    install_routes(app, store, enabled=bool(discovery_worker_python), readable=discovery_read_only)
     token = secrets.token_urlsafe(32)
     server_lock = FileLock(str(store.root / "server.lock"), timeout=0)
 
