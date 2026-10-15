@@ -86,9 +86,9 @@ test is not a live model, publication, monitoring or scientific result.
   [recovery](docs/context/legacy-recovery/README.md) and deployment/contract code
   are reference-only, not the current quick start.
 - Unique data still needs [independent recovery proof](docs/operations/runtime-retention.md).
-  [Disposable test policy](docs/operations/disposable-test-retention-v0.1.md) is a
-  proposed, narrowly scoped exception awaiting approval. No historical deletion
-  has been executed.
+  [Disposable test policy](docs/operations/disposable-test-retention-v0.1.md) was
+  approved for one exact batch; [13,051 regenerated test files were removed](docs/operations/disposable-test-execution-v0.1.md).
+  Unique historical/private data remains protected; future batches need approval.
 - Credentials, auth, raw questions, databases, downloaded bodies, traces and
   private research remain local. Grounded and synthetic fixtures stay separate.
   No automatic main merge, cloud provisioning or paid model fallback.

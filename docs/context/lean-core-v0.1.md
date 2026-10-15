@@ -1,5 +1,9 @@
 # Lean Core Consolidation V0.1
 
+Follow-up: the user approved the exact disposable test batch. [Execution result](../operations/disposable-test-execution-v0.1.md)
+confirms 13,051 files / 2.24 GiB allocated removed; the original zero-reclaim
+measurements below describe the first pre-approval delivery, not current status.
+
 Reviewed 2026-10-15. Based on PR #3 / `aa6b9d1`, not old main.
 Current engineering branch: `codex/lean-core-consolidation-v01`.
 
@@ -121,8 +125,9 @@ digest remains the detailed reading source. No complete recovery of inaccessible
 chat histories is claimed. Deep learning notes stay in StudyOS.
 
 [Disposable test policy and exact batch](../operations/disposable-test-retention-v0.1.md)
-proposes 13,051 files / 2,400,550,912 allocated bytes. It remains unapproved and
-the review script has no deletion mode. Unique DBs/private evidence/backups and
+covered 13,051 files / 2,400,550,912 allocated bytes, subsequently approved and
+executed with the separate operator path. The review script remains read-only.
+Unique DBs/private evidence/backups and
 dirty worktrees remain blocked on independent recovery/preservation evidence.
 
 ## Verification Boundaries

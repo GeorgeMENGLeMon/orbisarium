@@ -61,7 +61,7 @@ knowledge from existing records, and an exact approval-gated disposable cleanup.
   approximate 20 GiB claim. Original Workbench: 62,604 KiB.
 - Initial development runtime measurements: backend 71,420 KiB; worker 398,308 KiB;
   frontend node_modules 196,236 KiB. These are installed environments, not Git size.
-- Cleanup performed so far: **0 bytes**. Old independent-recovery requirements have
+- At the initial pre-approval checkpoint, cleanup was **0 bytes**. Old independent-recovery requirements have
   not been waived. Historical claims and private questions remain noncanonical.
 - Clean installed wheel runs from `/tmp`, packages schema plus 28 migrations and
   serves real retained data without Pillow/PDF, Node or a native executor. Initial
@@ -76,10 +76,22 @@ knowledge from existing records, and an exact approval-gated disposable cleanup.
   passes 34/34 and creates no native/model session. Do not label skips as passes.
 - Final cleanup proposal: 13,051 exact files / 2,400,550,912 allocated bytes, SHA
   `329374ec22b8c8a0e2e611f464758427b845bab7438f9c0a02ab3588d8988ae8`.
-  Await explicit policy/batch approval. No executor added to App/tools.
+  At initial delivery this awaited approval. No executor was added to App/tools.
 - Full runtime regression: 2,952/44 skips; final scoped proof/runtime tests: 48/2
   skips; separate worker 29; frontend 41 + type/build; browser 24. No UI changes,
   migrations, timers or new native sessions. Original protected DB hash unchanged.
 - Source/proof checkpoints `44cd4ee` and `16e7840` are pushed and remote-ref verified.
-  Draft PR #4 stacks on PR #3; no merge. Physical cleanup remains awaiting approval,
-  not marked complete. A follow-up docs commit records this verified checkpoint.
+  Draft PR #4 stacks on PR #3; no merge. At that checkpoint physical cleanup was
+  awaiting approval. A follow-up docs commit recorded the verified checkpoint.
+- Follow-up: direct user reply approved the exact policy/batch. Operator checkpoint
+  `08aa0ec` stopped after 8,825 unlinks on frozen 0550 test parents. The failure
+  remains partial; `9fb5d65` adds explicit prefix/journal reconciliation and scoped
+  owner-write permission restoration under the same immutable approval/window.
+- Actual explicit resume completed the remaining 4,226 files. All 13,051 approved
+  paths are absent; removed allocation 2,400,550,912 bytes, net project reduction
+  2,387,955,712 bytes. All 65 held hashes, 25 parent modes and three product DB
+  hashes are unchanged/restored. No parent directories, private/unique data or
+  backups were deleted. Approval grants no authority for future cleanup.
+- Final post-cleanup full regression: 2,982 passed /44 optional skips; safety
+  regression 43 passed. Code checkpoint `9fb5d65` pushed/remote-ref verified; final
+  result/receipt links recorded in current progress and the public execution report.
