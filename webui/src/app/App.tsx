@@ -66,6 +66,10 @@ const statuses: Record<string, string> = {
 };
 export function App({ client = workbenchApi, researchClient = researchApi, discoveryClient = discoveryApi }: { client?: WorkbenchClient; researchClient?: ResearchClient; discoveryClient?: DiscoveryClient }) {
   const [timeline, setTimeline] = useState<Timeline>(empty);
+  const requestedEvent = useRef<string | null>((() => {
+    const value = new URLSearchParams(window.location.search).get("event");
+    return value && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : null;
+  })());
   const [selected, setSelected] = useState<string | null>(null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
   const [query, setQuery] = useState("");
@@ -178,9 +182,9 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
           setError("");
           if (!initialized.current) {
             initialized.current = true;
-            setSelected(result.selectedId || result.items[0]?.id || null);
+            setSelected(requestedEvent.current || result.selectedId || result.items[0]?.id || null);
             if (!navigationChosen.current)
-              setMobileReader(Boolean(result.selectedId));
+              setMobileReader(Boolean(requestedEvent.current || result.selectedId));
           }
         })
         .catch((e) => {
@@ -317,6 +321,9 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
   }, [panel, client, revision, reportError]);
 
   function select(id: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("event", id);
+    window.history.replaceState(null, "", url);
     setInvestigationId(null);
     setWorkspace("stream");
     if (target && id !== selected) profileReturnPosition.current = null;
@@ -791,6 +798,8 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
                         <span>
                           {reader.origin === "archive"
                             ? "Archive"
+                            : reader.origin === "historical_recovery"
+                              ? "Historical recovery / Private local"
                             : reader.dataKind === "demo"
                               ? "Demo data"
                               : "Public source"}
@@ -817,6 +826,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
                         <AnnotatedSource
                           entry={reader}
                           client={client}
+                          onOpenEvent={select}
                           onError={reportError}
                         />
                       ) : (

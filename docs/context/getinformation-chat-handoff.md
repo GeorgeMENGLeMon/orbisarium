@@ -2,13 +2,41 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-15 (manual agent-native discovery and approved existing-pane interaction; frozen domain/contracts and Approved Figma unchanged).
+Updated: 2026-10-16 (private recovered reading and investigation timeout fix; frozen domain/contracts and Approved Figma unchanged).
 
 Start with [current-progress.md](current-progress.md) for the verified GitHub
 implementation checkpoint, latest feature branch, Draft PR and next task. This
 longer handoff preserves detailed context; it is not a second progress tracker.
 
 ## Latest Agent-native Discovery V0.1
+
+The [private recovered-reading follow-up](recovered-reading-v0.1.md) makes the five
+reviewed historical trails and their companions readable in the existing App:
+28 private documents, 92 resolving local links and two explicitly unavailable
+historical attachments. The installed timeline now has 151 records. None of this
+promotes an old claim, creates a canonical question/thread or verifies an experiment.
+Filtered journal reads fix the saved-investigation timeout without new caches,
+schema changes or relaxed provenance. Original protected/pilot DBs are unchanged;
+installed reading changes have a verified local rollback clone. All private input,
+raw evidence/questions, databases, screenshots and cleanup manifests stay local.
+New test-output cleanup is HOLD, with no inherited approval or deletion. This
+supersedes earlier statements that the recovered digest exists only outside the App.
+
+The [Lean Core follow-up](lean-core-v0.1.md) now provides an installed local
+read/handoff bundle, Workbench-only default API profile and optional media/PDF
+imports. The user explicitly prohibited new native execution sessions this round;
+saved research and safe handoff are validated instead of rerunning Start/Continue.
+Legacy paths remain explicit compatibility tools, not default product execution.
+Knowledge ownership and decision evolution live in the existing
+[recovery decision guide](legacy-recovery/architecture-decisions.md). The
+[disposable-test exception](../operations/disposable-test-retention-v0.1.md) was
+subsequently approved for its exact batch. [Execution](../operations/disposable-test-execution-v0.1.md)
+removed 13,051 regenerable files / 2.24 GiB allocated, with 65 held hashes and all
+product DB hashes unchanged. The initial read-only-parent failure remains partial;
+explicit same-batch resume restored all 25 parent modes. No unique-data deletion
+or independent-backup claim; no standing approval for another batch.
+
+The following section records the earlier real-model pilot, not fresh Lean runs.
 
 The [implementation and acceptance guide](agent-native-discovery-v0.1.md) connects
 the official isolated Python Codex SDK to existing ResearchTools through a narrow

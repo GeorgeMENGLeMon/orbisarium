@@ -8,8 +8,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
-from pypdf import PdfReader
-
 from getinfo.media.downloader import download_asset
 from getinfo.media.metadata import fetch_page_metadata
 from getinfo.utils import load_data
@@ -548,6 +546,7 @@ def _humanize_url_title(url: str) -> str:
 
 def _extract_pdf_payload(path: Path) -> dict[str, Any]:
     try:
+        from pypdf import PdfReader
         reader = PdfReader(str(path))
         title = None
         if reader.metadata:

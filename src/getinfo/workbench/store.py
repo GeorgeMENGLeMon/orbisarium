@@ -148,7 +148,13 @@ class WorkbenchStore:
         entities=None,
         origin="manual",
         analysis=None,
+        privacy_scope="public",
+        recovery=None,
     ):
+        if privacy_scope not in {"public", "private"}:
+            raise ValueError("Explicit document privacy scope required")
+        if origin == "historical_recovery" and privacy_scope != "private":
+            raise ValueError("Historical recovery must remain private")
         url = canonicalize_url(article.url)
         now = captured_at or utc_now()
         with self.connection() as conn:
@@ -166,14 +172,15 @@ class WorkbenchStore:
                     article.title,
                     article.payload,
                     article.content_type,
-                    "public",
+                    privacy_scope,
                     "private_review_required",
-                    "archive_import" if origin == "archive" else (
+                    "local_recovery_import" if origin == "historical_recovery" else "archive_import" if origin == "archive" else (
                         "public_markdown" if "markdown" in article.content_type else "public_html"),
                     article.author,
                     source["name"] if source else None,
                     now,
                     {"legacy_document_id": legacy_id, "event_id": event_id,
+                     **({"recovery": recovery} if recovery is not None else {}),
                      "article_metadata": {
                          "published_at": article.published_at,
                          "updated_at": getattr(article, "updated_at", None),
@@ -242,7 +249,7 @@ class WorkbenchStore:
                         {
                             "title": article.title,
                             "published_at": article.published_at,
-                            "privacy_level": "public",
+                            "privacy_level": privacy_scope,
                         }
                     ),
                 ),
@@ -313,7 +320,7 @@ class WorkbenchStore:
             "id": row["id"],
             "dataKind": "real",
             "title": row["title"],
-            "sourceUrl": row["url"],
+            "sourceUrl": None if row["origin"] == "historical_recovery" else row["url"],
             "sourceLabel": row["source_label"] or "Public web",
             "sourceId": row["source_id"],
             "documentId": row["document_id"],

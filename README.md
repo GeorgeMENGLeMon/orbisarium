@@ -1,152 +1,94 @@
-# GetInformation Codex Runtime
+# GetInformation
 
-## Local Workbench Dogfood
+An independent, local, agent-native research intelligence workbench.
 
-[Workbench：启动、使用与代码导览](webui/README.md)。本机运行的三栏阅读工作台，
-支持真实公开资料、搜索与人物筛选、收藏、继续阅读、手动添加 HTML 文章和刷新三个官方来源。
-从仓库根目录运行 `python3 scripts/workbench.py start`；首次安装见指南。
-仅使用本地 SQLite，不依赖 VPS、模型密钥或定时任务。
-网络失败与未分析状态明确显示；这不是完整自动研究系统的验收结论。
+**Observe developments → read exact sources → connect existing knowledge → question
+and investigate → preserve evidence-backed drafts and opportunity candidates.**
+Codex is a replaceable investigator, not the owner of the Library. Deep learning
+and actual GPU/code experiments belong in ChatGPT/Codex and external workspaces.
 
-[Figma 与 Workbench 实现对照](docs/architecture/figma-workbench-alignment.md)：
-设计节点、已实现与待实现状态，以及设计 chat 与工程协作的固定入口。
+## Start Here
 
-## Research Reading Library
+- [Current verified progress, branch and PR](docs/context/current-progress.md)
+- [Lean Core installation, footprint and acceptance](docs/context/lean-core-v0.1.md)
+- [Workbench user guide](webui/README.md)
+- [Product and engineering knowledge](docs/context/legacy-recovery/architecture-decisions.md)
+- [Research reading library](docs/research/README.md) and [people/Lab source atlas](docs/research/source-atlas/README.md)
 
-[研究参考库：从这里开始](docs/research/README.md) ·
-[完整来源索引](docs/research/sources.md) ·
-[信息源 Library：人物与 Lab](docs/research/source-atlas/README.md)
+## Local Product
 
-面向个人阅读的六组专题导读，整理项目背后的文章、论文、实践与设计参考。
-这些是研究与设计依据，不代表相关能力已经接入或通过生产验收。
+The existing Figma-derived Stream, Library, Reader and Context provide search,
+source/evidence navigation, version-bound highlights/notes, saved reading state
+and manual public-HTML intake. SQLite and immutable document objects stay local.
+Explicit ResearchTools and reviewable proposals connect investigation results;
+source-page changes never directly become canonical facts.
 
-## Migration Snapshot (2026-09-09)
-
-This repository preserves the current source code and uncommitted project work
-from `goal/shunyu-agent-systems-golden` (base commit `22849db75`). It is a recovery
-snapshot, not a claim that production acceptance is complete. Do not enable the
-included cloud timers or deployment templates without a new budget review.
-
-Databases, collected source material, reports, run history, and authentication
-files are deliberately not stored in Git. The Azure exit backup is kept locally
-in a restricted directory. See [migration notes](docs/operations/azure-exit-20260909.md).
-
-The recovered main branch now has portable migration tests and a verified fix for
-Expert Lens result finalization. See [validation and integration status](docs/operations/recovery-validation-20260909.md)
-for test coverage, skipped external checks, and the reader-branch merge boundary.
-
-Codex-only VPS harness for the GetInformation system.
-
-The runtime design is deterministic Python plus systemd timers; deployment and
-schedules are currently paused. Codex is used for judgment,
-writing, repair, and review through `codex exec --json` or the Codex SDK. OpenClaw is not required.
-
-## Runtime Layers
-
-```text
-systemd timers
-  -> Python contracts
-    -> collectors / normalizers / routers / quality gates
-    -> Postgres + JSONL + SQLite run capsules
-    -> Codex exec / SDK for judgment, writing, repair, review
-```
-
-## Quick Start
+The clean V0.1 bundle runs installed code and built assets outside the source
+checkout. Node, old artifacts, VPS services and database servers are not needed
+to serve it. Its default is **saved research + safe handoff, no native execution**:
 
 ```bash
+# Development setup/build, once:
 python3 -m venv .venv
-. .venv/bin/activate
-pip install -e ".[dev]"
-python scripts/preflight.py --contract contracts/daily.yaml
-python scripts/run_contract.py --contract contracts/daily.yaml --dry-run
-pytest
+.venv/bin/pip install -e '.[dev]'
+npm --prefix webui ci
+npm --prefix webui run build
+
+# Choose a fresh destination. --clone-from is optional, explicit, local-only.
+.venv/bin/python scripts/install_lean_core.py \
+  --destination "$HOME/.local/share/getinformation/lean-v01" \
+  --clone-from /path/to/verified-workspace --with-worker
+
+"$HOME/.local/share/getinformation/lean-v01/backend/bin/python" -m getinfo.core serve \
+  --root "$HOME/.local/share/getinformation/lean-v01/state" \
+  --assets "$HOME/.local/share/getinformation/lean-v01/ui" --port 5181
 ```
 
-Production HotpotQA checks need a separately retained, frozen data export. They
-are explicitly skipped in a source-only checkout. To run them without adding
-private artifacts to Git:
+Do not point acceptance at the protected original Workbench. The optional isolated
+worker installation does not enable execution. Native scope/history gates remain;
+moving directories requires safe handoff, not bypassing those gates. PDF parsing
+and image-processing dependencies are opt-in `documents` / `media` extras.
+
+For ordinary developer mode and explicitly approved investigations, the existing
+[`scripts/workbench.py`](scripts/workbench.py) remains supported. See the
+[Agent-native guide](docs/context/agent-native-discovery-v0.1.md) before enabling
+an investigator. A new login/model session is not required to read saved research.
+
+## Code And Validation
+
+| Ownership | Location |
+| --- | --- |
+| Presentation (Approved Figma unchanged) | `webui/` |
+| Workbench and local source intake | `src/getinfo/workbench/` |
+| Shared research services, tools and approval | `src/getinfo/application/`, `src/getinfo/ai_tools/` |
+| Bounded Codex integration and continuity | `src/getinfo/discovery/` |
+| Source versions and frozen read semantics | `src/getinfo/source_documents/`, `src/getinfo/research_slice/` |
+| Current implementation context | `docs/context/current-progress.md` |
 
 ```bash
-GETINFO_TEST_HOTPOTQA_AUTHORITY_ROOT=/path/to/frozen-validation \
-  pytest tests/test_hotpotqa_benchmark.py tests/test_hotpotqa_experiment_request.py
+.venv/bin/python -m pytest
+npm --prefix webui run check
 ```
 
-The directory must contain the original source JSON and the `hotpotqa/benchmark`
-and `hotpotqa/experiment` exports. A configured but incomplete export fails the
-tests; it is never treated as a successful or skipped production check.
+SDK regression tests need their separate worker/Agents SDK environments; backend
+FastAPI and MCP/SDK dependency sets must not be mixed. A passing deterministic
+test is not a live model, publication, monitoring or scientific result.
 
-## Local Environment Variables
+## Boundaries And History
 
-Store local secrets in `.env`. This file is ignored by git.
-
-```bash
-cp .env.example .env
-chmod 600 .env
-```
-
-Then edit `.env` and set:
-
-```bash
-ZHIHU_ACCESS_SECRET=your_zhihu_access_secret_here
-ZHIHU_API_KEY=your_zhihu_access_secret_here
-```
-
-The official Zhihu search skill reads `ZHIHU_ACCESS_SECRET`. `ZHIHU_API_KEY` is kept as a
-project-level alias for future collectors.
-
-Configured repo-local Zhihu skills:
-
-```text
-.codex/skills/zhihu-search/  # Zhihu public content search, daily quota observed: 1 / 1000
-.codex/skills/global-search/ # Web-wide search, daily quota observed: 0 / 1000
-.codex/skills/hot-list/      # Zhihu hot list, daily quota observed: 0 / 10
-.codex/skills/zhida/         # Zhihu direct answer, daily quota observed: 0 / 10
-```
-
-Logged-in Safari collection snapshots use a temporary Safari tab and close it by default:
-
-```bash
-python3 scripts/zhihu_safari_collection_snapshot.py \
-  --collection-url https://www.zhihu.com/collection/747285069 \
-  --pages 42 \
-  --output-dir artifacts/personal-feeds/zhihu-collection-747285069/dom-snapshot-$(date +%F)
-```
-
-Prerequisite: Safari -> Develop -> Allow JavaScript from Apple Events.
-
-The Safari path is "foreground friendly" but not fully headless: it avoids explicitly activating
-Safari and restores the previously frontmost app after page changes. For completely non-disruptive
-collection, use a dedicated browser profile with a headless collector instead of Safari GUI.
-
-Load the file for one shell session:
-
-```bash
-set -a
-. ./.env
-set +a
-```
-
-Verify only that the variable exists, without printing the secret:
-
-```bash
-python3 - <<'PY'
-import os
-print("ZHIHU_API_KEY loaded:", bool(os.environ.get("ZHIHU_API_KEY")))
-PY
-```
-
-On VPS/systemd, put the same variable in `/opt/getinformation/secrets/env/getinformation.env`
-with `chmod 600`. The systemd service files already read that environment file.
-
-## Storage
-
-- Postgres is the long-term runtime truth.
-- SQLite capsules make each run portable and replayable.
-- JSONL logs preserve raw audit evidence.
-- Markdown/HTML outputs remain human and agent readable.
-- `rclone` syncs archives to any S3-compatible remote.
-
-## Codex Auth
-
-The default VPS path uses ChatGPT account auth. Treat `~/.codex/auth.json` as a server secret.
-Do not commit it, copy it into artifacts, or sync it through regular backups.
+- No default schedules, broad crawl, autonomous canonical writes or experiments.
+  The [Automation Registry](docs/operations/automation-registry.md) records owners;
+  retained timer definitions are not enabled-state evidence.
+- The Workbench-only API profile excludes old experiment/operations/agent-control
+  routers. Explicit legacy tooling and its regression tests remain in Git; this is
+  runtime retirement, not a claim that every legacy module can already be deleted.
+- Historical [Azure exit](docs/operations/azure-exit-20260909.md),
+  [recovery](docs/context/legacy-recovery/README.md) and deployment/contract code
+  are reference-only, not the current quick start.
+- Unique data still needs [independent recovery proof](docs/operations/runtime-retention.md).
+  [Disposable test policy](docs/operations/disposable-test-retention-v0.1.md) was
+  approved for one exact batch; [13,051 regenerated test files were removed](docs/operations/disposable-test-execution-v0.1.md).
+  Unique historical/private data remains protected; future batches need approval.
+- Credentials, auth, raw questions, databases, downloaded bodies, traces and
+  private research remain local. Grounded and synthetic fixtures stay separate.
+  No automatic main merge, cloud provisioning or paid model fallback.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from contextlib import contextmanager
 from typing import Any
 
@@ -47,14 +48,19 @@ class Journal:
             raise
 
     def records(self, kind: str) -> list[dict[str, Any]]:
-        return [copy.deepcopy(e.payload["record"]) for e in self.repository.list_events(self.id)
-                if e.event_type == "read_slice." + kind]
+        rows = self.connection.execute(
+            "SELECT payload_json FROM dossier_events WHERE dossier_id=? AND event_type=? ORDER BY sequence_no",
+            (self.id, "read_slice." + kind),
+        )
+        return [json.loads(row[0])["record"] for row in rows]
 
     def get(self, kind: str, key: str):
-        for e in self.repository.list_events(self.id):
-            if e.event_type == "read_slice." + kind and e.payload["key"] == key:
-                return copy.deepcopy(e.payload["record"])
-        return None
+        row = self.connection.execute(
+            "SELECT payload_json FROM dossier_events WHERE dossier_id=? AND event_type=? "
+            "AND json_extract(payload_json,'$.key')=? ORDER BY sequence_no LIMIT 1",
+            (self.id, "read_slice." + kind, key),
+        ).fetchone()
+        return json.loads(row[0])["record"] if row else None
 
     def append(self, kind: str, key: str, value: dict):
         with self.atomic():

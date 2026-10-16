@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Highlighter, StickyNote, X } from "lucide-react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -87,11 +87,27 @@ export function AnnotatedSource({
   entry,
   client,
   onError,
+  onOpenEvent,
 }: {
   entry: ReaderEntry;
   client: WorkbenchClient;
   onError: (reason: unknown) => void;
+  onOpenEvent?: (id: string) => void;
 }) {
+  const openEvent = useRef(onOpenEvent);
+  openEvent.current = onOpenEvent;
+  const components = useMemo<Components>(() => ({
+    ...sourceComponents,
+    a: ({ href, children, ...props }) => {
+      const event = /^\?event=([A-Za-z0-9_-]{1,128})$/.exec(href || "")?.[1];
+      return event ? <a {...props} href={href} onClick={(e) => {
+        if (openEvent.current && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          openEvent.current(event);
+        }
+      }}>{children}</a> : <a {...props} href={href} target="_blank" rel="noreferrer">{children}</a>;
+    },
+  }), []);
   const surface = useRef<HTMLDivElement>(null);
   const [list, setList] = useState<AnnotationList>({
     active: [],
@@ -288,7 +304,7 @@ export function AnnotatedSource({
         ))}
       </div>
       <div className="prose">
-        <Markdown remarkPlugins={[remarkGfm]} components={sourceComponents}>
+        <Markdown remarkPlugins={[remarkGfm]} components={components}>
           {entry.body}
         </Markdown>
       </div>

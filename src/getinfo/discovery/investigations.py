@@ -160,6 +160,22 @@ class Investigations:
                 "canonicalApprovalDeferred": deferred,
                 "cancelRequested": self.cancelled(run_id), "events": [e for e in self.events(run_id) if e["type"] != "tool_state"]}
 
+    def handoff(self, run_id):
+        result = self.result(run_id)
+        if not result["draft"]:
+            raise ValueError("No saved research draft is available")
+        draft = result["draft"]
+        text = draft["draft"]["text"] + "\n\n## GetInformation Continuation\n\n"
+        text += f"Task: `{result['id']}`\n\nAnalysis: `{draft['id']}`\n\n"
+        text += "Draft interpretation, not a verified research outcome. Proposals remain separately reviewable.\n\n"
+        text += "### Evidence References\n\n" + "\n".join(
+            f"- `{ref}`" for ref in draft["draft"].get("evidenceIds", []))
+        text += "\n\n### Referenced Source Versions\n\n" + "\n".join(
+            f"- {m['sourceUrl']} (version `{m['documentVersionId']}`, captured {m['capturedAt']}; "
+            + ("reused from " + m["inheritedFromRunId"] if m.get("inheritedFromRunId") else "captured in this run") + ")"
+            for m in result["materials"])
+        return text
+
     def decide(self, proposal_id, *, decision, review_hash):
         if decision not in {"approve", "reject"}:
             raise ValueError("Explicit approve or reject required")

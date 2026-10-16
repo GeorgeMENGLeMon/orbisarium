@@ -8,8 +8,15 @@
   Python enforces authorization, budgets, storage, provenance and quality gates.
 - Reuse Application Services/ResearchTools across UI and agents; do not introduce
   OpenClaw, arbitrary shell/SQL tools or autonomous canonical writes.
-- The default new workstream is bounded discovery and opportunity proposals, not
-  the legacy multi-expert/experiment chain. GPU experiments and timers stay opt-in.
+- The default product is the lean local Workbench and bounded discovery/opportunity
+  proposals, not the legacy multi-expert/experiment chain. Actual GPU/code experiments
+  belong in external ChatGPT/Codex workspaces; do not revive legacy execution as a
+  product dependency. Timers need separate approval.
+- Use `python -m getinfo.core` for the installed read/handoff bundle. Keep legacy
+  experiment/operations routes out of the Workbench API profile. Optional PDF/media
+  dependencies must not become mandatory for ordinary HTML reading.
+- No new native execution session is authorized for Lean V0.1 acceptance; verify
+  saved results, permission rejection and explicit Markdown handoff only.
 - Consult `docs/operations/automation-registry.md` before scheduling. One periodic
   responsibility has one approved owner; retained definitions are not enabled-state
   evidence. Continue may reuse only a compatible, journal-bound native session;
@@ -37,8 +44,8 @@ integrity, stored analysis, explicit uncertainty and approval boundaries still a
   multi-channel person/source tasks instead of treating private feed text as public fact.
 - For report-writing tasks, use `.codex/skills/getinfo-analysis-first-writer/SKILL.md`
   and the architecture guide in `docs/architecture/analysis-first-render-harness.md`.
-- For system architecture changes, prefer the Adaptive Intelligence Graph V2
-  direction in `docs/architecture/adaptive-intelligence-graph-v2.md`.
+- Older Adaptive Intelligence Graph V2 material is historical design context;
+  current frozen research-intelligence/UI contracts take precedence.
 
 
 
@@ -73,6 +80,9 @@ For substantial Work tasks:
 - Treat `~/.codex/auth.json` as a password.
 - X official API and Grok/xAI are out of P0 unless a new key passes preflight.
 - Brave search discoveries enter candidate queues, not active sources.
+- Disposable-test review is not approval: keep original retention classes visible,
+  require replay/hash/scope evidence and exact user approval. Never apply the
+  proposed exception to unique/private/production state or independent backups.
 
 ## Verification
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Callable, Mapping
 from contextlib import AbstractContextManager
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -51,9 +51,10 @@ def create_app(
     runtime_context: ControlPlaneBackend | RuntimeContext | None = None,
     *,
     research_services: Mapping[str, Callable[[], AbstractContextManager[ResearchApplication]]] | None = None,
+    profile: Literal["legacy", "workbench"] = "legacy",
 ) -> FastAPI:
     app = FastAPI(
-        title="GetInformation Control Plane",
+        title="GetInformation Workbench" if profile == "workbench" else "GetInformation Control Plane",
         version="1.0",
         description=(
             "Versioned, read-first API over the GetInformation private research OS. "
@@ -172,7 +173,7 @@ def create_app(
         status_code = 200 if result.status in {"ok", "degraded"} else 503
         return JSONResponse(status_code=status_code, content=payload)
 
-    register_routes(app)
+    register_routes(app, profile=profile)
     if research_services is not None:
         from getinfo.api.routes.research import router
         app.include_router(router, prefix="/api/v1")
