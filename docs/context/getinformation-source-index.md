@@ -2,13 +2,14 @@
 
 Status: active.
 
-Updated: 2026-10-16 (approved disposable-test cleanup executed; Collector, Library and recovery evidence preserved).
+Updated: 2026-10-16 (private recovered reading connected; investigation timeout fixed; new cleanup remains HOLD).
 
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff
 
 - [Current progress: verified implementation branch, checkpoint, limitations and next task](current-progress.md)
+- [Recovered reading: five private trails, source/evidence links, read performance and cleanup HOLD](recovered-reading-v0.1.md)
 - [Lean Core: installed runtime, measured footprint, real reading and safe handoff](lean-core-v0.1.md)
 - [Product decision evolution and engineering playbooks](legacy-recovery/architecture-decisions.md)
 - [Approved disposable-test exception, exact batch and approval boundary](../operations/disposable-test-retention-v0.1.md)

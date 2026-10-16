@@ -2,13 +2,25 @@
 
 Status: active high-fidelity semantic snapshot.
 
-Updated: 2026-10-16 (approved test cleanup and safe handoff; frozen domain/contracts and Approved Figma unchanged).
+Updated: 2026-10-16 (private recovered reading and investigation timeout fix; frozen domain/contracts and Approved Figma unchanged).
 
 Start with [current-progress.md](current-progress.md) for the verified GitHub
 implementation checkpoint, latest feature branch, Draft PR and next task. This
 longer handoff preserves detailed context; it is not a second progress tracker.
 
 ## Latest Agent-native Discovery V0.1
+
+The [private recovered-reading follow-up](recovered-reading-v0.1.md) makes the five
+reviewed historical trails and their companions readable in the existing App:
+28 private documents, 92 resolving local links and two explicitly unavailable
+historical attachments. The installed timeline now has 151 records. None of this
+promotes an old claim, creates a canonical question/thread or verifies an experiment.
+Filtered journal reads fix the saved-investigation timeout without new caches,
+schema changes or relaxed provenance. Original protected/pilot DBs are unchanged;
+installed reading changes have a verified local rollback clone. All private input,
+raw evidence/questions, databases, screenshots and cleanup manifests stay local.
+New test-output cleanup is HOLD, with no inherited approval or deletion. This
+supersedes earlier statements that the recovered digest exists only outside the App.
 
 The [Lean Core follow-up](lean-core-v0.1.md) now provides an installed local
 read/handoff bundle, Workbench-only default API profile and optional media/PDF
