@@ -64,6 +64,8 @@ For substantial Work tasks:
 
 ## Conversation / Handoff Context
 
+- Historical precedent: [attempts and lessons](docs/history/getinformation-attempts-and-lessons.md) is HISTORICAL / NON-NORMATIVE / NOT CURRENT AUTHORITY. Consult only relevant sections for precedent, failure investigation or deliberate comparison; do not make it mandatory default reading or inject the whole document into Agent context. Current requirements, active code, approved contracts and current decisions take precedence; reassess an old idea before reuse.
+
 - For GetInformation product-design, Figma, Figma Make, or long-running WebUI continuation work, read `docs/context/getinformation-chat-handoff.md` before proposing changes.
 - Treat `docs/context/getinformation-chat-handoff.md` as the current semantic handoff, not as a verbatim transcript. Follow its linked Figma/architecture authority docs for the actual approved state.
 - When a meaningful design/Make/implementation checkpoint is approved, refresh the handoff and source index so a new chat can resume without reconstructing the discussion from memory.

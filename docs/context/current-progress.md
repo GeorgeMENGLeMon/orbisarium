@@ -44,6 +44,8 @@ Updated: 2026-10-16. Repository is private; receiving chats need authorized acce
 
 ## Read Next
 
+Historical-document checkpoint, 2026-10-16: [attempts and lessons](../history/getinformation-attempts-and-lessons.md) consolidates bounded source-reviewed history on `codex/historical-knowledge-consolidation-v01`. HISTORICAL / NON-NORMATIVE, optional reference only; no product capability or implementation checkpoint changed.
+
 - [Recovered reading: private intake, source/evidence navigation, timeout fix and new cleanup HOLD](recovered-reading-v0.1.md)
 - [Actual cleanup, volume/project deltas and explicit failure recovery](../operations/disposable-test-execution-v0.1.md)
 - [Lean runtime, actual outcomes, footprint and retirement boundaries](lean-core-v0.1.md)

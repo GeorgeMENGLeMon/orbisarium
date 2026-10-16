@@ -81,6 +81,10 @@ this pass makes no current Make inspection claim.
 - `docs/architecture/figma-workbench-alignment.md`
 - `docs/architecture/ui-backend-contract-v0.2.md`
 
+## Historical Reference
+
+- [Historical attempts and lessons](../history/getinformation-attempts-and-lessons.md): descriptive, non-normative precedent and recovery pointers. Read relevant sections only when needed; not default development context or current authority.
+
 ## Figma Design
 
 Design file:
