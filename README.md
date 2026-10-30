@@ -1,5 +1,48 @@
 # GetInformation
 
+**个人研究智能工作台 · 项目首页**
+
+关注人物、Lab 和研究问题，获取并阅读材料，核对证据，发现联系与机会，保存判断并继续调查。
+App 与 Agent 共用研究能力；研究资产由 GetInformation 持有，不依附某个聊天线程或模型。
+
+## 从这里开始
+
+| 你想知道什么 | 固定入口 |
+| --- | --- |
+| 现在能做什么、还缺什么、下一步是什么？ | [当前进度](docs/context/current-progress.md#current-state) |
+| 需求、模块、数据流和 Agent 怎样连接？ | [系统地图](docs/context/getinformation-system-map.md#current-map) |
+| 怎样安装和使用现有工作台？ | [Lean 本地运行说明](docs/context/lean-core-v0.1.md#reproduce) · [阅读与操作指南](webui/README.md) |
+
+**当前定位：本地阅读与查证工作台，加上有限验证的研究能力；尚不是稳定的全自动研究系统。**
+默认安装用于阅读已有材料、批注、查看已保存调查和导出交接，不启用新的原生 Agent 执行。
+新调查、持续追踪、自动日报及部署的状态，以进度页为准；不会因打开文档而启用。
+
+## 三个入口怎样分工
+
+- **首页**只负责导航，不重复维护功能清单、测试计数和完整计划。
+- **进度页**维护实现基线、能力与限制，明确区分当前状态、建议和历史验证。
+- **系统地图**解释现有需求、架构与数据流；实现状态回到进度页查看，不另立一套进度。
+
+本轮整理日期：2026-10-30（Asia/Shanghai）。这是文档整理，不是新产品发布或运行状态验收。
+当前代码、已批准契约、视觉规范及明确决策优先；旧报告中的“当前”“下一步”只适用于其记录日期。
+
+## 按需深入
+
+- 查工程依据：[来源索引](docs/context/getinformation-source-index.md)。专题报告是有日期的记录，不必逐篇读完才能理解项目。
+- 查正式语义与界面依据：[领域契约](docs/architecture/research-intelligence-model-v0.1.md) · [UI 读取契约](docs/contracts/ui-read-model-v0.1.md) · [Approved Figma 规则](docs/architecture/figma-visual-source-of-truth.md)。
+- 查研究材料：[研究参考库](docs/research/README.md) · [人物与 Lab 来源地图](docs/research/source-atlas/README.md)。它们不是产品进度表。
+- 查过去尝试：[历史经验](docs/history/getinformation-attempts-and-lessons.md)。仅按问题查阅，不作为默认开发指令或 Agent 全文上下文。
+
+主工程以私有 GitHub 为主；Gitee 用于复用工程的课程协作，允许团队继续开发，但源码同步尚未完成。
+课程报告、团队分工由课程工作区维护，不自动改写产品范围。私有研究、数据库、密钥与原始轨迹不随源码同步。
+
+<details>
+<summary>历史参考：2026-10-16 首页与运行说明原文</summary>
+
+以下原文完整保留。安装与命令仍须核对上方现行运行指南；其中的状态不代表 2026-10-30 新验收。
+
+# GetInformation
+
 An independent, local, agent-native research intelligence workbench.
 
 **Observe developments → read exact sources → connect existing knowledge → question
@@ -92,3 +135,5 @@ test is not a live model, publication, monitoring or scientific result.
 - Credentials, auth, raw questions, databases, downloaded bodies, traces and
   private research remain local. Grounded and synthetic fixtures stay separate.
   No automatic main merge, cloud provisioning or paid model fallback.
+
+</details>
