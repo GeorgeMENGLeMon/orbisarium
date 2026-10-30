@@ -4,6 +4,8 @@ Status: active.
 
 Updated: 2026-10-16 (private recovered reading connected; investigation timeout fixed; new cleanup remains HOLD).
 
+Documentation checkpoint: 2026-10-30. The existing handoff is now the linked master specification, including the multi-domain entrance, personal Memory, native-agent capability and embedded research-browser targets. Requirements analysis comes before implementation; this update does not revalidate product/runtime state.
+
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff
@@ -16,7 +18,8 @@ This index points to the source artifacts behind the living handoff. It is inten
 - [Approved cleanup execution: actual reclaim, partial failure/reconciliation, preserved data](../operations/disposable-test-execution-v0.1.md)
 - [Agent-native discovery: local setup, runtime gate, shared sources, approvals and actual acceptance](agent-native-discovery-v0.1.md)
 - [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
-- `docs/context/getinformation-chat-handoff.md`
+- [Project master specification and handoff: requirements, diagrams, interfaces, reproduction, acceptance and takeover](getinformation-chat-handoff.md#master-start)
+- [Updated vision and requirements-analysis starting point](getinformation-chat-handoff.md#world-entrance) · [scenario and scope questions](getinformation-chat-handoff.md#requirements-analysis-start) · [embedded research browser](getinformation-chat-handoff.md#embedded-browser) · [personal Memory](getinformation-chat-handoff.md#personal-memory) · [native-agent target](getinformation-chat-handoff.md#native-agent-target). Target requirements, not delivered capability or runtime authorization.
 - [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
 - [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)
 - [Recovered research: source-bound mechanisms and private readable packet locations](legacy-recovery/research-sample-v0.2.md)

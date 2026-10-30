@@ -12,6 +12,8 @@ App 是人的阅读与审阅入口；Agent 是受控研究参与者；ChatGPT Ch
 本页于 2026-10-30 按现行代码和已保存验收记录整理，解释现有系统，不重新批准架构。
 **功能状态只维护在[当前进度](current-progress.md#current-state)**；下面的职责与规则不意味着每条路径已部署、每个来源已接通。
 
+需要完整需求、详细设计、图示、运行复现或独立 Agent 接手时，进入[项目主规格与交接](getinformation-chat-handoff.md#master-start)；本页继续保持简明地图，不重复维护完整规格。
+
 ## 需求怎样对应到产品
 
 | 我们要解决的问题 | 产品中的对应 | 边界 |
@@ -80,7 +82,8 @@ SQLite 与对象文件是当前本地默认；旧 PostgreSQL／Azure 代码的�
 ## 未来计划怎样阅读
 
 下一步建议、阻塞与执行限制统一查看[当前进度](current-progress.md#current-state)，不在本页另排一套 Gate。
-独立 Agent、持续追踪、可靠研究报告、机会发现属于待完成的产品闭环；检索增强、用户记忆、Jev-like 决策器属于尚待验证的增强或实验。
+独立 Agent、持续追踪、可靠研究报告、机会发现属于待完成的产品闭环；检索增强、Jev-like 决策器属于尚待验证的增强或实验。
+新增[多领域统一入口、个人 Memory、原生 Agent 与内置研究浏览器愿景](getinformation-chat-handoff.md#world-entrance)已记录为目标，不是图上现有组件。本轮先按[需求分析入口](getinformation-chat-handoff.md#requirements-analysis-start)确认场景及验收，不选定浏览器宿主、不扩权限、不改 Approved Figma；多领域大图仍为待细化的呈现设想。
 Gitee 复用课程工程、远程部署和 GPU 实验方向各有边界，不会因为出现在地图上就成为当前运行依赖或已批准任务。
 
 ## 历史地图与依据

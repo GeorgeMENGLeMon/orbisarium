@@ -2,8 +2,9 @@
 
 **个人研究智能工作台 · 项目首页**
 
-关注人物、Lab 和研究问题，获取并阅读材料，核对证据，发现联系与机会，保存判断并继续调查。
+目标是多领域的统一信息入口：关注人物、Lab、社会与研究问题，汇集世界动态，阅读材料、核对证据、发现联系与机会，保存判断并继续调查。
 App 与 Agent 共用研究能力；研究资产由 GetInformation 持有，不依附某个聊天线程或模型。
+个人 Memory、可授权的原生 Agent 能力与内置研究浏览器已纳入[完整愿景](docs/context/getinformation-chat-handoff.md#world-entrance)，仍是待细化和实现的目标；当前先做[需求分析](docs/context/getinformation-chat-handoff.md#requirements-analysis-start)。
 
 ## 从这里开始
 
@@ -11,6 +12,7 @@ App 与 Agent 共用研究能力；研究资产由 GetInformation 持有，不�
 | --- | --- |
 | 现在能做什么、还缺什么、下一步是什么？ | [当前进度](docs/context/current-progress.md#current-state) |
 | 需求、模块、数据流和 Agent 怎样连接？ | [系统地图](docs/context/getinformation-system-map.md#current-map) |
+| 完整规格、实现依据、复现与 Agent 接手？ | [项目主规格与交接](docs/context/getinformation-chat-handoff.md#master-start) |
 | 怎样安装和使用现有工作台？ | [Lean 本地运行说明](docs/context/lean-core-v0.1.md#reproduce) · [阅读与操作指南](webui/README.md) |
 
 **当前定位：本地阅读与查证工作台，加上有限验证的研究能力；尚不是稳定的全自动研究系统。**
