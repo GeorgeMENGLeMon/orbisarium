@@ -6,6 +6,8 @@ Updated: 2026-10-16 (private recovered reading connected; investigation timeout 
 
 Documentation checkpoint: 2026-10-30. The existing handoff is now the linked master specification, including the multi-domain entrance, personal Memory, native-agent capability and embedded research-browser targets. Requirements analysis comes before implementation; this update does not revalidate product/runtime state.
 
+Requirements follow-up: RA-01 is confirmed for first-version user sign-in to X and similar sites, ordinary browsing, and user-authorized agent reading/actions. Scope, permission details and acceptance are still being analyzed; no browser technology or runtime access is approved by this documentation update.
+
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff

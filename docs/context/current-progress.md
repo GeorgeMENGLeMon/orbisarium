@@ -32,7 +32,7 @@
 
 ### 接下来与未来方向
 
-**当前下一步：需求分析，而不是立即改代码。** 按[主规格 §2.0](getinformation-chat-handoff.md#requirements-analysis-start)，逐个确认代表场景、输入输出、权限、失败行为与验收标准；先明确内置浏览是否需要用户登录来源，再选择首个完整产品切片。暂不选定浏览器引擎、不修改冻结契约。
+**当前下一步：需求分析，而不是立即改代码。** 用户已确认 RA-01：首版需要登录 X 等网站正常阅读，Agent 可在授权后读取和操作。接着按[主规格 §2.0](getinformation-chat-handoff.md#requirements-analysis-start)确认首轮关注范围与完整使用场景，再细化输入输出、权限、失败行为和验收标准。浏览器引擎未选；当前未登录账号、运行 Agent 或修改冻结契约。
 
 已有 Agent Memory / Context Engineering 版本与证据链审计保留为可继续的研究试点，不缩减多领域产品愿景，也不是这次自动启动的任务。
 
