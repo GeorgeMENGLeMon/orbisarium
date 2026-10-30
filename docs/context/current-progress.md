@@ -34,7 +34,7 @@
 
 ### 接下来与未来方向
 
-**当前下一步：需求分析，而不是立即改代码。** 已确认 AI／CS 首轮重点、多领域愿景、日常打开与登录／授权 Agent 方向；补读优先覆盖上次打开以来的重要变化，今日单独标明，未读和新发布分开。[日常工作稿](getinformation-chat-handoff.md#daily-use-requirements)已有输入输出、权限及验收候选；现在讨论[简报准备和更新体验](getinformation-chat-handoff.md#briefing-preparation)，三种方案尚未选定。没有技术选型、账号操作、新 Agent 执行、调度或冻结契约变更。
+**当前下一步：需求分析，而不是立即改代码。** AI／CS 首轮、多领域愿景及补读／今日／未读语义已确认。用户选择 C：先读已完成简报、按授权补新且不打断阅读；简报可作为 [Timeline 的详细放大版](getinformation-chat-handoff.md#timeline-briefing)，不是另起一套事实。下一步细化哪些动态预先详细整理、哪些按需深查，以及具体准备时机和权限。没有技术选型、UI／Figma 修改、账号操作、新 Agent 执行、调度或冻结契约变更。
 
 已有 Agent Memory / Context Engineering 版本与证据链审计保留为可继续的研究试点，不缩减多领域产品愿景，也不是这次自动启动的任务。
 
