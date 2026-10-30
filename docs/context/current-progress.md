@@ -1,5 +1,61 @@
 # Current Progress
 
+[项目首页](../../README.md) · [系统地图](getinformation-system-map.md#current-map)
+
+<a id="current-state"></a>
+
+## 当前状态
+
+**已有可运行的本地阅读与查证工作台，研究调查完成过有限真实试点；尚未完成稳定、独立、持续运行的研究闭环。**
+
+整理日期：2026-10-30（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
+这次仅整理文档，未重新验收真实模型、网络采集、已安装服务或全量产品测试。
+
+### 代码与验证基线
+
+- **已验证实现检查点：**[`4803484`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/4803484705716223fc9a88326064a473c5b60d8a)，包含私有恢复阅读接入；详细结果记录于 [2026-10-16 快照](#verification-2026-10-16)。
+- **实现交付分支／PR：**`codex/lean-core-consolidation-v01` / [Draft PR #4](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/4)。其后的历史整理提交 `0ccd517` 没有新增产品能力；以上实现尚未合并到 `main`。
+- **本轮文档分支：**`codex/docs-entrypoints-v01`，从 `0ccd517` 接续，只整理三个现有入口。后续文档提交不重置产品验收日期。
+
+### 能力与限制
+
+| 能力 | 已有依据 | 尚未完成／当前限制 |
+| --- | --- | --- |
+| 本地阅读与批注 | 原文、收藏、阅读位置、版本绑定批注及安装包已实现并验收过 | 资料可能缺失正文；未重新检查本机服务是否在线。[运行说明](lean-core-v0.1.md) |
+| Library 与研究读取 | 分组搜索、EntitySnapshot、局部关系和 Evidence 已接入 | 导入目录和研究子集并不等于全量、实时知识网络。[集成记录](library-integration-v0.1.md) |
+| 手动获取与 Collector | 公开 HTML 导入、限定刷新及多源适配有实现和限定试点 | 部分站点访问、论文作者身份与渠道覆盖仍有缺口；未启用全量自动追踪。[采集记录](openai-source-expansion-v0.2.md) |
+| 调查、草稿与提案 | 历史真实 Agent 调查、接续和恢复留下可回查成果 | 当前 Lean 安装禁用新执行；通用独立 Agent 未完成。试点没有获批的正式问题／线程。[调查记录](agent-native-discovery-v0.1.md) |
+| 历史知识阅读 | 五条研究线和相关材料已接入 Reader | 历史解释不是验证事实；缺失附件如实显示不可用。[恢复阅读](recovered-reading-v0.1.md) |
+| 正式状态与安全 | 有版本、引用校验、宿主审批及运行审计 | 已有边界不等于所有新场景都通过；没有授权自动晋级事实、身份或订阅。 |
+
+### 接下来与未来方向
+
+**建议下一步，尚未执行：**围绕已选的 Agent Memory / Context Engineering 版本与证据链审计，收敛一次可验收的完整研究任务；复用现有服务，逐项核对原文、引用、审阅与接续，而不重建领域模型。
+
+- **需要单独确认与授权：**独立模型运行路径和新真实调查验收；当前“不新增原生执行”的限制不因本页计划解除。
+- **核心稳定后再分期：**少量目标持续追踪、可靠报告与机会发现，以及招生／岗位／比赛流程；不把旧流水线视为当前默认实现。
+- **候选与实验：**检索增强、可管理的用户记忆、可关闭的 Jev-like 决策器；目前不能称为已交付能力。
+- **关联交付：**Gitee 课程版复用主工程，安全源码同步和干净启动仍待完成；课程工作不取代产品主线。
+
+### 保持不变的边界
+
+当前默认阅读与交接，不自动恢复定时器、新建原生会话、启用云／GPU任务或批准正式事实。
+清理审批不能沿用到新批次；私有材料、数据库、凭证和原始轨迹留本地。无产品架构、冻结契约或 Approved Figma 变更。
+
+### 历史记录从哪里查
+
+需要具体测试、容量、清理或恢复证据时，展开下面的完整快照；更多报告从[来源索引](getinformation-source-index.md)按需进入。
+历史测试计数只证明当时的对象与环境，不是今天的整体通过率，也不能代替研究价值判断。
+
+<a id="verification-2026-10-16"></a>
+
+<details>
+<summary>历史验收：2026-10-16 进度原文（含测试、容量、清理及恢复证据）</summary>
+
+以下原文完整保留。其“当前”“下一步”和分支均指 2026-10-16；今天的阅读入口与建议以上方为准，既有审批限制仍有效。
+
+# Current Progress
+
 Updated: 2026-10-16. Repository is private; receiving chats need authorized access.
 
 ## Checkpoint
@@ -52,3 +108,5 @@ Historical-document checkpoint, 2026-10-16: [attempts and lessons](../history/ge
 - [Product decision evolution and engineering playbooks](legacy-recovery/architecture-decisions.md)
 - [Historical research summaries and private reading locations](legacy-recovery/research-sample-v0.2.md)
 - [Automation Registry](../operations/automation-registry.md), [detailed handoff](getinformation-chat-handoff.md), [source index](getinformation-source-index.md)
+
+</details>

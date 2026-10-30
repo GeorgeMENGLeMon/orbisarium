@@ -1,5 +1,101 @@
 # GetInformation 系统地图与当前位置
 
+[项目首页](../../README.md) · [当前进度](current-progress.md#current-state)
+
+<a id="current-map"></a>
+
+## 先读这一页
+
+GetInformation 是本地优先的个人研究智能工作台：关注变化，阅读原文，联系已有知识，调查与反证，保留可接续的判断和机会候选。
+App 是人的阅读与审阅入口；Agent 是受控研究参与者；ChatGPT Chat 可承接深入讨论。研究状态属于系统，不属于某个模型或聊天线程。
+
+本页于 2026-10-30 按现行代码和已保存验收记录整理，解释现有系统，不重新批准架构。
+**功能状态只维护在[当前进度](current-progress.md#current-state)**；下面的职责与规则不意味着每条路径已部署、每个来源已接通。
+
+## 需求怎样对应到产品
+
+| 我们要解决的问题 | 产品中的对应 | 边界 |
+| --- | --- | --- |
+| 信息散落、动态容易遗漏 | Stream、来源与获取任务、人物／Lab 目录 | 名册不等于订阅；获取失败不等于没有动态。 |
+| 读后难以回到依据 | Reader、文档版本、Evidence、批注 | 原文、模型解释、证据用途和个人笔记分开。 |
+| 看不见人物、作品与方法的联系 | Library、分组搜索、档案与局部关系 | 每条关系有依据与状态；相似不等于合作或作者关系。 |
+| 调查中断、结论无法积累 | Investigation、草稿、ResearchQuestion／Thread、交接 | 问题与线程有独立身份；原生会话只是执行关联。 |
+| 希望发现潜在机会与改进 | 证据关联、反证、待审研究联系及后续问题 | 机会是可质疑的候选，不是已证明创新；自我修改不是默认能力。 |
+
+可追溯、隐私、预算、恢复一致性和本地可读是跨模块的质量要求，不能只用“接口成功”验收。
+上述需求是现有产品方向的整理；具体未完成项与未来候选见进度页，不由这张表自动产生开发授权。
+
+## 现有系统怎样分工
+
+```mermaid
+flowchart LR
+    UI["React / TypeScript Workbench"] --> HTTP["FastAPI 接口"]
+    HTTP --> WB["Workbench 服务：阅读、批注与手动任务"]
+    HTTP --> APP["ResearchApplication：研究读取、草稿与提案"]
+    AGENT["隔离的研究执行器：实现存在，Lean 默认未启用"] -.-> TOOLS["ResearchTools：参数、权限、预算与审计"]
+    TOOLS --> APP
+    WB --> STATE["SQLite 状态与 Dossier / journal"]
+    APP --> STATE
+    COL["获准的来源适配器"] --> DOC["原始版本、清洗表示与对象文件"]
+    WB --> DOC
+    APP --> DOC
+```
+
+这是一份逻辑职责图，不是部署拓扑或已完成程度图。实际应用更接近模块化本地后端加隔离 worker，不要求微服务或图数据库。
+普通 Workbench 操作与研究操作仍有不同入口；不能声称所有接口已统一成同一实时数据流程。
+
+| 层次 | 现有代码入口 | 负责什么 |
+| --- | --- | --- |
+| 展示与交互 | [Workbench](../../webui/src/app/App.tsx) | Stream／Library／Reader／Context、选择、返回、加载和失败状态；沿用 Approved Figma。 |
+| 本地工作台 | [Workbench API](../../src/getinfo/workbench/app.py) · [Store](../../src/getinfo/workbench/store.py) | 阅读、批注、获取任务与本地持久化，不自行认证研究结论。 |
+| 共享研究服务 | [ResearchApplication](../../src/getinfo/application/research.py) | 供读取 API 与 AI 工具复用的研究业务能力。 |
+| Agent 与工具 | [ResearchTools](../../src/getinfo/ai_tools/research.py) · [调查管理](../../src/getinfo/discovery/investigations.py) | 调用、草稿、提案、状态、审计与接续；不是任意 Shell／SQL 权限。 |
+| 原文与研究语义 | [版本模型](../../src/getinfo/source_documents/versioning.py) · [读取投影](../../src/getinfo/research_slice/read.py) | 保存版本、出处与时间，生成 Snapshot／Search／Neighborhood 等读取结果。 |
+
+Codex 是现有可替换执行器，CPA 是另一条模型适配路径；接入模型不自动获得完整 ChatGPT 或 Codex 产品工具。
+SQLite 与对象文件是当前本地默认；旧 PostgreSQL／Azure 代码的存在不表示今天依赖那些服务。
+
+## 数据怎样流动
+
+**阅读路径：**手动链接或限定刷新，经传输与正文检查，保存 DocumentVersion 与清洗表示，再进入 Stream／Reader；收藏、位置与批注写入本地状态。正文变化生成新版本，不静默改变旧引用。
+
+**调查路径：**获准的调查通过工具搜索已有资料、获取公开材料、读取确切版本、保存精确引文，形成草稿与待审提案，再由用户检查、保留或审阅。当前 Lean 默认只读已有调查与导出交接，不因这段说明启用新执行。
+
+历史真实调查已通过 [WorkspaceResearch](../../src/getinfo/discovery/materials.py) 将新材料接入 Workbench 与研究读取。
+旧独立 prepared 数据包预览仍是有范围的导入视图；不能说所有旧资料、普通导入、目录和事实已经自动统一，也不能继续把整条桥接描述成完全未实现。
+
+**事实变化规则：**`CaptureResult → Observation → CandidateChange → verified Signal → optional AssertionRevision`。
+这是[冻结监测契约](../architecture/entity-monitoring-v0.1.md)的领域迁移规则，不是所有捕获都要走完的流水线。失败、无变化或证据不足可以停止；网页变化不能直接改正式事实。
+
+## 怎样理解 Library 和研究记录
+
+- **两个主轴：**Entity 表示研究谁／什么；ResearchQuestion／Thread 表示要弄清什么。两者多对多关联，不按人物封闭研究范围。
+- **原文与证据：**DocumentVersion 表示读过的确切材料；Evidence 表示一段材料对哪个判断的支持、反对或限定，不代表整篇文章都被验证。
+- **事实与时间：**Assertion 保留修订、出处及适用范围；未知结束时间不等于确认当前，获取时间也不是发表时间。
+- **读取视图：**EntitySnapshot 带 as-of／freshness；Search 区分 Matches／Related／Mentioned in；Core／Network／Context／History 是局部查询分组，不是新领域类别。
+- **草稿与审批：**模型解释和机会提案先保留为可审查记录；正式晋级需要相应审批。真实与 synthetic 数据分开，历史解释不自动成为事实。
+
+具体语义以[领域契约](../architecture/research-intelligence-model-v0.1.md)、[搜索契约](../architecture/search-semantics-v0.1.md)与 [UI 读取契约](../contracts/ui-read-model-v0.1.md)为准；本页不复制字段规格。
+
+## 未来计划怎样阅读
+
+下一步建议、阻塞与执行限制统一查看[当前进度](current-progress.md#current-state)，不在本页另排一套 Gate。
+独立 Agent、持续追踪、可靠研究报告、机会发现属于待完成的产品闭环；检索增强、用户记忆、Jev-like 决策器属于尚待验证的增强或实验。
+Gitee 复用课程工程、远程部署和 GPU 实验方向各有边界，不会因为出现在地图上就成为当前运行依赖或已批准任务。
+
+## 历史地图与依据
+
+下方保留 2026-10-09 地图原文及当时的复用清单、测试和后续 Gate。
+其中“我们在这里”“尚未接通”和旧端口都是历史记录，已被上方说明与当前进度取代；旧链接及章节仍保留以便追查。
+其他专题、交接与验收从[来源索引](getinformation-source-index.md)进入；过去的尝试从[历史经验](../history/getinformation-attempts-and-lessons.md)按需查阅。
+
+<details>
+<summary>历史快照：2026-10-09 系统地图全文（不是当前计划）</summary>
+
+以下原文完整保留。内部的“本轮”“当前”“下一步”和旧运行网址均只描述其记录日期，不构成今天的状态或执行授权。
+
+# GetInformation 系统地图与当前位置
+
 核查日期：2026-10-09，Asia/Shanghai。代码基线：`6c2dffe`，分支
 `codex/library-integration-v01`。这是现状、复用与实施顺序说明，**不是重新设计架构**。
 冻结领域模型、UI contracts 和 Approved Figma 均保持不变。
@@ -195,3 +291,5 @@ GPU 实验接口保持后续方向，不让它阻塞信息获取与阅读。
 
 继续阅读：[Library 集成验收](library-integration-v0.1.md)、
 [当前交接](getinformation-chat-handoff.md)、[采集核查](collector-verification-v0.1.md)。
+
+</details>
