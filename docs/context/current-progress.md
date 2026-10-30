@@ -34,7 +34,7 @@
 
 ### 接下来与未来方向
 
-**当前下一步：需求分析，而不是立即改代码。** AI／CS 首轮、多领域方向、时间语义、C 与 [Timeline 详细阅读](getinformation-chat-handoff.md#timeline-briefing)已确认。核心是[融合](getinformation-chat-handoff.md#information-fusion)与[全局主动研究](getinformation-chat-handoff.md#proactive-exploration)：新信息对照多条研究线，已有进展主动找材料，旧资料与不同进度也能联动，不只追一条新消息。“其他进度”的具体接入范围、复盘时机和预算未定；不假定已读取其他聊天，也未启动代码、模型、采集、调度或修改冻结契约／Figma。
+**当前下一步：需求分析，而不是立即改代码。** AI／CS 首轮、多领域方向、时间语义、C 与 [Timeline 详细阅读](getinformation-chat-handoff.md#timeline-briefing)已确认。用户进一步确认：外部进展、自己的研究／项目进度与新旧资料都属于[全局主动研究](getinformation-chat-handoff.md#proactive-exploration)范围，不只追一条新消息。[范围、停止与重要发现](getinformation-chat-handoff.md#proactive-investigation-requirements)仍是需求工作稿；[数据结构与图谱说明](getinformation-chat-handoff.md#research-state-data-design)区分已有存储基础和未完成的统筹能力。具体输入授权、复盘时机、预算与提醒未定；未读取其他聊天、运行调查或修改代码、数据库、冻结契约／Figma。
 
 已有 Agent Memory / Context Engineering 版本与证据链审计保留为可继续的研究试点，不缩减多领域产品愿景，也不是这次自动启动的任务。
 
