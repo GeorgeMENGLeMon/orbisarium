@@ -1,9 +1,11 @@
-# GetInformation
+# Orbisarium
 
 **个人研究智能工作台 · 项目首页**
 
+产品名已确定为 **Orbisarium**；定位为面向长期探索的个人智能研究所。现有工程名 GetInformation、仓库和 `getinfo` 标识暂时保留，命名决定不代表代码或界面已经改名。[命名边界](docs/context/getinformation-chat-handoff.md#product-name)
+
 目标是多领域的统一信息入口：关注人物、Lab、社会与研究问题，汇集世界动态，阅读材料、核对证据、发现联系与机会，保存判断并继续调查。
-App 与 Agent 共用研究能力；研究资产由 GetInformation 持有，不依附某个聊天线程或模型。
+App 与 Agent 共用研究能力；研究资产由 Orbisarium 持有，不依附某个聊天线程或模型。
 个人 Memory、可授权的原生 Agent 能力与内置研究浏览器已纳入[完整愿景](docs/context/getinformation-chat-handoff.md#world-entrance)，仍是待细化和实现的目标；当前先做[需求分析](docs/context/getinformation-chat-handoff.md#requirements-analysis-start)。
 
 ## 从这里开始

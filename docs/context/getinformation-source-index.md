@@ -8,6 +8,8 @@ Documentation checkpoint: 2026-10-30. The existing handoff is now the linked mas
 
 Requirements follow-up: RA-01 is confirmed for first-version user sign-in to X and similar sites, ordinary browsing, and user-authorized agent reading/actions. Scope, permission details and acceptance are still being analyzed; no browser technology or runtime access is approved by this documentation update.
 
+Product naming decision: [Orbisarium](getinformation-chat-handoff.md#product-name) is the user-selected product name; GetInformation/getinfo remain the existing engineering identifiers. No repository, code, UI or Figma rename is part of this documentation checkpoint.
+
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff

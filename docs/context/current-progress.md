@@ -11,6 +11,8 @@
 整理日期：2026-10-30（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
 这次仅整理文档，未重新验收真实模型、网络采集、已安装服务或全量产品测试。
 
+**产品名：Orbisarium〔用户已确认〕。** [命名决定与工程兼容边界](getinformation-chat-handoff.md#product-name)已记录；GetInformation／`getinfo` 工程标识、仓库与现有界面暂时不改。产品仍处于需求分析，名称确认不新增运行能力。
+
 ### 代码与验证基线
 
 - **已验证实现检查点：**[`4803484`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/4803484705716223fc9a88326064a473c5b60d8a)，包含私有恢复阅读接入；详细结果记录于 [2026-10-16 快照](#verification-2026-10-16)。
