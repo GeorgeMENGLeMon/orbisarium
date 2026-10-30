@@ -8,14 +8,17 @@
 
 **已有可运行的本地阅读与查证工作台，研究调查完成过有限真实试点；尚未完成稳定、独立、持续运行的研究闭环。**
 
-整理日期：2026-10-30（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
+整理日期：2026-10-31（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
 这次仅整理文档，未重新验收真实模型、网络采集、已安装服务或全量产品测试。
+
+**产品名：Orbisarium〔用户已确认〕。** [命名决定与工程兼容边界](getinformation-chat-handoff.md#product-name)已记录；GetInformation／`getinfo` 工程标识、仓库与现有界面暂时不改。产品仍处于需求分析，名称确认不新增运行能力。
 
 ### 代码与验证基线
 
 - **已验证实现检查点：**[`4803484`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/4803484705716223fc9a88326064a473c5b60d8a)，包含私有恢复阅读接入；详细结果记录于 [2026-10-16 快照](#verification-2026-10-16)。
 - **实现交付分支／PR：**`codex/lean-core-consolidation-v01` / [Draft PR #4](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/4)。其后的历史整理提交 `0ccd517` 没有新增产品能力；以上实现尚未合并到 `main`。
-- **本轮文档分支：**`codex/docs-entrypoints-v01`，从 `0ccd517` 接续，只整理三个现有入口。后续文档提交不重置产品验收日期。
+- **入口整理前序：**`codex/docs-entrypoints-v01` 从 `0ccd517` 接续，只整理三个现有入口。后续文档提交不重置产品验收日期。
+- **当前文档分支／检查点（2026-10-31）：**`codex/project-master-spec-v01` 从文档基线 `6065fdc` 接续，升级[项目主规格与交接](getinformation-chat-handoff.md#master-start)，补齐愿景、需求、可视化设计、复现与验收追踪；原交接全文保留。新增多领域统一入口、个人 Memory、原生 Agent 与内置研究浏览器目标，当前从需求分析开始。只变更文档，不改变上述实现 SHA、运行限制或产品能力。
 
 ### 能力与限制
 
@@ -27,14 +30,19 @@
 | 调查、草稿与提案 | 历史真实 Agent 调查、接续和恢复留下可回查成果 | 当前 Lean 安装禁用新执行；通用独立 Agent 未完成。试点没有获批的正式问题／线程。[调查记录](agent-native-discovery-v0.1.md) |
 | 历史知识阅读 | 五条研究线和相关材料已接入 Reader | 历史解释不是验证事实；缺失附件如实显示不可用。[恢复阅读](recovered-reading-v0.1.md) |
 | 正式状态与安全 | 有版本、引用校验、宿主审批及运行审计 | 已有边界不等于所有新场景都通过；没有授权自动晋级事实、身份或订阅。 |
+| 新愿景：多领域／Memory／原生能力／浏览器 | 已录入总交接的目标与场景，区分已有能力和未来需求 | 本轮未导入记忆、接入浏览器或扩展 worker 权限；不宣称完整覆盖多领域或全部原生工具。 |
 
 ### 接下来与未来方向
 
-**建议下一步，尚未执行：**围绕已选的 Agent Memory / Context Engineering 版本与证据链审计，收敛一次可验收的完整研究任务；复用现有服务，逐项核对原文、引用、审阅与接续，而不重建领域模型。
+**当前下一步：需求分析，而不是立即改代码。** AI／CS 首轮、多领域方向、时间语义、C 与 [Timeline 详细阅读](getinformation-chat-handoff.md#timeline-briefing)已确认。用户进一步确认：外部进展、自己的研究／项目进度与新旧资料都属于[全局主动研究](getinformation-chat-handoff.md#proactive-exploration)范围，不只追一条新消息。[范围、停止与重要发现](getinformation-chat-handoff.md#proactive-investigation-requirements)仍是需求工作稿；[数据结构与图谱说明](getinformation-chat-handoff.md#research-state-data-design)区分已有存储基础和未完成的统筹能力。具体输入授权、复盘时机、预算与提醒未定；未读取其他聊天、运行调查或修改代码、数据库、冻结契约／Figma。
+
+已有 Agent Memory / Context Engineering 版本与证据链审计保留为可继续的研究试点，不缩减多领域产品愿景，也不是这次自动启动的任务。
+
+**本轮需求补充：**用户愿意为启发、灵光一闪与未知好奇的发现打断阅读；重申[人物／研究员与 Lab 长期追踪](getinformation-chat-handoff.md#target-following-requirements)是原始主线，不限于文档或已知项目关联。具体提醒方式与持续运行仍未批准，无新采集或产品实现。
 
 - **需要单独确认与授权：**独立模型运行路径和新真实调查验收；当前“不新增原生执行”的限制不因本页计划解除。
 - **核心稳定后再分期：**少量目标持续追踪、可靠报告与机会发现，以及招生／岗位／比赛流程；不把旧流水线视为当前默认实现。
-- **候选与实验：**检索增强、可管理的用户记忆、可关闭的 Jev-like 决策器；目前不能称为已交付能力。
+- **已确认目标、待细化实现：**可管理的个人 Memory、原生 Agent 授权工作区、内置研究浏览与多领域信息入口；检索增强和可关闭的 Jev-like 决策器仍属候选或实验。
 - **关联交付：**Gitee 课程版复用主工程，安全源码同步和干净启动仍待完成；课程工作不取代产品主线。
 
 ### 保持不变的边界

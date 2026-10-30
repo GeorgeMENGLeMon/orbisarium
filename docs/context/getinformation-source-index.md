@@ -4,6 +4,16 @@ Status: active.
 
 Updated: 2026-10-16 (private recovered reading connected; investigation timeout fixed; new cleanup remains HOLD).
 
+Documentation checkpoint: 2026-10-31. The existing handoff is now the linked master specification, including the multi-domain entrance, personal Memory, native-agent capability and embedded research-browser targets. Requirements analysis comes before implementation; this update does not revalidate product/runtime state.
+
+Requirements follow-up: RA-01 is confirmed for first-version user sign-in to X and similar sites, ordinary browsing, and user-authorized agent reading/actions. Scope, permission details and acceptance are still being analyzed; no browser technology or runtime access is approved by this documentation update.
+
+Daily-use scope: AI/CS remains the first focus without narrowing the multi-domain vision. The [daily-use draft](getinformation-chat-handoff.md#daily-use-requirements) records time semantics, [C experience](getinformation-chat-handoff.md#briefing-preparation) and [Timeline detailed reading](getinformation-chat-handoff.md#timeline-briefing). The [new-signal journey](getinformation-chat-handoff.md#adaptive-research-depth) is one entry, not the whole product. Core [fusion](getinformation-chat-handoff.md#information-fusion) and [holistic proactive research](getinformation-chat-handoff.md#proactive-exploration) now explicitly include external developments, personal research/project progress, and old/new material. [Investigation boundaries, stopping and discovery presentation](getinformation-chat-handoff.md#proactive-investigation-requirements) are requirements drafts; [data/storage/graph guidance](getinformation-chat-handoff.md#research-state-data-design) separates checked existing structures from unimplemented cross-stream review and Memory targets. Exact input authorization, timing, budgets and notifications remain open; no chat synchronization, schema change or execution is implied.
+
+Product naming decision: [Orbisarium](getinformation-chat-handoff.md#product-name) is the user-selected product name; GetInformation/getinfo remain the existing engineering identifiers. No repository, code, UI or Figma rename is part of this documentation checkpoint.
+
+Confirmed reading preference: inspiring, surprising or curiosity-opening discoveries can warrant interrupting reading, not only urgent or project-useful news. [Person/researcher and Lab following](getinformation-chat-handoff.md#target-following-requirements) remains a first-class original requirement, with multi-channel activity and long-term context rather than article-only analysis. Notification details and recurring execution are not approved by this preference.
+
 This index points to the source artifacts behind the living handoff. It is intentionally separate from the semantic handoff so a new chat can distinguish current conclusions from historical/source material.
 
 ## Current living handoff
@@ -16,7 +26,8 @@ This index points to the source artifacts behind the living handoff. It is inten
 - [Approved cleanup execution: actual reclaim, partial failure/reconciliation, preserved data](../operations/disposable-test-execution-v0.1.md)
 - [Agent-native discovery: local setup, runtime gate, shared sources, approvals and actual acceptance](agent-native-discovery-v0.1.md)
 - [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
-- `docs/context/getinformation-chat-handoff.md`
+- [Project master specification and handoff: requirements, diagrams, interfaces, reproduction, acceptance and takeover](getinformation-chat-handoff.md#master-start)
+- [Updated vision and requirements-analysis starting point](getinformation-chat-handoff.md#world-entrance) · [scenario and scope questions](getinformation-chat-handoff.md#requirements-analysis-start) · [embedded research browser](getinformation-chat-handoff.md#embedded-browser) · [personal Memory](getinformation-chat-handoff.md#personal-memory) · [native-agent target](getinformation-chat-handoff.md#native-agent-target). Target requirements, not delivered capability or runtime authorization.
 - [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
 - [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)
 - [Recovered research: source-bound mechanisms and private readable packet locations](legacy-recovery/research-sample-v0.2.md)
