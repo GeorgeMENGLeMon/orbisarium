@@ -34,7 +34,7 @@
 
 ### 接下来与未来方向
 
-**当前下一步：需求分析，而不是立即改代码。** 用户已确认登录／授权 Agent 方向，以及 AI／CS 首轮重点与“每天打开”的主线，多领域愿景不收窄。已在[日常流程工作稿](getinformation-chat-handoff.md#daily-use-requirements)梳理输入输出、权限分组、失败状态与验收候选；接着逐项确认，先讨论跨日补读与当天内容的优先关系。浏览器引擎未选；未登录账号、运行 Agent、启用调度或修改冻结契约。
+**当前下一步：需求分析，而不是立即改代码。** 已确认 AI／CS 首轮重点、多领域愿景、日常打开与登录／授权 Agent 方向；补读优先覆盖上次打开以来的重要变化，今日单独标明，未读和新发布分开。[日常工作稿](getinformation-chat-handoff.md#daily-use-requirements)已有输入输出、权限及验收候选；现在讨论[简报准备和更新体验](getinformation-chat-handoff.md#briefing-preparation)，三种方案尚未选定。没有技术选型、账号操作、新 Agent 执行、调度或冻结契约变更。
 
 已有 Agent Memory / Context Engineering 版本与证据链审计保留为可继续的研究试点，不缩减多领域产品愿景，也不是这次自动启动的任务。
 

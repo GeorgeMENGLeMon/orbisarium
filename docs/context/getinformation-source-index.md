@@ -8,7 +8,7 @@ Documentation checkpoint: 2026-10-30. The existing handoff is now the linked mas
 
 Requirements follow-up: RA-01 is confirmed for first-version user sign-in to X and similar sites, ordinary browsing, and user-authorized agent reading/actions. Scope, permission details and acceptance are still being analyzed; no browser technology or runtime access is approved by this documentation update.
 
-Daily-use scope: AI/CS is the confirmed first focus without narrowing the multi-domain vision. The [daily-use requirements working draft](getinformation-chat-handoff.md#daily-use-requirements) maps the full journey, inputs/outputs, proposed agent permission groups and candidate acceptance cases. Catch-up/freshness, preparation timing, permission details and final acceptance remain open; nothing is enabled by this analysis.
+Daily-use scope: AI/CS remains the first focus without narrowing the multi-domain vision. The [daily-use requirements draft](getinformation-chat-handoff.md#daily-use-requirements) records the confirmed catch-up priority since the previous opening, separate Today identification, and unread versus newly published distinction. [Briefing preparation/update alternatives](getinformation-chat-handoff.md#briefing-preparation), permission details, timing and final acceptance remain open; no execution is enabled by this analysis.
 
 Product naming decision: [Orbisarium](getinformation-chat-handoff.md#product-name) is the user-selected product name; GetInformation/getinfo remain the existing engineering identifiers. No repository, code, UI or Figma rename is part of this documentation checkpoint.
 
