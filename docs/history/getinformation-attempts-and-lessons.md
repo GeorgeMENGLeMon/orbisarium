@@ -420,3 +420,107 @@
 ## 维护说明
 
 2026-10-16：首次主题整合，保留原文档、私有资料、数据库与历史工作树。后续若修正本文，变更应说明历史依据或理解发生了什么变化，而不是把旧设想升级为默认任务。当前权威与历史参考始终分开。
+
+<a id="retired-entrypoints"></a>
+## 已退役的重复入口〔2026-11-02 整理〕
+
+本次只收拢两个过时入口，原文逐字保留在下方，固定版本也可从
+[整理前提交 2846448](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/2846448fc0fae222f7a086e09cd79e22c6e1a6a2)
+恢复。原路径是 `plan-Codex-Only-Implementation.md` 与
+`docs/context/source-index.md`；核对时未发现受版本控制的文件引用这两个路径。
+它们的旧部署／Make 状态已被现行交接取代，不是新的实施要求。
+来源索引现统一使用[现行索引](../context/getinformation-source-index.md)，运行状态使用[进度页](../context/current-progress.md)。
+没有删除原始研究证据、数据库、私有材料或历史工作树。
+
+<details>
+<summary>SUPERSEDED / RETAINED_AS_REFERENCE：旧 Codex-only VPS 实施入口原文</summary>
+
+以下 `Active`、PostgreSQL 主存储和执行顺序均为当时的历史表述，不是现行权威。
+
+# Codex-Only GetInformation Implementation Entry
+
+Status: Active
+Type: VPS Codex Execution Entry
+
+This repository implements the Codex-only plan:
+
+- No OpenClaw runtime dependency.
+- Python + systemd own long-running execution.
+- Postgres is the primary runtime store.
+- SQLite, JSONL, and Markdown/HTML keep runs replayable and readable.
+- Codex is invoked through `codex exec --json` or SDK only for judgment, writing, repair, and review.
+- Codex Automations are optional audit helpers.
+
+First implementation order:
+
+1. `feat/00-runtime-harness`
+2. `feat/01-storage`
+3. `feat/02-source-manager`
+4. `feat/03-x-chain`
+5. `feat/04-people-graph`
+6. `feat/05-collectors`
+7. `feat/06-routing-quality`
+8. `feat/07-reporting`
+9. `feat/08-codex-supervisor`
+10. `feat/09-skill-factory`
+
+Minimum local verification:
+
+```bash
+python scripts/preflight.py --contract contracts/daily.yaml
+python scripts/run_contract.py --contract contracts/daily.yaml --dry-run
+pytest
+```
+
+</details>
+
+<details>
+<summary>SUPERSEDED / RETAINED_AS_REFERENCE：2026-09-29 旧来源索引原文</summary>
+
+下方 Make 状态仅指 2026-09-29；不是当前原型或 WebUI 的状态。
+
+# GetInformation — Source and Link Index
+
+Updated: 2026-09-29.
+
+## Project
+
+- GitHub: https://github.com/GeorgeMENGLeMon/my-information-research-lab
+
+## Figma Design
+
+- Main file: https://www.figma.com/design/ZW3xEOqpb1UXUdXSzm0rwG/01-%E2%80%94-GetInformation-UI
+- Approved page: `07 — Approved Visual Spec` / node `70:2`
+- Stream approved: node `70:7`
+- Library approved: node `70:123`
+- Visual rules: node `70:242`
+- Same-page local visual reference pack: node `80:57`
+
+## Figma Make
+
+- https://www.figma.com/make/QJGxqb9vxU9NfSg6WIhGLC/High-fidelity-prototype-plan
+
+Current status at 2026-09-29: detailed Plan generated; production-like prototype Build not yet implemented.
+
+## Chat / discussion references
+
+- Historical design-flow share already used in architecture docs:
+  https://chatgpt.com/share/6ab90668-3128-83ee-8205-d017adc4097a
+
+## Repository authority docs
+
+- `docs/architecture/figma-visual-source-of-truth.md`
+- `docs/architecture/figma-workbench-alignment.md`
+- `docs/architecture/ui-backend-contract-v0.2.md`
+- `AGENTS.md`
+
+## Exact conversation archive
+
+A future exact/sanitized raw transcript should be sourced from:
+
+- an updated ChatGPT shared conversation snapshot; or
+- an official ChatGPT account data export.
+
+Store exact snapshots under a dated transcript path rather than overwriting the semantic handoff.
+
+</details>

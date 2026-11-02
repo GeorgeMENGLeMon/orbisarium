@@ -8,7 +8,7 @@
 
 **已有可运行的本地阅读与查证工作台，研究调查完成过有限真实试点；尚未完成稳定、独立、持续运行的研究闭环。**
 
-整理日期：2026-10-31（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
+整理日期：2026-11-02（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
 这次仅整理文档，未重新验收真实模型、网络采集、已安装服务或全量产品测试。
 
 **产品名：Orbisarium〔用户已确认〕。** [命名决定与工程兼容边界](getinformation-chat-handoff.md#product-name)已记录；GetInformation／`getinfo` 工程标识、仓库与现有界面暂时不改。产品仍处于需求分析，名称确认不新增运行能力。
@@ -19,6 +19,7 @@
 - **实现交付分支／PR：**`codex/lean-core-consolidation-v01` / [Draft PR #4](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/4)。其后的历史整理提交 `0ccd517` 没有新增产品能力；以上实现尚未合并到 `main`。
 - **入口整理前序：**`codex/docs-entrypoints-v01` 从 `0ccd517` 接续，只整理三个现有入口。后续文档提交不重置产品验收日期。
 - **当前文档分支／检查点（2026-10-31）：**`codex/project-master-spec-v01` 从文档基线 `6065fdc` 接续，升级[项目主规格与交接](getinformation-chat-handoff.md#master-start)，补齐愿景、需求、可视化设计、复现与验收追踪；原交接全文保留。新增多领域统一入口、个人 Memory、原生 Agent 与内置研究浏览器目标，当前从需求分析开始。只变更文档，不改变上述实现 SHA、运行限制或产品能力。
+- **文档清理分支（2026-11-02）：**`codex/docs-artifact-cleanup-v01` 从上述分支的 `2846448` 接续。两个过时入口原文[并入现有历史文档](../history/getinformation-attempts-and-lessons.md#retired-entrypoints)，[上下文入口](README.md)只保留现行导航。40 处可再生缓存、401 个文件（9.34 MiB 分配块）已可恢复移入本机回收站，逐项哈希核对；不是永久删除或物理空间回收。含链接的旧测试目录与较大运行副本保持原位；未复用旧清理审批。数据库、备份、私有研究、旧人物改动、冻结契约与 Figma 保留，无产品能力变更。
 
 ### 能力与限制
 
