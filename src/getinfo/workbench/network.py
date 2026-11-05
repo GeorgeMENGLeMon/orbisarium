@@ -107,6 +107,7 @@ def _public_dns_ips(host: str, deadline: float, proxy_url: str | None) -> list[s
 def fetch(
     url: str, *, max_bytes=5_000_000, deadline_seconds=30, proxy_url: str | None = None,
     dns_mode: str | None = None, redirect_policy: Callable[[str], None] | None = None,
+    trusted_proxy_hosts: frozenset[str] = frozenset(),
 ) -> Response:
     """Use the configured local proxy, or pinned direct TCP when none is configured.
 
@@ -141,7 +142,10 @@ def fetch(
                 conn = http.client.HTTPConnection(*proxy, timeout=_timeout(deadline))
                 phase = "proxy_connect"
                 if parsed.scheme == "https":
-                    conn.set_tunnel(pinned_ip, port, headers={"Host": f"{host}:{port}"})
+                    # Only a caller with an explicit fixed-origin policy may delegate
+                    # resolution to a trusted local proxy. Generic imports stay pinned.
+                    tunnel = host if host in trusted_proxy_hosts else pinned_ip
+                    conn.set_tunnel(tunnel, port, headers={"Host": f"{host}:{port}"})
                 conn.connect()
                 sock = conn.sock
             else:
@@ -185,6 +189,8 @@ def fetch(
                     redirect_policy(destination)
                 url = destination
                 continue
+            if response.status == 206:
+                raise ValueError("Unexpected partial HTTP 206 response")
             if not 200 <= response.status < 300:
                 raise ValueError(f"HTTP {response.status}")
             length = response.getheader("Content-Length")

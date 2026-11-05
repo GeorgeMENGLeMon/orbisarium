@@ -6,9 +6,10 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 from markdown_it import MarkdownIt
 import yaml
 
@@ -34,6 +35,15 @@ class Article:
     content_kind: str = "article"
 
 
+@dataclass(frozen=True)
+class HtmlQuality:
+    status: Literal["FULL_TEXT", "EXCERPT_ONLY", "METADATA_ONLY", "BLOCKED", "FAILED"]
+    reason: str
+    title: str = ""
+    excerpt: str = ""
+    article: Article | None = None
+
+
 def published_date(value):
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -47,8 +57,8 @@ def published_date(value):
 
 def public_asset_url(base: str, value: str | None) -> str | None:
     """Store public references without fetching; the fetcher rechecks DNS before access."""
-    target = urljoin(base, str(value or "").strip())
     try:
+        target = urljoin(base, str(value or "").strip())
         parsed = urlsplit(target)
         port = parsed.port
     except ValueError:
@@ -81,7 +91,9 @@ def _json_ld_article(soup, url):
             kinds = value.get("@type", [])
             if isinstance(kinds, str):
                 kinds = [kinds]
-            if set(kinds) & {"Article", "NewsArticle", "BlogPosting", "TechArticle", "ResearchArticle"}:
+            if isinstance(kinds, list) and any(isinstance(k, str) and k in {
+                "Article", "NewsArticle", "BlogPosting", "TechArticle", "ResearchArticle"
+            } for k in kinds):
                 identity = value.get("mainEntityOfPage") or value.get("url")
                 if isinstance(identity, dict):
                     identity = identity.get("@id") or identity.get("url")
@@ -103,14 +115,21 @@ def _image_record(url, target, *, alt="", caption=None, variants=None, method="i
             "download_status": "not_attempted", "license_status": "private_review_required"}
 
 
-def extract_article(url: str, payload: bytes, content_type: str) -> Article:
+def classify_html(url: str, payload: bytes, content_type: str, *, status_code: int = 200) -> HtmlQuality:
+    """Classify one already-authorized response; never fetch or synthesize missing text."""
+    if status_code in {401, 403, 407, 429, 451}:
+        return HtmlQuality("BLOCKED", f"HTTP {status_code}")
+    if status_code == 206:
+        return HtmlQuality("FAILED", "truncated_page (HTTP 206)")
+    if not 200 <= status_code < 300:
+        return HtmlQuality("FAILED", f"HTTP {status_code}")
+    if content_type.partition(";")[0].strip().lower() not in {"text/html", "application/xhtml+xml"}:
+        return HtmlQuality("FAILED", "Only public HTML articles are supported")
+    if not payload.strip() or len(payload) > 5_000_000:
+        return HtmlQuality("FAILED", "Empty or oversized HTML capture")
     parsed = urlsplit(url)
     # Strip tracking parameters without changing relative-link directory semantics.
     url = parsed._replace(query=urlsplit(canonicalize_url(url)).query, fragment="").geturl()
-    if "html" not in content_type.lower():
-        raise ValueError(
-            "Only public HTML articles are supported; PDF/audio/video require separate capture"
-        )
     soup = BeautifulSoup(payload, "html.parser")
 
     def meta(name):
@@ -119,11 +138,11 @@ def extract_article(url: str, payload: bytes, content_type: str) -> Article:
 
     title = meta("og:title") or (soup.title.get_text(" ", strip=True) if soup.title else "")
     structured = _json_ld_article(soup, url)
-    title = title or structured.get("headline", "")
+    title = title or str(structured.get("headline") or "")
     authors = structured.get("author", [])
     authors = authors if isinstance(authors, list) else [authors]
     author = meta("author") or ", ".join(
-        a.get("name", "") if isinstance(a, dict) else str(a) for a in authors
+        str(a.get("name") or "") if isinstance(a, dict) else str(a) for a in authors
     ) or None
     published = meta("article:published_time")
     publication_source = "meta" if published_date(published) else None
@@ -142,16 +161,60 @@ def extract_article(url: str, payload: bytes, content_type: str) -> Article:
         published = time.get("datetime") if time else None
         publication_source = "time.datetime" if published else None
     updated = meta("article:modified_time") or structured.get("dateModified")
-    for tag in soup.select(
-        "script,style,noscript,template,nav,footer,form,object,svg,button"
-    ):
+    for tag in soup.select("script,style,template,nav,footer,aside,object,svg,"
+                           "[hidden],[inert],[aria-hidden=true i],[role=navigation]"):
+        tag.decompose()
+    for tag in soup.select("[style]"):
+        if tag.attrs and re.search(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b",
+                                   tag["style"], re.I):
+            tag.decompose()
+    # Check visible wall notices before removing their forms, buttons or noscript messages.
+    visible = soup.get_text(" ", strip=True)
+    validation = validate_fetched_page(url, {
+        "url": url, "title": title, "body_text": visible, "status_code": status_code,
+        "capture_complete": _html_capture_complete(payload.decode("utf-8", errors="replace")),
+    })
+    if validation["soft_blocked"] or validation["login_wall"]:
+        return HtmlQuality("BLOCKED", ", ".join(validation["reasons"]), title)
+    if (re.search(r"\b(?:subscribe|sign in|log in) to (?:continue reading|read (?:the )?(?:full|rest))",
+                  visible, re.I) or soup.select_one('form input[type=password i]')
+            or any(re.search(r"\b(?:sign in|log in) to continue\b", form.get_text(" ", strip=True), re.I)
+                   for form in soup.select("form"))):
+        return HtmlQuality("BLOCKED", "access_wall", title)
+    if validation["status"] != "pass" and validation["reasons"] != ["empty_extracted_text"]:
+        return HtmlQuality("FAILED", ", ".join(validation["reasons"]), title)
+    for tag in soup.select("form,noscript,button"):
         tag.decompose()
     for header in soup.select("header"):
         if not header.find_parent("article"):
             header.decompose()
     for card in soup.select("article.card"):
         card.decompose()
+    if len([a for a in soup.find_all("article") if not a.find_parent("article")]) > 1:
+        return HtmlQuality("METADATA_ONLY" if title else "FAILED", "Multiple article entries", title)
     root = soup.find("article") or soup.find("main") or soup.body or soup
+    heading = root.find("h1")
+    title = title or (heading.get_text(" ", strip=True) if heading else "")
+    for div in root.find_all("div"):
+        if (not div.find(["div", "section", "p", "li", "pre", "table", "blockquote", "figure",
+                          "h1", "h2", "h3", "h4", "h5", "h6"])
+                and len(div.get_text(" ", strip=True)) >= 40):
+            div.name = "p"
+    # Count prose/code before expanding URLs, image alt text and Markdown delimiters.
+    chunks = []
+    for node in root.find_all(string=True):
+        if (type(node) is NavigableString and node.find_parent(["p", "li", "blockquote", "pre", "td"])
+                and not node.find_parent("a") and node.strip()):
+            chunks.append(node.strip())
+    evidence = " ".join(chunks)
+    list_only_menu = (not root.find(["p", "pre", "blockquote", "td"])
+                      and all(len(item.get_text(" ", strip=True)) < 40 for item in root.find_all("li")))
+    anchors = root.find_all("a", href=True)
+    linked_chars = sum(len(a.get_text(" ", strip=True)) for a in anchors)
+    teaser = any(re.fullmatch(r"(?:read (?:the )?full (?:article|post)|continue reading|read more)[\s.…→]*",
+                              a.get_text(" ", strip=True), re.I) for a in anchors)
+    if not evidence or list_only_menu or (len(anchors) >= 3 and linked_chars > len(evidence)):
+        return HtmlQuality("METADATA_ONLY" if title else "FAILED", "No readable article body", title)
     images, links = [], []
     for tag in root.select("iframe[src], video[src], video source[src], audio[src]"):
         target = public_asset_url(url, tag.get("src"))
@@ -204,6 +267,12 @@ def extract_article(url: str, payload: bytes, content_type: str) -> Article:
             links.append(target)
         if target and text:
             link.replace_with(f"[{text}]({target})")
+    for code in root.find_all("code"):
+        if not code.find_parent("pre"):
+            value = code.get_text()
+            ticks = "`" * (1 + max(map(len, re.findall(r"`+", value)), default=0))
+            pad = " " if value.startswith("`") or value.endswith("`") else ""
+            code.replace_with(f"{ticks}{pad}{value}{pad}{ticks}")
     parts = []
     for tag in root.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "pre", "blockquote", "figcaption", "table"]):
         if tag.find_parent(["p", "li", "pre", "blockquote", "table", "figcaption"]):
@@ -218,7 +287,9 @@ def extract_article(url: str, payload: bytes, content_type: str) -> Article:
         elif tag.name == "blockquote":
             text = "> " + text
         elif tag.name == "pre":
-            text = "```\n" + tag.get_text() + "\n```"
+            value = tag.get_text()
+            fence = "`" * max(3, 1 + max(map(len, re.findall(r"`+", value)), default=0))
+            text = f"{fence}\n{value}\n{fence}"
         elif tag.name == "table":
             rows = [[cell.get_text(" ", strip=True).replace("|", "\\|")
                      for cell in row.find_all(["th", "td"])] for row in tag.find_all("tr")]
@@ -230,24 +301,22 @@ def extract_article(url: str, payload: bytes, content_type: str) -> Article:
                 text = "\n".join(lines)
         parts.append(text)
     body = "\n\n".join(parts)
-    page = {
-        "url": url,
-        "title": title,
-        "body_text": body,
-        "status_code": 200,
-        "capture_complete": _html_capture_complete(payload.decode("utf-8", errors="replace")),
-    }
-    validation = validate_fetched_page(url, page)
-    if validation["status"] != "pass":
-        raise ValueError(", ".join(validation["reasons"]))
-    if len(body) < 200:
-        raise ValueError("No readable article body (empty or shell page)")
     if not title:
-        raise ValueError("Article title missing")
-    return Article(url, title, body, payload, content_type, author, published_date(published),
+        return HtmlQuality("FAILED", "Article title missing")
+    if len(evidence) < 200 or teaser:
+        return HtmlQuality("EXCERPT_ONLY", "Partial article body", title, body)
+    article = Article(url, title, body, payload, content_type, author, published_date(published),
                    urlsplit(url).hostname or "Public web", published_date(updated),
                    publication_source if published_date(published) else None, images,
                    list(dict.fromkeys(links)))
+    return HtmlQuality("FULL_TEXT", "Readable article body", title, article=article)
+
+
+def extract_article(url: str, payload: bytes, content_type: str) -> Article:
+    result = classify_html(url, payload, content_type)
+    if result.article is None:
+        raise ValueError(f"{result.status}: {result.reason}")
+    return result.article
 
 
 def extract_markdown(url: str, payload: bytes, content_type: str) -> Article:
@@ -302,11 +371,12 @@ def extract_markdown(url: str, payload: bytes, content_type: str) -> Article:
                    images=images, links=list(dict.fromkeys(links)), content_kind="developer_documentation")
 
 
-def capture(url):
+def capture(url, *, fetcher=None):
+    """Strict manual capture. An injected fetcher must enforce the caller's network policy."""
     host = (urlsplit(url).hostname or "").lower()
     if host in ("x.com", "twitter.com", "www.x.com", "www.twitter.com"):
         raise ValueError("X capture is not supported in local dogfood; open the source link")
-    response = fetch(url)
+    response = (fetch if fetcher is None else fetcher)(url)
     if "markdown" in response.content_type and host in {"platform.claude.com", "code.claude.com"}:
         return extract_markdown(response.url, response.payload, response.content_type)
     return extract_article(response.url, response.payload, response.content_type)
