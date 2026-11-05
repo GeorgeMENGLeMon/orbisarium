@@ -33,8 +33,9 @@ export function useInvestigation(client: DiscoveryClient, id: string | null) {
     refresh: () => setRevision((v) => v + 1)};
 }
 
-export function InvestigationActivity({client, jobs, parent, onOpen, onStarted}: {
+export function InvestigationActivity({client, jobs, parent, onOpen, onStarted, readOnly = false}: {
   client: DiscoveryClient; jobs: Job[]; parent: Investigation | null;
+  readOnly?: boolean;
   onOpen: (id: string) => void; onStarted: () => void;
 }) {
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -42,11 +43,12 @@ export function InvestigationActivity({client, jobs, parent, onOpen, onStarted}:
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   useEffect(() => {
+    if (readOnly) return;
     let cancelled = false;
     client.capabilities().then((c) => {if (!cancelled) setEnabled(c.enabled);},
       () => {if (!cancelled) setEnabled(false);});
     return () => {cancelled = true;};
-  }, [client]);
+  }, [client, readOnly]);
   useEffect(() => {if (parent) setQuestion(parent.payload.question);}, [parent]);
   const running = jobs.some((j) => j.kind === "investigation" && active(j.status));
   async function start() {
@@ -59,7 +61,7 @@ export function InvestigationActivity({client, jobs, parent, onOpen, onStarted}:
     finally {setPending(false);}
   }
   return <>
-    {enabled && <form className="investigation-form context-section" onSubmit={(e) => {e.preventDefault(); void start();}}>
+    {!readOnly && enabled && <form className="investigation-form context-section" onSubmit={(e) => {e.preventDefault(); void start();}}>
       <label htmlFor="investigation-question">{parent ? "Continue investigation" : "Research question"}</label>
       <textarea id="investigation-question" aria-label="Research question" value={question}
         onChange={(e) => setQuestion(e.target.value)} required minLength={6} maxLength={6000} rows={4}/>
@@ -81,7 +83,7 @@ export function InvestigationActivity({client, jobs, parent, onOpen, onStarted}:
 
 export function InvestigationReader({run, error, refresh, client, onBack, onContinue, onContext, onList, source, onSourceBack}: {
   run?: Investigation; error?: string; refresh: () => void; client: DiscoveryClient;
-  onBack: () => void; onContinue: (run: Investigation) => void; onContext: () => void; onList: () => void;
+  onBack: () => void; onContinue?: (run: Investigation) => void; onContext: () => void; onList: () => void;
   source: ResearchMaterial | null; onSourceBack: () => void;
 }) {
   const [pending, setPending] = useState(false);
@@ -115,8 +117,8 @@ export function InvestigationReader({run, error, refresh, client, onBack, onCont
           {run.draft ? <details className="source-details"><summary>Investigation goal</summary><p>{run.payload.question}</p></details> : <h1>{run.payload.question}</h1>}
           <p className="document-meta">{dateLabel(run.created_at)} · {run.businessCallCount} tool calls · {run.materials.length} source versions</p>
           <div className="investigation-actions">
-            {active(run.status) ? <button className="text-button" disabled={pending || run.cancelRequested} onClick={() => void cancel()} aria-label="Cancel investigation"><Square size={14}/> {run.cancelRequested ? "Cancellation requested" : "Cancel"}</button> :
-              <button className="text-button" onClick={() => onContinue(run)} aria-label="Continue investigation"><Play size={14}/> Continue</button>}
+            {onContinue && (active(run.status) ? <button className="text-button" disabled={pending || run.cancelRequested} onClick={() => void cancel()} aria-label="Cancel investigation"><Square size={14}/> {run.cancelRequested ? "Cancellation requested" : "Cancel"}</button> :
+              <button className="text-button" onClick={() => onContinue(run)} aria-label="Continue investigation"><Play size={14}/> Continue</button>)}
             {run.draft && <a className="text-button" href={handoffUrl(run.id)} download><Download size={14}/> ChatGPT handoff</a>}
           </div>
           {commandError && <p className="status-note" role="alert">{commandError}</p>}

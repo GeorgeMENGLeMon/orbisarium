@@ -6,9 +6,27 @@
 
 目标是多领域的统一信息入口：关注人物、Lab、社会与研究问题，汇集世界动态，阅读材料、核对证据、发现联系与机会，保存判断并继续调查。
 App 与 Agent 共用研究能力；研究资产由 Orbisarium 持有，不依附某个聊天线程或模型。
-个人 Memory、可授权的原生 Agent 能力与内置研究浏览器已纳入[完整愿景](docs/context/getinformation-chat-handoff.md#world-entrance)，仍是待细化和实现的目标；当前先做[需求分析](docs/context/getinformation-chat-handoff.md#requirements-analysis-start)。
+个人 Memory、可授权的原生 Agent 能力与内置研究浏览器已纳入[完整愿景](docs/context/getinformation-chat-handoff.md#world-entrance)，仍是后续目标；本分支先交付公开信息采集与阅读。
 
 ## 从这里开始
+
+### Quick Start：真实公开资料阅读版
+
+使用本分支的干净 checkout、Python 3.11+（推荐 3.12）及 Node 22.12+ 的 22.x 或 24+。不需要模型密钥、Codex 登录、PostgreSQL 或云主机。在仓库根目录运行：
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+npm --prefix webui ci --ignore-scripts
+npm --prefix webui run build
+.venv/bin/python -m getinfo.core serve --collection --root "$HOME/Orbisarium-Public-Reading" --assets webui/dist --port 5196
+```
+
+浏览器打开 **http://127.0.0.1:5196/**。首次请用空目录，之后用同一路径恢复资料及批注；不要指定私人 Workbench 目录。首次自动执行一次有限的公开来源回填，以后只手动 Refresh；可取消，不会注册定时器。不同端口请重新加载页面获得本地写操作会话。开发时用 editable 安装（`pip install -e .`），后端保持上述启动命令，另开终端运行 `WORKBENCH_API_URL=http://127.0.0.1:5196 npm --prefix webui run dev`；构建版无需运行 Node 服务。
+
+预设由 [public-presets.json](src/getinfo/workbench/public-presets.json) 定义；修改打包配置后重装，已有工作区的启停选择以 Sources 为准。首次串行请求，每预设最多 25 条发现、3 篇 HTML 正文尝试；仅处理近 14 天或待核日期，不把摘要、受限页和日期不明的旧文充作最近全文。原文 URL、已存版本和当前阅读上下文共用文章入口。Reader 不执行原站脚本；当前打开原站走普通浏览器，不是内置登录浏览器。
+
+**故障定位：**端口被占用可换 `--port`；缺少静态资源请先 build；查看 Sources 的发现状态和条目正文状态。默认网络使用 DNS 固定与已配置的本机代理。只有在明确相信本机回环 HTTPS 代理、且它需要按域名 CONNECT 时，才在启动前设置 `GETINFO_COLLECTION_PROXY_DNS=1`：它允许固定的公开出版方主机由该代理解析，仍验证 HTTPS、robots、域名与跳转；不适用于任意手动 URL，也不应在 HTTP 拒绝后自动切换线路。用 `ORBISARIUM_REQUEST_BUDGET=20` 可调低单次顶层请求预算（默认 80，包括 robots；每次传输另有重定向上限）。取消或中断后，已有正文仍可读；下次重试须手动触发。
 
 | 你想知道什么 | 固定入口 |
 | --- | --- |
@@ -27,7 +45,7 @@ App 与 Agent 共用研究能力；研究资产由 Orbisarium 持有，不依附
 - **进度页**维护实现基线、能力与限制，明确区分当前状态、建议和历史验证。
 - **系统地图**解释现有需求、架构与数据流；实现状态回到进度页查看，不另立一套进度。
 
-本轮整理日期：2026-10-30（Asia/Shanghai）。这是文档整理，不是新产品发布或运行状态验收。
+2026-11-05：保留既有需求与历史入口；真实阅读版的实测范围见上方 Quick Start 和当前进度。
 当前代码、已批准契约、视觉规范及明确决策优先；旧报告中的“当前”“下一步”只适用于其记录日期。
 
 ## 按需深入
@@ -37,7 +55,7 @@ App 与 Agent 共用研究能力；研究资产由 Orbisarium 持有，不依附
 - 查研究材料：[研究参考库](docs/research/README.md) · [人物与 Lab 来源地图](docs/research/source-atlas/README.md)。它们不是产品进度表。
 - 查过去尝试：[历史经验](docs/history/getinformation-attempts-and-lessons.md)。仅按问题查阅，不作为默认开发指令或 Agent 全文上下文。
 
-主工程以私有 GitHub 为主；Gitee 用于复用工程的课程协作，允许团队继续开发，但源码同步尚未完成。
+主工程以私有 GitHub 为主；Gitee 已有独立合成阅读版。课程分支只接收审查通过的公开核心、预设和测试，默认仍离线。
 课程报告、团队分工由课程工作区维护，不自动改写产品范围。私有研究、数据库、密钥与原始轨迹不随源码同步。
 
 <details>

@@ -46,7 +46,10 @@ class AnnotationUpdate(BaseModel):
 
 
 def create_workbench_app(root: Path, *, start_worker=True, research_services=None, discovery_worker_python=None,
-                         discovery_read_only=False):
+                         discovery_read_only=False, public_collection=False):
+    if public_collection:
+        from getinfo.workbench.collection import mark_workspace
+        mark_workspace(root)
     if discovery_worker_python or discovery_read_only:
         protected = (Path.home() / ".local/share/getinformation/workbench").resolve()
         if Path(root).expanduser().resolve().is_relative_to(protected):
@@ -79,6 +82,17 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
     app = create_app(context, research_services=research_services or {}, profile="workbench")
     app.state.workbench = store
     app.state.runner = runner = JobRunner(store, investigator=investigator)
+    collection = None
+    if public_collection:
+        from getinfo.workbench.collection import Collection
+        collection = Collection(store)
+        collection.routes(app)
+        from getinfo.workbench.collection import PublicSession
+        from getinfo.workbench.ingest import capture
+
+        # Pasted URLs in this mode obey the same robots gate. No discovery of
+        # additional URLs or standing authorization follows from an import.
+        runner.importer = lambda url: capture(url, fetcher=PublicSession(runner.stop))
     from getinfo.discovery.routes import install_routes
     install_routes(app, store, enabled=bool(discovery_worker_python), readable=discovery_read_only)
     token = secrets.token_urlsafe(32)
@@ -91,8 +105,12 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
             if start_worker:
                 runner.start()
             try:
+                if collection:
+                    collection.startup()
                 yield
             finally:
+                if collection:
+                    collection.close()
                 runner.close()
 
     app.router.lifespan_context = lifespan
@@ -211,6 +229,8 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
 
     @app.post(prefix + "/refresh", status_code=202)
     def refresh():
+        if collection:
+            return collection.start()
         return store.enqueue("refresh", {})
 
     @app.get(prefix + "/jobs")
@@ -227,6 +247,8 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
                 raise HTTPException(503, "Manual discovery is disabled")
             return app.state.investigations.enqueue(job["payload"]["question"],
                         window_days=job["payload"]["windowDays"], previous_run_id=job_id)
+        if collection and job["kind"] == "refresh":
+            return collection.start()
         return store.enqueue(job["kind"], job["payload"])
 
     @app.get(prefix + "/sources")

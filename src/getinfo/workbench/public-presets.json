@@ -1,0 +1,62 @@
+[
+  {
+    "id": "arxiv-cs-ai", "name": "arXiv cs.AI", "enabled": true,
+    "url": "https://rss.arxiv.org/rss/cs.AI", "kind": "rss",
+    "article_paths": {"arxiv.org":["/abs/"]}, "announcement_dates": true
+  },
+  {
+    "id": "arxiv-cs-lg", "name": "arXiv cs.LG", "enabled": true,
+    "url": "https://rss.arxiv.org/rss/cs.LG", "kind": "rss",
+    "article_paths": {"arxiv.org":["/abs/"]}, "announcement_dates": true
+  },
+  {
+    "id": "arxiv-cs-cl", "name": "arXiv cs.CL", "enabled": true,
+    "url": "https://rss.arxiv.org/rss/cs.CL", "kind": "rss",
+    "article_paths": {"arxiv.org":["/abs/"]}, "announcement_dates": true
+  },
+  {
+    "id": "arxiv-cs-dc", "name": "arXiv cs.DC", "enabled": true,
+    "url": "https://rss.arxiv.org/rss/cs.DC", "kind": "rss",
+    "article_paths": {"arxiv.org":["/abs/"]}, "announcement_dates": true
+  },
+  {
+    "id": "arxiv-cs-pf", "name": "arXiv cs.PF", "enabled": true,
+    "url": "https://rss.arxiv.org/rss/cs.PF", "kind": "rss",
+    "article_paths": {"arxiv.org":["/abs/"]}, "announcement_dates": true
+  },
+  {
+    "id": "google-research", "name": "Google Research Blog", "enabled": true,
+    "url": "https://research.google/blog/rss/", "kind": "rss",
+    "article_paths": {"research.google":["/blog/"]}
+  },
+  {
+    "id": "deepmind", "name": "Google DeepMind Blog", "enabled": true,
+    "url": "https://deepmind.google/blog/rss.xml", "kind": "rss",
+    "article_paths": {"deepmind.google":["/blog/"],"blog.google":["/innovation-and-ai/","/technology/","/products/","/products-and-platforms/"],"cloud.google.com":["/blog/"]}
+  },
+  {
+    "id": "openai-news", "name": "OpenAI News", "enabled": true,
+    "url": "https://openai.com/news/rss.xml", "kind": "rss",
+    "article_paths": {"openai.com":["/index/","/research/","/global-affairs/","/safety/"]}
+  },
+  {
+    "id": "openai-developer", "name": "OpenAI Developer Blog", "enabled": true,
+    "url": "https://developers.openai.com/blog", "kind": "html",
+    "article_paths": {"developers.openai.com":["/blog/"]}
+  },
+  {
+    "id": "openai-changelog", "name": "OpenAI API Changelog", "enabled": true,
+    "url": "https://developers.openai.com/api/docs/changelog", "kind": "html",
+    "article_paths": {}
+  },
+  {
+    "id": "hashgraph", "name": "Hashgraph Blog", "enabled": true,
+    "url": "https://hashgraph.com/feed/", "kind": "rss",
+    "article_paths": {"hashgraph.com":["/blog/"],"www.hashgraph.com":["/blog/"]}
+  },
+  {
+    "id": "lilian-weng", "name": "Lilian Weng: Lil'Log", "enabled": true,
+    "url": "https://lilianweng.github.io/index.xml", "kind": "rss",
+    "article_paths": {"lilianweng.github.io":["/posts/"]}
+  }
+]

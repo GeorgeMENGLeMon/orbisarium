@@ -27,13 +27,13 @@ def allocated_size(root: Path) -> dict:
     return result
 
 
-def build_app(root: Path, assets: Path):
+def build_app(root: Path, assets: Path, *, collection=False):
     from fastapi.staticfiles import StaticFiles
     from getinfo.workbench.app import create_workbench_app
 
     if not (assets / "index.html").is_file():
         raise ValueError("Built frontend index.html required; no development-server fallback")
-    app = create_workbench_app(root, discovery_read_only=True)
+    app = create_workbench_app(root, discovery_read_only=True, public_collection=collection)
     app.mount("/", StaticFiles(directory=assets, html=True), name="workbench-ui")
     return app
 
@@ -45,6 +45,7 @@ def main():
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--run-id")
     parser.add_argument("--port", type=int, default=5181)
+    parser.add_argument("--collection", action="store_true", help="One bounded bootstrap in a new public workspace, then manual refresh only")
     args = parser.parse_args()
     root = args.root.expanduser().resolve()
     if args.command == "measure":
@@ -59,7 +60,7 @@ def main():
         if not args.assets or not 1024 <= args.port <= 65535:
             parser.error("serve requires --assets and an unprivileged valid --port")
         import uvicorn
-        uvicorn.run(build_app(root, args.assets.expanduser().resolve()), host="127.0.0.1",
+        uvicorn.run(build_app(root, args.assets.expanduser().resolve(), collection=args.collection), host="127.0.0.1",
                     port=args.port, access_log=False)
 
 

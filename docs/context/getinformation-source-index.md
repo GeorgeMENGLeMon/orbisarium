@@ -2,6 +2,8 @@
 
 Status: active.
 
+2026-11-05: [Public reading launch](../../README.md), [verified sources and reading acceptance](../operations/public-preset-discovery.md), [implementation and delivery status](current-progress.md#current-state). This opt-in mode is not continuous monitoring.
+
 Updated: 2026-10-16 (private recovered reading connected; investigation timeout fixed; new cleanup remains HOLD).
 
 Documentation checkpoint: 2026-10-31. The existing handoff is now the linked master specification, including the multi-domain entrance, personal Memory, native-agent capability and embedded research-browser targets. Requirements analysis comes before implementation; this update does not revalidate product/runtime state.
