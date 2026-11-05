@@ -201,9 +201,12 @@ class Collection:
                 "SELECT state FROM reading_runs ORDER BY rowid DESC LIMIT 1"
             ).fetchone()
             entries = [
-                json.loads(e[0])
-                for e in db.execute("SELECT entry FROM reading_entries ORDER BY rowid DESC")
+                {**json.loads(e[0]), "read": bool(e[1]), "saved": bool(e[2])}
+                for e in db.execute("""SELECT e.entry,s.read,s.saved FROM reading_entries e
+                    LEFT JOIN wb_read_state s ON s.event_id=json_extract(e.entry,'$.eventId')
+                    ORDER BY e.rowid DESC""")
             ]
+            selection = db.execute("SELECT selected_id FROM wb_session WHERE id=1").fetchone()
         unique = {}
         for entry in entries:
             match = unique.setdefault(entry["url"], entry)
@@ -216,6 +219,7 @@ class Collection:
             "presets": presets,
             "job": json.loads(last[0]) if last else None,
             "articles": list(unique.values()),
+            "selectedId": selection[0] if selection else None,
         }
 
     def save_job(self, job):

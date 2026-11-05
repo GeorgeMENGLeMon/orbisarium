@@ -128,3 +128,35 @@ def test_cancel_and_interrupted_bootstrap_are_not_automatically_retried(tmp_path
     c.save_job(dict(id="two", status="running", processed=1, total=3))
     c.startup()
     assert c.state()["job"]["status"] == "interrupted" and c.thread is None
+
+
+def test_opt_in_api_is_local_and_session_protected(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from getinfo.workbench.app import create_workbench_app
+
+    path = "/api/v1/workbench/collection"
+    monkeypatch.setattr(Collection, "startup", lambda self: None)
+    for enabled in (False, True):
+        app = create_workbench_app(
+            tmp_path / str(enabled), start_worker=False, public_collection=enabled
+        )
+        with TestClient(app, base_url="http://localhost") as client:
+            state = client.get(path)
+            if not enabled:
+                assert state.status_code == 404
+                continue
+            assert state.status_code == 200 and state.json()["articles"] == []
+            endpoint = path + "/presets/google-research"
+            assert client.post(endpoint, json={"enabled": False}).status_code == 403
+            token = client.get("/api/v1/workbench/session").json()["token"]
+            headers = {"Origin": "http://localhost", "X-Workbench-Token": token}
+            assert (
+                client.post(endpoint, headers=headers, json={"enabled": False}).json()["enabled"]
+                is False
+            )
+            assert (
+                client.post(
+                    path + "/cancel", headers={**headers, "Origin": "https://bad.example"}
+                ).status_code
+                == 403
+            )

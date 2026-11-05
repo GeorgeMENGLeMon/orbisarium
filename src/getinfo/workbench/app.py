@@ -81,12 +81,18 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
     )
     app = create_app(context, research_services=research_services or {}, profile="workbench")
     app.state.workbench = store
+    app.state.runner = runner = JobRunner(store, investigator=investigator)
     collection = None
     if public_collection:
         from getinfo.workbench.collection import Collection
         collection = Collection(store)
         collection.routes(app)
-    app.state.runner = runner = JobRunner(store, investigator=investigator)
+        from getinfo.workbench.collection import PublicSession
+        from getinfo.workbench.ingest import capture
+
+        # Pasted URLs in this mode obey the same robots gate. No discovery of
+        # additional URLs or standing authorization follows from an import.
+        runner.importer = lambda url: capture(url, fetcher=PublicSession(runner.stop))
     from getinfo.discovery.routes import install_routes
     install_routes(app, store, enabled=bool(discovery_worker_python), readable=discovery_read_only)
     token = secrets.token_urlsafe(32)
@@ -223,6 +229,8 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
 
     @app.post(prefix + "/refresh", status_code=202)
     def refresh():
+        if collection:
+            return collection.start()
         return store.enqueue("refresh", {})
 
     @app.get(prefix + "/jobs")
@@ -239,6 +247,8 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
                 raise HTTPException(503, "Manual discovery is disabled")
             return app.state.investigations.enqueue(job["payload"]["question"],
                         window_days=job["payload"]["windowDays"], previous_run_id=job_id)
+        if collection and job["kind"] == "refresh":
+            return collection.start()
         return store.enqueue(job["kind"], job["payload"])
 
     @app.get(prefix + "/sources")

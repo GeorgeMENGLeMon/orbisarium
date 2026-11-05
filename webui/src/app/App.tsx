@@ -36,6 +36,9 @@ import {
   type ConceptRef,
 } from "../api/workbench";
 import { TimelineItem } from "../features/timeline/TimelineItem";
+import { CollectionHealth, CollectionMetadata, CollectionStream, articleKey } from "../features/collection/CollectionPanels";
+import { useCollection, type CollectionState } from "../features/collection/useCollection";
+import type { CollectionArticle } from "../api/collectionTypes";
 import { ContextPanel } from "../features/reader/ContextPanel";
 import { EvidencePanel } from "../features/reader/EvidencePanel";
 import { AnnotatedSource } from "../features/reader/AnnotatedSource";
@@ -64,13 +67,27 @@ const statuses: Record<string, string> = {
   interrupted: "Interrupted",
   never: "Not fetched",
 };
-export function App({ client = workbenchApi, researchClient = researchApi, discoveryClient = discoveryApi }: { client?: WorkbenchClient; researchClient?: ResearchClient; discoveryClient?: DiscoveryClient }) {
+type AppClients = { client?: WorkbenchClient; researchClient?: ResearchClient; discoveryClient?: DiscoveryClient };
+export function App({client = workbenchApi, ...props}: AppClients) {
+  const collection = useCollection(client.collection);
+  if (collection.snapshot === undefined) return <main className="empty-state">
+    {collection.error ? <div role="alert">{collection.error} <button onClick={() => void collection.reload()}>Retry</button></div> : "Opening Workbench…"}
+  </main>;
+  return <Workbench client={client} collection={collection} {...props}/>;
+}
+function Workbench({ client = workbenchApi, researchClient = researchApi, discoveryClient = discoveryApi, collection }: AppClients & {collection: CollectionState}) {
+  const [legacyStream, setLegacyStream] = useState(false);
+  const mvp = !!collection.snapshot && !legacyStream;
+  const reloadCollection = collection.snapshot ? collection.reload : null;
+  const [picked, setPicked] = useState<CollectionArticle | null>(null);
+  const pickedArticle = picked && (collection.snapshot?.articles.find(a => articleKey(a) === articleKey(picked)) ?? picked);
+  const [metadata, setMetadata] = useState(false);
   const [timeline, setTimeline] = useState<Timeline>(empty);
   const requestedEvent = useRef<string | null>((() => {
     const value = new URLSearchParams(window.location.search).get("event");
     return value && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : null;
   })());
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(mvp ? requestedEvent.current : null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -99,6 +116,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
   );
   const [sources, setSources] = useState<Source[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const pollJobs = !mvp || panel === "jobs";
   const [investigationId, setInvestigationId] = useState<string | null>(() => {
     const id = new URLSearchParams(window.location.search).get("investigation");
     return id && /^[a-zA-Z0-9_-]{1,128}$/.test(id) ? id : null;
@@ -148,11 +166,13 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
           item.id === id ? { ...item, state } : item,
         ),
       }));
-      if (patch.read !== undefined || patch.saved !== undefined)
+      if (patch.read !== undefined || patch.saved !== undefined) {
         setRevision((v) => v + 1);
+        if (reloadCollection) void reloadCollection();
+      }
       return state;
     },
-    [client],
+    [client, reloadCollection],
   );
   const persistPosition = useCallback(() => {
     clearTimeout(scrollTimer.current);
@@ -168,6 +188,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
   }, [client, reportError]);
 
   useEffect(() => {
+    if (mvp) return;
     let cancelled = false;
     queryGeneration.current += 1;
     setLoading(true);
@@ -198,11 +219,12 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [client, query, view, entities, revision, reportError]);
+  }, [client, query, view, entities, revision, reportError, mvp]);
   useEffect(() => {
     let cancelled = false;
     if (!selected) {
       setReader(null);
+      setReading(false);
       return;
     }
     setReading(true);
@@ -284,6 +306,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
     };
   }, [persistPosition]);
   useEffect(() => {
+    if (!pollJobs) return;
     let cancelled = false;
     async function poll() {
       try {
@@ -306,9 +329,9 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
       cancelled = true;
       clearInterval(interval);
     };
-  }, [client]);
+  }, [client, pollJobs]);
   useEffect(() => {
-    if (panel === "sources")
+    if (!mvp && panel === "sources")
       client
         .sources()
         .then((r) => setSources(r.items))
@@ -318,9 +341,11 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
         .jobs()
         .then((r) => setJobs(r.items))
         .catch(reportError);
-  }, [panel, client, revision, reportError]);
+  }, [panel, client, revision, reportError, mvp]);
 
   function select(id: string) {
+    setMetadata(false);
+    setPicked(null);
     const url = new URL(window.location.href);
     url.searchParams.set("event", id);
     window.history.replaceState(null, "", url);
@@ -335,6 +360,28 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
       setSelected(id);
     }
     setMobileReader(true);
+  }
+  function selectCollection(article: CollectionArticle) {
+    setLibraryOrigin(false);
+    setError("");
+    if (article.eventId && article.quality === "FULL_TEXT") {
+      select(article.eventId);
+      setPanel(window.matchMedia?.("(min-width: 1151px)").matches ? "context" : null);
+    } else {
+      persistPosition();
+      current.current = null;
+      pendingRestore.current = null;
+      setSelected(null);
+      setInvestigationId(null);
+      setTarget(null);
+      setMetadata(true);
+      setMobileReader(true);
+      setPanel(null);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("event");
+      window.history.replaceState(null, "", url);
+    }
+    setPicked(article);
   }
   function openInvestigation(id: string) {
     if (!investigationId && reader && scroll.current) {
@@ -433,12 +480,19 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
           GI
         </div>
         <div className="nav-divider" />
+        {collection.snapshot && <button className={`icon-button ${workspace === "stream" && mvp ? "active" : ""}`}
+          title="Collection" aria-label="Collection" aria-current={workspace === "stream" && mvp ? "page" : undefined}
+          onClick={() => {setLegacyStream(false); switchWorkspace("stream"); setPanel(null); setMobileReader(false);}}>
+          <Rss size={20}/>
+        </button>}
         <button
-          className={`icon-button ${workspace === "stream" ? "active" : ""}`}
+          className={`icon-button ${workspace === "stream" && !mvp ? "active" : ""}`}
           title="Stream"
           aria-label="Stream"
-          aria-current={workspace === "stream" ? "page" : undefined}
+          aria-current={workspace === "stream" && !mvp ? "page" : undefined}
           onClick={() => {
+            setLegacyStream(true);
+            setMetadata(false);
             switchWorkspace("stream");
             setMobileReader(false);
           }}
@@ -492,6 +546,8 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
         aria-label="Research stream"
         hidden={workspace !== "stream"}
       >
+        {mvp && collection.snapshot ? <CollectionStream data={collection.snapshot} state={collection}
+          selected={pickedArticle && articleKey(pickedArticle)} onSelect={selectCollection}/> : <>
         <header className="timeline-header">
           {searchOpen || query ? (
             <label className="search-field stream-search">
@@ -629,7 +685,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
           >
             <RefreshCw size={15} className={busy ? "spinning" : ""} />
           </button>
-        </footer>
+        </footer></>}
       </section>
       <main
         className="reader"
@@ -644,11 +700,13 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
               <InvestigationReader
                 run={investigation.run} error={investigation.error} refresh={investigation.refresh}
                 client={discoveryClient} onBack={returnToArticle}
-                onContinue={(run) => {setContinueFrom(run); setPanel("jobs");}}
+                onContinue={collection.snapshot ? undefined : (run) => {setContinueFrom(run); setPanel("jobs");}}
                 onContext={() => setPanel(panel === "context" ? null : "context")}
                 onList={() => {setPanel("jobs"); setMobileReader(true);}}
                 source={researchSource} onSourceBack={() => setResearchSource(null)}
               />
+            ) : metadata && pickedArticle ? (
+              <CollectionMetadata article={pickedArticle} onBack={() => setMobileReader(false)}/>
             ) : target ? (
               <TargetProfile
                 entityId={target.id}
@@ -915,7 +973,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
                   <X size={16} />
                 </button>
               </div>
-              {panel === "sources" ? (
+              {panel === "sources" && mvp && collection.snapshot ? <CollectionHealth data={collection.snapshot} state={collection}/> : panel === "sources" ? (
                 <>
                   <button
                     className="command-button"
@@ -939,7 +997,7 @@ export function App({ client = workbenchApi, researchClient = researchApi, disco
                 </>
               ) : (
                 <>
-                  <InvestigationActivity client={discoveryClient} jobs={jobs} parent={continueFrom}
+                  <InvestigationActivity client={discoveryClient} jobs={jobs} parent={continueFrom} readOnly={!!collection.snapshot}
                     onOpen={openInvestigation} onStarted={() => {setContinueFrom(null); setRevision((v) => v + 1);}}/>
                   {!jobs.length && (
                     <p className="muted">No acquisition tasks yet</p>

@@ -1,3 +1,5 @@
+import type { CollectionClient, CollectionSnapshot } from "./collectionTypes";
+
 export type Entity = { id: string; name: string; kind: string; role?: string };
 export type ReadingState = { read: boolean; saved: boolean; position: number };
 export type Entry = {
@@ -194,6 +196,7 @@ export type StatePatch = Partial<ReadingState> & {
   versionId?: string;
 };
 export interface WorkbenchClient {
+  collection?: CollectionClient;
   timeline(params: URLSearchParams): Promise<Timeline>;
   reader(id: string): Promise<ReaderEntry>;
   evidence(id: string): Promise<EvidenceReport>;
@@ -213,12 +216,15 @@ export interface WorkbenchClient {
 }
 const base = "/api/v1/workbench";
 let session: Promise<string> | null = null;
+class RequestError extends Error {
+  constructor(readonly status: number, message: string) { super(message); }
+}
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init);
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 403) session = null;
-    throw new Error(
+    throw new RequestError(response.status,
       payload?.error?.message || `Request failed (${response.status})`,
     );
   }
@@ -251,6 +257,22 @@ function write<T>(path: string, method: string, body?: unknown): Promise<T> {
 }
 export { write as workbenchCommand };
 export const workbenchApi: WorkbenchClient = {
+  collection: {
+    async get() {
+      try {
+        const snapshot = await request<CollectionSnapshot>(`${base}/collection`);
+        if (!Array.isArray(snapshot?.articles) || !Array.isArray(snapshot.presets))
+          throw new Error("Invalid collection response");
+        return snapshot;
+      } catch (error) {
+        if (error instanceof RequestError && error.status === 404) return null;
+        throw error;
+      }
+    },
+    refresh: () => write("/collection/refresh", "POST", {}),
+    cancel: () => write("/collection/cancel", "POST", {}),
+    toggle: (id, enabled) => write(`/collection/presets/${encodeURIComponent(id)}`, "POST", { enabled }),
+  },
   timeline: (params) => request(`${base}/timeline?${params}`),
   reader: (id) => request(`${base}/events/${encodeURIComponent(id)}`),
   evidence: (id) =>
