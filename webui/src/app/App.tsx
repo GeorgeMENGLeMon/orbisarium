@@ -87,7 +87,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
     const value = new URLSearchParams(window.location.search).get("event");
     return value && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : null;
   })());
-  const [selected, setSelected] = useState<string | null>(mvp ? requestedEvent.current : null);
+  const [selected, setSelected] = useState<string | null>(mvp ? requestedEvent.current ?? collection.snapshot?.selectedId ?? null : null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -108,7 +108,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const [loadingMore, setLoadingMore] = useState(false);
   const [reading, setReading] = useState(false);
   const [error, setError] = useState("");
-  const [mobileReader, setMobileReader] = useState(false);
+  const [mobileReader, setMobileReader] = useState(mvp && !!requestedEvent.current);
   const [panel, setPanel] = useState<
     "context" | "evidence" | "sources" | "jobs" | null
   >(() =>

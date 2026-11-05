@@ -6,7 +6,7 @@
 
 目标是多领域的统一信息入口：关注人物、Lab、社会与研究问题，汇集世界动态，阅读材料、核对证据、发现联系与机会，保存判断并继续调查。
 App 与 Agent 共用研究能力；研究资产由 Orbisarium 持有，不依附某个聊天线程或模型。
-个人 Memory、可授权的原生 Agent 能力与内置研究浏览器已纳入[完整愿景](docs/context/getinformation-chat-handoff.md#world-entrance)，仍是待细化和实现的目标；当前先做[需求分析](docs/context/getinformation-chat-handoff.md#requirements-analysis-start)。
+个人 Memory、可授权的原生 Agent 能力与内置研究浏览器已纳入[完整愿景](docs/context/getinformation-chat-handoff.md#world-entrance)，仍是后续目标；本分支先交付公开信息采集与阅读。
 
 ## 从这里开始
 
@@ -45,7 +45,7 @@ npm --prefix webui run build
 - **进度页**维护实现基线、能力与限制，明确区分当前状态、建议和历史验证。
 - **系统地图**解释现有需求、架构与数据流；实现状态回到进度页查看，不另立一套进度。
 
-本轮整理日期：2026-10-30（Asia/Shanghai）。这是文档整理，不是新产品发布或运行状态验收。
+2026-11-05：保留既有需求与历史入口；真实阅读版的实测范围见上方 Quick Start 和当前进度。
 当前代码、已批准契约、视觉规范及明确决策优先；旧报告中的“当前”“下一步”只适用于其记录日期。
 
 ## 按需深入

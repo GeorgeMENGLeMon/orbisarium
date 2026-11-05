@@ -19,6 +19,7 @@ export type CollectionArticle = {
   excerpt: string | null;
 };
 export type CollectionSnapshot = {
+  selectedId?: string | null;
   presets: {
     id: string;
     name: string;
