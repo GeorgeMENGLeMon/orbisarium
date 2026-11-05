@@ -18,7 +18,7 @@ from pydantic import BaseModel, StrictBool
 
 from getinfo.discovery.materials import WorkspaceResearch
 from getinfo.sources.identity import canonicalize_url
-from getinfo.workbench.network import fetch
+from getinfo.workbench.network import FetchError, fetch
 
 
 def now():
@@ -77,7 +77,7 @@ class PublicSession:
 
     def __init__(self, stop, fetcher=fetch):
         self.stop, self.fetcher = stop, fetcher
-        self.rules, self.next_at, self.denied = {}, {}, set()
+        self.rules, self.next_at, self.denied = {}, {}, {}
         self.remaining = int(os.getenv("ORBISARIUM_REQUEST_BUDGET", "80"))
         if not 1 <= self.remaining <= 80:
             raise ValueError("ORBISARIUM_REQUEST_BUDGET must be between 1 and 80")
@@ -94,9 +94,9 @@ class PublicSession:
             raise ValueError("Only public HTTPS preset addresses are allowed")
         origin = "https://" + parsed.netloc
         if origin in self.denied:
-            raise PermissionError("Earlier access or policy failure; retry manually later")
+            raise ValueError("Earlier same-origin failure: " + self.denied[origin])
 
-        def request(target, check_redirect, size, delay):
+        def attempt(target, check_redirect, size, delay):
             wait = max(0, self.next_at.get(origin, 0) - time.monotonic())
             if wait > 15 or self.remaining <= 0 or time.monotonic() + wait >= self.deadline:
                 raise TimeoutError("Collection request budget or crawl delay reached")
@@ -116,6 +116,25 @@ class PublicSession:
             finally:
                 self.next_at[origin] = time.monotonic() + delay
 
+        def request(target, check_redirect, size, delay):
+            try:
+                return attempt(target, check_redirect, size, delay)
+            except FetchError as exc:
+                # Back off once only for transient wire failures, on exactly the
+                # same route. Denials, certificate errors and site policy are final.
+                if exc.phase not in {
+                    "tls",
+                    "tcp_connect",
+                    "response_headers",
+                    "response_body",
+                } or not any(
+                    s in str(exc).lower()
+                    for s in ("timed out", "unexpected_eof", "connection reset")
+                ):
+                    raise
+                self.next_at[origin] = max(self.next_at[origin], time.monotonic() + 2)
+                return attempt(target, check_redirect, size, delay)
+
         def same_origin(dest):
             other = urlsplit(dest)
             if (other.scheme, other.netloc) != (parsed.scheme, parsed.netloc):
@@ -129,7 +148,7 @@ class PublicSession:
                     raise PermissionError("Robots policy returned HTML")
             except ValueError as exc:
                 if "HTTP 404" not in str(exc) and "HTTP 410" not in str(exc):
-                    self.denied.add(origin)
+                    self.denied[origin] = str(exc)
                     raise
                 txt = ""
             self.rules[origin] = Protego.parse(txt)
@@ -154,7 +173,7 @@ class PublicSession:
             )
         except ValueError as exc:
             if any(code in str(exc) for code in ("HTTP 403", "HTTP 429", "HTTP 401")):
-                self.denied.add(origin)
+                self.denied[origin] = str(exc)
             raise
 
 

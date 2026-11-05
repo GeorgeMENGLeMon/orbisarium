@@ -36,6 +36,26 @@ def test_robots_unavailable_is_not_empty_feed():
         PublicSession(threading.Event(), offline)("https://example.org/article")
 
 
+@pytest.mark.parametrize("problem,expected", [("HTTP 403", 1), ("timed out", 2)])
+def test_denial_final_transient_bounded(problem, expected):
+    calls = []
+
+    def broken(url, **kwargs):
+        calls.append(url)
+        raise FetchError("response_headers", problem)
+
+    class NoSleep:
+        def wait(self, seconds):
+            return False
+
+    session = PublicSession(NoSleep(), broken)
+    with pytest.raises(FetchError):
+        session("https://example.org/story")
+    with pytest.raises(ValueError, match=problem):
+        session("https://example.org/other")
+    assert calls == ["https://example.org/robots.txt"] * expected
+
+
 def test_health_is_not_reader_quality_and_restart_does_not_recollect(tmp_path, monkeypatch):
     from getinfo.workbench import presets
 
