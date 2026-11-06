@@ -11,12 +11,18 @@ remains the complete product explanation.
 
 ## Open Locally
 
-On the configured Mac, run `orbi-proto`. In the lower-left rail, click **EN / 中**
-to change interface language. English is the default; one local browser
-preference restores the chosen language after reload. An already-open older
-preview must be stopped in its original terminal with Ctrl+C, then started again.
-The launcher does not kill other servers; an occupied port may produce a different
-URL, which it prints.
+On the configured Mac, run `source ~/.zshrc` once in an existing terminal, then
+`orbi-proto`. It now opens the real local reading/note mode, normally
+`http://127.0.0.1:5186/?mode=local`; `orbi-workpad` remains an equivalent explicit
+shortcut. It requires an existing local workspace and does not fall back to demo
+records when that workspace is missing. See [Run The Local Slice](#run-the-local-slice).
+
+Use `orbi-proto --demo` for the separate static demo, normally on port 5176,
+or `orbi-proto --original` for the retained historical build. Existing services
+are not stopped or redirected. Both modes share the same bilingual UI build;
+their real and demo records remain separate. In the lower-left rail, click
+**EN / 中** to change interface language. English is the default; one local
+browser preference restores the chosen language after reload.
 
 From a checkout with Node.js 22.18+ and pnpm:
 
@@ -32,7 +38,9 @@ Builds go only to ignored `output/prototype-bilingual/dist`. The launcher prefer
 that build when present, otherwise the existing historical Make build. Use
 `python3 scripts/preview_prototype.py --original` for the unchanged historical
 version if it has been recovered on that machine. No backend, database, model
-credential, collection or automatic monitoring is needed.
+credential, collection or automatic monitoring is needed for this explicit static
+entry. The shortcut's default real mode uses the existing local backend/database,
+but still does not start collection or models.
 
 ## Language Boundary
 
@@ -140,10 +148,11 @@ Implementation plan (stacked on `a75e1e6`, not old main):
 
 ### Run The Local Slice
 
-On the configured Mac, `source ~/.zshrc` once, then run `orbi-workpad`. It opens
+On the configured Mac, `source ~/.zshrc` once, then run `orbi-proto` or
+`orbi-workpad`. It opens
 the real local UI at a printed loopback URL, normally
 `http://127.0.0.1:5186/?mode=local`. Keep that terminal open; Ctrl+C stops it.
-`orbi-proto` still opens the separate static demo, not these private notes.
+`orbi-proto --demo` opens the separate static demo, not these private notes.
 
 Equivalent foreground command from a configured Python checkout:
 

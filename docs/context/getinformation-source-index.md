@@ -2,6 +2,8 @@
 
 Status: active source catalogue; subordinate to the [complete Orbisarium reference book](getinformation-chat-handoff.md#master-start).
 
+2026-11-06 local prototype entry sync: `orbi-proto` defaults to the existing manual local workpad; `--demo` and `--original` explicitly retain static demos. [Startup and separation](getinformation-chat-handoff.md#local-research-workpad). Same built UI, no automatic data sync/import, models or collection.
+
 2026-11-06 manual local workpad: [reference book §13.3.4](getinformation-chat-handoff.md#local-research-workpad), [operation/limits](../../prototypes/make-bilingual/README.md#run-the-local-slice), [note service](../../src/getinfo/workbench/research_notes.py). Explicit local data mode, private manual notes/revisions and pinned source renderings; not AI analysis or canonical promotion. Source snapshot and private acceptance records stay local; no collection/model/scheduler started.
 
 2026-11-06 Research Partner prototype: [reference book](getinformation-chat-handoff.md#prototype-preview), [interaction notes and checks](../../prototypes/make-bilingual/README.md#research-partner-interaction). User-approved avatar-anchored work window, contextual local task drafts, source references and explicit demo review. No chat sidebar, model execution, canonical writes or production/Figma adoption.
