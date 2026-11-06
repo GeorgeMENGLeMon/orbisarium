@@ -1,6 +1,22 @@
 # GetInformation — Context Source Index
 
-Status: active.
+Status: active source catalogue; subordinate to the [complete Orbisarium reference book](getinformation-chat-handoff.md#master-start).
+
+2026-11-06 Research Partner prototype: [reference book](getinformation-chat-handoff.md#prototype-preview), [interaction notes and checks](../../prototypes/make-bilingual/README.md#research-partner-interaction). User-approved avatar-anchored work window, contextual local task drafts, source references and explicit demo review. No chat sidebar, model execution, canonical writes or production/Figma adoption.
+
+2026-11-06 bilingual prototype: [canonical book entry](getinformation-chat-handoff.md#prototype-preview), [implementation and build instructions](../../prototypes/make-bilingual/README.md). UI-only English/Chinese switch, isolated locale preference and shared canonical fixture/contract; original source quotations and recovered Make snapshot unchanged. Not production localization or a new visual baseline.
+
+2026-11-06 prototype shortcut: [reference book §13.3.3](getinformation-chat-handoff.md#prototype-preview), [static preview launcher](../../scripts/preview_prototype.py) and [zsh function](../../scripts/orbisarium.zsh). Opens the retained Make demo without backend/database/model access; not a new product capability. Local shell configuration and recovered build remain excluded from Git.
+
+The book is the single complete explanation and current-state authority. This index records chapter sources, historical checkpoints and further reading; dated entries below are not an independent rolling status or product definition. Current Progress and System Map are generated book views.
+
+2026-11-06 book checkpoint: eight-part reading navigation, dated capability snapshot, three worked cases, current public-reading startup, protected vision/research passages and complete architecture-source text in one book. Historical raw handoff/progress/map remain separately preserved, not deleted.
+
+2026-11-06 authoring agreement: [Text-complete first, then component-rich visuals and SVG/PNG Markdown delivery](getinformation-chat-handoff.md#document-visual-authoring). Proactive, content-appropriate cards/icons/columns/steps/diagrams supplement independently complete prose. Editable sources, portable static exports and actual host checks remain separate; this does not retrofit existing documents or implement a product export pipeline.
+
+2026-11-06 component-reading checkpoint: [Chat-like reading edition: cards, icons, columns, connectors and vertical steps](records/2026-11-06-world-intelligence-architecture/reading.html), with [reproducible renderer and layout](records/2026-11-06-world-intelligence-architecture/rich-layout.json). This is document presentation only; the App is unchanged.
+
+2026-11-06 source restoration: [Complete supplied architecture discussion in native rich text](records/2026-11-06-world-intelligence-architecture/README.md), [unchanged source export](records/2026-11-06-world-intelligence-architecture/source.txt), and [attachment/restoration manifest](records/2026-11-06-world-intelligence-architecture/restoration.json). Fourteen sections plus the conclusion, all source tables/code/text, native tables/text sections/code/math, an expanded editable graph, and five unchanged PNG references mapped to nine attachments (not embedded in the reading body). This is source preservation, not adoption of a new architecture or certification of the source's current technical claims.
 
 2026-11-06 documentation checkpoint: [Complete vision and narrative — Make Possibility Visible.](getinformation-chat-handoff.md#vision-narrative), including mission, the three narrative directions, WHY/HOW/WHAT, discovery access, constellation imagery and working language. User-provided company analogies are explicitly unverified here; aspirational language is not a capability, visual-design, architecture or execution approval.
 
@@ -38,6 +54,7 @@ Real-input requirements checkpoint, 2026-11-02: [Scholar Related Research / pers
 - [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
 - [Project master specification and handoff: requirements, diagrams, interfaces, reproduction, acceptance and takeover](getinformation-chat-handoff.md#master-start)
 - [Complete vision and narrative: possibility, human discovery, mission and product grounding](getinformation-chat-handoff.md#vision-narrative) · [full narrative](getinformation-chat-handoff.md#vision-full-story) · [working language](getinformation-chat-handoff.md#vision-working-language). Documentation reference, not a product release or verified competitor comparison.
+- [Full supplied architecture Chat record in native rich text](records/2026-11-06-world-intelligence-architecture/README.md) · [master handoff routing and authority boundary](getinformation-chat-handoff.md#architecture-chat-record). Original material and proposed structure are preserved without executing the embedded plans.
 - [Updated vision and requirements-analysis starting point](getinformation-chat-handoff.md#world-entrance) · [scenario and scope questions](getinformation-chat-handoff.md#requirements-analysis-start) · [embedded research browser](getinformation-chat-handoff.md#embedded-browser) · [personal Memory](getinformation-chat-handoff.md#personal-memory) · [native-agent target](getinformation-chat-handoff.md#native-agent-target). Target requirements, not delivered capability or runtime authorization.
 - [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
 - [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)

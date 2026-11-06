@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "DOCUMENT_EXPLANATION_NOT_RUNTIME_ACCEPTANCE",
+  "source": "../../getinformation-chat-handoff.md",
+  "iconSource": "../../records/2026-11-06-world-intelligence-architecture/rich-icons.json",
+  "iconLicense": "../../records/2026-11-06-world-intelligence-architecture/lucide-LICENSE",
+  "figures": [
+    {
+      "id": "knowledge-map",
+      "chapter": "0.5",
+      "title": "One Book, Multiple Reading Paths",
+      "subtitle": "完整解释有一个母本；精确依据保留各自职责。",
+      "description": "源码、批准契约和原始证据为总书提供核对依据；总书统筹专题展开与同源速览。箭头为文档关系，不是执行权限。",
+      "width": 960,
+      "height": 654,
+      "nodes": [
+        {"id":"code","x":32,"y":108,"w":276,"h":108,"title":"Code & Tests","icon":"CodeXml","color":"#478170","lines":["实际行为与验证结果","不能被叙事替代"]},
+        {"id":"contract","x":342,"y":108,"w":276,"h":108,"title":"Approved Contracts","icon":"ShieldCheck","color":"#74859a","lines":["精确语义与权限边界","有版本的正式约定"]},
+        {"id":"evidence","x":652,"y":108,"w":276,"h":108,"title":"Sources & Evidence","icon":"FileText","color":"#ac8555","lines":["来源、原件与历史回执","保留出处和局限"]},
+        {"id":"book","x":280,"y":298,"w":400,"h":112,"title":"Orbisarium Reference Book","icon":"BookOpen","color":"#397261","lines":["愿景、需求、方法、设计、运行与演进","当前状态在书内统一维护"]},
+        {"id":"chapters","x":108,"y":496,"w":332,"h":108,"title":"Chapter Expansions","icon":"Layers","color":"#74859a","lines":["专题、来源目录与详细报告","说明对应章节及适用状态"]},
+        {"id":"views","x":520,"y":496,"w":332,"h":108,"title":"Generated Short Views","icon":"Workflow","color":"#ac8555","lines":["Current Progress / System Map","从总书生成，不另写一套真相"]}
+      ],
+      "edges": [
+        {"id":"code-book","points":[[170,216],[170,260],[380,260],[380,298]],"meaning":"代码和测试是书中说明的核对依据"},
+        {"id":"contract-book","points":[[480,216],[480,298]],"meaning":"批准契约提供精确语义"},
+        {"id":"evidence-book","points":[[790,216],[790,260],[580,260],[580,298]],"meaning":"来源和原始证据支持书中说明"},
+        {"id":"book-chapters","points":[[380,410],[380,450],[274,450],[274,496]],"meaning":"总书的章节在专题中展开"},
+        {"id":"book-views","points":[[580,410],[580,450],[686,450],[686,496]],"meaning":"从总书生成简短视图"}
+      ],
+      "footer": "DOCUMENT RELATIONSHIPS · NOT SOFTWARE CALLS OR PERMISSION GRANTS"
+    },
+    {
+      "id": "scholar-route",
+      "chapter": "2.3",
+      "title": "Following Is Not Authorship",
+      "subtitle": "Scholar 的推荐关系是线索，不是作者关系，也不是研究价值证明。",
+      "description": "Scholar 相关研究提醒先形成候选材料；分别核对论文与作者身份、原文研究问题和个人相关性。只有证据支持时才区分本人作品、相关作品或证据不足；提醒价值另行判断。",
+      "width": 960,
+      "height": 710,
+      "nodes": [
+        {"id":"alert","x":32,"y":108,"w":276,"h":112,"title":"Scholar Alert","icon":"Radar","color":"#ac8555","lines":["邮件声明：Related Research","不等于该研究者署名"]},
+        {"id":"candidate","x":350,"y":108,"w":276,"h":112,"title":"Candidate Material","icon":"FileText","color":"#74859a","lines":["保留邮件与外部材料的区别","核对出处、版本与日期"]},
+        {"id":"verify","x":350,"y":294,"w":276,"h":130,"title":"Verify Separately","icon":"SearchCheck","color":"#397261","lines":["作者／身份是否有明确依据？","内容与当前问题如何相关？","独立判断，不靠推荐标签补全"]},
+        {"id":"authored","x":32,"y":500,"w":276,"h":112,"title":"Authored Work","icon":"Link","color":"#478170","lines":["精确作者身份得到核对","作品仍需评估实际研究价值"]},
+        {"id":"related","x":350,"y":500,"w":276,"h":112,"title":"Related Work","icon":"Network","color":"#74859a","lines":["非本人作品，也可能值得读","说明机制、需求与适用条件"]},
+        {"id":"unknown","x":668,"y":500,"w":260,"h":112,"title":"Insufficient Evidence","icon":"SearchCheck","color":"#ac8555","lines":["明确缺口，保留普通线索","不制造作者或强相关关系"]}
+      ],
+      "edges": [
+        {"id":"alert-candidate","points":[[308,158],[350,158]],"meaning":"邮件成为可检查线索"},
+        {"id":"candidate-verify","points":[[488,220],[488,294]],"meaning":"分别核验作者与内容"},
+        {"id":"verify-author","points":[[410,424],[410,454],[170,454],[170,500]],"meaning":"有精确署名身份依据"},
+        {"id":"verify-related","points":[[488,424],[488,500]],"meaning":"相关内容有可解释的依据"},
+        {"id":"verify-unknown","points":[[566,424],[566,454],[798,454],[798,500]],"meaning":"必要证据未齐全"}
+      ],
+      "footer": "三种结果都不能自动触发重要提醒：还要比较新意、关联、可行动性与打断成本。"
+    },
+    {
+      "id": "research-loops",
+      "chapter": "11.6",
+      "title": "Research Continues Beyond a Run",
+      "subtitle": "研究资产长期存在；一次 Agent 执行始终有范围、有预算、有终点。",
+      "description": "新材料或旧问题触发有界调查，形成版本化证据、分析草稿和机会候选。用户审阅与权限规则控制正式变更；保留条件、失败和未决问题，新证据可触发重新调查而非无限自动循环。",
+      "width": 960,
+      "height": 686,
+      "nodes": [
+        {"id":"trigger","x":32,"y":116,"w":276,"h":130,"title":"Question or Change","icon":"Lightbulb","color":"#ac8555","lines":["新的外部信息／个人进展","已有问题与旧材料也能触发","先判断是否值得再调查"]},
+        {"id":"run","x":350,"y":116,"w":276,"h":130,"title":"Bounded Investigation","icon":"Bot","color":"#478170","lines":["Agent 自主决定研究步骤","程序约束权限、预算与终止","不预先硬编码答案"]},
+        {"id":"outputs","x":668,"y":116,"w":260,"h":130,"title":"Evidence & Proposals","icon":"FileText","color":"#74859a","lines":["精确原文版本与证据用途","事实、解释、假设分开","允许没有有价值的发现"]},
+        {"id":"revisit","x":32,"y":376,"w":276,"h":128,"title":"Revisit Conditions","icon":"GitBranch","color":"#ac8555","lines":["为什么当时不能实现？","哪些新条件可能改变判断？","仅提出复查，不自动执行"]},
+        {"id":"state","x":350,"y":376,"w":276,"h":128,"title":"Persistent Research","icon":"Database","color":"#478170","lines":["问题、依据、修订与反馈","否决、失败及条件继续保留","不依赖某个聊天会话存活"]},
+        {"id":"review","x":668,"y":376,"w":260,"h":128,"title":"Review & Approval","icon":"ShieldCheck","color":"#74859a","lines":["用户判断是否值得继续","正式变更按原有审批晋级","证据不足保留为候选"]}
+      ],
+      "edges": [
+        {"id":"trigger-run","points":[[308,175],[350,175]],"meaning":"获准范围内开始有界调查"},
+        {"id":"run-outputs","points":[[626,175],[668,175]],"meaning":"执行产生材料与草稿"},
+        {"id":"outputs-review","points":[[798,246],[798,376]],"meaning":"候选进入审阅而非直接改事实"},
+        {"id":"review-state","points":[[668,440],[626,440]],"meaning":"按权限保存审阅结果"},
+        {"id":"state-revisit","points":[[350,440],[308,440]],"meaning":"积累可重新调查的问题与条件"},
+        {"id":"revisit-trigger","points":[[170,376],[170,246]],"dashed":true,"meaning":"新证据满足条件时提出重启候选"}
+      ],
+      "notes": [
+        {"x":480,"y":576,"text":"持久化的是研究认识与出处，不是让模型一直醒着。"},
+        {"x":480,"y":610,"text":"同源转载不是独立证据；新页面变化不能直接成为正式领域事实。"}
+      ],
+      "footer": "PRODUCT METHOD · NOT A NEW SCHEDULING OR EXECUTION AUTHORIZATION"
+    }
+  ]
+}

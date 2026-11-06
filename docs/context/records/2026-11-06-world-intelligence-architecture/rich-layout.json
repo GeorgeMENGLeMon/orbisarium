@@ -1,0 +1,58 @@
+{
+  "kind": "document_presentation_only",
+  "source": "README.md",
+  "referenceImages": "restoration.json",
+  "authority": "provided_discussion_not_approved_architecture",
+  "componentMapping": {
+    "architectureTable": "two participant cards, shared-kernel connector, four capability cards",
+    "orchestrationTable": "controller and lead cards, on-demand specialist columns, shared-state row",
+    "kernelDuties": "five icon-led text rows with separators",
+    "deploymentTable": "two-column responsibility cards; no inferred sync arrows",
+    "sourceArrowFlows": "vertical connected steps; exact text flow available",
+    "scenarioList": "seven numbered vertical steps",
+    "milestones": "six vertical milestone entries, preserving all three source columns",
+    "code": "code panel with copy action",
+    "dataGraph": "selectable inline vector nodes and directed connectors"
+  },
+  "graph": {
+    "semanticSource": "core-data-relations.mmd",
+    "layoutBasis": "manual presentation reconstruction from supplied attachment 9; not original diagram source",
+    "width": 1744,
+    "height": 1592,
+    "nodes": [
+      {"id":"OC","label":"Opportunity Candidate","x":500,"y":16,"w":455,"h":120},
+      {"id":"F","label":"Feedback / Evaluation","x":58,"y":216,"w":440,"h":120},
+      {"id":"NA","label":"NextAction / Validation","x":578,"y":216,"w":452,"h":120},
+      {"id":"S","label":"Source","x":1390,"y":216,"w":240,"h":120},
+      {"id":"IR","label":"InvestigationRun","x":555,"y":416,"w":490,"h":120},
+      {"id":"DV","label":"DocumentVersion","x":1320,"y":416,"w":385,"h":120},
+      {"id":"E","label":"Evidence","x":651,"y":616,"w":270,"h":120},
+      {"id":"O","label":"Observation","x":1428,"y":616,"w":270,"h":120},
+      {"id":"C","label":"Claim / Interpretation","x":570,"y":816,"w":465,"h":120},
+      {"id":"ENTITY","label":"Entity / Work / Concept","x":1080,"y":816,"w":455,"h":120},
+      {"id":"H","label":"Hypothesis Revision","x":536,"y":1058,"w":415,"h":120},
+      {"id":"ES","label":"Event / Signal","x":1356,"y":1058,"w":375,"h":120},
+      {"id":"RQ","label":"ResearchQuestion","x":1047,"y":1258,"w":435,"h":120},
+      {"id":"RT","label":"ResearchThread","x":1063,"y":1458,"w":400,"h":120}
+    ],
+    "edges": [
+      {"from":"S","to":"DV","path":"M1510 336 V416"},
+      {"from":"DV","to":"E","path":"M1450 536 V562 Q1450 576 1436 576 H800 Q786 576 786 590 V616"},
+      {"from":"DV","to":"O","path":"M1608 536 V616"},
+      {"from":"O","to":"ES","path":"M1577 736 V1058"},
+      {"from":"E","to":"C","path":"M786 736 V816"},
+      {"from":"C","to":"H","path":"M787 936 V1058"},
+      {"from":"H","to":"RQ","path":"M741 1178 V1204 Q741 1218 755 1218 H1176 Q1190 1218 1190 1232 V1258"},
+      {"from":"RQ","to":"RT","path":"M1275 1378 V1458"},
+      {"from":"H","to":"OC","path":"M617 1058 V1032 Q617 1018 603 1018 H30 Q16 1018 16 1004 V190 Q16 176 30 176 H636 Q650 176 650 162 V136"},
+      {"from":"OC","to":"NA","path":"M803 136 V216"},
+      {"from":"NA","to":"IR","path":"M803 336 V416"},
+      {"from":"IR","to":"E","path":"M803 536 V616"},
+      {"from":"ENTITY","to":"H","path":"M1193 936 V962 Q1193 976 1179 976 H886 Q872 976 872 990 V1058"},
+      {"from":"ENTITY","to":"RQ","path":"M1308 936 V1258"},
+      {"from":"ENTITY","to":"ES","path":"M1420 936 V962 Q1420 976 1434 976 H1451 Q1465 976 1465 990 V1058"},
+      {"from":"F","to":"H","path":"M205 336 V964 Q205 978 219 978 H682 Q696 978 696 992 V1058"},
+      {"from":"F","to":"IR","path":"M350 336 V364 Q350 380 366 380 H662 Q676 380 676 394 V416"}
+    ]
+  }
+}

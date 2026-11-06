@@ -1,0 +1,5 @@
+# Only audited source adapters are code. Do not include raw captured material.
+!src/data/
+src/data/*
+!src/data/groundedStream.ts
+!src/data/readFixtureAdapter.ts
