@@ -2,6 +2,8 @@
 
 Status: active source catalogue; subordinate to the [complete Orbisarium reference book](getinformation-chat-handoff.md#master-start).
 
+2026-11-06 prototype shortcut: [reference book §13.3.3](getinformation-chat-handoff.md#prototype-preview), [static preview launcher](../../scripts/preview_prototype.py) and [zsh function](../../scripts/orbisarium.zsh). Opens the retained Make demo without backend/database/model access; not a new product capability. Local shell configuration and recovered build remain excluded from Git.
+
 The book is the single complete explanation and current-state authority. This index records chapter sources, historical checkpoints and further reading; dated entries below are not an independent rolling status or product definition. Current Progress and System Map are generated book views.
 
 2026-11-06 book checkpoint: eight-part reading navigation, dated capability snapshot, three worked cases, current public-reading startup, protected vision/research passages and complete architecture-source text in one book. Historical raw handoff/progress/map remain separately preserved, not deleted.
