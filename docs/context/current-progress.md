@@ -6,6 +6,8 @@
 
 ## 当前状态
 
+**2026-11-06｜愿景文档检查点：**在[现有总交接](getinformation-chat-handoff.md#vision-narrative)完整记录用户提供的“Make Possibility Visible.”愿景参考，保留使命、完整叙事、多信息融合、工作表达与限制。文档分支 `codex/vision-possibility-v01` 从 PR #10 实现头 `736c40ed5a10633936d951d720034544c035b6a5` 接续；只更新文档和来源导航。公司类比未重新核验，品牌／视觉、冻结契约、产品行为及运行授权不变；下方 11-05 实现检查点与限制继续有效。
+
 **2026-11-05｜真实采集与阅读 MVP（有限实测）**：[Quick Start](../../README.md) · [公开预设和来源边界](../operations/public-preset-discovery.md) · [Draft PR #10](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/10)，分支 `codex/real-reading-mvp-v01`，叠加在 #9。干净工作区首启一次有界回填，以后手动刷新。来源发现健康、正文质量和作者／时间依据分别呈现。开发实例 166 条去重记录、10 篇全文；干净安装首次受 TLS／超时影响仅 4 篇全文，随后有界手动刷新至 8 篇，不以重试覆盖首次 PARTIAL。真实长文高亮与笔记重启保留；49 项前端测试、类型和构建通过。实现检查点 `91b28549f56ebbb5dc2c44873bad531e9174b32c` 含传输错误退避，后续界面微调见 PR head。
 
 课程版仍默认离线；单独的公开核心分支已本地验证，Gitee 写入认证未就绪，不记作已发布。人物多渠道身份关联与内置登录浏览器仍待单独验收。Reader 的来源链接不是内置浏览器；没有启动监控、模型或新的正式研究调查。下方 11-02 及更早记录保留其原有时间范围。

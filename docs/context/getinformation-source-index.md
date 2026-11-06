@@ -2,6 +2,8 @@
 
 Status: active.
 
+2026-11-06 documentation checkpoint: [Complete vision and narrative — Make Possibility Visible.](getinformation-chat-handoff.md#vision-narrative), including mission, the three narrative directions, WHY/HOW/WHAT, discovery access, constellation imagery and working language. User-provided company analogies are explicitly unverified here; aspirational language is not a capability, visual-design, architecture or execution approval.
+
 2026-11-05: [Public reading launch](../../README.md), [verified sources and reading acceptance](../operations/public-preset-discovery.md), [implementation and delivery status](current-progress.md#current-state). This opt-in mode is not continuous monitoring.
 
 Updated: 2026-10-16 (private recovered reading connected; investigation timeout fixed; new cleanup remains HOLD).
@@ -33,6 +35,7 @@ Real-input requirements checkpoint, 2026-11-02: [Scholar Related Research / pers
 - [Agent-native discovery: local setup, runtime gate, shared sources, approvals and actual acceptance](agent-native-discovery-v0.1.md)
 - [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
 - [Project master specification and handoff: requirements, diagrams, interfaces, reproduction, acceptance and takeover](getinformation-chat-handoff.md#master-start)
+- [Complete vision and narrative: possibility, human discovery, mission and product grounding](getinformation-chat-handoff.md#vision-narrative) · [full narrative](getinformation-chat-handoff.md#vision-full-story) · [working language](getinformation-chat-handoff.md#vision-working-language). Documentation reference, not a product release or verified competitor comparison.
 - [Updated vision and requirements-analysis starting point](getinformation-chat-handoff.md#world-entrance) · [scenario and scope questions](getinformation-chat-handoff.md#requirements-analysis-start) · [embedded research browser](getinformation-chat-handoff.md#embedded-browser) · [personal Memory](getinformation-chat-handoff.md#personal-memory) · [native-agent target](getinformation-chat-handoff.md#native-agent-target). Target requirements, not delivered capability or runtime authorization.
 - [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
 - [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)
