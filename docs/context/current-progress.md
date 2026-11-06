@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-**2026-11-06｜叙事与需求同步：**[项目首页](../../README.md)已加入简短产品叙事，并直达[完整愿景](getinformation-chat-handoff.md#vision-narrative)。主规格补齐[实体关注与关注组合](getinformation-chat-handoff.md#entity-centered-following)、[轻量资料管理候选](getinformation-chat-handoff.md#lightweight-library-options)、[主动研究的行为规约](getinformation-chat-handoff.md#inquiry-behavior)及[待运行验收](getinformation-chat-handoff.md#inquiry-acceptance)，覆盖多信息融合、竞争解释、取证、影响复查和实际价值比较。文档继续在[愿景与发现叙事草稿](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/11)中维护，基于下方真实阅读实现。Markdown 主源、关注组合、提醒、预测和执行器适配分别保留其候选或待验证状态。
+**2026-11-06｜叙事与需求同步：**[项目首页](../../README.md)与主规格已采用用户指定的完整叙事、使命、愿景和产品定义原文，并可直达[完整愿景](getinformation-chat-handoff.md#vision-narrative)。主规格补齐[实体关注与关注组合](getinformation-chat-handoff.md#entity-centered-following)、[轻量资料管理候选](getinformation-chat-handoff.md#lightweight-library-options)、[主动研究的行为规约](getinformation-chat-handoff.md#inquiry-behavior)及[待运行验收](getinformation-chat-handoff.md#inquiry-acceptance)，覆盖多信息融合、竞争解释、取证、影响复查和实际价值比较。文档继续在[愿景与发现叙事草稿](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/11)中维护，基于下方真实阅读实现。Markdown 主源、关注组合、提醒、预测和执行器适配分别保留其候选或待验证状态。
 
 **2026-11-05｜真实采集与阅读 MVP（有限实测）**：[Quick Start](../../README.md) · [公开预设和来源边界](../operations/public-preset-discovery.md) · [Draft PR #10](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/10)，分支 `codex/real-reading-mvp-v01`，叠加在 #9。干净工作区首启一次有界回填，以后手动刷新。来源发现健康、正文质量和作者／时间依据分别呈现。开发实例 166 条去重记录、10 篇全文；干净安装首次受 TLS／超时影响仅 4 篇全文，随后有界手动刷新至 8 篇，不以重试覆盖首次 PARTIAL。真实长文高亮与笔记重启保留；49 项前端测试、类型和构建通过。实现检查点 [`736c40e`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/736c40ed5a10633936d951d720034544c035b6a5) 包含传输错误退避、窄屏 Reader 入口修复及独立采集验收记录。本次文档同步沿用这些有日期的结果。
 
