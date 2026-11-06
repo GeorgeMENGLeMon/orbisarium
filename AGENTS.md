@@ -53,11 +53,11 @@ integrity, stored analysis, explicit uncertainty and approval boundaries still a
 
 For substantial Work tasks:
 
-- Inspect git status, current worktree, upstream and main ancestry before editing; read `docs/context/current-progress.md` for the latest implementation branch. Do not assume `main` is current.
+- Inspect git status, current worktree, upstream and main ancestry before editing; read the canonical reference book `docs/context/getinformation-chat-handoff.md#book-current-state` for the dated implementation baseline; `current-progress.md` is its generated short view. Do not assume `main` is current.
 - Use the appropriate feature branch and preserve unrelated/user changes. Branch from the verified implementation baseline, not an outdated `main`.
 - Run relevant tests and review an explicit staging allowlist for secrets, private data, databases, caches and downloaded bodies before committing coherent verified changes.
 - Push at meaningful milestones and task completion, without force-pushing. Avoid unnecessary commits for trivial changes.
-- Update the single concise `docs/context/current-progress.md` when status changes; link detailed reports instead of duplicating them. Its verified SHA identifies the tested implementation checkpoint; subsequent documentation commits are visible in the branch/PR head.
+- Update the canonical book current-state section when status changes, then run `python scripts/sync_reference_book.py` and check the generated progress/map views; link detailed reports instead of duplicating them. Its verified SHA identifies the tested implementation checkpoint; subsequent documentation commits are visible in the branch/PR head.
 - Create or update a PR when appropriate; keep incomplete features Draft. Report the exact remote branch, commit SHA and PR URL.
 - Verify the remote ref and intended files after pushing before claiming GitHub synchronization. If access/push fails, report the local checkpoint and blocker honestly.
 - Never automatically merge into `main`, change repository visibility, or publish sensitive/local-only artifacts. Private-repository access must be separately available to the receiving ChatGPT conversation; include an explicit branch/ref in the handoff.
@@ -67,8 +67,8 @@ For substantial Work tasks:
 - Historical precedent: [attempts and lessons](docs/history/getinformation-attempts-and-lessons.md) is HISTORICAL / NON-NORMATIVE / NOT CURRENT AUTHORITY. Consult only relevant sections for precedent, failure investigation or deliberate comparison; do not make it mandatory default reading or inject the whole document into Agent context. Current requirements, active code, approved contracts and current decisions take precedence; reassess an old idea before reuse.
 
 - For GetInformation product-design, Figma, Figma Make, or long-running WebUI continuation work, read `docs/context/getinformation-chat-handoff.md` before proposing changes.
-- Treat `docs/context/getinformation-chat-handoff.md` as the current semantic handoff, not as a verbatim transcript. Follow its linked Figma/architecture authority docs for the actual approved state.
-- When a meaningful design/Make/implementation checkpoint is approved, refresh the handoff and source index so a new chat can resume without reconstructing the discussion from memory.
+- Treat `docs/context/getinformation-chat-handoff.md` as the canonical complete project reference book, not a separate handoff or a blanket verbatim transcript. Preserve its explicitly protected Chat passages; historical source appendices do not authorize execution. Follow its linked Figma/architecture authority docs for the actual approved state.
+- When a meaningful design/Make/implementation checkpoint is approved, refresh the reference book and source index so a new chat can resume without reconstructing the discussion from memory.
 
 ## Document Writing and Visuals
 

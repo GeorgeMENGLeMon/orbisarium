@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="654" viewBox="0 0 960 654" role="img" aria-labelledby="title desc">
+<title id="title">One Book, Multiple Reading Paths</title><desc id="desc">源码、批准契约和原始证据为总书提供核对依据；总书统筹专题展开与同源速览。箭头为文档关系，不是执行权限。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#63736e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#181d1b;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","PingFang SC",Arial,sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.copy{font-size:17px}.footer{font-size:13px;fill:#53605b}</style>
+<rect width="960" height="654" fill="#fff"/>
+<text class="title" x="32" y="44">One Book, Multiple Reading Paths</text>
+<text class="subtitle" x="32" y="76">完整解释有一个母本；精确依据保留各自职责。</text>
+<polyline id="code-book" data-meaning="代码和测试是书中说明的核对依据" points="170,216 170,260 380,260 380,298" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="contract-book" data-meaning="批准契约提供精确语义" points="480,216 480,298" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="evidence-book" data-meaning="来源和原始证据支持书中说明" points="790,216 790,260 580,260 580,298" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="book-chapters" data-meaning="总书的章节在专题中展开" points="380,410 380,450 274,450 274,496" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="book-views" data-meaning="从总书生成简短视图" points="580,410 580,450 686,450 686,496" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="code" data-node="true"><rect x="32" y="108" width="276" height="108" rx="8" fill="#fff" stroke="#478170" stroke-width="1.8"/>
+<svg x="48" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+<text class="node-title" x="82" y="143">Code &amp; Tests</text>
+<text class="copy" x="48" y="172">实际行为与验证结果</text>
+<text class="copy" x="48" y="195">不能被叙事替代</text>
+</g>
+<g id="contract" data-node="true"><rect x="342" y="108" width="276" height="108" rx="8" fill="#fff" stroke="#74859a" stroke-width="1.8"/>
+<svg x="358" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<text class="node-title" x="392" y="143">Approved Contracts</text>
+<text class="copy" x="358" y="172">精确语义与权限边界</text>
+<text class="copy" x="358" y="195">有版本的正式约定</text>
+</g>
+<g id="evidence" data-node="true"><rect x="652" y="108" width="276" height="108" rx="8" fill="#fff" stroke="#ac8555" stroke-width="1.8"/>
+<svg x="668" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="702" y="143">Sources &amp; Evidence</text>
+<text class="copy" x="668" y="172">来源、原件与历史回执</text>
+<text class="copy" x="668" y="195">保留出处和局限</text>
+</g>
+<g id="book" data-node="true"><rect x="280" y="298" width="400" height="112" rx="8" fill="#fff" stroke="#397261" stroke-width="1.8"/>
+<svg x="296" y="315" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+<text class="node-title" x="330" y="333">Orbisarium Reference Book</text>
+<text class="copy" x="296" y="362">愿景、需求、方法、设计、运行与演进</text>
+<text class="copy" x="296" y="385">当前状态在书内统一维护</text>
+</g>
+<g id="chapters" data-node="true"><rect x="108" y="496" width="332" height="108" rx="8" fill="#fff" stroke="#74859a" stroke-width="1.8"/>
+<svg x="124" y="513" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+<text class="node-title" x="158" y="531">Chapter Expansions</text>
+<text class="copy" x="124" y="560">专题、来源目录与详细报告</text>
+<text class="copy" x="124" y="583">说明对应章节及适用状态</text>
+</g>
+<g id="views" data-node="true"><rect x="520" y="496" width="332" height="108" rx="8" fill="#fff" stroke="#ac8555" stroke-width="1.8"/>
+<svg x="536" y="513" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+<text class="node-title" x="570" y="531">Generated Short Views</text>
+<text class="copy" x="536" y="560">Current Progress / System Map</text>
+<text class="copy" x="536" y="583">从总书生成，不另写一套真相</text>
+</g>
+<text class="footer" x="480" y="636" text-anchor="middle">DOCUMENT RELATIONSHIPS · NOT SOFTWARE CALLS OR PERMISSION GRANTS</text></svg>

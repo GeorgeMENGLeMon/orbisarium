@@ -1,6 +1,10 @@
 # GetInformation — Context Source Index
 
-Status: active.
+Status: active source catalogue; subordinate to the [complete Orbisarium reference book](getinformation-chat-handoff.md#master-start).
+
+The book is the single complete explanation and current-state authority. This index records chapter sources, historical checkpoints and further reading; dated entries below are not an independent rolling status or product definition. Current Progress and System Map are generated book views.
+
+2026-11-06 book checkpoint: eight-part reading navigation, dated capability snapshot, three worked cases, current public-reading startup, protected vision/research passages and complete architecture-source text in one book. Historical raw handoff/progress/map remain separately preserved, not deleted.
 
 2026-11-06 authoring agreement: [Text-complete first, then component-rich visuals and SVG/PNG Markdown delivery](getinformation-chat-handoff.md#document-visual-authoring). Proactive, content-appropriate cards/icons/columns/steps/diagrams supplement independently complete prose. Editable sources, portable static exports and actual host checks remain separate; this does not retrofit existing documents or implement a product export pipeline.
 

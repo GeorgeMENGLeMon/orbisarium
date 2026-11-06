@@ -76,18 +76,18 @@ npm --prefix webui run build
 | --- | --- |
 | 现在能做什么、还缺什么、下一步是什么？ | [当前进度](docs/context/current-progress.md#current-state) |
 | 需求、模块、数据流和 Agent 怎样连接？ | [系统地图](docs/context/getinformation-system-map.md#current-map) |
-| 完整规格、实现依据、复现与 Agent 接手？ | [项目主规格与交接](docs/context/getinformation-chat-handoff.md#master-start) |
+| 完整规格、实现依据、复现与 Agent 接手？ | [Orbisarium 项目参考书](docs/context/getinformation-chat-handoff.md#master-start) |
 | 怎样安装和使用现有工作台？ | [Lean 本地运行说明](docs/context/lean-core-v0.1.md#reproduce) · [阅读与操作指南](webui/README.md) |
 
 **当前定位：本地阅读与查证工作台，加上有限验证的研究能力；尚不是稳定的全自动研究系统。**
 默认安装用于阅读已有材料、批注、查看已保存调查和导出交接，不启用新的原生 Agent 执行。
 新调查、持续追踪、自动日报及部署的状态，以进度页为准；不会因打开文档而启用。
 
-## 三个入口怎样分工
+## 一份总书，两个速览
 
-- **首页**提供完整产品叙事、启动方法与文档导航，详细规格和实测记录由对应文档维护。
-- **进度页**维护实现基线、能力与限制，明确区分当前状态、建议和历史验证。
-- **系统地图**解释现有需求、架构与数据流；实现状态回到进度页查看，不另立一套进度。
+- **[Orbisarium 项目参考书](docs/context/getinformation-chat-handoff.md#master-start)**是唯一完整入口：愿景、需求、研究方法、系统设计、实际运行、验收、演进与接手均在书内。
+- **当前进度与系统速览**从总书生成，不再维护独立状态或另一套产品定义。
+- **首页**保留介绍和 Quick Start；专题文件是书中对应章节的展开，来源与历史证据继续保留。
 
 2026-11-06：产品叙事与详细规格已连接；真实阅读版的实测范围见上方 Quick Start 和当前进度。
 当前代码、已批准契约、视觉规范及明确决策优先；旧报告中的“当前”“下一步”只适用于其记录日期。

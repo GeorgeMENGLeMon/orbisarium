@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="710" viewBox="0 0 960 710" role="img" aria-labelledby="title desc">
+<title id="title">Following Is Not Authorship</title><desc id="desc">Scholar 相关研究提醒先形成候选材料；分别核对论文与作者身份、原文研究问题和个人相关性。只有证据支持时才区分本人作品、相关作品或证据不足；提醒价值另行判断。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#63736e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#181d1b;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","PingFang SC",Arial,sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.copy{font-size:17px}.footer{font-size:13px;fill:#53605b}</style>
+<rect width="960" height="710" fill="#fff"/>
+<text class="title" x="32" y="44">Following Is Not Authorship</text>
+<text class="subtitle" x="32" y="76">Scholar 的推荐关系是线索，不是作者关系，也不是研究价值证明。</text>
+<polyline id="alert-candidate" data-meaning="邮件成为可检查线索" points="308,158 350,158" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="candidate-verify" data-meaning="分别核验作者与内容" points="488,220 488,294" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="verify-author" data-meaning="有精确署名身份依据" points="410,424 410,454 170,454 170,500" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="verify-related" data-meaning="相关内容有可解释的依据" points="488,424 488,500" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline id="verify-unknown" data-meaning="必要证据未齐全" points="566,424 566,454 798,454 798,500" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="alert" data-node="true"><rect x="32" y="108" width="276" height="112" rx="8" fill="#fff" stroke="#ac8555" stroke-width="1.8"/>
+<svg x="48" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>
+<text class="node-title" x="82" y="143">Scholar Alert</text>
+<text class="copy" x="48" y="172">邮件声明：Related Research</text>
+<text class="copy" x="48" y="195">不等于该研究者署名</text>
+</g>
+<g id="candidate" data-node="true"><rect x="350" y="108" width="276" height="112" rx="8" fill="#fff" stroke="#74859a" stroke-width="1.8"/>
+<svg x="366" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="400" y="143">Candidate Material</text>
+<text class="copy" x="366" y="172">保留邮件与外部材料的区别</text>
+<text class="copy" x="366" y="195">核对出处、版本与日期</text>
+</g>
+<g id="verify" data-node="true"><rect x="350" y="294" width="276" height="130" rx="8" fill="#fff" stroke="#397261" stroke-width="1.8"/>
+<svg x="366" y="311" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<text class="node-title" x="400" y="329">Verify Separately</text>
+<text class="copy" x="366" y="358">作者／身份是否有明确依据？</text>
+<text class="copy" x="366" y="381">内容与当前问题如何相关？</text>
+<text class="copy" x="366" y="404">独立判断，不靠推荐标签补全</text>
+</g>
+<g id="authored" data-node="true"><rect x="32" y="500" width="276" height="112" rx="8" fill="#fff" stroke="#478170" stroke-width="1.8"/>
+<svg x="48" y="517" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+<text class="node-title" x="82" y="535">Authored Work</text>
+<text class="copy" x="48" y="564">精确作者身份得到核对</text>
+<text class="copy" x="48" y="587">作品仍需评估实际研究价值</text>
+</g>
+<g id="related" data-node="true"><rect x="350" y="500" width="276" height="112" rx="8" fill="#fff" stroke="#74859a" stroke-width="1.8"/>
+<svg x="366" y="517" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+<text class="node-title" x="400" y="535">Related Work</text>
+<text class="copy" x="366" y="564">非本人作品，也可能值得读</text>
+<text class="copy" x="366" y="587">说明机制、需求与适用条件</text>
+</g>
+<g id="unknown" data-node="true"><rect x="668" y="500" width="260" height="112" rx="8" fill="#fff" stroke="#ac8555" stroke-width="1.8"/>
+<svg x="684" y="517" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<text class="node-title" x="718" y="535">Insufficient Evidence</text>
+<text class="copy" x="684" y="564">明确缺口，保留普通线索</text>
+<text class="copy" x="684" y="587">不制造作者或强相关关系</text>
+</g>
+<text class="footer" x="480" y="692" text-anchor="middle">三种结果都不能自动触发重要提醒：还要比较新意、关联、可行动性与打断成本。</text></svg>

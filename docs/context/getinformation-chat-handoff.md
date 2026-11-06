@@ -1,20 +1,33 @@
-# Orbisarium 项目主规格与实施／复现手册
+# Orbisarium 项目参考书
 
-> **用途：**让不了解聊天历史的维护者或 Agent，能够理解产品、核对实现、复现已有能力，并按边界继续开发。
->
-> **文档整理：**2026-11-02，Asia/Shanghai。工程阅读基线：`6065fdcd2501b65072ac533e60640bd285aaf222`。本次是文档升级，不是产品发布或全部功能验收。
->
-> **本次愿景更新：**多领域统一信息入口、个人 Memory、原生 Agent 能力与内置浏览。当前工作进入需求分析，不启动产品实现；新增需求与技术候选不表示现有能力或执行授权。
->
-> **愿景记录补充（2026-11-06）：**用户确认完整记录并参考“Make Possibility Visible.”的讨论，将发现与探索能力的普及作为长期方向。先读[完整愿景与叙事](#vision-narrative)；这是愿景与工作表达，不是产品发布、新冻结契约、品牌可用性核验或执行授权。现行能力仍以当前进度为准。
+**理解愿景、研究方法、需求、系统设计、实现、使用与演进的唯一完整阅读入口。** 原文件名保留以兼容既有链接；它不再是一份需要与另一套“总交接”拼读的摘要。
 
-[项目首页](../../README.md) · [当前状态与限制](current-progress.md#current-state) · [简明系统地图](getinformation-system-map.md#current-map) · [来源索引](getinformation-source-index.md)
+Orbisarium 希望让一个人持续关注世界，理解变化之间的联系，主动调查未知，并把认识保留到下一次研究。AI／CS 是第一轮重点，不是多领域愿景的边界。App 是人的阅读与控制入口，Agent 是研究参与者，长期资料与研究状态属于系统而非某段聊天。
+
+**阅读版本：2026-11-06，Asia/Shanghai。** 本次编排起点为 `3f3b4c9cb5074e695cea3bf3e25b3518e71d04e6`。功能验证引用各自有日期的验收；本次完成的是参考书整编、来源保护和文档验证，不是重新运行采集、模型、数据库或全产品验收。当前 GitHub 仓库为 [GeorgeMENGLeMon/orbisarium](https://github.com/GeorgeMENGLeMon/orbisarium)；GetInformation／`getinfo` 继续用于工程路径与历史名称。
+
+## 全书导读
+
+本书既供你连续阅读，也供维护者按问题检索。**先了解产品，再沿真实任务理解数据与研究方法，最后进入工程实现。** 正文给出完整解释；专题文档是对应章节的深入资料，源码、契约与回执是核对依据，不要求读者先翻遍它们才能知道项目是什么。
+
+| 篇 | 核心问题 | 本书章节 |
+| --- | --- | --- |
+| 一、愿景与产品 | 为什么存在、为谁服务、多领域与主动发现意味着什么？ | [§1 产品与完整叙事](#product)；[附篇 A 原始核心设计](#protected-chat-design) |
+| 二、任务与需求 | 每天怎样使用，输入输出、权限、异常与完成标准是什么？ | [§2 场景与需求](#requirements)；[§2.3 贯穿案例](#worked-journeys) |
+| 三、研究世界与认知方法 | 材料、对象、证据、主张、Memory、问题和机会如何区分与相互作用？ | [§5 数据与语义](#data-model)；[§11 研究与机会](#research-methods) |
+| 四、系统怎样工作 | 采集、共享服务、Agent、工具与存储怎样协作？ | [§3 架构](#architecture)；[§4 数据流](#dataflow)；[§7 详细流程](#workflows)；[§9 来源](#collection)；[§10 Agent](#agent-runtime) |
+| 五、阅读与探索体验 | Stream、Library、Reader、Context、Browser 与知识星图怎样承载研究？ | [§8 体验与边界](#frontend)；[§0.3 图文创作](#document-visual-authoring) |
+| 六、实现与运行 | 代码在哪里、接口怎样用、数据存在哪里、如何安装、恢复与扩展？ | [§6 接口](#interfaces)；[§12 安全](#safety)；[§13 实际运行](#reproduce)；[§15 运维](#operations) |
+| 七、验证与质量 | 什么证明能用、什么仅是测试或推测、怎样衡量研究价值？ | [§14 验收与需求追踪](#verification)；[§0.4 当前能力](#book-current-state) |
+| 八、持续演进 | 下一步是什么、哪些决定未定、他人如何接手且不重复建设？ | [§16 路线](#roadmap)；[§17 接手](#takeover)；[§18 来源与历史](#sources) |
+
+**第一次阅读：**§0.4 → §1 → §2.3 → §3 → §5 → §11，先建立产品与研究闭环；想马上试用可直接进入 §13.3。**工程接续：**先核 §0.4 的基线和限制，再读任务对应章节、源码与测试。**追查旧决定：**从 §18 进入原始记录，不把当时的“下一步”当成今天的任务。
 
 <a id="master-start"></a>
 
-## 0. 阅读契约：完整说明，不制造第二套真相
+## 0. 怎样阅读、核对与维护这本书
 
-这份文档是现有总交接的升级，不另建项目、领域模型或课程专用架构。GetInformation 的完整愿景是独立、个人、本地优先的世界观察与研究入口：统一承接多领域关注，以高质量阅读、个人记忆与原生 Agent 参与长期探索。现有研究工作台是它的实现基础，不代表完整愿景已经交付。App 与 Agent 共用持久研究资产；Codex 是当前可替换执行器之一，ChatGPT Chat 是深入学习和讨论空间。
+这本参考书由现有总文档原位编排而来，不另建项目、领域模型或课程专用架构。GetInformation 的完整愿景是独立、个人、本地优先的世界观察与研究入口：统一承接多领域关注，以高质量阅读、个人记忆与原生 Agent 参与长期探索。现有研究工作台是它的实现基础，不代表完整愿景已经交付。App 与 Agent 共用持久研究资产；Codex 是当前可替换执行器之一，ChatGPT Chat 是深入学习和讨论空间。
 
 **可复现的含义是“本文 + 指定代码版本 + 可取得的依赖和安全样例”，不是只凭一份文字重建所有私有数据、账号或外部服务。** 来源拒绝访问、缺少授权、模型不可用或设计尚未定案时，接手者必须明确停在哪个门槛，不能补造成功结果。
 
@@ -25,7 +38,7 @@
 | 用户明确决策与安全要求 | 优先遵守；本文件不自动扩大执行权限。 |
 | [AGENTS.md](../../AGENTS.md)、现行代码和批准契约 | 决定实际行为与约束。冻结契约只在发现具体矛盾并获得批准后变更。 |
 | 本文 | 解释完整产品、设计、实施边界和复现路径；不是重写接口定义的地方。 |
-| [Current Progress](current-progress.md#current-state) | 唯一维护当前能力、验证检查点和阻塞；本文不另记一套滚动测试总数。 |
+| 本书 [§0.4 当前能力](#book-current-state) | 统一维护有日期的能力、验证基线、限制与下一步；Current Progress 是同源生成的短视图。 |
 | 专题报告、原交接、历史经验 | 有日期的证据和推理，不能因出现 `Latest` 或“下一步”就覆盖后来决策。 |
 
 状态统一写为：**现有**（代码存在）、**有限验证**（只有特定样例／环境证明）、**目标**（需要交付）、**候选／实验**（需比较或决策）、**远期预留**（不阻塞核心）、**历史／停用**（不是默认任务）。代码存在、测试通过、模型完成、部署成功与研究结论成立分别记录。
@@ -105,6 +118,49 @@ flowchart LR
 ```
 
 **图 GI-D00｜图例。** 实线是明确的数据／依赖联系，不等于所有功能已上线；虚线表示可选或待接入。颜色不能代替状态文字。图中仅使用本地文字，不嵌入网页脚本或私人资料。渲染依据：[Mermaid 主题](https://mermaid.js.org/config/theming.html)、[ER 语法](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)。
+
+<a id="book-current-state"></a>
+
+### 0.4 当前能力、依据与距离愿景的缺口
+
+<!-- book:current-state:start -->
+**截至 2026-11-06 的文档核对：已有可运行的本地阅读与查证工作台，研究服务和 Agent 调查完成过有限验证；尚不是稳定、独立、持续运行的完整世界研究系统。** 本轮核对了现有入口、公开预设配置和代码边界，没有重新运行真实站点或模型。
+
+| 能力 | 已有依据／可以怎样使用 | 尚未完成或不能据此推断 |
+| --- | --- | --- |
+| 真实公开资料阅读 | `getinfo.core serve --collection`，首次在新工作区有限回填，之后手动 Refresh；本地保存资料、收藏、位置与批注 | 网络可能部分失败；不是全网采集、持续监测或内置登录浏览器。 |
+| Stream／Library／Reader／Context | 已有目录、筛选、来源、证据投影、局部关系和版本绑定批注 | 目录记录不等于每个目标已经持续追踪；资料与已验证领域事实不同。 |
+| Source Health 与 Reader Quality | 发现状态、正文可用程度及作者／时间依据分别表达 | RSS 可用不表示全文完整；来源是官方也不等于结论已独立验证。 |
+| 研究读取与持久状态 | 冻结 Search／Snapshot／Neighborhood／Question／Thread 及应用服务、工具、审计与提案基础 | 部分为离线／隔离样例；全库实时整合与所有真实研究场景尚未完成。 |
+| Agent 调查与 Continue | 历史真实试点留下多轮草稿、材料、引用、审阅与受控接续；现有成果可读和导出 | 当前 Lean 运行默认禁用新原生执行；不得未经批准开新 thread、模型或扩大权限。 |
+| 多信息融合与机会发现 | 核心研究方法、行为规约及待运行场景已明确；机会是可反驳和接续的候选 | 还没有完成自动选择问题、连续取证、影响复查与用户价值的稳定端到端闭环。 |
+| Memory／Browser／知识星图 | 目标、身份／证据／时间基础和部分读取能力已有 | 可管理个人 Memory、登录浏览、完整原生能力和多中心交互星图仍待分期实现与验收。 |
+| 协作与部署 | 私有 GitHub 为主工程；课程版可复用审查通过的代码，默认离线 | 不把完整私库或历史镜像上传 Gitee；没有新云资源、GPU 运行或持续调度授权。 |
+
+**课程交付分开记录：**独立合成阅读课程版已有历史交付；新增公开采集核心更新仅在本地课程分支验证，Gitee 写入认证仍待处理。本次没有发布到 Gitee，详见 §15.3 和原进度记录。
+
+**功能证据基线：**真实采集与阅读 MVP 的既有检查点为 [`736c40e`](https://github.com/GeorgeMENGLeMon/orbisarium/commit/736c40ed5a10633936d951d720034544c035b6a5)／[PR #10](https://github.com/GeorgeMENGLeMon/orbisarium/pull/10)，验收记录日期为 2026-11-05：开发实例 166 条去重记录、10 篇全文；干净安装首次受 TLS／超时影响只有 4 篇全文，后续手动有界刷新至 8 篇。49 项前端测试、类型与构建在该记录中通过；这些数字不是今天又跑出的一次结果。限定网络成功不代表所有预设可靠。
+
+**当前文档分支：**`codex/architecture-chat-record-v01`，叠加的 Draft PR #12，未合并 main。查看或开发时仍需核对实际 Git HEAD、dirty 状态和任务范围；分支含后续文档提交，不把文档 SHA 当成新的产品验收。
+
+**文档检查点：**本次将完整愿景、需求、方法、实现与复现编排成一份参考书，核心 Chat 原文保留，进度和地图成为派生视图。已做的文档／样例和视觉检查见本书 §18.4；产品功能状态没有因此增加。
+
+**接下来最有价值的一步：**在另行确认执行范围与预算后，把已可读的真实材料接到现有研究服务，完成一次“发现值得查的问题 → 取证与反证 → 保存有条件判断 → 用户审阅 → 新证据后复查”的真实纵向闭环。参考书不自动启动这条任务；当前的材料、权限、未决门和复现路径分别见后文。
+
+**保持关闭：**新的持续监控、定时任务、模型调用、GPU／云部署、私有材料外发、自动正式事实写入和 main 合并。本书讨论能力不授予执行权限；原有明确批准按其精确范围核对。
+<!-- book:current-state:end -->
+
+### 0.5 一份总书与其他资料的关系
+
+本书是完整产品与工程知识的母本。`current-progress.md` 和 `getinformation-system-map.md` 是从本书生成的短视图，便于快速查看，不单独维护另一套状态或架构；交接能力直接属于 §17，不再另写一份需要读者拼接的当前总交接。项目首页保留短介绍与启动入口，详细含义回到本书。
+
+专题文件仍有价值：它们承载某一章的深入设计、具体版本的实验／验收或来源目录。新增专题必须说明对应本书哪一章，以及是现行解释、实现依据、候选还是历史记录。涉及稳定语义的修正先协调本书与准确契约；涉及实际行为则核对源码。旧报告不能仅因名字有 Latest 就覆盖后来决定。
+
+机器可执行的源码／类型、批准契约、AGENTS 安全规则和原始证据保留各自职责；总书解释它们，不把自己当成密钥、私有正文、可用账号或可执行工具的替代品。另一 Chat 读本书可理解整个项目；实际修改与复现仍要核查所引用的代码、依赖与授权，这不是要求另读一套产品叙事。
+
+![总书、专题展开、派生视图与核实依据的关系](figures/reference-book/knowledge-map.png)
+
+**图 RB-01｜一个知识入口，多个读取视角。** 总书统筹完整解释；专题展开和速览均有章节归属；源码、契约、测试与证据提供可核对的依据。箭头表示文档依赖，不表示软件调用或权限传递。[矢量图与可编辑布局](figures/reference-book/knowledge-map.svg) · [图源](figures/reference-book/figures.json)。
 
 <a id="product"></a>
 
@@ -439,6 +495,8 @@ Orbisarium 可以从一个小型研究阅读器开始；它真正希望建设的
 <a id="requirements"></a>
 
 ## 2. 需求规格与质量边界
+
+本章保留需求形成过程及已确认的原意。带日期的“本轮”“接下来”属于相应需求讨论，不把项目重新退回从零分析；当前实现和实际可用入口统一看 §0.4 与 §13。尚未定案的取舍继续保留为候选。
 
 以下 `GI-Fxx`／`GI-Nxx` 是本主规格的追踪索引，不新建领域类型，也不替换课程 `WB-*` 编号或冻结契约。每条都有行为与验收边界；“现有”仍需接手者在指定环境复核。阶段见 §16，代码与测试映射见 §14。
 
@@ -925,12 +983,49 @@ Source Pack 目前是关注组织候选。讨论中的 Frontier／Neo Labs、大
 
 课程稿中的定量质量目标仍是输入建议，不自动成为已批准 SLA。后续若采用千级文档查询 P95 等指标，必须先固定设备、冷／暖状态、样本和计量范围；不能把网络或模型时间混入后再选择性报告。
 
+<a id="worked-journeys"></a>
+
+### 2.3 贯穿全书的三个使用案例
+
+#### 案例一：Scholar 推荐不等于研究者作品
+
+用户关注 Ruikun Luo，收到标题为“new related research”的 Scholar 提醒，其中出现《QoE-Aware Model-Driven Inference Service Provisioning in Edge-Cloud Networks》。**起点只是推荐系统认为相关，不是这位研究者署名。** 本例沿用 §2.0.11 已记录的来源核对与 18 项待运行验收，不重新宣称产品已经跑通。
+
+第一步，保留邮件声称的范围与推荐关系，把公开论文 URL 解析为候选资料；私人邮件正文和账号入口仍留本地。第二步，核对出版社、作者稿或作者维护的公开列表，分别记录有序作者、日期精度、版本和访问结果。作者身份未能消歧时保持未知，不能仅凭姓名或主题推断。
+
+第三步，决定怎样关联：确有署名和身份依据，才形成“本人作品”的候选关系；没有署名但研究问题、方法或适用条件相关，可以作为相关材料；只有 Scholar 的推荐标签，则仅保存算法发现线索。推荐、作者归属、研究相关性与证据独立性是四个问题，不用一个 related 字段混过去。
+
+第四步，再判断是否值得占用注意力。对 Edge AI，只有取得内容支持其处理边云推理服务、成本、资源或 QoE 条件时，才说明具体关联。对 RAG 或 KV Cache，不能因为都有 inference／cache 就推荐为直接方法：模型实例复用、检索语料缓存和注意力键值缓存是不同机制。需要明确它是否改变用户已有瓶颈、带来可比较结果、适用哪些模型／负载，以及仍缺什么。
+
+最后，普通相关论文可以安静进入资料流；确实改变已关注问题或揭示值得核查的条件时才形成提醒／调查候选；证据不足则显示依据缺口。保存原文的确切版本、解释与未决问题，而不是把模型判断直接写成作者事实。日后论文修订或身份依据变化，应能回到原版本并修正关联。对应需求、版本、接口和审批分别见 §2、§5、§6、§7。
+
+![推荐、作者身份、研究相关性和提醒价值分别核对的过程](figures/reference-book/scholar-route.png)
+
+**图 RB-02｜四项判断不能相互代替。** 图中路径是验收设计，不是已执行回执；身份不足、只有元数据或无重要发现均可成为诚实结果。[矢量图](figures/reference-book/scholar-route.svg)。
+
+#### 案例二：一条普通公开文章怎样成为可长期阅读的资料
+
+在 §13.3 的公开阅读模式中，用户使用一个新工作区，系统只做一次有界初始化，之后用户手动 Refresh。发现一条 RSS 项目，只能说明取得发现元数据；文章请求可能失败、只有摘要、被登录墙拦截，或得到完整正文。因此来源发现健康、正文质量和作者／日期依据分别记录，不能合成一个 Success。
+
+成功取得的原件由来源文档与版本保存，清洗结果保留所依据版本和表示信息；规范 URL 和指纹用于去重，原文变化产生新版本。Stream 选择条目后，Reader 显示对应正文与出处，Context 可看资料和证据缺口；用户收藏、批注及阅读位置保存到本地。刷新、重启或打开另一目标不能把原版本的批注悄悄移到新文。
+
+这条路径不需要模型密钥；“能阅读并保存一篇真实文章”已是独立价值，但还不是完整主动研究。它也不默认确认其中主张、作者任职或现实因果。代码入口是 `core.py` → Workbench App／任务 → 公共传输与正文处理 → DocumentRepository／WorkbenchStore → 读取 API → Reader，详细消息顺序见 §7.1。
+
+#### 案例三：新能力如何重新激活一个旧问题
+
+假设用户以前因资源、延迟或成本条件搁置了一项 Edge RAG／Agent Serving 想法。后来一篇论文报告新的推理优化。**这只是演示研究路径的假设情景，不是某个方法已经有效的实验结果。** 系统应先保存新材料，再围绕旧瓶颈核查新能力究竟改变了哪项条件。
+
+调查不只是找更多赞同文章：论文给出作者结果，代码说明实现和支持硬件，外部评测提供适用限制，旧失败记录解释此前为何不可行。系统对齐任务、模型、数据、预算、指标、硬件和时间，比较“确实缓解瓶颈”“收益来自不同预算”“条件根本不匹配”等解释。最有价值的下一步可能是检查一项缺失基线，而不是继续生成十个方向。
+
+结果可以是一条有条件的机会假说，也可以是“不适用、先搁置”的负结果。应保留前提、证据用途、竞争解释、反证、待查项与复查条件；获准时保存为问题／线程相关记录。新证据到来后定位可能受影响的判断，区分缩小范围、需要复核与实际推翻，不自动覆盖正式事实。机会若需要 GPU／代码实验，交接外部授权工作区，不复活旧默认实验链。§11 解释研究策略，§10 解释执行权限，两者不能混为一谈。
+
 <a id="architecture"></a>
 
 ## 3. 总体设计：上下文、模块和依赖
 
 ### 3.1 逻辑架构
 
+<!-- book:architecture-map:start -->
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Noto Sans CJK SC, PingFang SC, sans-serif","fontSize":"15px","primaryColor":"#eef4f6","primaryTextColor":"#24343c","primaryBorderColor":"#637b87","lineColor":"#637b87","secondaryColor":"#f3f5f4","tertiaryColor":"#ffffff"}}}%%
 flowchart TB
@@ -953,6 +1048,7 @@ flowchart TB
 **图 GI-D02｜现有逻辑架构。** 普通导入也可直接经过 Workbench 入库，不强制先走调查桥。研究查询与工作台查询有不同入口；不能把此图解释成所有数据已合成同一事实投影。
 
 系统更接近模块化单体加隔离 Worker。依赖方向是 UI／工具调用应用能力，应用通过既有存储操作资料；模型供应商类型不应进入领域契约。API 和 AI 工具不互相调用来模拟业务层，Agent 也不直接执行 SQL、私有文件读取或任意终端。
+<!-- book:architecture-map:end -->
 
 ### 3.2 模块定位与复用
 
@@ -1131,6 +1227,10 @@ erDiagram
 
 研究 journal 复用 `research_dossiers`／`dossier_events`，不是把每个 read model 各建一张表。`Journal` 的追加、稳定键和修订适配不能扩大为“所有 SQL 表都不可变”的保证。原始对象位于文件存储，不保存在 Git；SQLite online backup 与对象完整性须一起验证。
 
+**公开阅读模式的实际补充：**`--collection` 在同一工作区的 Workbench SQLite 内创建 `reading_sources`、`reading_runs` 和 `reading_entries`，分别保存预设开关／发现健康、一次有界采集的状态，以及按 `(source,url)` 保存的发现条目。`reading_runs.state` 是序列化的运行对象，不是领域事实。只有通过正文质量检查并实际保存的材料才取得 `eventId`／`versionId`，经现有 `WorkspaceResearch.save_material` 进入来源文档、版本与 `wb_items`；只有摘要、元数据或访问失败的记录仍可保存在发现条目中，不能假装有正文版本。
+
+这不是第二套 canonical 知识库：资料原件与批注继续复用已有存储，`reading_*` 管采集过程及其投影。采集视图可按 URL 合并显示来源，但不因此合并人物、确认任职或自动建立独立佐证。依据：[Collection](../../src/getinfo/workbench/collection.py)、[资料保存适配](../../src/getinfo/discovery/workspace.py)。
+
 ### 5.3 时间、空值与坐标
 
 - 分开发表、观测、记录、生效和投影截止时间；保存 timestamp／day／month／year 精度，未知为 `null`，不补零点或伪造结束日期。
@@ -1238,6 +1338,17 @@ Agent 的来源扩展按已授权主机、路径、页数、请求和时间预�
 
 依据：[Workbench API](../../src/getinfo/workbench/app.py)、[调查路由](../../src/getinfo/discovery/routes.py)。
 
+**公开阅读模式补充，勿只查 `/jobs`：**启用 `--collection` 后还有以下现有路由。普通导入与调查任务仍走原有存储；采集轮次与预设健康由 `/collection` 读取。`POST /refresh` 在该模式内转交 `Collection.start`，不再创建普通 refresh job；因此 `/jobs` 和 `/sources` 不能代替这次采集的运行状态和预设健康。
+
+| 方法／路径（同一 Workbench 前缀） | 结果与真实边界 |
+| --- | --- |
+| `GET /collection` | `presets`、最近 `job`、`articles`、`selectedId`；来源健康、条目质量、作者／日期分别表达。 |
+| `POST /collection/refresh` | 对当前启用的公开预设启动一次有界采集；已有活动轮次时返回该轮，不重复启动。 |
+| `POST /collection/cancel` | 设置取消请求，返回 `cancelRequested`；不是响应瞬间就证明 worker 已结束。 |
+| `POST /collection/presets/{key}` | `{enabled: boolean}` 改本地预设开关；不注册持续监测或变更身份事实。 |
+
+这些写接口使用既有本机会话保护；公开采集仍受公共网络、robots、请求预算和正文质量约束。依据：[现有 Collection 路由](../../src/getinfo/workbench/collection.py)、[App 模式接线](../../src/getinfo/workbench/app.py)。
+
 ### 6.3 Research Read 路由与 DTO
 
 | GET 路径（省略 `/api/v1/research/{dataset}`） | 读取模型／用途 |
@@ -1321,9 +1432,11 @@ stateDiagram-v2
     interrupted --> queued: 显式重试建立新任务
 ```
 
-**图 GI-D09｜业务任务状态示意。** 真实值是 `queued/running/success/partial/failed/interrupted`；图中的重试箭头跨任务 ID，不抹去原失败。现有 `update_job` 不是对所有状态迁移都有 SQL 强制约束的状态机，后续补强不能倒写成已有保证。
+**图 GI-D09｜既有 Workbench job 状态示意，不包含公开采集轮次。** 此路径的真实值是 `queued/running/success/partial/failed/interrupted`；图中的重试箭头跨任务 ID，不抹去原失败。现有 `update_job` 不是对所有状态迁移都有 SQL 强制约束的状态机，后续补强不能倒写成已有保证。
 
 队列按 dedup key 复用相同活动任务，worker／server 各有锁；重启把未完成任务标成 interrupted，不自动重新抓取。调查额外限制同一时间只有一个活动任务。依据：[任务实现](../../src/getinfo/workbench/jobs.py)、[任务存储](../../src/getinfo/workbench/store.py)。
+
+**`--collection` 的另一条现行路径：**采集轮次创建时直接为 `running`，完成后为 `success`、`partial`、`failed` 或 `cancelled`；应用重启发现上次仍为 running 时记为 `interrupted`，要求手动 Refresh，不自动重放。单轮串行处理启用来源，重复 Start 复用活动轮次。来源发现成功但正文部分失败应为 partial；取消请求可能要等当前受限网络操作返回后才结束，已保存文章和批注保留。这里不把 `cancelled` 改写为旧 job 的 interrupted，也不据两套过程记录推导新领域状态机。依据：[Collection.start／run／startup](../../src/getinfo/workbench/collection.py)。
 
 ### 7.3 观察、核验与事实修订
 
@@ -1528,6 +1641,20 @@ flowchart TB
 Coverage 必须分别报告：发现、元数据、全文、实体绑定、出处质量、新鲜度与失败／受限。分母是本次计划尝试或目标来源集合；未尝试、无权限、失败与“没有新动态”分别统计。首次发现旧论文的捕获日期不能替代发表日期，“今日”若使用需按 Asia/Shanghai 自然日与可靠发布时间判断。
 
 持续追踪还需要来源级幂等、租约／退避、条件请求、失败冷却和所有者登记。旧分支中的 dispatcher 实现只是可复用材料，先核代码与测试，不因表存在就宣称当前 scheduler 已启用。开启前读 [Automation Registry](../operations/automation-registry.md)，避免一个职责由多个触发器重复负责。
+
+### 9.4 真实阅读模式怎样表达“有信息，但不一定有全文”
+
+来源健康回答“本次能否从入口发现材料”，Reader Quality 回答“这条材料实际能读到什么”。公开阅读模式的预设健康值为 `unchecked`、`ok`、`partial` 或 `failed`，并带最近检查／成功时间、计数和错误；条目另有以下质量值。它们是当前实现的读取状态，不是科学结论的评级。
+
+| 条目质量 | 可以对用户说什么 | 不允许据此说什么 |
+| --- | --- | --- |
+| `FULL_TEXT` | 这次已检查并保存可读正文，已有资料与版本 ID。 | 所有附件齐全、作者身份已确认、结论已独立复现。 |
+| `EXCERPT_ONLY` | 有来源提供的摘要或摘录，可看原链接。 | 已阅读整篇论文／文章；摘录包含全部限制。 |
+| `METADATA_ONLY` | 只有标题、链接或其他已取得元数据。 | 正文为空意味着原文没有内容，或可从标题推断方法与结果。 |
+| `BLOCKED` | 访问受 robots、登录／挑战或明确拒绝等限制。 | 研究对象不活跃，或可以换未经允许的通道绕过。 |
+| `FAILED` | 本次传输、解析或对应检查没有完成，保留原因。 | 来源没有新消息，或已有正确正文应被清空。 |
+
+同一条目上次已存全文、本次却失败时，现有代码保留可读版本，并记录 `lastAttemptQuality`／`lastAttemptReason`，不能让旧正文伪装成本次刷新成功。作者、发表时间与更新时间另按实际依据呈现；首次抓取时间不是发表时间，发现条目也不是人物身份确认。原文有 GitHub 链接只说明可进一步检查代码，不自动证明重要性或复现成功。依据：[Collection.record／persist_entry](../../src/getinfo/workbench/collection.py)、[正文质量检查](../../src/getinfo/workbench/ingest.py)、[既有公开阅读验收](../operations/public-preset-discovery.md)。
 
 <a id="agent-runtime"></a>
 
@@ -1786,6 +1913,34 @@ flowchart TB
 
 本节与 GI-F10—F17、GI-F21、GI-F27—F30、GI-F35、GI-F40 及 GI-N01、GI-N04、GI-N06、GI-N08 对应。§14.4 给出待运行的任务场景，§11.3 继续约束 Jev-like 和方法改进实验。
 
+### 11.6 从原始讨论保留的核心判断
+
+以下文字来自 [personal research intelligence workstation](chatgpt-conversation://6ab61512-c79c-83ee-bab2-08c1102e3472) 的“机会、连续性与知识星图”讨论。它补全产品为什么需要长期状态；保留原有表达，不把这些目标改写成已经实现的能力：
+
+> Orbisarium 是一个主动观察世界、持续发现潜在联系与时代机遇，并积累和修订研究认识的个人智能系统。它不只是帮助用户理解发生了什么，更要主动寻找尚未被意识到的可能性，提出多个有依据的未来分支，帮助用户决定下一步值得调查、尝试和验证什么。它通过一个可追溯、可交互的研究关系网络，将人物、技术、事件、问题与机会连接起来，并让新证据持续推动已有研究前进。
+
+> 我们不能只让 Orbisarium 记住“已经发现了什么”，还要让它记住“哪些可能性曾被提出、为什么当时无法实现、未来什么条件变化可能让它变得可行”。
+
+原讨论用 **Capability × Unmet Need × Changing Constraints** 解释机会起点，并区分 Research、Technology、Cross-domain、Structural、Personal 与 Long-horizon Possibility。这里是机会的观察角度，不新增六类正式数据库对象，也不把它们压成一个创新分数。
+
+一次值得继续的机会应能回答原讨论中的九个问题：
+
+- What changed? 出现了什么新的能力或环境变化？
+- Why now? 为什么现在值得关注？
+- What connects? 哪些原本分散的领域、需求或技术可能存在联系？
+- What is the mechanism? 联系通过什么机制可能成立？
+- What already exists? 有哪些相关先例、竞争方案或已有研究？
+- What is uncertain? 哪些条件尚未满足，存在哪些反证？
+- Why might it matter? 潜在研究、技术或现实意义是什么？
+- What can we do? 下一步应该调查、验证、尝试或观察什么？
+- What would change our mind? 哪些结果会削弱、否定或重新激活该假说？
+
+三项 Kernel 职责、四项研究行为与五项内核业务职责是不同粒度的解释：三项是状态／调查／反馈的长期责任，四项是 Exploration／Discovery／Verification／Learning 的行为标准，附篇 A 的五项说明怎样管理状态、选择调查、修订认识、控制执行及评价。它们不是已经存在的三套独立内核，也不自动要求八个服务或多个常驻 Agent。
+
+![持久研究资产与一次调查执行分开，并通过证据、修订和反馈相连](figures/reference-book/research-loops.png)
+
+**图 RB-03｜研究连续性不等于无限执行。** 外部变化和用户问题都能成为调查起点；材料、判断与研究成果持久保存，Agent 在具体授权和预算内运行。再次调查重新核查前提，不把旧摘要当成独立证据。[矢量图](figures/reference-book/research-loops.svg)。
+
 <a id="safety"></a>
 
 ## 12. 安全、隐私、故障与并发
@@ -1817,7 +1972,7 @@ flowchart TB
 | 取消／进程遗留 | 宿主仅终止自己拥有的 worker 进程组；保留已有结果与结束原因。 | 取消、超时、子进程及权限拒绝反例。 |
 | 提案被改／重复确认 | grant 绑定 payload、operation、context 和 reviewer，合法提交后消费。 | 过期哈希、重放、错误操作和批准竞争。 |
 | 数据丢失／误清理 | 数据库与对象共同恢复；唯一材料和新批次必须独立证明并获准。 | 检查 manifest、对象哈希、SQLite 完整性及实际恢复。 |
-| 文档漂移 | 主规格解释，进度页管状态，契约管字段；变更时核对来源和测试。 | 链接、源码入口、历史标签及版本基线检查。 |
+| 文档漂移 | 总书解释并在 §0.4 维护状态，进度／地图从总书生成，契约管精确字段；变更时核对来源和测试。 | 链接、源码入口、历史标签及版本基线检查。 |
 
 权限、完整性与预算必须由程序执行，不能依赖“模型应该听话”。本文件没有证明不存在未知漏洞，也没有批准采集或外发任何新的私有信息。
 
@@ -1827,7 +1982,7 @@ flowchart TB
 
 ### 13.1 执行前条件
 
-1. 有私有仓库读取权限，并明确 checkout ref。本文代码阅读基线是 `6065fdc`；读取本文升级版还需包含它的文档分支 `codex/project-master-spec-v01`，不要默认旧 `main` 已包含这些实现。
+1. 有私有仓库读取权限，并明确 checkout ref。当前文档分支和功能证据见 §0.4；先前 `6065fdc`／`codex/project-master-spec-v01` 是历史阅读基线，不再作为唯一启动版本。不要默认 main 已包含 feature branch 的实现。
 2. 先执行 `git status --short --branch`，识别已有修改。不要 reset／clean／覆盖其他人的 venv、数据或工作树；新环境使用全新目录。
 3. Python 项目要求 `>=3.11`；前端 engines 为 `^22.12.0 || >=24.0.0`。锁定前端用现有 package-lock；Python 安装约束来自 pyproject。旧 production lock 与精简依赖的差异需复核，不能声称所有依赖已得到完全相同的跨平台复现。
 4. 本地阅读不需要 VPS、PostgreSQL、GPU、模型 key 或 Codex 登录。依赖下载本身可能需要网络；业务离线测试不等于依赖安装不需要网络。
@@ -1850,6 +2005,28 @@ npm --prefix webui run check
 依据：[pyproject](../../pyproject.toml)、[前端 package](../../webui/package.json)、[测试隔离](../../tests/conftest.py)。SDK／MCP 环境独立参考 [Agents SDK 基础](application-tool-foundation-v0.1/README.md)与[隔离 Codex requirements](../../requirements-codex-discovery.txt)，本步骤不安装或启动原生执行器。
 
 ### 13.3 新数据目录启动真实工作台
+
+#### 13.3.1 首选：有界初始化的真实公开阅读模式
+
+下面路径与仓库首页 Quick Start 对应，使用当前已经存在的 `--collection` 参数。它不是必须先配置 Agent 的演示，也不会注册持续监控。请使用全新、可识别的公开数据目录，勿指向私人工作台。
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+npm --prefix webui ci --ignore-scripts
+npm --prefix webui run build
+.venv/bin/python -m getinfo.core serve --collection --root "$HOME/Orbisarium-Public-Reading" --assets webui/dist --port 5196
+```
+
+打开 `http://127.0.0.1:5196/`；同一路径用于下次恢复。首次对新工作区做一次有界公开回填，以后只手动 Refresh。可以取消；网络失败不应清空已有正文／批注。默认安装不要求 VPS、PostgreSQL、GPU、模型密钥或 Codex 登录；下载依赖与首次采集需要网络，已有资料可在本地保留阅读。
+
+公开预设来自 `src/getinfo/workbench/public-presets.json`，目前为 12 项：arXiv 的 cs.AI／cs.LG／cs.CL／cs.DC／cs.PF，Google Research Blog、Google DeepMind Blog、OpenAI News、OpenAI Developer Blog、OpenAI API Changelog、Hashgraph Blog、Lilian Weng: Lil'Log。名称与渠道存在不保证每次全文成功。首次每项最多 25 条发现、3 篇 HTML 正文尝试，近 14 天或待核日期有单独处理，默认顶层请求预算 80（包含 robots）；用 `ORBISARIUM_REQUEST_BUDGET=20` 可收紧。来源失败、正文不足与无新增分别查看 Sources 和条目状态。
+
+端口占用就选择其他未占用端口，不结束未知服务。缺静态资源先完成 build。Reader 不执行原站脚本，原站链接由普通浏览器打开，不是已实现的内置登录浏览器。默认使用 DNS 固定和已配置代理；`GETINFO_COLLECTION_PROXY_DNS=1` 只适用于已信任的回环 HTTPS 代理和固定公开出版主机，不应为任意 URL 或绕过拒绝而启用。详见 [公开来源操作依据](../operations/public-preset-discovery.md)。本轮没有执行上述联网命令。
+
+#### 13.3.2 按需：空库、目录与旧读取路径
+
+下面保留既有 `scripts/workbench.py` 入口，适合检查空状态、目录或独立研究样例；不是公开阅读模式的唯一安装方法。它与 `--collection` 的差异是初始化方式和入口，不意味着存在两个产品。
 
 下面是现有命令，不带私人恢复和模型执行。为避免污染原工作台，状态放到全新目录：
 
@@ -1950,7 +2127,7 @@ flowchart TB
 | GI-F32—F33／N09 | 安装、源码交付、恢复与迁移 | [test_lean_core.py](../../tests/test_lean_core.py)、[运行包测试](../../tests/test_runtime_bundle.py) | 课程同步／新云部署已经完成。 |
 | GI-F35—F40 | §1.4、§2.0、§8.1—8.2、§10.5—10.6、§11.1 的已确认目标与待细化需求 | 当前只检查文档、图示与来源；后续用获准场景和阅读样本定义验收 | 多领域完整覆盖、Memory 导入、原生能力扩展、内置浏览器和新报告质量均未由本轮交付。 |
 
-测试文件存在不等于其中所有场景已经实现或通过。当前工作区 `test_lean_core.py` 的两项既有 V0.5 草稿不属于已验证基线，也不纳入本轮文档提交；产品结果须回到对应提交和验收记录确认。
+测试文件存在不等于其中所有场景已经实现或通过。已知工作区存在未提交的 `test_lean_core.py` 草稿；其实际内容需接手时核对，不将其当成已验证基线或纳入文档提交；产品结果须回到对应提交和验收记录确认。
 
 ### 14.2 核心端到端验收清单
 
@@ -2033,7 +2210,7 @@ flowchart LR
     HANDOFF --> CHAT["其他 ChatGPT Chat"]
 ```
 
-**图 GI-D22｜协作目标，首次安全源码同步尚未完成。** Gitee 不是只放报告，也不是完整私有镜像；两边共享产品核心，课程侧有独立运行所需代码、依赖、样例、测试与说明。课程 chat 维护报告／分工，本 chat 维护主产品；新想法是输入，不自动改需求。
+**图 GI-D22｜协作边界与目标，不是同步进度图。** Gitee 不是只放报告，也不是完整私有镜像；两边共享产品核心，课程侧有独立运行所需代码、依赖、样例、测试与说明。独立合成阅读版已经有交付记录；新增公开采集核心更新仅本地验证、远端写入待认证，不能混称“从未交付”或“已全量同步”。课程 chat 维护报告／分工，本 chat 维护主产品；新想法是输入，不自动改需求。
 
 同步需记录主工程 commit、课程 commit、路径映射、导出内容校验与贡献来源。团队改动在 feature branch 审查回流；有分叉做三方比较，不整目录覆盖、不镜像所有历史、不强制推送、不自动 merge main。只推允许的源码与脱敏依据，不包含 DB、原文对象、凭证、账号档案、私人问题和原始轨迹。
 
@@ -2041,7 +2218,7 @@ flowchart LR
 
 ## 16. 实施路线、任务边界与决策门
 
-**当前停在需求分析。** 先按 [§2.0](#requirements-analysis-start) 确认代表场景、输入输出、权限、失败情形与验收，再决定首个开发切片。本节 M1—M6 保留为基于既有实现的暂定交付路线，不是已经排定的任务；Memory、原生能力和内置浏览器的具体顺序尚未决定。
+**当前已有真实阅读 MVP 与有限研究试点，完整主动研究闭环仍待完成。** §2.0 保留需求讨论，§0.4 给出统一状态；先确认下一条真实切片的输入输出、权限、失败情形与验收，不从零重建已存在模块。本节 M1—M6 保留为基于既有实现的暂定交付路线，不是已经排定的任务；Memory、原生能力和内置浏览器的具体顺序尚未决定。
 
 本节不是授权一次性做完、开启调度或花费资源。每个阶段完成后仍报告未覆盖项；后续 Agent 不得用“主规格写了”代替当前用户授权。
 
@@ -2059,6 +2236,8 @@ flowchart TB
 ```
 
 **图 GI-D23｜待需求确认的交付依赖，不是承诺日期。** M2／M3 可有小范围并行测试，但不能绕过原文、审批或真实模型验收。新增愿景不因此被固定为 M5 末尾才考虑；首个切片经需求确认后再调整实现顺序。M6 不成为主工作台的运行前提。
+
+图中“当前：需求分析”保留原路线提出时的标签，不覆盖 §0.4 已有真实阅读 MVP 的状态。M1 的一部分已在后续阅读版本验证；接手者先核已完成项，再选择尚缺的具体路径，不重做已交付工程。
 
 ### M1：建立干净、可接手的现有基线
 
@@ -2139,7 +2318,7 @@ flowchart TB
 
 ### 17.2 逐项检查
 
-1. **确认身份：**读取 AGENTS、本文 §0—§3 和当前进度；记录仓库、实际 ref、基线与任务范围，不默认 main 最新。
+1. **确认身份：**读取 AGENTS 与本书 §0—§3（§0.4 已含当前状态）；记录仓库、实际 ref、基线与任务范围，不默认 main 最新。
 2. **保护现场：**列出 dirty／untracked、现有 worktree 和资料边界；不把别人的改动放入提交，不删除证据或旧库。本轮已知测试草稿和 egg-info 不是已批准新功能。
 3. **定位需求：**任务对应哪些 GI-F／GI-N、哪个阶段、哪些接口／测试？如只是文档工作，不运行模型、采集、调度或数据迁移。
 4. **查权限与门槛：**缺密钥、原文、身份依据、运行授权或产品决定时明确报告 DG 编号；不能用公开搜索猜私人资料或换低质量样例凑成功。
@@ -2147,7 +2326,7 @@ flowchart TB
 6. **实现最小改变：**复用服务、DTO、版本与身份 ID；先验证失败场景再改行为；UI 先核对应 Figma，不为便利重开架构。
 7. **分层验收：**单元／接口／浏览器／真实来源／真实模型／用户价值分别报告；研究结果的作者陈述、历史解释、未复现实验和 synthetic 测试分别标注。
 8. **安全交付：**检查明确的暂存白名单、秘密与私人内容；提交 coherent 改动到 feature branch，按仓库规则推送并核对远端 SHA／文件；需要时 Draft PR，不自动 merge main。
-9. **更新同一套入口：**状态改 current-progress，稳定语义改本规格／对应契约，原始回执留其位置；不不断创建并列总报告，不自动向其他聊天发消息。
+9. **更新同一母本：**状态改本书 §0.4，稳定解释改对应章节并协调准确契约；运行 `scripts/sync_reference_book.py` 生成速览，原始回执留其位置；不不断创建并列总报告，不自动向其他聊天发消息。
 
 ### 17.3 接手完成的最小交付
 
@@ -2163,7 +2342,7 @@ flowchart TB
 
 | 类别 | 固定入口 | 使用边界 |
 | --- | --- | --- |
-| 当前状态 | [Current Progress](current-progress.md#current-state) | 唯一滚动状态入口，区分验证日期与文档日期。 |
+| 当前状态 | 本书 [§0.4](#book-current-state)，[Current Progress](current-progress.md#current-state) 为派生视图 | 统一来源，区分验证日期、静态核对和文档日期。 |
 | 领域／搜索／监测 | [领域模型](../architecture/research-intelligence-model-v0.1.md)、[搜索](../architecture/search-semantics-v0.1.md)、[监测](../architecture/entity-monitoring-v0.1.md) | 保留语义；不能把冻结时的实现范围当今日部署状态。 |
 | UI 行为与读取 | [V0.2 行为](../architecture/ui-backend-contract-v0.2.md)、[UI 读取语义](../contracts/ui-read-model-v0.1.md)、[TypeScript](../contracts/ui-read-model-v0.1.ts) | 准确字段／版本以契约和适配为准，不在本手册复制第二份 schema。 |
 | 视觉与对照 | [Approved Figma](../architecture/figma-visual-source-of-truth.md)、[实现对照](../architecture/figma-workbench-alignment.md) | Figma 文件 `ZW3xEOqpb1UXUdXSzm0rwG`，批准页／节点见 §8；本轮未读取实时画布或改设计。 |
@@ -2178,10 +2357,10 @@ flowchart TB
 
 ### 18.2 维护规则与本次检查点
 
-- 稳定设计改变时同时更新相关图、需求映射、接口／数据依据、测试及限制；状态变化只更新当前进度和必要引用，不复制一套总数。
+- 稳定设计改变时同时更新本书相关章节、图、需求映射、接口／数据依据和限制；状态变化只更新 §0.4，再生成短视图，不手动维护第二套总数。
 - 图与正文冲突时先核实际代码、批准契约和原始依据；不能让一张更漂亮的新图覆盖旧失败证据。
 - 已验证实现基线仍见当前进度。本轮只升级文档、增加入口链接与图示，不重新验收全部产品能力，不启用任务、模型或云资源。
-- 原 2026-10-16 总交接完整保留在下方。其历史端口、旧 Make 下一步和旧模型状态不再作为现行开发任务；引用旧章节仍可用于追查。
+- 原 2026-10-16 总交接完整保留在单独历史记录中。其历史端口、旧 Make 下一步和旧模型状态不再作为现行开发任务；引用旧章节仍可用于追查。
 
 **变更记录：2026-10-30。** 在既有总交接中整理完整愿景、40 项功能需求、9 项质量要求、34 幅设计／流程视图、现有接口、复现路径、阶段验收、未决门与独立 Agent 接手协议。补入多领域统一入口、个人 Memory、原生 Agent、内置研究浏览器与阅读质量目标，当前从需求分析开始，不进行产品实现。保留原始历史说明，首页／进度／系统地图继续保持简明入口。用户已选 Orbisarium，并确认 AI／CS 首轮重点、日常打开主线、补读优先／今日标明／未读与新发布分开、登录／授权 Agent，以及外部进展＋个人研究项目＋新旧资料共同参与主动复盘的范围。调查范围／停止／呈现工作稿与现有数据基础／缺口分别说明，具体运行和验收仍待细化。
 
@@ -2193,964 +2372,971 @@ flowchart TB
 
 **叙事与需求同步：2026-11-06。** 根据用户要求，将完整叙事接入项目首页，补入主项目近期研究讨论及课程讨论中的实体范围、关注组合、Markdown 轻量资料管理候选、多信息融合、竞争解释、区分性取证、修订影响、注意力与调查预算、克制 Harness 和实际价值对照。补充 §2.0.12、§5.5、§10.1、§11.5 与 §14.4，新增图 GI-D36，现共 37 幅视图。复用原需求编号，保留 §1.6 完整叙事及历史附录。新增任务场景均待运行，存储、提醒、预测和执行器选择继续按各自待决流程评估。
 
-## 历史附录：原始交接
+**参考书整编：2026-11-06。** 形成八篇阅读导航，加入统一的有日期状态、三个贯穿案例、当前公开阅读启动、采集模式的真实存储／接口／状态与质量说明，以及三张有可编辑图源的 SVG／PNG。核心愿景、多信息融合、主动研究行为与原有需求／Mermaid 保留；十四节核心架构讨论全文在附篇 A，可在本书连续阅读。旧交接、进度和地图逐字转入同目录历史记录，未删除原件或证据。进度与地图由本书生成；代码、契约、Approved Figma、数据库和产品行为未变。
+
+本次实际参考了该 Chat 可访问的五轮近期讨论及已有完整导出；不是读取了整个 Chat 的全部生涯记录。外部产品说法和链接沿用来源语境，未重新联网认证。私人研究底稿、邮件正文和账号不随本书提交。
+
+### 18.3 总书与专题资料的章节归属
+
+| 总书主题 | 深入资料／依据 | 角色 |
+| --- | --- | --- |
+| 产品与核心思想 | 本书 §1、§11、附篇 A；[原始架构讨论](records/2026-11-06-world-intelligence-architecture/README.md) | 完整核心表述在书内；原文和组件稿用于校对，不另维护一套产品定义。 |
+| 领域、搜索与监测 | `docs/architecture/research-intelligence-model-v0.1.md`、`search-semantics-v0.1.md`、`entity-monitoring-v0.1.md` | §5—§7 的精确定义依据；冻结类型和机器约束不由书稿改写。 |
+| 应用／工具／运行 | `application-tool-foundation-v0.1/`、`agent-native-discovery-v0.1.md`、`model-tool-acceptance-v0.1/` | §6、§10、§14 的实现或有日期验收依据，不是新的今日运行结论。 |
+| 采集与来源覆盖 | `openai-source-expansion-v0.2.md`、`docs/operations/public-preset-discovery.md`、`docs/research/source-atlas/` | §2、§9、§13 的适配、覆盖与目录展开；来源目录不是成功采集回执。 |
+| 体验与契约 | `docs/architecture/figma-visual-source-of-truth.md`、`ui-backend-contract-v0.2.md`、`docs/contracts/ui-read-model-v0.1.*` | §8 的批准设计与读取边界，不因文档图重绘自动改 App。 |
+| 安装、恢复与安全 | `lean-core-v0.1.md`、`recovered-reading-v0.1.md`、`docs/operations/automation-registry.md` | §12—§15 的详细操作／历史证据，私人数据留保护位置。 |
+| 研究方法参考 | `docs/research/README.md`、`sources.md` 及专题 Markdown | §11 的相关论文／项目导读；外部研究材料不是项目现状。 |
+| 旧尝试与交接 | `docs/history/getinformation-attempts-and-lessons.md`、[原始历史交接](getinformation-original-handoff.md)、[状态原记录](getinformation-progress-history.md)、[地图原记录](getinformation-system-map-history.md) | 可追查的历史，不自动进入新 Agent 默认上下文或当前待办。 |
+
+后续只维护这一份总书的完整解释；短视图由 `python scripts/sync_reference_book.py` 更新，用 `--check` 检查是否与母本一致。更新专题时同时检查本表的章节归属、状态与交叉引用；需要新契约或新产品决定时，不能只改书稿便宣称已批准。
+
+### 18.4 本书本身怎样维护与检查
+
+修改正文后，在仓库根目录执行以下文档检查。它们不启动 App、模型、采集或数据库迁移。
+
+```bash
+python3 scripts/sync_reference_book.py
+python3 scripts/sync_reference_book.py --check
+python3 -m unittest discover -s tests -p test_reference_book.py -v
+node scripts/export_reference_figures.cjs --check
+```
+
+检查覆盖保护段落、原始架构全文、既有需求与 Mermaid、历史原文保留、派生视图和三张图的原生 SVG／PNG 对应。现有保护基线是本次编排前的 Git 修订；以后确需修改保护内容时，先核用户决定，再有依据地更新相应保护检查，不为让测试绿而直接删掉。
+
+三张补充图的语义、文字、布局与连线保存在 [figures.json](figures/reference-book/figures.json)。运行 `node scripts/export_reference_figures.cjs` 从图源生成真实文字／形状 SVG；依赖既有前端测试工具和本机 Chrome 时，可加 `--png` 生成 2× PNG。SVG 不嵌专有字体、外链样式或脚本；字体回退、Markdown 宿主和实际导出仍需目视检查，不能仅以生成成功宣布视觉合格。Lucide 图标的来源与 ISC 许可路径在图源中保留。
+
+本次检查只证明这份书的来源保护、引用和呈现，不重新证明产品可用性、外部站点访问、研究结论或未来设计。GitHub、Obsidian 与其他 Markdown 工具的原生交互能力不同；静态 PNG／SVG 是兼容层，不声称能复刻 ChatGPT 的专有组件实现。
+
+**本次文档验证结果（2026-11-06）：**10 项参考书完整性测试、67 项既有 fixture／契约测试、包内引用及 TypeScript 7.0.2 严格检查通过。11 份关联文档的本地文件／锚点检查无缺失；32 份保护文件的校验值不变。Chrome 在 1440×1024 与 390×844 检查当前书稿：38 个 Mermaid 区块、三张补充图和公式渲染成功，整页无横向溢出，宽图／宽表在各自区域查看；另检查了三张 SVG 和 2× PNG。离线生成稿不需脚本或外链样式，但本轮未在 GitHub、Obsidian 或实体手机逐宿主验收；不把当前宿主成功写成全平台保证。
+
+## 历史原文与恢复入口
 
 <a id="historical-handoff-2026-10-16"></a>
 
-<details>
-<summary>历史参考：2026-10-16 总交接原文全文（非当前规格，不默认注入 Agent 上下文）</summary>
-
-以下原文完整保留。内部的 `Latest`、“当前”“下一步”、模型与端口只适用于各自记录日期。未决设计不能因保留在这里就覆盖正文、冻结契约或现行代码。
-
-# GetInformation — Current Chat Handoff
-
-Status: active high-fidelity semantic snapshot.
-
-Updated: 2026-10-16 (private recovered reading and investigation timeout fix; frozen domain/contracts and Approved Figma unchanged).
-
-Start with [current-progress.md](current-progress.md) for the verified GitHub
-implementation checkpoint, latest feature branch, Draft PR and next task. This
-longer handoff preserves detailed context; it is not a second progress tracker.
-
-## Latest Agent-native Discovery V0.1
-
-The [private recovered-reading follow-up](recovered-reading-v0.1.md) makes the five
-reviewed historical trails and their companions readable in the existing App:
-28 private documents, 92 resolving local links and two explicitly unavailable
-historical attachments. The installed timeline now has 151 records. None of this
-promotes an old claim, creates a canonical question/thread or verifies an experiment.
-Filtered journal reads fix the saved-investigation timeout without new caches,
-schema changes or relaxed provenance. Original protected/pilot DBs are unchanged;
-installed reading changes have a verified local rollback clone. All private input,
-raw evidence/questions, databases, screenshots and cleanup manifests stay local.
-New test-output cleanup is HOLD, with no inherited approval or deletion. This
-supersedes earlier statements that the recovered digest exists only outside the App.
-
-The [Lean Core follow-up](lean-core-v0.1.md) now provides an installed local
-read/handoff bundle, Workbench-only default API profile and optional media/PDF
-imports. The user explicitly prohibited new native execution sessions this round;
-saved research and safe handoff are validated instead of rerunning Start/Continue.
-Legacy paths remain explicit compatibility tools, not default product execution.
-Knowledge ownership and decision evolution live in the existing
-[recovery decision guide](legacy-recovery/architecture-decisions.md). The
-[disposable-test exception](../operations/disposable-test-retention-v0.1.md) was
-subsequently approved for its exact batch. [Execution](../operations/disposable-test-execution-v0.1.md)
-removed 13,051 regenerable files / 2.24 GiB allocated, with 65 held hashes and all
-product DB hashes unchanged. The initial read-only-parent failure remains partial;
-explicit same-batch resume restored all 25 parent modes. No unique-data deletion
-or independent-backup claim; no standing approval for another batch.
-
-The following section records the earlier real-model pilot, not fresh Lean runs.
-
-The [implementation and acceptance guide](agent-native-discovery-v0.1.md) connects
-the official isolated Python Codex SDK to existing ResearchTools through a narrow
-stdio MCP adapter. GetInformation owns durable investigations, version-bound draft
-analyses, public sources and reviewable proposals. The native thread is replaceable
-execution metadata; CPA is not a silent fallback. First pilot: Agent Memory /
-Context Engineering, manually started, no experiments or active subscriptions.
-
-The first two genuine investigations saved readable source-backed drafts. The
-continuation actually revised the initial novelty assessment using further prior
-work/artifact documentation, rather than just repeating a news summary. Source
-statements remain author-reported; no independent replication or proven innovation
-is claimed. The user judged the continuation worthwhile and selected version and
-evidence-chain auditing. Recovery concurrency failures remain partial/failed, not
-successful acceptance. A final post-restart recovery did succeed: exact source
-quotes and pointers resolve, no new captures or canonical changes. Execution success
-does not resolve the scientific lineage gap. Prior schema/approval failures stay failures. Refer to the concise
-progress file for final tests and current remaining acceptance gates.
-
-The user approved only existing Activity Start/Cancel/Continue, Reader results and
-Context Approve/Reject states. No new navigation, pane widths or Approved Figma
-changes. Related Library objects and exact cited clean versions open using existing
-read APIs, without changing frozen DTOs. Session, Origin, reference and reviewed-hash
-checks remain enforced. Candidate retention is not verification or subscription.
-
-The approved A1-A3 follow-up retires the legacy macOS private-source trigger
-(disabled/unloaded, preserved files), adds scope-checked native continuation with
-independent run audits and records actual owners/states in the
-[Automation Registry](../operations/automation-registry.md). Keep engineering in
-this existing project chat; the ChatGPT discussion remains the learning space.
-The old heartbeat stays paused. Registry installation does not authorize scheduling.
-
-The protected Workbench is a read-only backup source. Pilot writes use its verified
-isolated clone; private raw questions, drafts, source bodies, credentials, databases
-and native runtime files are excluded from GitHub. Local backup does not authorize
-legacy deletion. Old storage/collector gaps below are historical context, not work
-that must run before this now-approved manual discovery path. No old timers, cloud
-resources, graph database, GPU jobs or main merge were enabled.
-
-## Latest OpenAI / Researcher Source Expansion V0.2
-
-The [Collector V0.2 report](openai-source-expansion-v0.2.md) adds inactive official
-channel inventory, small public-source adapters, evidence-preserving personal
-profile discovery, explicit event dedup, coverage and a trusted-host observation
-bridge. One bounded local pilot has 21 usable source captures, 7 readable-text
-sources, 9 blocked/failed/unattempted sources and 65 inactive discoveries. There
-are 322 candidate projections (234 dated in the 90-day window, 88 undated), not
-322 research articles. Main-site 403, S2 429, Karpathy robots unavailable and
-YouTube RSS robots exclusion remain explicit; inaccessible never means inactive.
-
-Four of five acceptance cases pass. RSS/Changelog retain two versions for one
-GPT-6.1 Sol release; three public homepages support nine deduplicated profile
-links; two public-version observations produce pending SignalViews, no canonical
-writes. The new-paper exact-author case remains GAP: a historical homepage-owned
-tau-bench linkage is supported per-work, but OpenAlex's recent XMPIaaS result
-shares a possibly mixed author cluster. It stays a candidate, excluded from
-supported entity timelines/coverage, until it has per-paper identity evidence.
-No current employment, global author identity, or independent corroboration is
-inferred from those records.
-
-Final data lives in ignored `artifacts/runs/2026-10-12/collector-source-expansion-v02/final/`;
-earlier `live/` and `validated/` derived drafts are not current results. The manual
-transport used 36 of 48 top-level attempts; completion reused verified originals.
-Zero-network replay and hash/integrity checks keep first drafts and source
-receipts intact. USD 0 cash estimate, no keys/models/cloud; OpenAlex separately
-reports USD 0.0041 quota-priced usage. Frozen DTO, design packet, live DB, active
-source/people registries and frontend tree stay unchanged. No schedule/monitoring,
-new API, migration or WebUI/Figma change; existing Library integration remains.
-
-Final validation: 2,853 backend tests passed / 41 optional skips, 146 scoped tests
-passed, Python/strict TypeScript passed; 62 guide/plan local links resolve. Saved
-version/transport/source hashes and SQLite integrity pass. Frozen export has no
-dangling object/revision/provenance refs. Independent empty-archive replay uses
-zero network calls and matches the final data exactly.
-
-Next is scoped per-work identity proof and compliant blocked-channel access, not
-broad crawling or automatic canonical promotion. See the report for exact files,
-coverage dimensions, adapters, tests, receipts and remaining gaps.
-
-## Latest OpenAI / Public Person Source Exploration V0.1
-
-The [public-source exploration](openai-x-access-exploration-v0.1.md) adds real
-Developer Blog, Markdown Changelog, revision-pinned Cookbook/math and historical
-official CDN PDF captures. The isolated archive has 13 readable texts (including
-indexes/profiles, not 13 news items), 28 received-response hashes and 13 image URL
-references. Official RSS yielded 1,287 entries; 180 metadata items fall within
-2026-07-11 through 10-11 Shanghai dates. Main-site article capture still returns
-403. Manual web-tool readability is not counted as local collector recovery.
-
-A narrowly tested Accept-media fix added JSON/plain text: two public GitHub API
-calls initially returned 415, then succeeded in a new preserved receipt. The
-existing Developer Blog extractor misses visible publication dates; this probe's
-offline manifest carries DOM-derived dates without modifying the old receipts.
-
-Four personal sites confirm canonical X links; eight person/author candidates
-retain dated/unknown affiliations, with three existing roster IDs reused. Fresh
-X/FxEmbed/oEmbed automated requests were robots-policy excluded; new post bodies
-and timeline content remain zero. This scoped policy check does not invalidate
-the earlier 10-09 FxEmbed response receipts or prove the service has stopped.
-
-102 focused regression tests and offline hashes passed. Live Workbench DB,
-frozen DTO/packet, frontend/Figma and active source registry are unchanged; no
-preview restart, timers, model/paid API calls or domain promotion. The artifacts
-are ignored local files. Next is bounded official-channel/date adaptation and
-a separately validated, compliant X access path, not broad monitoring.
-
-## Latest Official Collector Backfill V0.1
-
-The [official collection report](official-collector-backfill-v0.1.md) supersedes
-the earlier DeepMind timeout result below: an opt-in host-configured public DNS
-route, preserving public-IP pinning/TLS validation, now retrieved real article
-bodies. Official RSS/sitemap/list/document adapters, source-bound Markdown,
-publication precision, canonical URLs and image metadata are covered by tests.
-
-One isolated local archive contains 1,066 unique documents: 61 dated articles
-in 2026-07-09 through 2026-10-09 (Shanghai), 24 older Engineering classics and
-981 current Claude Developer/Code documentation snapshots. There are 527 unique
-image URL references and 16 downloaded/hash-checked bitmap samples. OpenAI
-remains PARTIAL: 14 recent RSS metadata records, zero article bodies (403).
-Four stale Anthropic addresses redirected outside their channel allowlist.
-Known candidate handling does not certify whole-site, all-language or media
-completeness; documentation snapshots are not newly published news.
-
-Latest full regressions: 2,768 passed / 41 optional skips; scoped capture,
-network, storage and reading checks: 116 passed. Original/body/image hashes,
-SQLite integrity and zero-network receipt replay passed. The readable local
-archive and response receipts are ignored artifacts, not GitHub publications.
-Live Workbench DB, frozen DTO/packet and frontend/Figma remain unchanged; no
-timers, model calls, monitoring, cloud resources or preview restart. These are
-public captures, not verified Signals or AI research conclusions. Next remains
-the narrow capture -> Observation/CandidateChange bridge with explicit review,
-and a separately scoped compliant OpenAI body-access gate.
-
-## Latest Source Channel Recovery V0.1
-
-The [channel report](source-channel-recovery-v0.1.md) records a bounded transport
-repair: host-configured loopback proxy with public-IP pinning, phase-labelled
-errors and bounded gzip decoding. Anthropic team pages are excluded from news
-selection. No arbitrary proxy input, access-control bypass or unlimited retries.
-The original OpenAI direct/proxy comparison succeeded on both routes, so proxy
-omission is not claimed as the sole cause of prior timeouts.
-
-Fresh public probes obtained exact ReAct metadata and cs.AI RSS, readable pages
-at 9/10 existing Neo Lab/Atlas entrances, and a known X post plus two public
-timeline items through third-party FxEmbed. These are not verified domain facts,
-complete timelines or today's news. RSSHub/DeepMind body connections still failed;
-OpenAI's candidate body returned 403, and Physical Intelligence/OpenAlex returned
-429. Google Scholar bulk capture was not attempted or claimed implemented.
-
-Separate bounded article reads saved Thinking Machines and a dated Anthropic
-research article only in new isolated stores, with duplicate/body round-trip
-checks. A Kyutai shell was rejected. The repaired official selection was replayed
-against those saved real Anthropic responses without another network call.
-All 164 scoped regressions passed, including 27 network cases and two new
-Anthropic selection regressions; no skips.
-Protected Workbench DB/DTO/packet hashes remain unchanged. The runtime/backend
-preview has not been restarted; implementation validation is not deployment.
-No UI, domain, schema, model, monitoring, timer or cloud-resource changes.
-
-Next remains the allowlisted real capture -> DocumentVersion -> Observation /
-CandidateChange bridge, with explicit review before Signals/assertion revisions.
-Per-site body/date adapters, arXiv shared rate controls and honest X-cache dates
-are separate remaining gates, not solved by enabling all legacy collectors.
-
-## Latest System Map And Collector Audit
-
-The [system map](getinformation-system-map.md) distinguishes the Research Workbench
-Web Frontend / Presentation Layer from application, domain, collectors and storage.
-Current position is the Library read-only integration milestone, not an automatic
-research-monitoring product. A separate [collector audit](collector-verification-v0.1.md)
-reran 127 focused tests (all passed) and attempted one candidate from each of the
-three manual-refresh sources in an isolated store: OpenAI timed out, DeepMind feed
-worked but its first article timed out, and Anthropic captured a team page rather
-than dated news. Technical capture PASS is not news-acceptance PASS.
-
-The next data gate is article-level selection/network diagnosis, then a narrow
-real collector -> DocumentVersion -> Observation/CandidateChange bridge. The
-existing deterministic research capture tool is not a web fetch. Reuse the frozen
-workflow and explicit approval; do not import captures as supported facts. AI
-session/approval transport remains a separate next gate. This audit does not
-change UI/domain/collector code, enable timers/model/cloud jobs, or certify current
-X/Scholar/private-feed access. Protected live DB/DTO/packet hashes are unchanged.
-
-## Latest Library Integration V0.1
-
-The [integration and validation guide](library-integration-v0.1.md) records the
-first existing-WebUI research read journey: grouped ReAct search -> snapshot ->
-filtered neighborhood -> relation/assertion -> evidence -> original/version or
-repository excerpt. Workbench Stream/Directory and persistent reading/annotations
-remain separate and intact. Prepared GROUNDED research is explicit, not live
-monitoring. SYNTHETIC coverage is test-only; the preview does not expose it.
-
-Branch: `codex/library-integration-v01`, from the separately pushed Make handoff
-checkpoint `24fa0da`. Local integrated preview: `http://127.0.0.1:5177/`; 5176 is
-the historical Make export. The preview has independent stores, 100 hash-checked
-public archive documents and the audited research packet, not the live Workbench
-database. No new migration, model call, timer, monitoring or canonical write.
-
-The client uses frozen DTOs and existing application GETs. One concrete HTTP gap
-was filled: an existing repository SourceRef can now be resolved through a thin
-read-only `/sources/resolve` adapter, not arbitrary filesystem access. Search,
-profile, context and source errors have explicit retry/omission states. Four-width
-checks cover 1440/1024/876/390, preserved scroll and existing annotation persistence.
-The full regression also found/fixed Markdown component remounts clearing text
-selection when the annotation toolbar opened; visuals/storage did not change.
-
-The graph remains a small locator preview awaiting final visual review, not a
-new ontology or a permanent semantic layout. Read the guide for exact files,
-scope, screenshots and remaining gates. No main merge is authorized. Next:
-review this working Library with the user; AI Session/approval transport and
-fresh live CPA acceptance remain later, separately scoped work.
-
-## Latest Make To Work Engineering Handoff
-
-The [recovery/comparison report](figma-make-engineering-handoff-v0.1.md) pins the
-uploaded ZIP and Make Git revision `3fa2d6a69906bacbe331e616407b04198f38743e`;
-all 59 files match byte-for-byte. The isolated export builds and its desktop
-ReAct/evidence journey runs. Four-width screenshots expose severe narrow-screen
-Reader clipping, lost workspace scroll and an Escape/Operations bug; recovery
-PASS is explicitly not integrated-product acceptance.
-
-Historical recovery branch: `codex/make-engineering-handoff-v01`, based on
-`61af9be`, now checkpointed as `24fa0da`. Keep the Make repository as a pristine historical source. That pass
-adds a handoff and reproducible browser probe, not a WebUI replacement, API
-integration or main merge. Existing Workbench DB and frozen fixtures
-remain unchanged. Live approved Stream/Library were inspected; later Make plans
-record visual differences that require precedence review, not silent redesign.
-Next: typed research GET adapter -> grouped Library search/snapshot -> filtered
-neighborhood/evidence -> contextual AI transport -> trusted approval transport.
-Existing Workbench persistence/annotations/manual acquisition remain reusable;
-monitoring and autonomous canonical writes stay off.
-
-## Latest Bounded Recovery And Make Handoff
-
-CPA Responses checkpoint **`ecfa7ea`** is pushed to **`codex/workbench-learning-01`**,
-not merged to `main`. The [generation diagnostic](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.md)
-then compared the same failed final-stage input: nonstream returned 408, SSE
-completed. An opt-in SSE acceptance adapter was tested and the old isolated run
-resumed with two model requests: one successful draft write, then a complete
-answer passing the existing citation checks. Prior proposals, canonical state,
-Workbench DB and frozen packet remain unchanged. This is **saved-context recovery
-PASS**, not a fresh full acceptance or proof that the upstream timeout cause is
-resolved. No reasoning was reduced and no hidden reasoning was exported.
-
-Use the [Make continuation prompt](prompts/figma-make-read-research-bridge-v0.1.md)
-for the existing approved surfaces. Read-only fixture navigation and a plan-only
-contextual AI interaction are separate scopes. At that recovery checkpoint the
-frontend still used Workbench data only. Library read-model integration is now
-recorded above; HTTP AI run/approval commands remain unimplemented. No monitoring
-or Approved Figma redesign is enabled.
-
-## Prior CPA Operational Check (2026-10-07)
-
-The [Responses/model-routing update](model-tool-acceptance-v0.1/cpa-responses-update.md)
-supersedes the old active mini override. Primary CPA routing is now
-`gpt-6.1-sol` at requested `xhigh`; bounded extraction uses `gpt-6-luna` at `max`.
-Native tools use Responses, not Chat Completions. Exact citation checks remain
-strict, with safe tool feedback and one bounded final-answer repair. CPA was
-upgraded to Homebrew 8.0.15, with private rollback backups; upstream 8.0.17 was
-ahead of the formula. Both models pass the post-upgrade protocol recheck, which
-does not itself establish full autonomous research reliability. The linked
-report distinguishes protocol checks from complete tasks. The post-upgrade Sol
-task created two pending proposals and passed a real approval pause, but its
-final-analysis request still returned upstream HTTP 408: overall PARTIAL, not
-an accepted research report. Deterministic regressions pass. No frontend, frozen contract, canonical fact,
-production monitoring or Workbench database change is included.
-
-## Application Service / AI Tool Foundation
-
-The approved next phase adds an opt-in `ResearchApplication` over existing
-SQLite/Dossier/read-slice storage, thin read API and safe typed tool registry.
-See the [implementation, endpoints, permissions and offline trace guide](application-tool-foundation-v0.1/README.md).
-HTTP and tools consume the same operations; frozen `ui-read.v0.1` is unchanged.
-The default Workbench API/UI remains unchanged. No collector/timer is enabled.
-
-Portable fixture checkpoint `b2aff1a` is pushed on `codex/workbench-learning-01`.
-The original Research Agent spike used Agents SDK with an injected deterministic
-model, not a live CPA/OpenAI request. Later live CPA checks are recorded above;
-the following foundation results remain historical. Grounded ReAct has no existing question:
-the run records that gap, stores draft analysis and proposes a pending inquiry.
-Canonical facts/questions/threads remain unchanged until trusted-host approval.
-Identity/destructive tools are unavailable to the model. SDK dependency conflict
-with FastAPI is contained in a clean separate test environment, not a backend
-upgrade. Successful offline orchestration did not verify live authentication or
-reasoning quality. Later live checks verify basic protocol/auth availability,
-not full research reliability or production monitoring.
-Approval grants bind the exact operation and full review payload, not just a
-proposal ID. Both assertion endpoints and final answer citations are checked.
-Final foundation validation: 2684 backend tests passed, 40 optional cases
-skipped; six SDK tests and 80 fixture tests passed separately. The foundation's
-21 intended repository files form the application/tool foundation checkpoint on
-`codex/workbench-learning-01`, separate from the earlier export checkpoint.
-Exact files and receipts are in the linked guide; live provider integration,
-frontend integration and production monitoring are not included.
-
-Repository: https://github.com/GeorgeMENGLeMon/my-information-research-lab
-
-## UI Fixture Export Completion
-
-UI Contract Acceptance passed; the frozen architecture/read contracts are not
-reopened. The latest pass supplies a [portable fixture packet and consumption
-guide](ui-grounded-fixtures/model-v0.1/design-handoff/README.md): normalized views,
-resources, inline provenance, document excerpts and separate GROUNDED/SYNTHETIC
-namespaces. It adds fictional positive Network/canonical-profile coverage and
-retains genuine entity-bound grounded Signals without inventing bindings.
-
-At that export-only pass, the packet was versioned and deterministic. Full article bodies remain explicitly
-omitted; no API endpoints, frontend/Figma edits, monitoring, runtime database
-changes or new migrations were included. It stopped at fixtures/validation.
-The subsequent application foundation above checkpointed that packet as `b2aff1a`.
-
-## Approved Minimal Backend Slice
-
-Architecture V0.1 is now approved. The newest authorization is **one deterministic
-backend vertical slice**, not broad production implementation. See the
-[implementation and reading guide](research-read-slice-v0.1/README.md) and
-[scoped plan](../superpowers/plans/2026-10-06-research-slice.md).
-
-The opt-in `getinfo.research_slice` adapter reuses SQLite, source-document versions
-and Dossier storage. Immutable assertions and monitoring commands derive the
-frozen read models; real ReAct inputs and fictional monitoring/research scenarios
-use separate databases and exports. No new API, migration, collector, model call,
-timer, graph database or frontend/Figma integration is part of this slice.
-An explicit review gates the Signal and a separately approved assertion revision.
-This does not make the production monitoring system complete.
-
-No commit/push is requested for the new implementation in this turn. The following
-Architecture Freeze section describes the earlier documentation-only checkpoint,
-not the current implementation authorization.
-
-## Architecture Freeze Review Checkpoint
-
-The 2026-10-06 user authorization is to commit/push these artifacts on the existing
-branch, not to start production implementation. The final contract includes
-snapshot/fact cutoff and freshness; explicit correction/retraction/supersession;
-CaptureResult → Observation → CandidateChange → verified Signal → optional
-AssertionRevision; explained search fields; and per-neighbor relation/evidence/
-verification/history context. Offline fixture regeneration does not redate source
-observations. See the fixture validation receipt for checks, not deployment proof.
-
-At that earlier checkpoint the scope was documentation and offline fixtures only: **do not begin
-broad implementation or database migration until the model is approved**.
-Read [Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md),
-[UI read contracts](../contracts/ui-read-model-v0.1.md) and
-[contract fixtures](ui-grounded-fixtures/model-v0.1/README.md) first for this pass.
-
-The proposed semantics have two peer axes: what the user tracks, and why they
-investigate through questions/threads. Generic assertions adapt existing profile,
-relation, document and Dossier records; no universal ProfileClaim table is assumed.
-Core/Network/Context/History are query groups, not confidence rings. Evidence acts
-on answers/claims/hypotheses, not questions. Discovery never implies tracking.
-
-The [2026-10-04 data audit](ui-grounded-fixtures/README.md) found useful local
-reading/directory records but no populated career-fact/research/evidence graph.
-Grounded and fictional design cases are separate. Existing visuals, code,
-runtime database, timers and cloud resources were not changed by this checkpoint.
-No commit/push or live Make/Figma inspection is claimed for 2026-10-05.
-
-The following September design history remains useful but is not a fresh runtime
-or Make-status verification. Approved Figma visual authority remains unchanged.
-
-## 1. Product identity
-
-GetInformation is a personal CS/AI research-intelligence workspace.
-
-Core loop:
-
-`Observe → Understand → Connect → Judge → Continue`
-
-The goal is not maximum information volume. It is traceable, accumulative, personalized research understanding that helps decide:
-
-- what to read next;
-- which people/labs to follow;
-- which research directions matter;
-- what to reproduce;
-- what questions/opportunities to pursue.
-
-The product is not:
-
-- a paper-only search engine;
-- an endless bookmark list;
-- a generic chatbot;
-- a daily long-form generator;
-- a decorative global knowledge graph.
-
-## 2. Current mental model
-
-The strongest product-language summary from the design discussion is:
-
-- **Stream = temporal exploration**
-- **Library = semantic exploration**
-- **Reader = deep understanding**
-- **Context / Evidence = verification and continuation**
-
-These are not independent apps. They are four views/functions of the same research workstation.
-
-## 3. Visual authority
-
-Approved visual design is authored in Figma first.
-
-Figma Design file:
-
-https://www.figma.com/design/ZW3xEOqpb1UXUdXSzm0rwG/01-%E2%80%94-GetInformation-UI
-
-Approved page:
-
-- `07 — Approved Visual Spec`
-- page node: `70:2`
-
-Canonical implementation nodes:
-
-- Stream: `70:7` — `Stream / Approved Desktop`
-- Library: `70:123` — `Library / Approved Desktop`
-- visual rules: `70:242`
-
-Authoritative repository rule:
-
-`docs/architecture/figma-visual-source-of-truth.md`
-
-Work/Codex must not silently reinterpret approved layout, spacing, density, border treatment, typography hierarchy, pane widths, component composition, or motion.
-
-If engineering requires a visible design change:
-
-`Figma approval first → repository contract update if durable → code implementation`
-
-Figma controls visual form; repository/data semantics control truth. No visual mock authorizes fabricated evidence, verification or relationship state.
-
-## 4. Approved Stream direction
-
-Stream is a continuous chronological surface, not a stack of independent cards.
-
-Approved direction:
-
-- 64px global rail;
-- ~340px Stream column;
-- subtle vertical time spine;
-- avatar/entity node aligned to the spine;
-- default events have no enclosing card border;
-- selected event uses a quiet light background + small radius;
-- date groups such as TODAY / YESTERDAY remain lightweight;
-- unread state is a small blue dot on the **right metadata/timestamp side**, not beside the timeline node;
-- Reader remains the visual center.
-
-Important semantic distinction:
-
-- left timeline node/avatar = chronological position + entity;
-- right blue dot = user unread/read state;
-- timeline spine = chronology only, never causality.
-
-## 5. Approved Library direction
-
-Library is a semantic-exploration surface with two projections over the same underlying objects:
-
-- Graph = local semantic exploration;
-- List = direct lookup/filtering.
-
-Desktop structure:
-
-- 64px global rail;
-- ~340px local Graph/List pane;
-- flexible selected-object profile/main pane;
-- ~320px Target Context rail.
-
-Graph language:
-
-- Obsidian/wiki-like local point graph;
-- point nodes + lightweight adjacent labels;
-- selected node strongest;
-- factual edge = solid;
-- similarity edge = dashed;
-- hypothesis edge = dotted/distinct;
-- relationship labels appear on demand, not permanently everywhere;
-- graph is navigation context, not the canonical database.
-
-Target Context may include:
-
-- selected relationship summary;
-- Recent Activity using a compact vertical timeline;
-- Sources & coverage.
-
-## 6. Navigation decision
-
-Primary workspaces:
-
-- Stream
-- Library
-
-Secondary utility:
-
-- Operations
-
-Operations conceptually consolidates:
+原 2026-10-16 总交接已逐字保留在[原始交接历史记录](getinformation-original-handoff.md)，不在现行章节内重复注入其 Latest、旧端口或下一步。原有测试、证据和来源没有删除。
 
-- Sources
-- Activity
 
-Reader-local Context/Evidence is not global navigation.
+<a id="protected-chat-design"></a>
 
-Saved remains a Stream filter/article action, not a primary destination.
+## 附篇 A：保留的核心架构讨论全文
 
-Future AI Workspace / Notebooks / Opportunities must not appear as fake navigation until they have usable workflows.
+以下为用户要求少改并完整保留的 Chat 设计推演。**保留其原有措辞、表格、代码树、公式和十四节结构；仅重定位本地附件链接。** 它为产品与设计提供解释，不将原回答中的建议、外部产品说法、现状数字或下一轮命令自动晋级为新契约、执行许可或今日验收。三项 Kernel、四项研究行为与五项业务职责的层次关系见 §11.6，现有实现映射见 §3、§0.4。
 
-## 7. Figma reference-pack cleanup
+[原始导出与校对清单](records/2026-11-06-world-intelligence-architecture/README.md) · [组件化阅读版](records/2026-11-06-world-intelligence-architecture/reading.html)
 
-To avoid Figma Agent failures when reading visual references across pages, key Prototype references were copied onto the same approved page.
+# Orbisarium：从现有软件走向独立 World Intelligence System 的完整架构
 
-Current canonical same-page reference section:
+我建议把 Orbisarium 设计成一个 Agent-native、Local-first、Cloud-capable 的持续认知系统。
 
-- `REFERENCE PACK — LOCAL VISUAL SOURCES — DO NOT EDIT`
-- node: `80:57`
+它既不是传统资讯软件加一个 AI Chatbot，也不是一群 Agent 自动生成报告。它应该有自己的世界状态、研究记忆、调查策略和验证机制，能够在无人提问时持续观察变化，在值得调查时主动行动，并将发现转化为用户能够理解、追踪和进一步探索的知识。
 
-It includes local copies/references for:
+我先给出一个关键的架构判断：
 
-- Workbench All
-- Evidence Inspector
-- Target Profile
-- Focus Selector
-- Highlight Toolbar
-- FocusChip components
-- ProcessingBadge components
-- EvidenceBadge components
-- TimelineItem components
+不建议一开始采用“主 Agent → 多个 Agent 编排器 → 大量 Micro Agents”的三级智能组织。
 
-Earlier duplicate overlapping reference packs were removed. The remaining pack is reference-only and not an implementation frame.
+我更推荐：
 
-## 8. Existing real WebUI baseline
+一个由软件掌控的确定性执行系统 + 一个负责研究决策的主 Agent + 按需调用的专业 Agent/工具。
 
-The repository already contains a real React Workbench; do not restart from a mock shell.
+以后如果复杂度确实提高，再增加分层编排，而不是预先把所有工作都变成 Agent。
 
-Before the latest visual redesign, the real product already supported:
+<a id="source-section-01"></a>
 
-- English Stream UI;
-- compact Stream controls;
-- search;
-- Focus;
-- All / Unread / Saved;
-- Reader;
-- Context / Evidence;
-- Target Profile;
-- version-bound highlights/notes;
-- local Library index/detail;
-- People / Labs & Teams / Concepts / Works;
-- source/directory coverage state;
-- responsive states and browser tests.
+## 一、从当前项目出发：已经有哪些基础？
 
-Historically used baseline during this design round:
+我重新核对了最新的 [PR #10 — Real Public Collection and Reading MVP](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/10?utm_source=chatgpt.com)，这是目前很重要的实际代码进展。
 
-- main commit `899a947`
+| 能力                        | 当前实际情况                                | 下一步            |
+| ------------------------- | ------------------------------------- | -------------- |
+| 本地 Workbench              | 可安装运行，React + FastAPI                 | 稳定长期使用         |
+| 来源采集                      | 12 个公开来源预设，有限真实测试                     | 可靠增量监控和更多来源    |
+| Library / Reader          | 真实文章、正文状态、批注和阅读恢复                     | 增强长文、PDF、浏览器体验 |
+| 研究数据                      | SQLite、DocumentVersion、Evidence 等已有实现 | 统一持久研究状态       |
+| Codex Research Agent      | 旧试点已有真实多轮调查                           | 与最新阅读版本接通      |
+| ResearchQuestion / Thread | 领域模型、查询和提案机制已有                        | 真正形成持续研究闭环     |
+| Opportunity Discovery     | 有方法与需求设计                              | 形成可运行的发现机制     |
+| 动态知识星图                    | 已有关系读取基础                              | 交互式多主题可视化      |
+| Cloud Agent               | 尚未实现                                  | 持久任务和云端唤醒      |
+| 独立 Cognitive Kernel       | 已有部分应用层基础                             | 明确内核接口与决策职责    |
 
-Important: later commits/docs supersede that visual state. Existing code is evidence of what is currently implemented; it is not permission to override an approved Figma visual.
+PR #10 报告中，开发环境有 166 条去重信息、10 篇完整正文；干净安装首次因网络问题只有 4 篇全文，之后通过有界刷新增加到 8 篇。它没有声称所有来源都已经稳定，也没有启用新的 Agent 调查或定时监控。
 
-## 9. Relationship truth semantics
+因此我们当前的位置不是“从零开始做 Agent”，而是：
 
-Keep distinct:
+已经具备真实的信息获取和研究数据基础，现在需要把它们连接成能够自主工作的系统。
 
-1. factual relationships;
-2. similarity relationships;
-3. research hypotheses.
+<a id="source-section-02"></a>
 
-Factual relationship examples (employment, authorship, publication, proposed method) require:
+## 二、总体架构：App 和 Agent 是两个参与者，Kernel 才是共同核心
 
-- source;
-- time range where relevant;
-- review state.
+我建议将整个产品划分成 8 个逻辑模块，但初期仍然保持一个主要代码仓库和尽量少的部署服务。
 
-Historical affiliation must not silently appear as current affiliation.
+| 架构参与者与基础能力 | 职责 |
+| --- | --- |
+| App / Experience | 阅读 · 星图 · 交互 · 审核 |
+| Agent / Agency | 主动调查 · 推演 · 工具使用 |
+| Orbisarium Cognitive Kernel | 世界研究状态 · Inquiry Policy · 证据/修订 · Memory · 任务与权限 · 反馈 |
+| Observation | 网页、论文、社媒、数据库 |
+| Tools & Compute | 搜索、浏览器、代码、数学分析 |
+| Persistence | 关系数据、原文对象、检索索引 |
+| Execution Infrastructure | 队列、调度、云端 Worker、日志 |
 
-Similarity does not imply collaboration.
+这里有一个软件工程上的重要原则：
 
-Hypotheses require supporting material + explicit open questions.
+App 不应该有一套研究逻辑，Agent 再实现另一套。
 
-This matters especially for demo/prototype graph data: do not mark invented relationships between real people/labs/companies as factual for convenience.
+它们应该通过同一个 `ResearchApplication` 和业务接口操作相同的对象。
 
-## 10. Figma Make experiment
+例如用户在 App 里保存某个 ResearchQuestion，Agent 可以在授权范围内读取、调查并提出修订；用户看到的内容与 Agent 使用的内容来自同一个持久化研究系统，而不是靠两段聊天上下文勉强同步。
 
-Current Make file:
+<a id="source-section-03"></a>
 
-https://www.figma.com/make/QJGxqb9vxU9NfSg6WIhGLC/High-fidelity-prototype-plan
+## 三、8 个主要模块，以及每个模块应承担什么
 
-Purpose:
+这里的模块是 Bounded Context（业务职责边界），不是要求建立八个微服务。
 
-Use Figma Make as an **interactive UX laboratory** between approved design and production implementation.
+| 一级模块                         | 二级模块                                                            | 关键微能力                     | 现状     |
+| ---------------------------- | --------------------------------------------------------------- | ------------------------- | ------ |
+| M1 · Observation 世界观察        | Source Registry、Collector、Search Discovery、Browser Intake       | 来源发现、版本检测、去重、正文质量、失败重试、权限 | 已有基础   |
+| M2 · Research State 研究状态     | Entity、Event、Evidence、ResearchThread、Hypothesis                 | 身份、时间事实、证据关系、问题版本、纠错历史    | 已有部分   |
+| M3 · Inquiry Engine 主动调查     | Trigger、Priority、Planner、Investigator、Critic                    | 选择问题、制定计划、竞争解释、反证、停止      | 部分待建   |
+| M4 · Opportunity Engine 机会探索 | Signal Mining、Cross-domain Bridge、Foresight、Validation Plan     | 新能力与需求匹配、机会假说、未来分支、验证建议   | 主要待建   |
+| M5 · Memory & Learning 记忆与进化 | User Memory、Research Memory、Context Builder、Feedback、Evals      | 上下文选择、历史修正、策略对比、预测校准      | 基础已有   |
+| M6 · Tools & Execution 工具和执行 | Tool Registry、Search、Browser、Code、Data、Sandbox                  | 受控查证、计算、回放、实验、工具权限        | 已有部分   |
+| M7 · Experience 产品交互         | Timeline、Reader、Investigation、Galaxy、Brief、Notifications        | 阅读、图文解释、互动星图、研究进度、主动提醒    | 阅读基础已有 |
+| M8 · Platform 运行平台           | API、Database、Object Store、Workflow、Scheduler、Auth、Observability | 持久运行、云端唤醒、任务恢复、同步、审计      | 本地已有基础 |
 
-Workflow:
+其中 M2、M3 和 M5 的核心业务规则共同构成 Cognitive Kernel；其他模块通过它协作。
 
-`Figma Design (visual authority) → Figma Make (interactive experiment) → review → back-port approved visual/behavior changes to Figma/contract → Work/Codex production implementation`
+我会特别避免两个常见错误。
 
-Make does not replace the GitHub production app and does not automatically become visual authority.
+一是把 Kernel 做成一个什么都负责的 `CoreAgent` 类，最后来源、模型、数据库、浏览器都耦合在里面。
 
-### Current Make status
+二是把所有任务拆成微服务甚至 Micro Agents，使每一个简单操作都要消耗一次模型推理。
 
-The **intended/current working mode is Plan**.
+更合理的做法是：业务状态统一、能力接口清楚、执行策略可替换、部署结构逐步拆分。
 
-The amended Plan is now complete and is the current decision surface. The user briefly clicked Build by accident, which produced a generated React source snapshot / later Make version, then switched back to Plan mode. That generated code should be treated as an **unreviewed accidental build artifact**, not as an approved or completed UX prototype.
+### 这八个模块在代码里如何落地？
 
-Important distinction:
+我建议沿用现有 `getinfo` 包，并在有真实需求时增加少量清晰的业务包，而不是重新命名所有目录。
 
-- Plan: current authoritative Make work state;
-- generated React source: useful evidence of what Make attempted during the accidental Build;
-- visible UX prototype: not yet reviewed/accepted and may not currently be surfaced in the Make UI.
+```text
+src/getinfo/
+│
+├── workbench/          现有 App 与本地操作
+├── collectors/         现有采集适配器
+├── sources/            来源、身份与覆盖
+├── source_documents/   原文、版本、片段
+├── application/        共用业务操作
+├── research_slice/     现有研究领域与读取
+├── discovery/          现有 Codex Agent 运行适配
+├── ai_tools/           工具与权限
+│
+├── inquiry/            新增：问题选择与调查策略
+│   ├── triggers.py
+│   ├── prioritization.py
+│   ├── plans.py
+│   └── review.py
+│
+├── opportunities/      新增：潜在机会与分支探索
+│   ├── candidates.py
+│   ├── bridges.py
+│   └── evaluation.py
+│
+├── memory/             将来：上下文选择和反馈
+├── workflows/          将来：持久任务编排
+└── ...
+```
 
-Therefore do not describe Make as having completed Build until the user intentionally starts Build and a visible runnable prototype is reviewed.
+这只是目标代码组织建议，不是要 Work 立即创建所有空目录。
 
-The generated plan is detailed and proposes:
+例如 `inquiry` 的优先级选择，可以先只有一个小模块；`opportunities` 最初甚至可以只是现有 ResearchQuestion/Analysis 服务上的新业务方法。
 
-- React/Vite/Tailwind structure;
-- NavRail;
-- StreamColumn / StreamTimeline / StreamEvent;
-- Focus Selector;
-- Reader / Context / Evidence;
-- Annotation toolbar;
-- Library Graph/List;
-- Target Profile;
-- Target Context;
-- Operations Drawer;
-- shared app state;
-- pane resize/collapse;
-- restrained motion;
-- demo entities/events/edges.
+关键是不要再复制一套 `ResearchApplication` 或另建第三种 Hypothesis 数据库。
 
-### Important amendment status / remaining review gates
+<a id="source-section-04"></a>
 
-The three requested Plan amendments have now been reflected in the live Make Plan/source. Remaining work is review/QA rather than merely amending the old Plan:
+## 四、Agent 到底应该怎样编排？
 
-#### A. Library design context
+这是你的核心问题之一。
 
-The amended Plan now explicitly forbids approximation and adds a Library gate: the actual `Library / Approved Desktop` must be fetched successfully before intentional Library Build.
+首先区分两个词：
 
-The accidental generated source already contains Library component code, but because that source came from the accidental Build and the Plan still says the Library frame was not fetched during planning, it must be ignored as a visual authority artifact.
+Orchestrator 是编排器的通用名称，指负责协调任务、工具或 Agent 的组件。
 
-Intentional Build rule:
+Orchestra 也确实是一个开源 Agent 框架的名称，其 `Conduct` 机制允许 Agent 动态委派任务。
 
-> Before writing/accepting Library UI, Make must successfully load the canonical Library frame. If it cannot, halt the Library portion rather than approximate it.
+[image](https://www.google.com/s2/favicons?domain=https://docs.orchestra.org\&sz=32)
 
-#### B. Demo relationship safety
+Orchestra+1
 
-This amendment has been applied.
 
-The live demo data now states that prototype-only relationships between real entities must not be labeled factual. Current graph edges are similarity/hypothesis and relationship detail surfaces mark them as demo.
 
-Continue to preserve this rule in all later prototype iterations.
+但 Orbisarium 不必为了采用“编排”思想而依赖某个叫 Orchestra 的框架。
 
-#### C. Palette exploration
+现代 OpenAI Agents SDK 主要支持两种常见协作模式：Manager 调用 Specialist Agents as Tools，或者 Handoffs 将控制权交给 Specialist。对你这种希望统一研究结果、证据与用户体验的系统，我更推荐前者为主。
 
-This amendment has been applied in the live Make source.
+[image](https://www.google.com/s2/favicons?domain=https://developers.openai.com\&sz=32)
 
-The Make prototype now uses the exploratory warmer-neutral palette instead of the original cool gray surfaces:
+OpenAI API+1
 
-- main: `#FFFFFF`
-- subtle: `#FAFAF9`
-- secondary panel: `#F7F7F5`
-- selected: `#F2F2F0`
-- default border: `#E5E5E2`
-- soft divider: `#ECECEA`
-- primary text: `#1F1F1D`
-- secondary text: `#686865`
-- muted text: `#90908C`
 
-Blue remains reserved for unread/focus/active interaction.
 
-Do not turn this into beige/cream.
+### 我推荐的编排结构
 
-This palette is **exploratory in Make only** until reviewed and back-ported into the approved Figma visual spec.
+| 角色 | 职责与启用方式 |
+| --- | --- |
+| Durable Workflow Controller | 由代码实现：任务调度、恢复、重试、预算、审批 |
+| Lead Inquiry Agent | 由 LLM 驱动：理解目标、决定调查路线、选择下一步、综合判断 |
+| Source Investigator | 按需启用 |
+| Mechanism Analyst | 按需启用 |
+| Opportunity Explorer | 按需启用 |
+| Skeptical Reviewer | 按需启用 |
+| Shared Tools + Research State | 所有调查共享受控工具与同一研究数据，不共享无限上下文 |
 
-## 11. Current Make plan quality assessment
+### 为什么要有两个不同的 Orchestrator？
 
-Strong parts:
+实际上，我更喜欢区分：
 
-- excellent component decomposition;
-- explicit state model;
-- Stream event selection preserves shell;
-- Context ↔ Evidence behavior;
-- local graph semantics;
-- resize/collapse plan;
-- motion restrained;
-- Figma layer → implementation mapping;
-- explicit visual-fidelity safeguards.
+Execution Orchestrator（执行编排器）：普通软件代码，负责哪项任务什么时候执行、失败后如何恢复、预算是否用完、是否需要用户批准。
 
-The plan is suitable for Build **after** the three amendments above.
+Cognitive Orchestrator（认知编排器）：Lead Inquiry Agent，负责研究什么、下一步查什么、哪些假说值得继续、什么时候证据已足够。
 
-## 12. Figma Agent / Make role split
+两个职责完全不同。
 
-Figma Design Agent:
+例如 Agent 可以决定需要比较 NVIDIA 财报和市场异常收益；但它不能自行修改金融数据 API 的权限、创建无限数量任务或绕过执行预算。
 
-- best for native Figma visual polish;
-- currently subject to a separate beta monthly limit.
+### Specialist Agent 和 Micro Agent 应该怎样区分？
 
-Figma Make:
+| 工作                    | 推荐方式                | 原因            |
+| --------------------- | ------------------- | ------------- |
+| 读取 RSS、HTTP 请求、SHA 去重 | Python 函数/Worker    | 确定性的操作，不需要 AI |
+| 识别文中主要论点              | LLM 工具任务            | 需要语义理解        |
+| 核对某篇论文的实验细节           | Source Investigator | 需要持续使用多个来源工具  |
+| 比较三种市场解释              | Mechanism Analyst   | 需要独立的分析目标     |
+| 查找反例和研究先例             | Skeptical Reviewer  | 适合独立判断与审查     |
+| 生成关系图的数据结构            | 代码 + 经验证的关系记录       | 不应让模型凭空画关系    |
+| 判断要不要再查一篇论文           | Lead Inquiry Agent  | 属于调查策略        |
+| 定时唤醒某研究任务             | Workflow Scheduler  | 不需要 LLM 持续醒着  |
 
-- suitable for code-backed interactive prototypes;
-- useful for testing timeline rhythm, graph interactions, pane resizing, selection, annotations and motion;
-- consumes the user's general Figma AI credits rather than extending the Design Agent beta limit.
+不要把 Micro Agent 理解为一切都要由更小的 LLM 负责。 很多所谓的 Micro Agent，其实应该只是有明确输入输出的 Tool 或 Task。
 
-Use Design for visual authority, Make for interaction exploration, GitHub/Work for production.
+当某个任务确实需要独立的模型上下文、专业工具、不同权限或独立评价时，再升级为 Specialist Agent。
 
-## 13. Color-design principle
+这样我们将来可以拥有很多能力，而不需要长期维护几十个常驻 Agent。
 
-Desired visual feeling:
+<a id="source-section-05"></a>
 
-- calm research workstation;
-- editorial;
-- modern neutral;
-- mostly white;
-- subtle neutral secondary surfaces;
-- low visual noise;
-- not blue-gray developer-tool heavy;
-- not beige note-taking-app heavy.
+## 五、我们需要什么 Tools？Web Search 能不能替代传统爬虫？
 
-The user explicitly liked pure white content areas and disliked the cooler off-white/blue-gray secondary surfaces.
+我的答案是：可以替代一部分“发现网页”的工作，但不应该替代可靠的数据采集与保存机制。
 
-## 14. Context continuity rules
+这是 Orbisarium 需要采用混合系统的原因。
 
-The product should feel spatially stable:
+### 一套分层的信息获取系统
 
-- Stream stays while Reader changes;
-- graph stays while selected object changes;
-- Reader stays while Context transforms into Evidence;
-- Target Profile return should restore origin/position;
-- filter/profile navigation should preserve useful context.
+| 层级                         | 方式                          | 适合什么              |
+| -------------------------- | --------------------------- | ----------------- |
+| L1 · Structured Sources    | RSS、Atom、官方 API、Webhook、数据库 | 稳定、低成本、可重复监控      |
+| L2 · Search Discovery      | Web Search、论文搜索、代码搜索        | 发现未知来源、跨领域探索      |
+| L3 · Content Acquisition   | HTTP Fetch、HTML/PDF 解析、文件下载 | 获取准确原件、保存版本与证据    |
+| L4 · Browser Investigation | 浏览器渲染、页面交互、授权登录             | 动态网页、需要交互的公开或私人页面 |
+| L5 · Analytical Data       | 金融时序、财报、政策、学术数据库            | 可计算、可比较的数据分析      |
 
-Desired feeling:
+它们应该由同一个 Source/Tool Gateway 管理，但可以使用不同实现。
 
-> I am looking deeper into the same research workspace.
+举例来说，OpenAI 的 Responses API 已支持内置 `web_search`，不仅能搜索，还能在受支持模型中打开页面、查找页面内容，并返回引用信息。
 
-Not:
+[image](https://www.google.com/s2/favicons?domain=https://developers.openai.com\&sz=32)
 
-> I navigated to an unrelated page.
+OpenAI API
 
-## 15. Latest UX review — Make exploratory direction
 
-The current Make preview exposed several important UX changes to test next. These are exploratory until they are reviewed in Make and then back-ported to Approved Figma.
 
-### Home / temporal timeline
+这对自主发现非常有价值。
 
-Current Make implementation separates the vertical spine from entity/avatar circles. The intended model is:
+但搜索结果不等于 Orbisarium 已经拥有一份完整、可重复验证的文档。
 
-- the entity circle is the actual temporal node;
-- the vertical line passes through entity-node centers;
-- timestamp sits beside the node;
-- event title/content sits to the right;
-- lightweight date labels remain on the far left;
-- unread remains a separate state marker.
+我建议采用这样的流程：
 
-Home should show a sliding three-day window:
+```
+Agent 产生调查目标
+         │
+         ▼
+Search Provider 找到候选来源
+         │
+         ▼
+Source Resolution
+确定原始 URL、来源身份、日期与权限
+         │
+         ▼
+Capture / Extract
+实际获取可保存的内容
+         │
+         ▼
+Quality & Provenance
+检查完整性、Hash、版本与证据范围
+         │
+         ▼
+DocumentVersion / Library
+         │
+         ▼
+Agent 阅读准确版本并展开调查
+```
 
-- latest = Today / Yesterday / Day -2;
-- previous window shifts by one day;
-- “Latest” returns to newest three days.
+如果 Web Search 能找到来源，但我们的采集器无法获得完整正文，可以把它保存为有引用的 Discovery Candidate，标记 `metadata_only`、`excerpt_only` 或 `blocked`，继续通过原始网页、授权浏览器或其他合法来源核查。
 
-### Library graph
+不要把搜索摘要伪装成完整原文。
 
-The current Make graph uses whole-canvas pan on normal drag. Desired behavior:
+这正好可以沿用 PR #10 中已经建立的 `Source Health` 与 `Reader Quality` 分离机制。
 
-- local force-directed spatial graph;
-- selected entity anchored near center;
-- drag individual node to reposition/pin;
-- neighbors react with force/spring motion;
-- normal node drag does not translate the whole graph;
-- canvas pan, if retained, is secondary;
-- 2D force graph is preferred unless 3D materially improves usability.
+### 我建议建立的第一批 Agent Tools
 
-### Person identity profile
+| Tool                      | 具体职责                                           |
+| ------------------------- | ---------------------------------------------- |
+| `search_web`              | 网络发现，限定时间、域名、预算                                |
+| `search_papers`           | arXiv、OpenAlex、Crossref、Semantic Scholar 等论文发现 |
+| `search_code`             | GitHub 项目、源码、提交、Issue、Release                  |
+| `fetch_source`            | 获取允许访问的原始内容                                    |
+| `read_document_version`   | 读取已经保存的准确版本                                    |
+| `search_research_state`   | 查找现有研究问题、对象、历史判断                               |
+| `get_entity_context`      | 人物、Lab、公司、作品与关系                                |
+| `compare_versions`        | 比较文章、源码、数据的版本变化                                |
+| `inspect_evidence`        | 阅读证据、准确引用、支持和反对关系                              |
+| `query_structured_data`   | 对已授权的数据集执行受控查询                                 |
+| `run_analysis`            | 在 Sandbox 执行代码、统计、图表分析                         |
+| `propose_hypothesis`      | 保存一个待审查假说及验证条件                                 |
+| `propose_opportunity`     | 生成可追踪的机会候选                                     |
+| `request_reconsideration` | 提议重新检查受到新证据影响的旧判断                              |
+| `render_research_view`    | 将经过验证的对象与结果交给可视化系统                             |
 
-Person pages should become LinkedIn/Scholar-like research identity pages, while preserving GetInformation’s editorial visual style.
+这是目标 Tool Catalog，不是当前已有的真实 API 列表。当前 `ResearchTools` 和 `discovery` 已有相应的部分能力，新的工具必须优先复用现有服务。
 
-Include:
+尤其要注意：`propose_*` 和 `request_*` 是提出候选，而不是允许模型直接批准事实、修改正式研究目标或发起无限执行。
 
-- real portrait when reliably sourced;
-- current title and organization;
-- concise research identity;
-- homepage / Scholar / GitHub / LinkedIn / social/blog/ORCID-type external links;
-- biography;
-- career/affiliation timeline;
-- research directions;
-- representative works;
-- recent signals;
-- related entities;
-- open questions.
+### 金融、政策和社会数据如何接入？
 
-Remove debug-like subtitles such as “Person selected from local semantic graph.”
+我不建议把所有数据都通过浏览器抓取。
 
-Same-name people must remain distinct identities using role/org/background/source-based disambiguation.
+例如，美国 SEC 官方 EDGAR API 已提供公司披露记录和 XBRL 财务数据，可以直接获取 10-K、10-Q 等财报的结构化资料。它比让 Agent 截图阅读财报数字更适合量化分析。
 
-### Recent Activity
+[image](https://www.google.com/s2/favicons?domain=https://www.sec.gov\&sz=32)
 
-Recent Activity items should link directly to the corresponding Reader item and preserve a return path to the entity profile.
+EDGAR Application Programming Interfaces (APIs)
 
-### Verification / evidence presentation
 
-Raw operational fields such as Evidence / Valid range / Review state should not dominate normal profile/reading surfaces.
 
-Desired split:
+宏观经济数据可以通过 FRED 等官方或授权数据来源取得。股票价格、交易量、公司行为、期权等则应使用许可明确、具有时间戳和复权口径的数据服务。
 
-- front-end Library surfaces show reviewed/high-confidence information and natural source/provenance links;
-- detailed confidence, review, source health, freshness, capture quality and unresolved evidence move into Dashboard;
-- “Why connected?” / source drill-down remains available on demand.
+Reddit、X 等需要遵守平台 API、数据使用和隐私限制，不能将第三方搜索发现视为获得了无限采集授权；Reddit 的 API 条款就是一个需要单独纳入 Source Policy 的例子。
 
-### Primary navigation exploration
+[image](https://www.google.com/s2/favicons?domain=https://redditinc.com\&sz=32)
 
-Proposed five primary areas:
+redditinc.com
 
-1. Home — temporal three-day timeline;
-2. Library — people/labs/concepts/works + semantic graph;
-3. Signals — durable archive of collected information/events with tags;
-4. Research — generated research, relationship investigations, synthesis and potential connections;
-5. Dashboard — pipeline/quality/verification/source-health/score backend.
 
-Bottom rail:
 
-- Help;
-- Profile → Settings/account/personalization.
+由此形成一个重要原则：
 
-Current Operations should likely be absorbed into Dashboard.
+结构化问题优先使用结构化数据；语义问题交给模型；无法直接访问的网页使用有权限的 Browser；重复性采集交给确定性 Worker。
 
-Reusable Make prompt:
+<a id="source-section-06"></a>
 
-- `docs/context/prompts/figma-make-ux-revision-timeline-library.md`
+## 六、Cognitive Kernel 应该具体负责什么？
 
-## 15. Current unresolved questions
+我认为内核应当有五项稳定的业务职责。
 
-- Does the neutral/warm-gray Make palette feel better in a runnable prototype?
-- After palette review, should the palette be back-ported into `07 — Approved Visual Spec`?
-- Can Make successfully load the actual Library approved frame before Build?
-- What graph interaction density feels best once it is runnable?
-- Should Stream itself remain resizable in production, or only Library/Context panes?
-- What minimum useful Operations drawer should ship?
-- After Make UX validation, which behaviors belong in the real WebUI first?
+### 1. Research State Manager
 
-## 16. Recommended immediate next steps
+维护对象、证据、假说、问题、机会、版本与修订。它是持久状态的权威入口，不让前端和 Agent 自行操作数据库真相。
 
-1. In Make, amend the Plan:
-   - actual Library frame required;
-   - safe demo relationships;
-   - neutral/warm-gray exploratory palette.
-2. Review amended Plan.
-3. Approve Make Build.
-4. Interactively test:
-   - Stream timeline;
-   - event selection;
-   - Focus;
-   - Context/Evidence;
-   - annotations;
-   - Library Graph/List;
-   - edge inspection;
-   - recent activity;
-   - pane resize/collapse.
-5. Record successful UX changes.
-6. Back-port approved visual changes into Figma Design.
-7. Update repository authority docs.
-8. Only then ask Work/Codex to implement the approved version in the production WebUI.
+---
 
-## 17. Source / authority index
+### 2. Inquiry Policy
 
-### Figma
+决定哪些变化值得调查、下一步需要什么证据、如何分配探索预算、何时停止和重启。
 
-- Approved Design file:
-  https://www.figma.com/design/ZW3xEOqpb1UXUdXSzm0rwG/01-%E2%80%94-GetInformation-UI
-- Make prototype/plan:
-  https://www.figma.com/make/QJGxqb9vxU9NfSg6WIhGLC/High-fidelity-prototype-plan
+---
 
-### Repository authority
+### 3. Evidence & Belief Revision
 
-- `docs/architecture/figma-visual-source-of-truth.md`
-- `docs/architecture/figma-workbench-alignment.md`
-- `docs/architecture/ui-backend-contract-v0.2.md`
-- `AGENTS.md`
+管理解释与证据的依赖关系；新资料出现时找出可能过时的旧判断，生成复查候选。
 
-### Historical design discussion link already recorded in the repo
+---
 
-- https://chatgpt.com/share/6ab90668-3128-83ee-8205-d017adc4097a
+### 4. Authorization & Execution Contracts
 
-## 18. New-chat startup prompt
+控制调用什么工具、访问哪些资料、能否执行计算、外发数据和改变正式状态。
 
-Use this in a future chat:
+---
 
-> We are continuing the GetInformation project. First read `docs/context/getinformation-chat-handoff.md`, then `docs/architecture/figma-visual-source-of-truth.md`, `docs/architecture/figma-workbench-alignment.md`, and sections 19–24 of `docs/architecture/ui-backend-contract-v0.2.md`. Treat the approved Figma nodes as visual authority, real repository/data semantics as truth authority, and inspect the current Figma Make state before suggesting the next design/implementation step. Do not restart the product from scratch.
+### 5. Feedback & Evaluation
 
-## 19. Archive fidelity note
+保留用户评价、错误、放弃原因、预测结果、成本和调查收益，用于改进研究策略。
 
-This file preserves the actionable project context and rationale at high fidelity, but it is **not a verbatim export of every turn in the long ChatGPT conversation**.
+### Inquiry Policy 是最值得研究的智能模块
 
-For a lossless archive of every user question, complete assistant answer, link and supported attachment, import a ChatGPT shared-conversation snapshot or official account data export and store a sanitized transcript separately. See `docs/context/README.md`.
+我甚至认为，长期来看它可能比“多 Agent 如何协作”更具有独立价值。
 
+例如今天收到 500 条新动态，Orbisarium 不应该为每条调用 Astra 进行深入研究。
 
+它可以先使用低成本、确定性筛选和轻量模型，得到 20 个值得进一步考虑的候选；再围绕其中几个展开调查。
 
-## Product-feel design checkpoint — 2026-09-29
+选择标准可以包括：
 
-A dedicated design diagnosis concluded that the current prototype is structurally strong but still feels unfinished because it lacks screen-level art direction and optical polish.
+$$
+U(a) \approx \mathbb E[\text{决策或认知改进}\mid a] -\lambda\,\operatorname{Cost}(a) -\mu\,\operatorname{Risk}(a)
+$$
 
-Key gaps:
+其中 $a$ 是下一项调查行动。
 
-- visual hierarchy;
-- optical spacing/rhythm;
-- restraint / excessive chrome;
-- icon consistency;
-- motion choreography;
-- content realism;
-- signature-interaction emphasis;
-- removal of implementation/debug language.
+这个公式是设计目标，不是我们目前可以准确计算的真实效用函数。
 
-The two intended signature interactions are:
+实践中可以先用可解释的优先级、任务约束和历史反馈近似。只有累积足够的真实评价数据后，再考虑训练调度模型或使用更严格的 Value of Information 估计。
 
-1. Entity Timeline;
-2. Local Semantic Space.
+一个优秀的 Lead Agent 应该能比较：
 
-Feature expansion should pause while Home + Library receive a dedicated V0.3 Product Feel Pass.
+- 再搜索十篇讨论文章；
+- 查看原始实验日志；
+- 查一个缺失的基线结果；
+- 对同一问题做一次简单数值验证。
 
-Read:
+然后选择最有可能改变关键判断的一项。
 
-- `docs/context/records/2026-09-29-product-feel-diagnosis.md` — preserved question + full design diagnosis;
-- `docs/design/getinformation-product-feel-v0.3.md` — actionable art-direction brief.
+主动性不等于行动数量多，而是能够选择高价值的下一步。
 
-</details>
+<a id="source-section-07"></a>
+
+## 七、Database：不是只需要一个知识图谱
+
+我建议至少区分四种数据：
+
+世界来源数据、认知状态、执行状态、个人记忆。
+
+它们可以存储在同一关系数据库中，但逻辑上不能混为一谈。
+
+### 核心数据关系
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif","fontSize":"14px","primaryColor":"#181818","primaryTextColor":"#e8e8e8","primaryBorderColor":"#333333","lineColor":"#888888","background":"#181818"}}}%%
+flowchart TD
+    S("Source") --> DV("DocumentVersion")
+    DV --> E("Evidence")
+    DV --> O("Observation")
+    O --> ES("Event / Signal")
+    E --> C("Claim / Interpretation")
+    C --> H("Hypothesis Revision")
+    H --> RQ("ResearchQuestion")
+    RQ --> RT("ResearchThread")
+    H --> OC("Opportunity Candidate")
+    OC --> NA("NextAction / Validation")
+    NA --> IR("InvestigationRun")
+    IR --> E
+    ENTITY("Entity / Work / Concept") --> H
+    ENTITY --> RQ
+    ENTITY --> ES
+    F("Feedback / Evaluation") --> H
+    F --> IR
+```
+
+[可编辑图源](records/2026-11-06-world-intelligence-architecture/core-data-relations.mmd) · [原始图像，仅供校对](records/2026-11-06-world-intelligence-architecture/assets/core-data-relations.png)。节点与连线按所提供原图复原；不同渲染器的自动布局可能不同。此图是原稿的逻辑关联示意，不是已批准的事实晋级或物理数据库设计。
+
+图中的连线是逻辑关联，不表示它们全都必须成为新的物理表，更不表示一条 Observation 会自动晋升为事实。
+
+### 建议的数据模型
+
+| 数据域   | 关键对象                                                           | 设计重点              |
+| ----- | -------------------------------------------------------------- | ----------------- |
+| 来源与原文 | `Source`, `SourceDocument`, `DocumentVersion`, `PassageAnchor` | 原件、版本、Hash、权限、可读性 |
+| 世界状态  | `Entity`, `Event`, `Assertion`, `Relation`                     | 身份、事实时间、观察时间、状态   |
+| 研究认知  | `EvidenceUse`, `Interpretation`, `HypothesisRevision`          | 支持、反对、范围、修订理由     |
+| 长期研究  | `ResearchQuestion`, `ResearchThread`, `Investigation`          | 目标、进度、障碍、下一步      |
+| 机会发现  | `OpportunityCandidate`, `Prerequisite`, `Trigger`              | 潜力、依赖条件、复查与验证     |
+| 执行    | `Task`, `Run`, `ToolCall`, `Approval`, `Checkpoint`            | 状态、重试、费用、权限       |
+| 反馈与预测 | `Feedback`, `Forecast`, `Outcome`                              | 多维评价、预测结算、校准      |
+| 个人记忆  | `Preference`, `Goal`, `MemoryRevision`                         | 来源、有效范围、用户确认、撤销   |
+
+其中许多数据语义已经可以由当前 `ResearchApplication`、Dossier、Journal 和 SourceDocumentRepository 承载。
+
+第一次实现不要照表创建二三十张新表。 先做现有结构的映射和缺口检查，优先增加能够完成一条真实认知闭环的最小字段与读写接口。
+
+### Knowledge Galaxy 怎样基于数据库实现？
+
+我不建议立刻换成 Neo4j 或大型图数据库。
+
+第一版可以这样设计：
+
+- SQLite 保存稳定对象、关系、证据、研究问题。
+- 一个研究主题可以关联多个人物、论文、项目和假说。
+- 同一个对象可以属于多个主题，使用多对多关系，不复制身份。
+- 查询得到一个有界 `Neighborhood`。
+- 前端把这个结果渲染成星系式多中心视图。
+- 点击节点和边，打开原始来源、证据、研究问题和修订历史。
+
+当前领域模型已经具备 `TrackedEntity` 与 `ResearchQuestion/Thread` 两条主轴。它们非常适合作为 Knowledge Galaxy 的起点。
+
+本地阶段优先考虑 SQLite + FTS5 + 现有对象存储。向云端扩展时，再评估 PostgreSQL + pgvector + S3/R2 对象存储。
+
+向量检索可以帮助寻找候选联系，但不能把向量相似度自动变成真实关系或因果证据。
+
+<a id="source-section-08"></a>
+
+## 八、Harness 怎么设计，才能让 Agent 真正长期运行？
+
+这里首先要分清两个不同层次。
+
+Agent Harness 负责模型调用、工具循环、会话、上下文、子任务和输出。
+
+Durable Workflow Runtime 负责一个任务在进程中断、服务器重启、模型失败或等待用户审批后，仍能够正确继续。
+
+一个成熟系统通常需要同时考虑这两者。
+
+### 我建议的 Harness 结构
+
+```
+Orbisarium Agent Runtime
+│
+├── 1. Agent Definition
+│     模型、角色、指令、工具和输出契约
+│
+├── 2. Context Builder
+│     当前目标、旧判断、相关证据、有效记忆
+│
+├── 3. Planner & Tool Loop
+│     规划、调用工具、读取结果、调整计划
+│
+├── 4. Specialist Dispatch
+│     按需委派，不固定启动多个 Agent
+│
+├── 5. State Checkpoint
+│     保存任务进度、引用、预算、停止位置
+│
+├── 6. Safety & Approval
+│     沙箱、权限、工具 allowlist、用户审批
+│
+├── 7. Observability
+│     Trace、ToolCall、失败类型、成本与延迟
+│
+└── 8. Evaluation
+      来源正确性、反证质量、研究价值、成本
+```
+
+目前 PR #3 的 `discovery/` 已经实现其中相当一部分：Codex 执行适配、MCP 工具、独立运行审计、预算与受控 Continue。
+
+所以现在最好的方案不是立即开发第二套完整 Harness。
+
+而是定义一个可替换的 `InvestigatorRuntime` 边界：
+
+```python
+class InvestigatorRuntime(Protocol):
+    def start(self, task, context, policy): ...
+    def resume(self, checkpoint, context, policy): ...
+    def cancel(self, run_id): ...
+    def events(self, run_id): ...
+```
+
+这是概念接口示例，具体数据类型需要与现有代码统一。
+
+然后接入不同执行器：
+
+| Runtime             | 优点                                 | 建议           |
+| ------------------- | ---------------------------------- | ------------ |
+| 当前 Codex SDK        | 已经在项目中真实验证工具调用和 Continue           | 近期主用         |
+| OpenAI Agents SDK   | 应用自己控制 Agent、工具、存储、审批与运行环境         | 未来第二执行器      |
+| OpenAI Agents API   | OpenAI 托管 Codex Harness，可管理长期任务与会话 | 云端候选         |
+| Responses API 自定义循环 | 自由度高                               | 只有需要特殊控制时再考虑 |
+
+OpenAI 当前官方文档对这三条 API 路线也有明确区分：Agents API 提供托管 Harness，Agents SDK 在应用内运行，而 Responses API 适合更底层的集成。
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.openai.com\&sz=32)
+
+OpenAI API+1
+
+
+
+如果未来使用托管 Agents API，还要单独评估其数据驻留、会话保存与隐私条件，不能默认与本地 Codex 登录或数据政策完全一致。
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.openai.com\&sz=32)
+
+OpenAI API
+
+
+
+### 这里还有一个你此前已经遇到过的真实问题：Context Engineering
+
+我们不能依赖原生聊天线程永远记得所有研究历史。
+
+一次新调查应由 Context Builder 从 Orbisarium 自己的持久数据中构造上下文：
+
+```
+Investigation Context
+│
+├── 当前问题 / 研究目标
+├── 上次真实进展
+├── 目前最可信的证据及准确版本
+├── 已经否定或收窄的假说
+├── 尚未解决的关键不确定性
+├── 可用工具及权限
+├── 当前预算与停止条件
+└── 相关个人记忆（仅限获准范围）
+```
+
+这里最重要的是：Context Builder 应选择相关的、仍然有效的上下文，而不是只选择语义最相似的旧文本。
+
+以前 A-SR 的资料已经保存，却被 Planner 错误判断为只有摘要，这类问题就应该成为我们的 Context Selection 回归测试。
+
+另外，如果未来换了模型、修改了工具 Schema 或迁移云端，原生 Thread 不一定可以直接恢复。应该依靠保存的研究状态重新构造任务，再建立明确的新会话交接，而不是绕过现有兼容性检查。
+
+<a id="source-section-09"></a>
+
+## 九、云端主动运行：Agent 不必一直醒着
+
+你提到类似 Dot、云端长期运行的个人 Agent，我认为这是必然要考虑的方向。
+
+但这里有一个容易误解的地方：
+
+一个能够持续数月开展工作的 Agent，不一定是一个持续数月不停止的进程。
+
+更合理的模式是：
+
+Persistent State + Scheduled Wakeup + Event-driven Execution + Durable Recovery。
+
+例如：
+
+```
+09:00  云端 Scheduler 唤醒观察任务
+       ↓
+检查来源与新增内容
+       ↓
+发现一个可能影响旧 ResearchQuestion 的变化
+       ↓
+创建 Investigation Job
+       ↓
+Agent 在预算内调查
+       ↓
+保存判断与待查项目
+       ↓
+等待下次事件或用户回应
+       ↓
+计算资源释放，研究状态仍然存在
+```
+
+下次有新证据、Webhook、用户指令或已批准的定时触发时，再恢复相应任务。
+
+这比保持一个永不结束的 LLM 推理循环更便宜、更可控，也更容易审计。
+
+### 有哪些现实技术路线？
+
+[Cloudflare & Queue-it | Safeguarding Website Performance](https://images.openai.com/static-rsc-4/A7y3R0N_SMaomLJnMjxXwZN5wXLM0zzLfS0-hD5lL_z-t0Mxf2YVaKx47fI_KFLYf3Ikbvgj7xuk752Drtkn59G0aGvb8kzpqLnUIxk50D_0wiDHKqboCvvhDVrBiAnYaw8A3kz0RBAXRInT2VO9tO04p4cEkOMiiOJlnaL83EQ?purpose=inline)
+
+Cloudflare Agents + Workflows
+
+提供持久状态、WebSocket、调度、任务唤醒与恢复。对于轻量云端 Agent 和事件驱动系统是值得研究的候选。Cloudflare 官方特别说明，长期 Agent 是能够持续唤醒和恢复的持久实体，而非永不停止的进程。
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.cloudflare.com\&sz=32)
+
+Cloudflare Agents docs+2
+
+
+
+[Brand | Temporal](https://images.openai.com/static-rsc-4/Fqt2Irxq-kWE1k-v9FydEy3AbVdqQhRwCtIuYAlxlowBdpWAQ9ce2Z6HJE06Su6vgcK-xI7inbL9irURsjm-1mCuUoChvnHB51DIG3eIzvh-7SRlWaGQd0TRKoih9uLQJMPwwwb6phOY0sb_RAxO-dXHyLvXy0rxOSyhfmV8Gl4?purpose=inline)
+
+Temporal + Python Worker
+
+更适合复杂、长时间、需要可靠重试与中断恢复的任务。可以保留既有 Python 服务，但增加运行和运维复杂度。
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.temporal.io\&sz=32)
+
+Temporal Documentation
+
+
+
+[Demystifying Agentic AI: Why LangGraph Outshines LangChain for Complex AI Workflows](https://images.openai.com/static-rsc-4/UPZLuqWIm8bqWpfJTgafB-uoJEZ1ebyX_Fr3cLr6v-R-Y3AWqpdPW-7iXUBn6hdXzev2nnRi0BTZDC21D6_N3yt6NH5WR9CIrhWYmRO88oX5LpZ3Q8smNIS69N5iJaFvCRwOHHDKC5_R9F3Xim6WK0Psnd3J2TXHU6QBK7S-5pM?purpose=inline)
+
+LangGraph
+
+适合有状态调查流程、检查点、人工介入和恢复。它区分短期线程 Checkpoint 与跨线程长期存储，这与 Orbisarium 的记忆边界比较契合。
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.langchain.com\&sz=32)
+
+Docs by LangChain
+
+
+
+注意，LangGraph 主要解决 Agent 工作流与状态编排，不等于自动提供整个平台的云端定时调度、身份认证和数据同步。
+
+### 我建议现在的部署路线
+
+| 运行位置 | 分工 |
+| --- | --- |
+| Web App / Desktop App | Timeline · Reader · Research Galaxy · Agent Activity |
+| Orbisarium API + Cognitive Kernel | 共享业务状态、权限、研究工具、事件和数据操作 |
+| Local Runtime | 本地数据库、私有浏览器、开发和深度阅读 |
+| Cloud Runtime | 持久调度、公共来源监测、获准的后台研究 |
+
+短期内推荐 Local-first + Cloud Observation 的渐进式混合架构。
+
+但它有一个必须解决的现实问题：
+
+如果云端 Agent 需要访问的研究状态只存在于你已经关机的 Mac 中，它就无法完成调查。因此必须明确哪些数据在云端持久保存、哪些通过安全同步共享、哪些只能在本地授权后访问。
+
+我不建议马上双向复制整个 SQLite。
+
+更合理的是先定义持久对象的同步接口、版本、权限、冲突处理和对象存储策略，再逐步迁移公开来源与授权的研究状态。
+
+Sites 可以成为产品 Web 入口，但Site 托管、Agent 执行和持久研究数据库仍是独立的架构决策，不应该因为选择一个部署平台就重写 Kernel。
+
+<a id="source-section-10"></a>
+
+## 十、一个真实场景：系统如何从新信息走向潜在机会？
+
+为了让架构不只是框图，我们假设 Orbisarium 观察到一条真实论文更新，内容涉及低成本推理。
+
+一次认知闭环的执行流程 · 示意
+
+1. Observation Worker
+
+   发现一项新的推理优化方法，获取原文与准确版本，区分论文陈述、实验结果和自己的分析。
+2. Kernel · Trigger Assessment
+
+   将新方法与已有 KV Cache、Edge RAG、Agent Serving 等研究问题进行关联，发现它可能改变某个既有系统瓶颈。
+3. Inquiry Policy
+
+   判断值得深入调查，选择先核查论文实验、源码与已有 Baseline，而不是立即生成结论。
+4. Lead Agent + Specialists
+
+   Source Investigator 检查实验依据；Mechanism Analyst 分析优化机制；Opportunity Explorer 寻找可迁移的场景；Reviewer 寻找反例。
+5. Research State Manager
+
+   保存一个有具体前提、来源、反证与下一步行动的 Opportunity Candidate，不自动宣称科研创新已被证明。
+6. App · Discovery View
+
+   主动展示：某项新优化可能使一个过去不经济的部署场景变得值得重新评估。用户可以展开证据、机制图和其他解释。
+7. Feedback & Reconsideration
+
+   用户决定暂时保存；之后新论文或成本变化出现，系统重新检查这一机会的前提条件。
+
+整个过程中，每次调查不是一篇新的孤立 Markdown。
+
+它应该形成可追溯的对象关系，例如：
+
+```
+Research Thread: Efficient Edge Intelligence
+│
+├── 已有瓶颈：推理成本与延迟
+├── 先前研究：KV Cache / Edge RAG
+├── 新证据：某项推理优化
+├── 机制假说：特定条件下可减少资源需求
+├── 机会候选：重新评估过去不可行的部署方式
+├── 反证：可能不适用于目标模型或硬件
+└── 下一步：最小复现或成本比较
+```
+
+这样，Orbisarium 就真正拥有了“研究连续性”。
+
+而研究过程中产生的关系可以进入 Knowledge Galaxy 的候选层，通过同一对象连接多个研究主题。
+
+<a id="source-section-11"></a>
+
+## 十一、现代软件工程上还需要三个重要约束
+
+### 1. 采用清晰的 Domain Ownership
+
+我建议保持一个 Python Backend 和现有 React App，不急着拆微服务。
+
+采用 DDD 的思想明确：哪个模块拥有某类对象的写入规则、谁有权修改它。
+
+同时可以适度采用 CQRS 思想：复杂的 Knowledge Galaxy、Timeline、Research Brief 使用专门的读取投影，但最终事实和审批仍经过统一 Application Service。
+
+例如，Agent 不能为了方便直接向 `assertions` 表写入结论。它应调用 `propose_assertion`，由内核检查权限、来源、版本和审批。
+
+### 2. 使用事件驱动，但不要无限事件链
+
+我建议逐步引入少量明确的 Domain Events：
+
+```
+SourceVersionCaptured
+CandidateChangeDetected
+InvestigationRequested
+HypothesisProposed
+EvidenceContradictionFound
+ResearchReviewRequested
+OpportunityReconsiderationDue
+UserFeedbackRecorded
+```
+
+事件只表达已经发生的事情或被批准的请求。
+
+例如 `SourceVersionCaptured` 不代表论文结论正确；`HypothesisProposed` 不代表机会成立。
+
+每个后台任务应有唯一 ID、幂等键、执行结果、重试策略和失败记录。需要可靠投递时可以采用 Transactional Outbox，而不是数据库刚写完就临时发一个容易丢失的消息。
+
+最重要的是限制自动分支的数量与总预算。一次调查可以提出十个可能问题，但不应该自动再启动十个无界调查。
+
+### 3. 让可视化成为 Kernel 的读取能力
+
+Knowledge Galaxy 不应独立保存另一份“星系真相”。
+
+应该由现有关系、研究和证据服务产生一个明确的数据视图：
+
+```
+ResearchGraphView
+├── nodes
+│   ├── id
+│   ├── type
+│   ├── title
+│   └── themeMemberships
+│
+├── edges
+│   ├── sourceId
+│   ├── targetId
+│   ├── relationshipType
+│   ├── evidenceRefs
+│   └── epistemicState
+│
+└── timeRange / filters / layoutHints
+```
+
+前端再决定如何将主题表现为中心星体、共享节点、卫星和跨主题桥接。
+
+而且同一个关系数据应该可以切换为时间线、证据列表或机制图。
+
+因为最好的可视化不是永远展示一张星图，而是根据用户想理解的问题选择正确的表达。
+
+<a id="source-section-12"></a>
+
+## 十二、真正衡量 Orbisarium 是否进步的 Evals
+
+这一部分我建议从第一版 Inquiry Engine 开始就保留。
+
+| 能力                     | 怎样验收                   |
+| ---------------------- | ---------------------- |
+| Observation Fidelity   | 是否正确获取原始内容、时间、来源与完整性   |
+| Evidence Grounding     | 关键主张是否能准确回到支持或反对它的原始版本 |
+| Inquiry Efficiency     | 是否选择了比无目的搜索更有价值的下一步    |
+| Competing Explanations | 是否考虑重要的替代解释和混杂因素       |
+| Opportunity Quality    | 是否提出具体、合理、值得继续的方向      |
+| Research Continuity    | 能否复用旧结果，并在证据变化后正确复查    |
+| Forecast Calibration   | 有明确期限的概率预测是否长期校准       |
+| User Value             | 是否真正节省时间、启发新认识或改变决策    |
+| Cost & Reliability     | 工具费用、失败率、恢复率、时间和重复工作   |
+
+我特别建议建立一个小型 Orbisarium Evaluation Corpus，使用真实论文、财报、政策变化和过去发生过的研究纠错案例。
+
+但必须区分：历史回顾用于测试取证与推理，不能证明 Agent 具有真正的未来预测能力。
+
+未来预测应提前登记假说、期限和判定标准，再等待真实结果。
+
+更重要的是做对照：
+
+同一个问题，直接使用 ChatGPT Work，与使用 Orbisarium 的持久研究状态和主动调查流程，各自实际发现了什么？
+
+如果 Orbisarium 只比 Work 多生成一些漂亮图表，却没有改善来源忠实度、研究连续性和发现价值，就需要重新审视架构。
+
+<a id="source-section-13"></a>
+
+## 十三、从今天的进度到长期架构，我建议按这六个里程碑实施
+
+这里我会比较坚决地控制范围，不再让 Orbisarium 陷入“设计巨大系统、但用户还没有真正用起来”的情况。
+
+| 里程碑                                | 主要交付                                            | 是否现在优先       |
+| ---------------------------------- | ----------------------------------------------- | ------------ |
+| S0 · Engineering Baseline          | 整合 PR #1–#10 的依赖和测试基线，确保主线清楚                    | 优先           |
+| S1 · Unified Research Loop         | PR #10 真实阅读接通 PR #3 Agent 调查、提案与 ResearchThread | 优先           |
+| S2 · Proactive Inquiry V1          | 新信号触发候选调查、优先级、停止与复查                             | 第二步          |
+| S3 · Opportunity & Belief Revision | 跨领域联系、机会候选、反证与旧判断影响追踪                           | 第三步          |
+| S4 · Knowledge Galaxy              | 多中心主题、共享节点、时间与证据探索                              | 并行设计，核心稳定后开发 |
+| S5 · Durable Cloud Agency          | 云端任务唤醒、同步、持续观察、恢复和主动通知                          | 稳定后迁移        |
+
+S0 很重要，因为最新 PR #10 仍叠加在之前的 Draft PR 上，而不是直接基于已经整合的 `main`。若不先治理工程基线，新功能开发会继续扩大集成风险。
+
+### 我认为下一轮 Work 应先完成什么？
+
+不是让它一次性实现上述八个模块。
+
+应该给它一个明确的任务：
+
+Orbisarium Cognitive Kernel — Vertical Slice V0.1
+
+要求从 PR #10 选择一条真实采集到的信息，在现有 Workbench 内完成：
+
+```
+Captured Source
+      ↓
+Research Trigger Candidate
+      ↓
+Inquiry Decision
+      ↓
+Codex Investigation
+      ↓
+Evidence / Hypothesis / Opportunity Candidate
+      ↓
+User Review
+      ↓
+Persistent ResearchThread
+      ↓
+Reconsideration on New Evidence
+```
+
+同时记录从用户发起、系统主动触发、工具调用到最终结果之间的所有关键状态。
+
+第一轮只需要一个 Lead Investigator；Skeptical Reviewer 可以作为一次独立的受限工具任务。
+
+如果一个主 Agent 就能完成高质量调查，不需要为了展示 Multi-Agent 架构而额外增加三个 Specialist。
+
+这里可以沿用现有模型运行审批，不自动开启新的定时任务或外部付费服务。
+
+<a id="source-section-14"></a>
+
+## 十四、我认为最值得长期研究的两个核心技术问题
+
+最后，我想再把整套架构收束到两个可能具有真正技术深度的研究主题。
+
+### A. Active Inquiry & Value of Information
+
+一个长期运行的智能系统，怎样决定什么值得调查，以及调查到什么程度？
+
+这涉及主动学习、贝叶斯决策、信息价值估计、Bandit、预算约束的规划，以及 Agent 自身的评价与控制。
+
+它决定 Orbisarium 能否从信息采集走向有选择的自主探索。
+
+### B. Persistent Epistemic Memory & Belief Revision
+
+怎样让一个 Agent 在持续接收可能相互矛盾、时效不同、可靠性不同的信息时，保持有依据、可纠错且可继续的认知状态？
+
+这涉及时间知识图谱、来源追溯、证据依赖、长期记忆、Context Engineering 和假说修订。
+
+它决定系统是否真正积累认识，而不是只积累越来越多的文本。
+
+我认为这两项比“做一个巨大 Multi-Agent Orchestra”更接近你真正想创造的独立能力。
+
+<a id="source-conclusion"></a>
+
+## 最终架构建议
+
+我会把 Orbisarium 定位成：
+
+产品层： 一个主动的个人世界智能工作台，让用户阅读、理解、发现并探索。
+
+认知内核： 一个由 Research State、Inquiry Policy 和 Feedback 驱动的持续学习与修订系统。
+
+Agent 层： 一个 Lead Inquiry Agent，按需调用专业 Agent 与工具，不预设庞大的层级组织。
+
+执行层： 确定性 Workflow Controller 负责运行、调度、恢复、预算与权限。
+
+数据层： 来源与版本、证据、研究状态、执行状态和个人记忆分层管理，保持同一套业务真相。
+
+部署层： 先本地完整闭环，再渐进接入 Cloud Runtime；云端 Agent 靠持久状态、事件和定时唤醒保持主动性，而不是持续空转。
+
+这套设计也允许未来替换 Codex、采用新的 Agent SDK、增加 Sandbox、数学概率模型、专业分析工具或更强的多 Agent 编排。
+
+Orbisarium 最不应该被替换的，不是某个模型或 Harness，而是它长期建立的世界理解、研究历史、潜在联系、纠错记录，以及选择下一步探索的能力。
+
+如果要用一句软件工程语言总结，我会称它为：
+
+An evidence-grounded, event-driven, agent-native cognitive system with durable research state and adaptive inquiry orchestration.
+
+中文就是：一个以证据为基础、事件驱动、Agent 原生，拥有持久研究状态和自适应调查编排能力的认知系统。
+
+这既保留了你想做的宏大叙事，也让我们能够从当前已经运行的 Orbisarium，一步一步真正实现它。
