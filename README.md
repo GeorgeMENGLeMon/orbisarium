@@ -1,6 +1,6 @@
 # Orbisarium
 
-**仓库分工：**这里是 Orbisarium 的私有产品主线；[Gitee 课程版](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/codex/repository-governance-v01)保留独立运行原型与软件工程报告。先看[两仓地图与同步边界](docs/collaboration/repositories.md)，不要把当前默认 `main` 视作最新工作分支。
+**仓库分工：**这里是 Orbisarium 的私有产品主线；[Gitee 课程版](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/codex/workbench-idea-handoff-20261023)保留独立运行原型与软件工程报告。先看[两仓地图与同步边界](docs/collaboration/repositories.md)，不要把当前默认 `main` 视作最新工作分支。
 
 ## Make Possibility Visible.
 

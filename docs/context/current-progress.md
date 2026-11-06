@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-**2026-11-06｜两仓协作整理：**[主工程／课程版地图](../collaboration/repositories.md)记录默认 `main` 与工作分支的差距、课程独立原型和报告入口、149 个源文件的导出基线及隐私／回流规则。课程侧新增团队导航与只读共享快照检查；未刷新产品／课程核心、未合并主线、未夹带原目录的报告与研究草稿。已按用户确认将 GitHub 仓库更名为 `GeorgeMENGLeMon/orbisarium`，保持私有、默认分支与本地包名不变；Gitee 名称不变。
+**2026-11-06｜两仓协作整理：**[主工程／课程版地图](../collaboration/repositories.md)记录默认 `main` 与工作分支的差距、课程独立原型和报告入口、149 个源文件的导出基线及隐私／回流规则。课程侧在独立检出中新增团队导航与只读共享快照检查，提交 `46e8e9b`，Gitee 写入认证待完成，未记作远端发布；未刷新产品／课程核心、未合并主线、未夹带原目录的报告与研究草稿。已按用户确认将 GitHub 仓库更名为 `GeorgeMENGLeMon/orbisarium`，保持私有、默认分支与本地包名不变；Gitee 名称不变。
 
 **2026-11-06｜完整讨论与原生富文本检查点：**[架构讨论记录](records/2026-11-06-world-intelligence-architecture/README.md)保留本次提供回答的十四节、最终建议及完整原始导出，新增[组件化阅读稿](records/2026-11-06-world-intelligence-architecture/reading.html)：实际图标、卡片、分栏、连接图、纵向步骤、代码复制与图表展开；完整 Markdown 和 Mermaid 图源继续保留。这是文档呈现，不是 App 前端改版。九份 PNG 附件映射到五张不改动的校对原图。总交接新增[来源入口与边界](getinformation-chat-handoff.md#architecture-chat-record)。文档分支 `codex/architecture-chat-record-v01` 从既有愿景文档头 `e3b583d04bd4e7913f3deb0f18c776c75b327435` 接续；这是记录复原，不批准新架构、运行时、调度、迁移、费用或主线合并，也不宣称恢复未提供的其他 Chat 消息。
 

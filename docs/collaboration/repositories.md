@@ -7,7 +7,7 @@
 | 资产 | 权威与入口 |
 | --- | --- |
 | 完整产品 | 本仓库的有效代码、批准契约、[当前进度](../context/current-progress.md)和[总交接](../context/getinformation-chat-handoff.md)；私有访问需另行授权 |
-| Gitee 课程版 | [课程仓库](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026)，本次整理分支 `codex/repository-governance-v01`；保留课程报告与独立运行切片 |
+| Gitee 课程版 | [课程仓库](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026)，当前远端工作分支 `codex/workbench-idea-handoff-20261023`；本次整理分支 `codex/repository-governance-v01` 尚待写入认证 |
 | Make 源码 | 私有 `GeorgeMENGLeMon/my-information-research-figma-prototype`；历史视觉／实现参考，不自动等于主工程产品 |
 | 批准视觉 | [Figma 约定](../architecture/figma-visual-source-of-truth.md)；课程报告图、Make 探索及架构阅读稿不自动替代它 |
 
@@ -32,6 +32,10 @@
 - 课程代码来源：`483e6097a33fd40baee028ca5442cd6eea67994c`，原导出清单含 149 个源文件与 9 个课程专用文件。不能宣称已与新产品代码完全相同。
 - `docs/contracts/ui-read-model-v0.1.ts` 与课程副本哈希相同，`37cb526eca92ffd3bdb75b4c66f6734c912f77b6cce6bd4a12c7ae81f68dd120`；不重复导出第二个类型来源。
 - 课程已有独立原型与报告，缺的是明确入口、实现对照及持续同步规则。本轮新增课程核心导读、软件工程索引、贡献规则、同步地图和只读哈希检查，不批量发布私人总交接或完整聊天。
+
+**本轮交付状态：**GitHub 仓库更名已完成并保持私有。Gitee 整理提交为 `46e8e9b333bce5a65eab673336fdda92f2ce415d`，位于独立本地检出；HTTPS 写入未获得可用凭据，SSH 主机校验也未通过，因此未记作已推送。没有导出密码、令牌或跳过主机验证。课程原远端分支仍为上面的已核验基线。
+
+**本轮验证：**课程代码 91 项后端测试、7 项新只读同步检查测试、149 个共享文件哈希、375 个本地链接目标与 4 幅 Mermaid 解析通过；无前端／模型／采集变更，未重新运行前端验收。
 
 ## 同步与回流
 
