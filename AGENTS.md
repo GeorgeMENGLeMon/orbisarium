@@ -70,6 +70,14 @@ For substantial Work tasks:
 - Treat `docs/context/getinformation-chat-handoff.md` as the current semantic handoff, not as a verbatim transcript. Follow its linked Figma/architecture authority docs for the actual approved state.
 - When a meaningful design/Make/implementation checkpoint is approved, refresh the handoff and source index so a new chat can resume without reconstructing the discussion from memory.
 
+## Document Writing and Visuals
+
+- For documents and reader-facing reports, follow the [text-first visual-authoring agreement](docs/context/getinformation-chat-handoff.md#document-visual-authoring). Text must independently explain all substantive content; figures supplement rather than replace explanations, definitions, assumptions, formulas, evidence and limitations.
+- Proactively use component-based rich text, icon-led sections, columns, connected architecture views, vertical steps, diagrams and figures where they improve understanding. Match the content and reading task; do not impose decorative cards or a figure quota.
+- Preserve editable component/diagram sources. For Markdown delivery, export the relevant bounded component or figure as a portable SVG or PNG and embed it with a relative path, useful alt text and caption. Retain a link to the editable/interactive original when relevant.
+- Use genuine text/shape SVG for suitable vector figures; use PNG when complex browser layout or host support makes it the safer fallback. Do not present raster-in-SVG wrappers or `foreignObject`-dependent HTML as portable vector output. Keep ordinary prose native and do not turn whole documents into images.
+- Check text completeness with figures removed, then verify actual exports and their Markdown embedding for content, legibility, clipping, connectors, fonts, contrast and source-version consistency. Mark untested hosts explicitly; do not claim a policy update implements or retrofits an export pipeline. This is document authoring, not permission to alter Approved Figma or the product UI.
+
 ## Figma Visual Authority
 
 - Before any GetInformation WebUI visual/layout change, read `docs/architecture/figma-visual-source-of-truth.md`.

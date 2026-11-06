@@ -2,6 +2,8 @@
 
 Status: active.
 
+2026-11-06 authoring agreement: [Text-complete first, then component-rich visuals and SVG/PNG Markdown delivery](getinformation-chat-handoff.md#document-visual-authoring). Proactive, content-appropriate cards/icons/columns/steps/diagrams supplement independently complete prose. Editable sources, portable static exports and actual host checks remain separate; this does not retrofit existing documents or implement a product export pipeline.
+
 2026-11-06 component-reading checkpoint: [Chat-like reading edition: cards, icons, columns, connectors and vertical steps](records/2026-11-06-world-intelligence-architecture/reading.html), with [reproducible renderer and layout](records/2026-11-06-world-intelligence-architecture/rich-layout.json). This is document presentation only; the App is unchanged.
 
 2026-11-06 source restoration: [Complete supplied architecture discussion in native rich text](records/2026-11-06-world-intelligence-architecture/README.md), [unchanged source export](records/2026-11-06-world-intelligence-architecture/source.txt), and [attachment/restoration manifest](records/2026-11-06-world-intelligence-architecture/restoration.json). Fourteen sections plus the conclusion, all source tables/code/text, native tables/text sections/code/math, an expanded editable graph, and five unchanged PNG references mapped to nine attachments (not embedded in the reading body). This is source preservation, not adoption of a new architecture or certification of the source's current technical claims.
