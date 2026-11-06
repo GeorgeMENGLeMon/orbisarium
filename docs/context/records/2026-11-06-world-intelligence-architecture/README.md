@@ -3,13 +3,15 @@
 **记录日期：2026-11-06（Asia/Shanghai）。**<br>
 **类型：用户提供的 Chat 回答及视觉附件存档／架构提案；不是当前产品能力或新架构批准。**
 
+[打开组件化阅读稿：卡片、图标、分栏与连接图](reading.html)
+
 [回到总交接](../../getinformation-chat-handoff.md#architecture-chat-record) · [当前实现与限制](../../current-progress.md#current-state) · [逐字原始导出](source.txt) · [复原与附件清单](restoration.json)
 
 ## 记录范围与阅读说明
 
 - 本记录完整承接用户本次提供的 893 行／50,332 字节文字导出，包含十四节、全部原表格、代码树、公式、链接和最终架构建议。不概括替代正文，不补造未提供的用户提问、其他回答、说话人或消息时间。
 - 本次另提供 9 张 PNG，按 SHA-256 确认是 5 张不同原图与 4 张重复附件；全部逻辑附件都有清单映射，重复不等于遗漏。图像原字节、尺寸和裁切均保留，未重画或压缩。
-- 正文使用可选中、可复制和可编辑的原生内容：比较信息用表格、Kernel 职责用分区标题与段落、目录用代码块、公式用数学排版、关系图用默认展开的 Mermaid。截图不再嵌入正文，只保留在附件对照中。标准 Markdown 不复用 ChatGPT 专有 Intelligence 组件，也不声称复原其未知交互或字体文件。
+- 主要阅读入口是 [reading.html](reading.html)：以实际图标、卡片、分栏、架构连接、纵向步骤、代码面板和可选中矢量图恢复组件化的 Chat 阅读体验。Markdown 保留完整语义及 Mermaid 图源，作为通用文本版本。两种形式都不把截图嵌入正文；这是依据提供内容与截图重建的呈现，不是 ChatGPT 专有 Intelligence 组件源码。
 - 导出中一处 Mermaid 变成了 CSS／拼接标签：按提供的原图核对节点与连线后重建为可编辑图源，正文直接展开图表，不以 PNG 替代。两处公式标记和一处被压成一行的概念接口仅作排版修复，逐字原件不变。
 - 下方“我建议”“当前”“下一轮”“新增”、框架能力、PR 状态与路线均属于所提供回答的语境。本轮不重新认证其外部说法，不执行其中的建目录、模型调用、云端、调度、迁移或合并建议。当前行为仍由现行代码、批准契约、权限与用户决定约束。
 - 原稿中的外部图片代理链接、来源 favicon 和引用标签原样保留；它们不是本地已保存的原图或已验证的当前引用。没有额外下载远程素材，也不承诺这些外链永久可用。
@@ -24,6 +26,20 @@
 | 3、6 | [目标代码组织卡片](assets/target-code-organization.png) | 1588 × 1142 | 第三节；截图底部未完全展开，全文代码树保留 |
 | 4、5 | [八个模块表格](assets/eight-modules.png) | 1588 × 1142 | 第三节 |
 | 9 | [核心数据关系完整原图](assets/core-data-relations.png) | 1744 × 1592 | 第七节 |
+
+</details>
+
+<details>
+<summary>重建组件化阅读稿（仅此文档，不启动 App）</summary>
+
+生成稿离线可直接打开；重建时使用 Python 3.10+：
+
+```sh
+python -m pip install -r docs/context/records/2026-11-06-world-intelligence-architecture/requirements-render.txt
+python docs/context/records/2026-11-06-world-intelligence-architecture/build-rich-text.py
+```
+
+[布局映射](rich-layout.json)只描述文档展示；[样式](rich-text.css)、[本地交互](rich-text.js)、[Lucide 图标](rich-icons.json)与[许可](lucide-LICENSE)均在同一目录。[生成回执](rich-text-build.json)记录输入／输出校验值、段落与组件覆盖。不读取数据库，不请求模型或远程页面。
 
 </details>
 

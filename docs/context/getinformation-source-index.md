@@ -2,6 +2,8 @@
 
 Status: active.
 
+2026-11-06 component-reading checkpoint: [Chat-like reading edition: cards, icons, columns, connectors and vertical steps](records/2026-11-06-world-intelligence-architecture/reading.html), with [reproducible renderer and layout](records/2026-11-06-world-intelligence-architecture/rich-layout.json). This is document presentation only; the App is unchanged.
+
 2026-11-06 source restoration: [Complete supplied architecture discussion in native rich text](records/2026-11-06-world-intelligence-architecture/README.md), [unchanged source export](records/2026-11-06-world-intelligence-architecture/source.txt), and [attachment/restoration manifest](records/2026-11-06-world-intelligence-architecture/restoration.json). Fourteen sections plus the conclusion, all source tables/code/text, native tables/text sections/code/math, an expanded editable graph, and five unchanged PNG references mapped to nine attachments (not embedded in the reading body). This is source preservation, not adoption of a new architecture or certification of the source's current technical claims.
 
 2026-11-06 documentation checkpoint: [Complete vision and narrative — Make Possibility Visible.](getinformation-chat-handoff.md#vision-narrative), including mission, the three narrative directions, WHY/HOW/WHAT, discovery access, constellation imagery and working language. User-provided company analogies are explicitly unverified here; aspirational language is not a capability, visual-design, architecture or execution approval.
