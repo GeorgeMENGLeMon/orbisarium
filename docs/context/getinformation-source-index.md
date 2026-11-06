@@ -30,6 +30,10 @@ This index points to the source artifacts behind the living handoff. It is inten
 
 Real-input requirements checkpoint, 2026-11-02: [Scholar Related Research / person-following acceptance](getinformation-chat-handoff.md#scholar-related-research-acceptance) separates recommendation, authorship, topic relevance and interruption value. [Sanitized fixture and 18 designed cases](ui-grounded-fixtures/scholar-related-research-acceptance-v0.1.json) preserve public metadata/provenance, explicitly fictional counterexamples and `NOT_RUN` product status. The private selected email and downloaded source bodies stay local; manual source review is not App/Agent acceptance. Stacked branch: `codex/scholar-related-research-acceptance-v01`, based on PR #8 / #7; no runtime authorization or implementation change.
 
+## Repository collaboration
+
+- [Private product mainline / Gitee course edition: exact baselines, core reuse, reports, privacy and contribution routing](../collaboration/repositories.md). No whole-repository mirror or automatic main merge.
+
 ## Current living handoff
 
 - [Current progress: verified implementation branch, checkpoint, limitations and next task](current-progress.md)
