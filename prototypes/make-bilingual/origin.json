@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "upstreamRepository": "https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype",
   "upstreamCommit": "3fa2d6a69906bacbe331e616407b04198f38743e",
-  "status": "LOCALIZED_PROTOTYPE_DERIVATIVE_NOT_NEW_PRODUCT_OR_APPROVED_VISUAL_BASELINE",
-  "originalSource": "Retained unchanged; this derivative adds UI localization and a local-only Research Partner interaction.",
+  "status": "PROTOTYPE_DERIVATIVE_WITH_OPT_IN_LOCAL_WORKPAD_NOT_NEW_APPROVED_VISUAL_BASELINE",
+  "originalSource": "Retained unchanged; derivative provides bilingual UI, static interaction preview, and explicit model-free local reading/notes mode.",
   "sharedCanonicalResources": [
     {
       "path": "docs/contracts/ui-read-model-v0.1.ts",
@@ -12,13 +12,17 @@
     {
       "path": "docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json",
       "sha256": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489"
+    },
+    {
+      "path": "webui/src/api/workbench.ts",
+      "sha256": "508c7a55b368e36442a946e217c5573e4eb8645a9d959075ebd5d516a1fadd03"
     }
   ],
   "sourceFiles": [
     {
       "path": "src/App.tsx",
       "upstreamSha256": "c40ebbd93fbe0797ba06c4e3609ffce69362294533369f0ec34c2a7740c24ee9",
-      "derivedSha256": "a89ba9380927b5c737c619b1610b6bd53e6123c1aeffd0544f11a16ca29e9ea1"
+      "derivedSha256": "f3ebaa86b0cef7485f18d1ebc1e64f71cc4df4c803e99f261e5537ff6df9d117"
     },
     {
       "path": "src/components/library/LibraryColumn.tsx",
@@ -53,12 +57,12 @@
     {
       "path": "src/components/operations/OperationsDrawer.tsx",
       "upstreamSha256": "7d15decd217827e630d41f6f10ebb63f6bea068975651ccb719acd0bb871e0e0",
-      "derivedSha256": "611da22c6e6db9c16864c184a1c81f5db6e6df39e3b231a479671cf1f8927987"
+      "derivedSha256": "441ad1ce6d31ec12ad80c48b22ae1e77c33f591572f4459c706578b5b4ec75d8"
     },
     {
       "path": "src/components/partner/ResearchPartner.tsx",
       "upstreamSha256": null,
-      "derivedSha256": "604be3a267fe07503d5724bf511db830d92c02766a9322243df05cc330dc6c4d"
+      "derivedSha256": "48b66c2f159ffd0fbce3e59adb5eae1283be8ebd0bd21df427bb43a6638593b5"
     },
     {
       "path": "src/components/partner/currentContext.ts",
@@ -168,12 +172,47 @@
     {
       "path": "src/i18n/messages.json",
       "upstreamSha256": null,
-      "derivedSha256": "40c03a6fb6d1f1f2c5e0b0a06d01504be1c2d8ca0fd06060b10b7094d13d3930"
+      "derivedSha256": "e05b12b9183a38586845bf7b5145ab39d8cc6df9bd960e9357a53c3c9d27ed63"
     },
     {
       "path": "src/index.css",
       "upstreamSha256": "925f3ee34489ba109def711227f43c09445fb62af6a484e19638233b9cef3739",
-      "derivedSha256": "142f17db44eaae89c73b2c4142bc9a8d4b2a6b3476388eff41a4a9a139cd1c36"
+      "derivedSha256": "aa7e0c43b80227770ee1569891615fc8df8d5dbf386a8911342556443f6b20ff"
+    },
+    {
+      "path": "src/local/LocalPartner.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "539ee274f832531f16b0575fbfa4906a5fcd8ee03adbe325e3b1c9c3b58fe2c5"
+    },
+    {
+      "path": "src/local/LocalReader.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "83a0dcacab9e23f101b3c72d4738ba0114e9e8a43e936fd00b3056a08ed709ae"
+    },
+    {
+      "path": "src/local/LocalState.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "42ae122781854ff4b8c5c79f62829ee6df4b7bd24eed57a812dddad568b98177"
+    },
+    {
+      "path": "src/local/LocalWorkspace.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "924776e97cc15c151a8bcbb23ba07010e96013bfdba4faa6e098f280841a8a62"
+    },
+    {
+      "path": "src/local/Markdown.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "c8ce70d7b9eeb7a46636778e43a53a11f32832ba655b940470d01f6abf0c6e8b"
+    },
+    {
+      "path": "src/local/api.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "015adb02d893e3e6130ab1e3d128492c4f9e8a30e7fc0d2853b7f1a11060fc7a"
+    },
+    {
+      "path": "src/local/model.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "9683577e60be65fac8db39d4e9099620506d84426a3f6ad95087c22e340d607c"
     },
     {
       "path": "src/main.tsx",

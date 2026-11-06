@@ -46,7 +46,11 @@ class AnnotationUpdate(BaseModel):
 
 
 def create_workbench_app(root: Path, *, start_worker=True, research_services=None, discovery_worker_python=None,
-                         discovery_read_only=False, public_collection=False):
+                         discovery_read_only=False, public_collection=False, local_workpad=False):
+    if local_workpad and (public_collection or discovery_worker_python):
+        raise ValueError('Local workpad cannot enable collection or native execution')
+    if local_workpad:
+        start_worker = False
     if public_collection:
         from getinfo.workbench.collection import mark_workspace
         mark_workspace(root)
@@ -95,6 +99,9 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
         runner.importer = lambda url: capture(url, fetcher=PublicSession(runner.stop))
     from getinfo.discovery.routes import install_routes
     install_routes(app, store, enabled=bool(discovery_worker_python), readable=discovery_read_only)
+    if local_workpad:
+        from getinfo.workbench.research_notes import install_routes as install_note_routes
+        install_note_routes(app, store)
     token = secrets.token_urlsafe(32)
     server_lock = FileLock(str(store.root / "server.lock"), timeout=0)
 
@@ -125,6 +132,15 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
                 {"error": {"message": "Cross-origin access is disabled"}}, status_code=403
             )
         if request.method not in ("GET", "HEAD", "OPTIONS"):
+            if local_workpad:
+                import re
+                path = request.url.path
+                allowed = (
+                    request.method == 'POST' and path == '/api/v1/workbench/workpad/notes'
+                    or request.method == 'PATCH' and re.fullmatch(r'/api/v1/workbench/events/[^/]+/state', path)
+                )
+                if not allowed:
+                    return JSONResponse({'error': {'message': 'This workpad only saves manual notes and reading state'}}, status_code=403)
             if (
                 origin != expected
                 or not secrets.compare_digest(request.headers.get("x-workbench-token", ""), token)

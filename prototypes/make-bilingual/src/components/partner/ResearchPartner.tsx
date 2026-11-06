@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ArrowRight, Check, CircleUserRound, ExternalLink, FileSearch, GitCompareArrows, Lightbulb, Link2, SearchCheck, ShieldCheck, Unplug, X } from 'lucide-react'
 import { useI18n } from '../../i18n/I18n'
 import { useAppState } from '../../state/AppState'
 import { currentPartnerContext } from './currentContext'
-import { cancelTask, makeTaskDraft, reviewTask, type TaskDraft, type TaskIntent } from './taskModel'
+import { cancelTask, makeTaskDraft, reviewTask, type TaskDraft, type TaskIntent, type PartnerContext } from './taskModel'
 
 type Tab = 'workpad' | 'tasks' | 'findings' | 'review'
 const tabs: Tab[] = ['workpad', 'tasks', 'findings', 'review']
@@ -28,7 +28,7 @@ function PartnerAvatar({ small = false }: { small?: boolean }) {
   </span>
 }
 
-export function ResearchPartner() {
+export function ResearchPartner({ localContent, localContext, openRequest = 0, closeRequest = 0 }: { localContent?: ReactNode; localContext?: PartnerContext | null; openRequest?: number; closeRequest?: number }) {
   const { t } = useI18n()
   const { state } = useAppState()
   const [open, setOpen] = useState(false)
@@ -42,7 +42,7 @@ export function ResearchPartner() {
   const closeButton = useRef<HTMLButtonElement>(null)
   const tabButtons = useRef<Array<HTMLButtonElement | null>>([])
   const serial = useRef(0)
-  const context = currentPartnerContext(state)
+  const context = localContent ? localContext ?? null : currentPartnerContext(state)
   const pending = tasks.filter(task => task.status === 'awaiting_review')
   const reviewQueue = [...pending.filter(task => task.id === activeTask), ...pending.filter(task => task.id !== activeTask)]
 
@@ -72,6 +72,8 @@ export function ResearchPartner() {
   }, [open])
 
   useEffect(() => { if (state.operationsOpen) setOpen(false) }, [state.operationsOpen])
+  useEffect(() => { if (openRequest > 0) setOpen(true) }, [openRequest])
+  useEffect(() => { if (closeRequest > 0) setOpen(false) }, [closeRequest])
 
   const navigateTabs = (event: KeyboardEvent, index: number) => {
     let next: number
@@ -117,14 +119,14 @@ export function ResearchPartner() {
     {open && <section id="research-partner-window" className="gi-partner-window gi-popover" role="dialog" aria-modal="false" aria-labelledby="research-partner-title">
       <header className="gi-partner-header">
         <PartnerAvatar small />
-        <div className="min-w-0 flex-1"><h2 id="research-partner-title">{t('Research partner')}</h2><p><Unplug size={11} />{t('Execution not connected')}</p></div>
+        <div className="min-w-0 flex-1"><h2 id="research-partner-title">{t('Research partner')}</h2><p><Unplug size={11} />{t(localContent ? 'No model connected' : 'Execution not connected')}</p></div>
         <button ref={closeButton} type="button" className="gi-control gi-partner-icon" aria-label={t('Close research partner')} onClick={() => close(true)}><X size={16} /></button>
       </header>
       <div className="gi-partner-attached">
-        <div><Link2 size={12} /><span>{t('Current context')}</span>{context && <span className="ml-auto">{t(context.dataset === 'synthetic' ? 'SYNTHETIC' : 'GROUNDED')}</span>}</div>
+        <div><Link2 size={12} /><span>{t('Current context')}</span>{context && <span className="ml-auto">{t(localContent ? 'Local workspace' : context.dataset === 'synthetic' ? 'SYNTHETIC' : 'GROUNDED')}</span>}</div>
         <p data-partner-context>{context?.label ?? t('No selected material')}</p>
       </div>
-      <div role="tablist" aria-label={t('Partner workspace')} className="gi-partner-tabs">
+      {localContent ?? <><div role="tablist" aria-label={t('Partner workspace')} className="gi-partner-tabs">
         {tabs.map((value, index) => <button key={value} ref={node => { tabButtons.current[index] = node }} type="button" role="tab" id={`partner-tab-${value}`} aria-controls={`partner-content-${value}`} aria-selected={tab === value} tabIndex={tab === value ? 0 : -1} className="gi-control" onClick={() => setTab(value)} onKeyDown={event => navigateTabs(event, index)}>
           {t(tabLabels[value])}{value === 'tasks' && ` ${tasks.length}`}{value === 'review' && ` ${pending.length}`}
         </button>)}
@@ -172,7 +174,8 @@ export function ResearchPartner() {
           </section>)}
         </div>}
       </div>
-      <footer><span>{t('Prototype')}</span><span>{t('No model or collection connected')}</span></footer>
+      </>}
+      <footer><span>{t(localContent ? 'Local workspace' : 'Prototype')}</span><span>{t('No model or collection connected')}</span></footer>
     </section>}
   </div>
 }
