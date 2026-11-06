@@ -145,7 +145,7 @@ flowchart LR
 
 **文档检查点：**本次将完整愿景、需求、方法、实现与复现编排成一份参考书，核心 Chat 原文保留，进度和地图成为派生视图。已做的文档／样例和视觉检查见本书 §18.4；产品功能状态没有因此增加。
 
-**本地展示入口：**保留的 Figma Make 原型可用 `orbi-proto` 打开，安装与限制见 §13.3.3。它只展示原有示例交互，不连接研究数据库，不代表真实研究闭环或最新产品能力。
+**本地展示入口：**`orbi-proto` 优先打开基于 Make 的中英文原型，左下角 `EN / 中` 切换界面并保存偏好；安装与限制见 §13.3.3。原始导出保持不变，双语副本共享已有契约与安全资料包，不连接研究数据库，不代表真实研究闭环或生产 UI 已完成双语接入。
 
 **接下来最有价值的一步：**在另行确认执行范围与预算后，把已可读的真实材料接到现有研究服务，完成一次“发现值得查的问题 → 取证与反证 → 保存有条件判断 → 用户审阅 → 新证据后复查”的真实纵向闭环。参考书不自动启动这条任务；当前的材料、权限、未决门和复现路径分别见后文。
 
@@ -2044,9 +2044,9 @@ export GETINFO_REPRO_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/getinfo-repro.XXXXXX")"
 
 <a id="prototype-preview"></a>
 
-#### 13.3.3 只展示 UI：保留的 Figma Make 原型与终端快捷命令
+#### 13.3.3 只展示 UI：中英文原型与终端快捷命令
 
-需要演示原型时，使用已经恢复的 Make 静态构建，不启动后端。它对应历史版本 `3fa2d6a69906bacbe331e616407b04198f38743e`，示例搜索／关系／阅读交互不等于生产事实，保存操作也不具有真实工作台的持久化保证。原型与 §13.3.1 的真实阅读工作台是两个不同入口，不把示例灌入个人 Library。
+需要演示原型时，使用基于 Make 的双语静态副本，不启动后端。来源版本为 `3fa2d6a69906bacbe331e616407b04198f38743e`，原始导出／构建保持不变；双语代码位于 [`prototypes/make-bilingual`](../../prototypes/make-bilingual/README.md)，复用现有 UI 契约与同一安全资料包，不复制另一份事实库。示例搜索／关系／阅读交互不等于生产事实，保存操作也不具有真实工作台的持久化保证。原型与 §13.3.1 的真实阅读工作台是两个不同入口，不把示例灌入个人 Library。
 
 在当前 Mac，新开终端后运行：
 
@@ -2056,17 +2056,31 @@ orbi-proto
 
 当前已经打开的终端可先执行 `source ~/.zshrc`。命令默认启动 `http://127.0.0.1:5176/` 并打开系统浏览器；同一原型已在该端口运行时直接复用，若端口属于其他程序则使用空闲端口并打印实际地址。保持启动它的终端打开，按 `Ctrl+C` 停止；不注册登录项、后台调度或模型调用。若复用了已有原型，须到最初启动的终端停止它。
 
+左下角 `EN / 中` 是一个键盘可操作的语言开关。默认英文；导航、筛选、搜索、档案标题、证据标签、空状态与提示支持中文，所选语言单独保存到本地浏览器；存储受限时仍可在本次访问切换。人物名、论文标题、原文摘录、研究说明、URL 与引用 ID 保持原样，不静默生成资料译文。切换不重置当前对象、查询、筛选或原型批注；这不等于刷新后持久保存全部原型状态。
+
 从任意 checkout 手动使用的等价入口是：
 
 ```bash
 python3 scripts/preview_prototype.py
+# 明确查看未改动的历史版本（本机须已恢复该构建）：
+python3 scripts/preview_prototype.py --original
 # 不自动打开浏览器，或指定另一份已构建的原型：
 python3 scripts/preview_prototype.py --no-browser --directory /path/to/prototype/dist
 ```
 
 快捷函数定义在 [orbisarium.zsh](../../scripts/orbisarium.zsh)，由本机 `~/.zshrc` 按需载入；它本身不启动服务。仓库不包含用户的 shell 配置。其他机器可在 shell 中 source 此文件，并通过 `ORBISARIUM_REPO` 指向自己的 checkout。启动器只需 Python 标准库，仅读指定的静态构建目录，禁止目录列表与指向目录外的符号链接；不挂载仓库根、数据库、备份或凭证。
 
-当前机器的保留构建位于 `artifacts/reference-sources/figma-make-20261009/export/dist`，不随主仓库分发；缺失时命令明确报错，不自动下载、安装或换成别的页面。新机器先按[原型恢复说明](figma-make-engineering-handoff-v0.1.md#builds-preview-and-validation)取得并构建对应版本，再用 `--directory` 指定。此处不保证原型的外链字体离线可用，也不将恢复构建当成最新 Approved Figma 的逐像素认证。
+双语构建位于忽略目录 `output/prototype-bilingual/dist`；启动器优先选它，未构建时才回到本机保留的原始构建 `artifacts/reference-sources/figma-make-20261009/export/dist`。两者都缺失时明确报错，不自动下载、安装或换成别的页面。新 checkout 使用以下命令构建双语版：
+
+```bash
+pnpm --dir prototypes/make-bilingual install --frozen-lockfile --ignore-scripts
+pnpm --dir prototypes/make-bilingual run typecheck
+pnpm --dir prototypes/make-bilingual run test
+pnpm --dir prototypes/make-bilingual run build
+python3 scripts/preview_prototype.py
+```
+
+需要 Python 3.11+、Node 22.18+、pnpm；依赖安装可能需要网络。语言覆盖与来源关系见[双语原型说明](../../prototypes/make-bilingual/README.md)和[原始恢复记录](figma-make-engineering-handoff-v0.1.md#builds-preview-and-validation)。本轮没有调整面板尺寸或重设计 Approved Figma；原型的窄屏限制、英文 Stream 搜索框被挤窄等既有问题单独保留，不把语言化写成这些问题已经解决。外链字体离线可用性和最新 Figma 逐像素一致性仍未认证。
 
 ### 13.4 配置已审核研究读取样例
 

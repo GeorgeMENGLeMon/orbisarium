@@ -54,6 +54,15 @@ class PrototypePreviewTests(unittest.TestCase):
             self.module.prepare_server(self.root / 'missing', 0)
         self.assertFalse((self.root / 'missing').exists())
 
+    def test_default_prefers_bilingual_build_and_keeps_original_fallback(self):
+        original = self.root / 'artifacts/reference-sources/figma-make-20261009/export/dist'
+        bilingual = self.root / 'output/prototype-bilingual/dist'
+        self.assertEqual(self.module.default_directory(self.root), original)
+        bilingual.mkdir(parents=True)
+        self.assertEqual(self.module.default_directory(self.root), original)
+        (bilingual / 'index.html').write_text('bilingual build')
+        self.assertEqual(self.module.default_directory(self.root), bilingual)
+
     def test_loopback_server_serves_built_assets_only(self):
         server = self.server()
         self.assertEqual(server.server_address[0], '127.0.0.1')

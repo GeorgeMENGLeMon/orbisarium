@@ -11,7 +11,12 @@ from urllib.parse import unquote, urlsplit
 import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DIST = ROOT / 'artifacts/reference-sources/figma-make-20261009/export/dist'
+ORIGINAL_DIST = ROOT / 'artifacts/reference-sources/figma-make-20261009/export/dist'
+
+
+def default_directory(root=ROOT):
+    bilingual = root / 'output/prototype-bilingual/dist'
+    return bilingual if (bilingual / 'index.html').is_file() else root / 'artifacts/reference-sources/figma-make-20261009/export/dist'
 
 
 class PreviewHandler(http.server.SimpleHTTPRequestHandler):
@@ -61,8 +66,8 @@ def prepare_server(directory, port):
     index = directory / 'index.html'
     if not index.is_file() or not index.resolve().is_relative_to(directory):
         raise ValueError(f'Built prototype index.html is missing: {index}. '
-                         'Use --directory with the recovered build; see '
-                         'docs/context/figma-make-engineering-handoff-v0.1.md.')
+                         'Build prototypes/make-bilingual, or use --directory with '
+                         'the recovered build. See the reference book section 13.3.3.')
     signature = hashlib.sha256(index.read_bytes()).hexdigest()
     handler = functools.partial(PreviewHandler, directory=directory, signature=signature)
     try:
@@ -78,14 +83,17 @@ def prepare_server(directory, port):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory', type=Path, default=DEFAULT_DIST, help='Built prototype dist directory')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--directory', type=Path, help='Built prototype dist directory')
+    source.add_argument('--original', action='store_true', help='Use the unchanged historical Make build')
     parser.add_argument('--port', type=int, default=5176, help='Preferred local port; occupied ports are not stopped')
     parser.add_argument('--no-browser', action='store_true', help='Print the URL without opening a browser')
     args = parser.parse_args(argv)
     if not 0 <= args.port <= 65535:
         parser.error('--port must be between 0 and 65535')
     try:
-        server, reused = prepare_server(args.directory, args.port)
+        directory = args.directory or (ORIGINAL_DIST if args.original else default_directory())
+        server, reused = prepare_server(directory, args.port)
     except (OSError, ValueError) as exc:
         print(f'Prototype preview: {exc}', file=sys.stderr)
         return 1
