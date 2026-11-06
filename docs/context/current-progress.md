@@ -6,23 +6,22 @@
 
 ## 当前状态
 
-**2026-11-06｜愿景文档检查点：**在[现有总交接](getinformation-chat-handoff.md#vision-narrative)完整记录用户提供的“Make Possibility Visible.”愿景参考，保留使命、完整叙事、多信息融合、工作表达与限制。文档分支 `codex/vision-possibility-v01` 从 PR #10 实现头 `736c40ed5a10633936d951d720034544c035b6a5` 接续；只更新文档和来源导航。公司类比未重新核验，品牌／视觉、冻结契约、产品行为及运行授权不变；下方 11-05 实现检查点与限制继续有效。
+**2026-11-06｜叙事与需求同步：**[项目首页](../../README.md)已加入简短产品叙事，并直达[完整愿景](getinformation-chat-handoff.md#vision-narrative)。主规格补齐[实体关注与关注组合](getinformation-chat-handoff.md#entity-centered-following)、[轻量资料管理候选](getinformation-chat-handoff.md#lightweight-library-options)、[主动研究的行为规约](getinformation-chat-handoff.md#inquiry-behavior)及[待运行验收](getinformation-chat-handoff.md#inquiry-acceptance)，覆盖多信息融合、竞争解释、取证、影响复查和实际价值比较。文档继续在[愿景与发现叙事草稿](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/11)中维护，基于下方真实阅读实现。Markdown 主源、关注组合、提醒、预测和执行器适配分别保留其候选或待验证状态。
 
-**2026-11-05｜真实采集与阅读 MVP（有限实测）**：[Quick Start](../../README.md) · [公开预设和来源边界](../operations/public-preset-discovery.md) · [Draft PR #10](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/10)，分支 `codex/real-reading-mvp-v01`，叠加在 #9。干净工作区首启一次有界回填，以后手动刷新。来源发现健康、正文质量和作者／时间依据分别呈现。开发实例 166 条去重记录、10 篇全文；干净安装首次受 TLS／超时影响仅 4 篇全文，随后有界手动刷新至 8 篇，不以重试覆盖首次 PARTIAL。真实长文高亮与笔记重启保留；49 项前端测试、类型和构建通过。实现检查点 `91b28549f56ebbb5dc2c44873bad531e9174b32c` 含传输错误退避，后续界面微调见 PR head。
+**2026-11-05｜真实采集与阅读 MVP（有限实测）**：[Quick Start](../../README.md) · [公开预设和来源边界](../operations/public-preset-discovery.md) · [Draft PR #10](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/10)，分支 `codex/real-reading-mvp-v01`，叠加在 #9。干净工作区首启一次有界回填，以后手动刷新。来源发现健康、正文质量和作者／时间依据分别呈现。开发实例 166 条去重记录、10 篇全文；干净安装首次受 TLS／超时影响仅 4 篇全文，随后有界手动刷新至 8 篇，不以重试覆盖首次 PARTIAL。真实长文高亮与笔记重启保留；49 项前端测试、类型和构建通过。实现检查点 [`736c40e`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/736c40ed5a10633936d951d720034544c035b6a5) 包含传输错误退避、窄屏 Reader 入口修复及独立采集验收记录。本次文档同步沿用这些有日期的结果。
 
 课程版仍默认离线；单独的公开核心分支已本地验证，Gitee 写入认证未就绪，不记作已发布。人物多渠道身份关联与内置登录浏览器仍待单独验收。Reader 的来源链接不是内置浏览器；没有启动监控、模型或新的正式研究调查。下方 11-02 及更早记录保留其原有时间范围。
 
 **已有可运行的本地阅读与查证工作台，研究调查完成过有限真实试点；尚未完成稳定、独立、持续运行的研究闭环。**
 
-整理日期：2026-11-02（Asia/Shanghai）。本页区分代码能力、历史验收和当前运行限制，不用完成百分比代替证据。
-这次只做文档与选定真实信号的人工核查，未重新验收 App 采集、真实模型、已安装服务或全量产品测试。
+下列需求与历史基线记录整理于 2026-11-02（Asia/Shanghai），按其各自日期阅读；最新实现与文档检查点见上方。测试结果、网络实测和文档检查分别记录。
 
-**产品名：Orbisarium〔用户已确认〕。** [命名决定与工程兼容边界](getinformation-chat-handoff.md#product-name)已记录；GetInformation／`getinfo` 工程标识、仓库与现有界面暂时不改。产品仍处于需求分析，名称确认不新增运行能力。
+**产品名：Orbisarium〔用户已确认〕。** [命名决定与工程兼容边界](getinformation-chat-handoff.md#product-name)已记录；GetInformation／`getinfo` 是现有工程标识。完整愿景持续细化，产品按有界实现与逐项验收推进。
 
 ### 代码与验证基线
 
-- **已验证实现检查点：**[`4803484`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/4803484705716223fc9a88326064a473c5b60d8a)，包含私有恢复阅读接入；详细结果记录于 [2026-10-16 快照](#verification-2026-10-16)。
-- **实现交付分支／PR：**`codex/lean-core-consolidation-v01` / [Draft PR #4](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/4)。其后的历史整理提交 `0ccd517` 没有新增产品能力；以上实现尚未合并到 `main`。
+- **历史实现检查点（2026-10-16）：**[`4803484`](https://github.com/GeorgeMENGLeMon/my-information-research-lab/commit/4803484705716223fc9a88326064a473c5b60d8a)，包含私有恢复阅读接入；详细结果记录于 [2026-10-16 快照](#verification-2026-10-16)。最新公开阅读实现见本页顶部。
+- **历史实现交付分支／PR：**`codex/lean-core-consolidation-v01` / [Draft PR #4](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/4)。其后的历史整理提交 `0ccd517` 没有新增产品能力；当前使用范围按本页顶部的后续检查点判断。
 - **入口整理前序：**`codex/docs-entrypoints-v01` 从 `0ccd517` 接续，只整理三个现有入口。后续文档提交不重置产品验收日期。
 - **当前文档分支／检查点（2026-10-31）：**`codex/project-master-spec-v01` 从文档基线 `6065fdc` 接续，升级[项目主规格与交接](getinformation-chat-handoff.md#master-start)，补齐愿景、需求、可视化设计、复现与验收追踪；原交接全文保留。新增多领域统一入口、个人 Memory、原生 Agent 与内置研究浏览器目标，当前从需求分析开始。只变更文档，不改变上述实现 SHA、运行限制或产品能力。
 - **文档清理分支（2026-11-02）：**`codex/docs-artifact-cleanup-v01` 从上述分支的 `2846448` 接续。两个过时入口原文[并入现有历史文档](../history/getinformation-attempts-and-lessons.md#retired-entrypoints)，[上下文入口](README.md)只保留现行导航。40 处可再生缓存、401 个文件（9.34 MiB 分配块）已可恢复移入本机回收站，逐项哈希核对；不是永久删除或物理空间回收。含链接的旧测试目录与较大运行副本保持原位；未复用旧清理审批。数据库、备份、私有研究、旧人物改动、冻结契约与 Figma 保留，无产品能力变更。
@@ -45,7 +44,7 @@
 
 ### 接下来与未来方向
 
-**当前下一步：需求分析，而不是立即改代码。** AI／CS 首轮、多领域方向、时间语义、C 与 [Timeline 详细阅读](getinformation-chat-handoff.md#timeline-briefing)已确认。用户进一步确认：外部进展、自己的研究／项目进度与新旧资料都属于[全局主动研究](getinformation-chat-handoff.md#proactive-exploration)范围，不只追一条新消息。[范围、停止与重要发现](getinformation-chat-handoff.md#proactive-investigation-requirements)仍是需求工作稿；[数据结构与图谱说明](getinformation-chat-handoff.md#research-state-data-design)区分已有存储基础和未完成的统筹能力。具体输入授权、复盘时机、预算与提醒未定；未读取其他聊天、运行调查或修改代码、数据库、冻结契约／Figma。
+**2026-11-02 需求规划记录。** AI／CS 首轮、多领域方向、时间语义、C 与 [Timeline 详细阅读](getinformation-chat-handoff.md#timeline-briefing)已确认。外部进展、自己的研究／项目进度与新旧资料都属于[全局主动研究](getinformation-chat-handoff.md#proactive-exploration)范围。[范围、停止与重要发现](getinformation-chat-handoff.md#proactive-investigation-requirements)保留为需求工作稿，[数据结构与图谱说明](getinformation-chat-handoff.md#research-state-data-design)区分存储基础和待补能力。后续真实阅读实现及本轮讨论同步见顶部，各项运行与产品验收分别记录。
 
 已有 Agent Memory / Context Engineering 版本与证据链审计保留为可继续的研究试点，不缩减多领域产品愿景，也不是这次自动启动的任务。
 
@@ -54,7 +53,7 @@
 - **需要单独确认与授权：**独立模型运行路径和新真实调查验收；当前“不新增原生执行”的限制不因本页计划解除。
 - **核心稳定后再分期：**少量目标持续追踪、可靠报告与机会发现，以及招生／岗位／比赛流程；不把旧流水线视为当前默认实现。
 - **已确认目标、待细化实现：**可管理的个人 Memory、原生 Agent 授权工作区、内置研究浏览与多领域信息入口；检索增强和可关闭的 Jev-like 决策器仍属候选或实验。
-- **关联交付：**Gitee 课程版复用主工程，安全源码同步和干净启动仍待完成；课程工作不取代产品主线。
+- **关联交付：**Gitee 已有独立合成阅读课程版。新增公开采集核心在本地课程分支完成验证，远端写入仍待认证；成熟课程版与新增同步分别核对。[课程版交付记录](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/3f7cdc57a7f1120f5e1dbb5ebc1f3f6a207c7e62/implementation/orbisarium-reader)
 
 ### 保持不变的边界
 
