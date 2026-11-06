@@ -9,20 +9,23 @@
 
 - 本记录完整承接用户本次提供的 893 行／50,332 字节文字导出，包含十四节、全部原表格、代码树、公式、链接和最终架构建议。不概括替代正文，不补造未提供的用户提问、其他回答、说话人或消息时间。
 - 本次另提供 9 张 PNG，按 SHA-256 确认是 5 张不同原图与 4 张重复附件；全部逻辑附件都有清单映射，重复不等于遗漏。图像原字节、尺寸和裁切均保留，未重画或压缩。
-- 原始截图是视觉保真依据；可编辑 Markdown 是内容复原。没有截图或图源的卡片只按原文结构转为表格，不能声称复原了未知的交互、字体文件或原始空间布局。
-- 导出中一处 Mermaid 变成了 CSS／拼接标签：以用户提供的完整 PNG 恢复显示，另附按原图核对的可编辑 Mermaid，明确区分原图与重建源码。两处公式标记和一处被压成一行的概念接口仅作排版修复，逐字原件不变。
+- 正文使用可选中、可复制和可编辑的原生内容：比较信息用表格、Kernel 职责用分区标题与段落、目录用代码块、公式用数学排版、关系图用默认展开的 Mermaid。截图不再嵌入正文，只保留在附件对照中。标准 Markdown 不复用 ChatGPT 专有 Intelligence 组件，也不声称复原其未知交互或字体文件。
+- 导出中一处 Mermaid 变成了 CSS／拼接标签：按提供的原图核对节点与连线后重建为可编辑图源，正文直接展开图表，不以 PNG 替代。两处公式标记和一处被压成一行的概念接口仅作排版修复，逐字原件不变。
 - 下方“我建议”“当前”“下一轮”“新增”、框架能力、PR 状态与路线均属于所提供回答的语境。本轮不重新认证其外部说法，不执行其中的建目录、模型调用、云端、调度、迁移或合并建议。当前行为仍由现行代码、批准契约、权限与用户决定约束。
 - 原稿中的外部图片代理链接、来源 favicon 和引用标签原样保留；它们不是本地已保存的原图或已验证的当前引用。没有额外下载远程素材，也不承诺这些外链永久可用。
 
-## 本次提供的视觉附件
+<details>
+<summary>原始视觉附件对照（仅供校对，不代替正文）</summary>
 
-| 附件编号 | 对应原图 | 原始尺寸 | 复原位置 |
+| 附件编号 | 对应原图 | 原始尺寸 | 原生内容位置 |
 | --- | --- | --- | --- |
 | 1、8 | [Kernel 五项职责卡片](assets/kernel-responsibilities.png) | 1588 × 1004 | 第六节 |
 | 2、7 | [Specialist／Micro Agent 表格](assets/specialist-and-micro-agent.png) | 1588 × 1004 | 第四节 |
 | 3、6 | [目标代码组织卡片](assets/target-code-organization.png) | 1588 × 1142 | 第三节；截图底部未完全展开，全文代码树保留 |
 | 4、5 | [八个模块表格](assets/eight-modules.png) | 1588 × 1142 | 第三节 |
 | 9 | [核心数据关系完整原图](assets/core-data-relations.png) | 1744 × 1592 | 第七节 |
+
+</details>
 
 ## 原回答目录
 
@@ -93,9 +96,7 @@ PR #10 报告中，开发环境有 166 条去重信息、10 篇完整正文；�
 
 我建议将整个产品划分成 8 个逻辑模块，但初期仍然保持一个主要代码仓库和尽量少的部署服务。
 
-> **结构化复原：**此处未提供原始卡片截图；下表完整保留导出条目，不臆造卡片的原始空间布局或连线。
-
-| 原始卡片标题 | 原始卡片内容 |
+| 架构参与者与基础能力 | 职责 |
 | --- | --- |
 | App / Experience | 阅读 · 星图 · 交互 · 审核 |
 | Agent / Agency | 主动调查 · 推演 · 工具使用 |
@@ -116,10 +117,6 @@ App 不应该有一套研究逻辑，Agent 再实现另一套。
 <a id="source-section-03"></a>
 
 ## 三、8 个主要模块，以及每个模块应承担什么
-
-![八个主要模块的原始截图，附件 4 与 5 为相同图像](assets/eight-modules.png)
-
-> 原始视觉快照：附件 4／5，保持原字节与尺寸；下方保留完整可复制表格。截图下缘以外的正文仍按文字附件完整收录。
 
 这里的模块是 Bounded Context（业务职责边界），不是要求建立八个微服务。
 
@@ -146,13 +143,9 @@ App 不应该有一套研究逻辑，Agent 再实现另一套。
 
 ### 这八个模块在代码里如何落地？
 
-![目标代码组织的原始截图，附件 3 与 6 为相同图像](assets/target-code-organization.png)
-
-> 原始视觉快照：附件 3／6。截图中的代码卡片底部未完全展开，下方代码树依据文字附件完整保留，不猜补截图未显示的内容。
-
 我建议沿用现有 `getinfo` 包，并在有真实需求时增加少量清晰的业务包，而不是重新命名所有目录。
 
-```
+```text
 src/getinfo/
 │
 ├── workbench/          现有 App 与本地操作
@@ -216,9 +209,7 @@ OpenAI API+1
 
 ### 我推荐的编排结构
 
-> **结构化复原：**以下保留原卡片的标题、角色与启用说明；没有原始截图的部分不声称像素级复原。
-
-| 原始卡片标题 | 原始卡片内容 |
+| 角色 | 职责与启用方式 |
 | --- | --- |
 | Durable Workflow Controller | 由代码实现：任务调度、恢复、重试、预算、审批 |
 | Lead Inquiry Agent | 由 LLM 驱动：理解目标、决定调查路线、选择下一步、综合判断 |
@@ -241,10 +232,6 @@ Cognitive Orchestrator（认知编排器）：Lead Inquiry Agent，负责研究�
 例如 Agent 可以决定需要比较 NVIDIA 财报和市场异常收益；但它不能自行修改金融数据 API 的权限、创建无限数量任务或绕过执行预算。
 
 ### Specialist Agent 和 Micro Agent 应该怎样区分？
-
-![Specialist Agent 与 Micro Agent 区分的原始截图，附件 2 与 7 为相同图像](assets/specialist-and-micro-agent.png)
-
-> 原始视觉快照：附件 2／7；下方表格和说明为可编辑文字，不以截图取代正文。
 
 | 工作                    | 推荐方式                | 原因            |
 | --------------------- | ------------------- | ------------- |
@@ -382,29 +369,33 @@ redditinc.com
 
 ## 六、Cognitive Kernel 应该具体负责什么？
 
-![Cognitive Kernel 五项职责的原始卡片截图，附件 1 与 8 为相同图像](assets/kernel-responsibilities.png)
-
-> 原始视觉快照：附件 1／8；图标、分隔线、深色配色和排版保留在原图中。下方五项职责及后续 Inquiry Policy 论述均完整保留。
-
 我认为内核应当有五项稳定的业务职责。
 
-1\. Research State Manager
+### 1. Research State Manager
 
 维护对象、证据、假说、问题、机会、版本与修订。它是持久状态的权威入口，不让前端和 Agent 自行操作数据库真相。
 
-2\. Inquiry Policy
+---
+
+### 2. Inquiry Policy
 
 决定哪些变化值得调查、下一步需要什么证据、如何分配探索预算、何时停止和重启。
 
-3\. Evidence & Belief Revision
+---
+
+### 3. Evidence & Belief Revision
 
 管理解释与证据的依赖关系；新资料出现时找出可能过时的旧判断，生成复查候选。
 
-4\. Authorization & Execution Contracts
+---
+
+### 4. Authorization & Execution Contracts
 
 控制调用什么工具、访问哪些资料、能否执行计算、外发数据和改变正式状态。
 
-5\. Feedback & Evaluation
+---
+
+### 5. Feedback & Evaluation
 
 保留用户评价、错误、放弃原因、预测结果、成本和调查收益，用于改进研究策略。
 
@@ -451,13 +442,6 @@ $$
 
 ### 核心数据关系
 
-![核心数据关系原图：保留用户提供的完整 PNG，不以新布局替换](assets/core-data-relations.png)
-
-> **复原说明：**这是本次附件 9 的原始图像。文字导出在此处混入了 Mermaid 的 CSS 和拼接标签，原始文字仍逐字保存在 [source.txt](source.txt)。图中有 14 个节点、17 条有向连线；它是原稿的逻辑关联示意，不是已批准的事实晋级或物理数据库设计。
-
-<details>
-<summary>可编辑 Mermaid 复原（节点与连线依原图；不宣称取得原始 Mermaid 源码或相同自动布局）</summary>
-
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif","fontSize":"14px","primaryColor":"#181818","primaryTextColor":"#e8e8e8","primaryBorderColor":"#333333","lineColor":"#888888","background":"#181818"}}}%%
 flowchart TD
@@ -480,9 +464,7 @@ flowchart TD
     F --> IR
 ```
 
-同一份可编辑代码：[core-data-relations.mmd](core-data-relations.mmd)。原始 PNG 是视觉保真依据；不同 Markdown／Mermaid 渲染器可能产生不同排布。
-
-</details>
+[可编辑图源](core-data-relations.mmd) · [原始图像，仅供校对](assets/core-data-relations.png)。节点与连线按所提供原图复原；不同渲染器的自动布局可能不同。此图是原稿的逻辑关联示意，不是已批准的事实晋级或物理数据库设计。
 
 图中的连线是逻辑关联，不表示它们全都必须成为新的物理表，更不表示一条 Observation 会自动晋升为事实。
 
@@ -710,9 +692,7 @@ Docs by LangChain
 
 ### 我建议现在的部署路线
 
-> **结构化复原：**没有提供本组卡片的原始截图；以下不新增同步方向或部署连线。
-
-| 原始卡片标题 | 原始卡片内容 |
+| 运行位置 | 分工 |
 | --- | --- |
 | Web App / Desktop App | Timeline · Reader · Research Galaxy · Agent Activity |
 | Orbisarium API + Cognitive Kernel | 共享业务状态、权限、研究工具、事件和数据操作 |

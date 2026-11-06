@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-**2026-11-06｜完整讨论与图片复原检查点：**[架构讨论记录](records/2026-11-06-world-intelligence-architecture/README.md)保留本次提供回答的十四节、最终建议及完整原始导出，九份 PNG 附件映射到五张不改动的原图；损坏的关系图导出以原图恢复，并附可编辑 Mermaid。总交接新增[来源入口与边界](getinformation-chat-handoff.md#architecture-chat-record)。文档分支 `codex/architecture-chat-record-v01` 从既有愿景文档头 `e3b583d04bd4e7913f3deb0f18c776c75b327435` 接续；这是记录复原，不批准新架构、运行时、调度、迁移、费用或主线合并，也不宣称恢复未提供的其他 Chat 消息。
+**2026-11-06｜完整讨论与原生富文本检查点：**[架构讨论记录](records/2026-11-06-world-intelligence-architecture/README.md)保留本次提供回答的十四节、最终建议及完整原始导出，正文使用原生表格、五项职责文字分区、完整代码树与公式；关系图用默认展开的可编辑 Mermaid，截图不嵌入正文。九份 PNG 附件映射到五张不改动的校对原图。总交接新增[来源入口与边界](getinformation-chat-handoff.md#architecture-chat-record)。文档分支 `codex/architecture-chat-record-v01` 从既有愿景文档头 `e3b583d04bd4e7913f3deb0f18c776c75b327435` 接续；这是记录复原，不批准新架构、运行时、调度、迁移、费用或主线合并，也不宣称恢复未提供的其他 Chat 消息。
 
 **2026-11-06｜叙事与需求同步：**[项目首页](../../README.md)与主规格已采用用户指定的完整叙事、使命、愿景和产品定义原文，并可直达[完整愿景](getinformation-chat-handoff.md#vision-narrative)。主规格补齐[实体关注与关注组合](getinformation-chat-handoff.md#entity-centered-following)、[轻量资料管理候选](getinformation-chat-handoff.md#lightweight-library-options)、[主动研究的行为规约](getinformation-chat-handoff.md#inquiry-behavior)及[待运行验收](getinformation-chat-handoff.md#inquiry-acceptance)，覆盖多信息融合、竞争解释、取证、影响复查和实际价值比较。文档继续在[愿景与发现叙事草稿](https://github.com/GeorgeMENGLeMon/my-information-research-lab/pull/11)中维护，基于下方真实阅读实现。Markdown 主源、关注组合、提醒、预测和执行器适配分别保留其候选或待验证状态。
 

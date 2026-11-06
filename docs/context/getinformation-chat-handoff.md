@@ -394,7 +394,7 @@ Orbisarium 可以从一个小型研究阅读器开始；它真正希望建设的
 
 ### 1.7 完整架构讨论与可视化来源记录
 
-**2026-11-06，来源复原而非架构批准。** 用户要求完整还原本次提供的 Chat 回答、表格、代码树、公式及视觉部分，记录在[完整架构讨论 Markdown](records/2026-11-06-world-intelligence-architecture/README.md)。该记录包含十四节及最终架构建议，并保留[逐字原始导出](records/2026-11-06-world-intelligence-architecture/source.txt)、[九份视觉附件的映射与复原清单](records/2026-11-06-world-intelligence-architecture/restoration.json)。五张不同原图保持原字节，四张重复附件各有映射；Mermaid 损坏导出以完整原图恢复，并附可编辑复原代码。
+**2026-11-06，来源复原而非架构批准。** 用户要求完整还原本次提供的 Chat 回答、表格、代码树、公式及视觉部分，记录在[完整架构讨论 Markdown](records/2026-11-06-world-intelligence-architecture/README.md)。该记录包含十四节及最终架构建议，并保留[逐字原始导出](records/2026-11-06-world-intelligence-architecture/source.txt)、[九份视觉附件的映射与复原清单](records/2026-11-06-world-intelligence-architecture/restoration.json)。正文以原生表格、文字分区、代码块、公式及默认展开的 Mermaid 复原，不嵌入截图；五张不同原图保持原字节，仅作校对附件，四张重复附件各有映射。Mermaid 按原图节点与连线重建，不声称获得专有 Intelligence 组件或相同自动布局。
 
 记录范围仅限实际提供的回答与附件，不宣称取得此前未提供的完整 Chat。原稿中的八模块、五项 Kernel 职责、目标目录、工具目录、运行时／云端选项和 S0—S5 路线是待评审建议，不会因存档替代现有三项长期职责、批准契约、Approved Figma 或当前实现状态。已有 §1.6 叙事和后续需求记录保持原位；正文中的“当前”“下一步”和外部技术说法按原稿语境阅读，不是本轮新核验。
 

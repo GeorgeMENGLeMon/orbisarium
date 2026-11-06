@@ -112,7 +112,7 @@
     "basis": "reconstructed from supplied image; original Mermaid source unavailable; layout equivalence not asserted"
   },
   "reconstruction": {
-    "prefix": "# Orbisarium 架构讨论完整复原记录\n\n**记录日期：2026-11-06（Asia/Shanghai）。**<br>\n**类型：用户提供的 Chat 回答及视觉附件存档／架构提案；不是当前产品能力或新架构批准。**\n\n[回到总交接](../../getinformation-chat-handoff.md#architecture-chat-record) · [当前实现与限制](../../current-progress.md#current-state) · [逐字原始导出](source.txt) · [复原与附件清单](restoration.json)\n\n## 记录范围与阅读说明\n\n- 本记录完整承接用户本次提供的 893 行／50,332 字节文字导出，包含十四节、全部原表格、代码树、公式、链接和最终架构建议。不概括替代正文，不补造未提供的用户提问、其他回答、说话人或消息时间。\n- 本次另提供 9 张 PNG，按 SHA-256 确认是 5 张不同原图与 4 张重复附件；全部逻辑附件都有清单映射，重复不等于遗漏。图像原字节、尺寸和裁切均保留，未重画或压缩。\n- 原始截图是视觉保真依据；可编辑 Markdown 是内容复原。没有截图或图源的卡片只按原文结构转为表格，不能声称复原了未知的交互、字体文件或原始空间布局。\n- 导出中一处 Mermaid 变成了 CSS／拼接标签：以用户提供的完整 PNG 恢复显示，另附按原图核对的可编辑 Mermaid，明确区分原图与重建源码。两处公式标记和一处被压成一行的概念接口仅作排版修复，逐字原件不变。\n- 下方“我建议”“当前”“下一轮”“新增”、框架能力、PR 状态与路线均属于所提供回答的语境。本轮不重新认证其外部说法，不执行其中的建目录、模型调用、云端、调度、迁移或合并建议。当前行为仍由现行代码、批准契约、权限与用户决定约束。\n- 原稿中的外部图片代理链接、来源 favicon 和引用标签原样保留；它们不是本地已保存的原图或已验证的当前引用。没有额外下载远程素材，也不承诺这些外链永久可用。\n\n## 本次提供的视觉附件\n\n| 附件编号 | 对应原图 | 原始尺寸 | 复原位置 |\n| --- | --- | --- | --- |\n| 1、8 | [Kernel 五项职责卡片](assets/kernel-responsibilities.png) | 1588 × 1004 | 第六节 |\n| 2、7 | [Specialist／Micro Agent 表格](assets/specialist-and-micro-agent.png) | 1588 × 1004 | 第四节 |\n| 3、6 | [目标代码组织卡片](assets/target-code-organization.png) | 1588 × 1142 | 第三节；截图底部未完全展开，全文代码树保留 |\n| 4、5 | [八个模块表格](assets/eight-modules.png) | 1588 × 1142 | 第三节 |\n| 9 | [核心数据关系完整原图](assets/core-data-relations.png) | 1744 × 1592 | 第七节 |\n\n## 原回答目录\n\n- [一、从当前项目出发：已经有哪些基础？](#source-section-01)\n- [二、总体架构：App 和 Agent 是两个参与者，Kernel 才是共同核心](#source-section-02)\n- [三、8 个主要模块，以及每个模块应承担什么](#source-section-03)\n- [四、Agent 到底应该怎样编排？](#source-section-04)\n- [五、我们需要什么 Tools？Web Search 能不能替代传统爬虫？](#source-section-05)\n- [六、Cognitive Kernel 应该具体负责什么？](#source-section-06)\n- [七、Database：不是只需要一个知识图谱](#source-section-07)\n- [八、Harness 怎么设计，才能让 Agent 真正长期运行？](#source-section-08)\n- [九、云端主动运行：Agent 不必一直醒着](#source-section-09)\n- [十、一个真实场景：系统如何从新信息走向潜在机会？](#source-section-10)\n- [十一、现代软件工程上还需要三个重要约束](#source-section-11)\n- [十二、真正衡量 Orbisarium 是否进步的 Evals](#source-section-12)\n- [十三、从今天的进度到长期架构，我建议按这六个里程碑实施](#source-section-13)\n- [十四、我认为最值得长期研究的两个核心技术问题](#source-section-14)\n- [最终架构建议](#source-conclusion)\n\n---\n\n<!-- preserved-source-body:start -->\n\n",
+    "prefix": "# Orbisarium 架构讨论完整复原记录\n\n**记录日期：2026-11-06（Asia/Shanghai）。**<br>\n**类型：用户提供的 Chat 回答及视觉附件存档／架构提案；不是当前产品能力或新架构批准。**\n\n[回到总交接](../../getinformation-chat-handoff.md#architecture-chat-record) · [当前实现与限制](../../current-progress.md#current-state) · [逐字原始导出](source.txt) · [复原与附件清单](restoration.json)\n\n## 记录范围与阅读说明\n\n- 本记录完整承接用户本次提供的 893 行／50,332 字节文字导出，包含十四节、全部原表格、代码树、公式、链接和最终架构建议。不概括替代正文，不补造未提供的用户提问、其他回答、说话人或消息时间。\n- 本次另提供 9 张 PNG，按 SHA-256 确认是 5 张不同原图与 4 张重复附件；全部逻辑附件都有清单映射，重复不等于遗漏。图像原字节、尺寸和裁切均保留，未重画或压缩。\n- 正文使用可选中、可复制和可编辑的原生内容：比较信息用表格、Kernel 职责用分区标题与段落、目录用代码块、公式用数学排版、关系图用默认展开的 Mermaid。截图不再嵌入正文，只保留在附件对照中。标准 Markdown 不复用 ChatGPT 专有 Intelligence 组件，也不声称复原其未知交互或字体文件。\n- 导出中一处 Mermaid 变成了 CSS／拼接标签：按提供的原图核对节点与连线后重建为可编辑图源，正文直接展开图表，不以 PNG 替代。两处公式标记和一处被压成一行的概念接口仅作排版修复，逐字原件不变。\n- 下方“我建议”“当前”“下一轮”“新增”、框架能力、PR 状态与路线均属于所提供回答的语境。本轮不重新认证其外部说法，不执行其中的建目录、模型调用、云端、调度、迁移或合并建议。当前行为仍由现行代码、批准契约、权限与用户决定约束。\n- 原稿中的外部图片代理链接、来源 favicon 和引用标签原样保留；它们不是本地已保存的原图或已验证的当前引用。没有额外下载远程素材，也不承诺这些外链永久可用。\n\n<details>\n<summary>原始视觉附件对照（仅供校对，不代替正文）</summary>\n\n| 附件编号 | 对应原图 | 原始尺寸 | 原生内容位置 |\n| --- | --- | --- | --- |\n| 1、8 | [Kernel 五项职责卡片](assets/kernel-responsibilities.png) | 1588 × 1004 | 第六节 |\n| 2、7 | [Specialist／Micro Agent 表格](assets/specialist-and-micro-agent.png) | 1588 × 1004 | 第四节 |\n| 3、6 | [目标代码组织卡片](assets/target-code-organization.png) | 1588 × 1142 | 第三节；截图底部未完全展开，全文代码树保留 |\n| 4、5 | [八个模块表格](assets/eight-modules.png) | 1588 × 1142 | 第三节 |\n| 9 | [核心数据关系完整原图](assets/core-data-relations.png) | 1744 × 1592 | 第七节 |\n\n</details>\n\n## 原回答目录\n\n- [一、从当前项目出发：已经有哪些基础？](#source-section-01)\n- [二、总体架构：App 和 Agent 是两个参与者，Kernel 才是共同核心](#source-section-02)\n- [三、8 个主要模块，以及每个模块应承担什么](#source-section-03)\n- [四、Agent 到底应该怎样编排？](#source-section-04)\n- [五、我们需要什么 Tools？Web Search 能不能替代传统爬虫？](#source-section-05)\n- [六、Cognitive Kernel 应该具体负责什么？](#source-section-06)\n- [七、Database：不是只需要一个知识图谱](#source-section-07)\n- [八、Harness 怎么设计，才能让 Agent 真正长期运行？](#source-section-08)\n- [九、云端主动运行：Agent 不必一直醒着](#source-section-09)\n- [十、一个真实场景：系统如何从新信息走向潜在机会？](#source-section-10)\n- [十一、现代软件工程上还需要三个重要约束](#source-section-11)\n- [十二、真正衡量 Orbisarium 是否进步的 Evals](#source-section-12)\n- [十三、从今天的进度到长期架构，我建议按这六个里程碑实施](#source-section-13)\n- [十四、我认为最值得长期研究的两个核心技术问题](#source-section-14)\n- [最终架构建议](#source-conclusion)\n\n---\n\n<!-- preserved-source-body:start -->\n\n",
     "suffix": "\n\n<!-- preserved-source-body:end -->\n",
     "offsetConvention": "zero-based UTF-16 code units in source.txt; end exclusive",
     "operations": [
@@ -132,7 +132,7 @@
         "kind": "restore_flat_architecture_cards_as_lossless_text_table",
         "startUtf16": 1946,
         "endUtf16": 2237,
-        "replacement": "> **结构化复原：**此处未提供原始卡片截图；下表完整保留导出条目，不臆造卡片的原始空间布局或连线。\n\n| 原始卡片标题 | 原始卡片内容 |\n| --- | --- |\n| App / Experience | 阅读 · 星图 · 交互 · 审核 |\n| Agent / Agency | 主动调查 · 推演 · 工具使用 |\n| Orbisarium Cognitive Kernel | 世界研究状态 · Inquiry Policy · 证据/修订 · Memory · 任务与权限 · 反馈 |\n| Observation | 网页、论文、社媒、数据库 |\n| Tools & Compute | 搜索、浏览器、代码、数学分析 |\n| Persistence | 关系数据、原文对象、检索索引 |\n| Execution Infrastructure | 队列、调度、云端 Worker、日志 |"
+        "replacement": "| 架构参与者与基础能力 | 职责 |\n| --- | --- |\n| App / Experience | 阅读 · 星图 · 交互 · 审核 |\n| Agent / Agency | 主动调查 · 推演 · 工具使用 |\n| Orbisarium Cognitive Kernel | 世界研究状态 · Inquiry Policy · 证据/修订 · Memory · 任务与权限 · 反馈 |\n| Observation | 网页、论文、社媒、数据库 |\n| Tools & Compute | 搜索、浏览器、代码、数学分析 |\n| Persistence | 关系数据、原文对象、检索索引 |\n| Execution Infrastructure | 队列、调度、云端 Worker、日志 |"
       },
       {
         "kind": "section_anchor",
@@ -141,16 +141,10 @@
         "replacement": "<a id=\"source-section-03\"></a>\n\n"
       },
       {
-        "kind": "insert_eight_module_original",
-        "startUtf16": 2469,
-        "endUtf16": 2469,
-        "replacement": "![八个主要模块的原始截图，附件 4 与 5 为相同图像](assets/eight-modules.png)\n\n> 原始视觉快照：附件 4／5，保持原字节与尺寸；下方保留完整可复制表格。截图下缘以外的正文仍按文字附件完整收录。\n\n"
-      },
-      {
-        "kind": "insert_code_tree_original",
-        "startUtf16": 4115,
-        "endUtf16": 4115,
-        "replacement": "![目标代码组织的原始截图，附件 3 与 6 为相同图像](assets/target-code-organization.png)\n\n> 原始视觉快照：附件 3／6。截图中的代码卡片底部未完全展开，下方代码树依据文字附件完整保留，不猜补截图未显示的内容。\n\n"
+        "kind": "label_native_code_tree",
+        "startUtf16": 4168,
+        "endUtf16": 4171,
+        "replacement": "```text"
       },
       {
         "kind": "section_anchor",
@@ -162,13 +156,7 @@
         "kind": "restore_flat_orchestration_cards_as_lossless_text_table",
         "startUtf16": 5514,
         "endUtf16": 5783,
-        "replacement": "> **结构化复原：**以下保留原卡片的标题、角色与启用说明；没有原始截图的部分不声称像素级复原。\n\n| 原始卡片标题 | 原始卡片内容 |\n| --- | --- |\n| Durable Workflow Controller | 由代码实现：任务调度、恢复、重试、预算、审批 |\n| Lead Inquiry Agent | 由 LLM 驱动：理解目标、决定调查路线、选择下一步、综合判断 |\n| Source Investigator | 按需启用 |\n| Mechanism Analyst | 按需启用 |\n| Opportunity Explorer | 按需启用 |\n| Skeptical Reviewer | 按需启用 |\n| Shared Tools + Research State | 所有调查共享受控工具与同一研究数据，不共享无限上下文 |"
-      },
-      {
-        "kind": "insert_specialist_original",
-        "startUtf16": 6117,
-        "endUtf16": 6117,
-        "replacement": "![Specialist Agent 与 Micro Agent 区分的原始截图，附件 2 与 7 为相同图像](assets/specialist-and-micro-agent.png)\n\n> 原始视觉快照：附件 2／7；下方表格和说明为可编辑文字，不以截图取代正文。\n\n"
+        "replacement": "| 角色 | 职责与启用方式 |\n| --- | --- |\n| Durable Workflow Controller | 由代码实现：任务调度、恢复、重试、预算、审批 |\n| Lead Inquiry Agent | 由 LLM 驱动：理解目标、决定调查路线、选择下一步、综合判断 |\n| Source Investigator | 按需启用 |\n| Mechanism Analyst | 按需启用 |\n| Opportunity Explorer | 按需启用 |\n| Skeptical Reviewer | 按需启用 |\n| Shared Tools + Research State | 所有调查共享受控工具与同一研究数据，不共享无限上下文 |"
       },
       {
         "kind": "section_anchor",
@@ -183,10 +171,10 @@
         "replacement": "<a id=\"source-section-06\"></a>\n\n"
       },
       {
-        "kind": "insert_kernel_cards_original",
-        "startUtf16": 10671,
-        "endUtf16": 10671,
-        "replacement": "![Cognitive Kernel 五项职责的原始卡片截图，附件 1 与 8 为相同图像](assets/kernel-responsibilities.png)\n\n> 原始视觉快照：附件 1／8；图标、分隔线、深色配色和排版保留在原图中。下方五项职责及后续 Inquiry Policy 论述均完整保留。\n\n"
+        "kind": "format_kernel_duties_as_native_text_sections",
+        "startUtf16": 10691,
+        "endUtf16": 11053,
+        "replacement": "### 1. Research State Manager\n\n维护对象、证据、假说、问题、机会、版本与修订。它是持久状态的权威入口，不让前端和 Agent 自行操作数据库真相。\n\n---\n\n### 2. Inquiry Policy\n\n决定哪些变化值得调查、下一步需要什么证据、如何分配探索预算、何时停止和重启。\n\n---\n\n### 3. Evidence & Belief Revision\n\n管理解释与证据的依赖关系；新资料出现时找出可能过时的旧判断，生成复查候选。\n\n---\n\n### 4. Authorization & Execution Contracts\n\n控制调用什么工具、访问哪些资料、能否执行计算、外发数据和改变正式状态。\n\n---\n\n### 5. Feedback & Evaluation\n\n保留用户评价、错误、放弃原因、预测结果、成本和调查收益，用于改进研究策略。\n\n"
       },
       {
         "kind": "restore_display_tex_delimiters_and_spacing",
@@ -207,10 +195,10 @@
         "replacement": "<a id=\"source-section-07\"></a>\n\n"
       },
       {
-        "kind": "replace_exported_mermaid_css_with_supplied_original_and_editable_graph",
+        "kind": "replace_exported_mermaid_css_with_expanded_editable_graph",
         "startUtf16": 11732,
         "endUtf16": 19489,
-        "replacement": "![核心数据关系原图：保留用户提供的完整 PNG，不以新布局替换](assets/core-data-relations.png)\n\n> **复原说明：**这是本次附件 9 的原始图像。文字导出在此处混入了 Mermaid 的 CSS 和拼接标签，原始文字仍逐字保存在 [source.txt](source.txt)。图中有 14 个节点、17 条有向连线；它是原稿的逻辑关联示意，不是已批准的事实晋级或物理数据库设计。\n\n<details>\n<summary>可编辑 Mermaid 复原（节点与连线依原图；不宣称取得原始 Mermaid 源码或相同自动布局）</summary>\n\n```mermaid\n%%{init: {\"theme\":\"base\",\"themeVariables\":{\"fontFamily\":\"-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif\",\"fontSize\":\"14px\",\"primaryColor\":\"#181818\",\"primaryTextColor\":\"#e8e8e8\",\"primaryBorderColor\":\"#333333\",\"lineColor\":\"#888888\",\"background\":\"#181818\"}}}%%\nflowchart TD\n    S(\"Source\") --> DV(\"DocumentVersion\")\n    DV --> E(\"Evidence\")\n    DV --> O(\"Observation\")\n    O --> ES(\"Event / Signal\")\n    E --> C(\"Claim / Interpretation\")\n    C --> H(\"Hypothesis Revision\")\n    H --> RQ(\"ResearchQuestion\")\n    RQ --> RT(\"ResearchThread\")\n    H --> OC(\"Opportunity Candidate\")\n    OC --> NA(\"NextAction / Validation\")\n    NA --> IR(\"InvestigationRun\")\n    IR --> E\n    ENTITY(\"Entity / Work / Concept\") --> H\n    ENTITY --> RQ\n    ENTITY --> ES\n    F(\"Feedback / Evaluation\") --> H\n    F --> IR\n```\n\n同一份可编辑代码：[core-data-relations.mmd](core-data-relations.mmd)。原始 PNG 是视觉保真依据；不同 Markdown／Mermaid 渲染器可能产生不同排布。\n\n</details>"
+        "replacement": "```mermaid\n%%{init: {\"theme\":\"base\",\"themeVariables\":{\"fontFamily\":\"-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif\",\"fontSize\":\"14px\",\"primaryColor\":\"#181818\",\"primaryTextColor\":\"#e8e8e8\",\"primaryBorderColor\":\"#333333\",\"lineColor\":\"#888888\",\"background\":\"#181818\"}}}%%\nflowchart TD\n    S(\"Source\") --> DV(\"DocumentVersion\")\n    DV --> E(\"Evidence\")\n    DV --> O(\"Observation\")\n    O --> ES(\"Event / Signal\")\n    E --> C(\"Claim / Interpretation\")\n    C --> H(\"Hypothesis Revision\")\n    H --> RQ(\"ResearchQuestion\")\n    RQ --> RT(\"ResearchThread\")\n    H --> OC(\"Opportunity Candidate\")\n    OC --> NA(\"NextAction / Validation\")\n    NA --> IR(\"InvestigationRun\")\n    IR --> E\n    ENTITY(\"Entity / Work / Concept\") --> H\n    ENTITY --> RQ\n    ENTITY --> ES\n    F(\"Feedback / Evaluation\") --> H\n    F --> IR\n```\n\n[可编辑图源](core-data-relations.mmd) · [原始图像，仅供校对](assets/core-data-relations.png)。节点与连线按所提供原图复原；不同渲染器的自动布局可能不同。此图是原稿的逻辑关联示意，不是已批准的事实晋级或物理数据库设计。"
       },
       {
         "kind": "section_anchor",
@@ -234,7 +222,7 @@
         "kind": "restore_flat_deployment_cards_as_lossless_text_table",
         "startUtf16": 25602,
         "endUtf16": 25808,
-        "replacement": "> **结构化复原：**没有提供本组卡片的原始截图；以下不新增同步方向或部署连线。\n\n| 原始卡片标题 | 原始卡片内容 |\n| --- | --- |\n| Web App / Desktop App | Timeline · Reader · Research Galaxy · Agent Activity |\n| Orbisarium API + Cognitive Kernel | 共享业务状态、权限、研究工具、事件和数据操作 |\n| Local Runtime | 本地数据库、私有浏览器、开发和深度阅读 |\n| Cloud Runtime | 持久调度、公共来源监测、获准的后台研究 |"
+        "replacement": "| 运行位置 | 分工 |\n| --- | --- |\n| Web App / Desktop App | Timeline · Reader · Research Galaxy · Agent Activity |\n| Orbisarium API + Cognitive Kernel | 共享业务状态、权限、研究工具、事件和数据操作 |\n| Local Runtime | 本地数据库、私有浏览器、开发和深度阅读 |\n| Cloud Runtime | 持久调度、公共来源监测、获准的后台研究 |"
       },
       {
         "kind": "section_anchor",
@@ -273,13 +261,24 @@
         "replacement": "<a id=\"source-conclusion\"></a>\n\n"
       }
     ],
-    "explanation": "README body is exact source text with only these declared display/layout edits and insertions; source.txt stays byte-identical"
+    "explanation": "README body is exact source text with only declared native rich-text layout edits; original text and image bytes stay unchanged. Screenshots are reference links only, not reading content."
   },
   "gaps": [
     "Original user questions and other chat messages were not supplied.",
-    "Three flattened card groups lack original screenshots; lossless text tables are explicitly labeled.",
+    "Three flattened card groups lack original screenshots; native text tables preserve all exported labels and content without asserting unknown spatial layout.",
     "The target-code screenshot is cropped at its bottom; the supplied text retains the full code tree.",
     "External source cards and image-proxy/favicons remain original links only, not claimed as locally captured media.",
-    "Markdown and Mermaid renderers can vary in font, spacing and layout; original supplied PNGs remain the visual fidelity reference."
-  ]
+    "Standard Markdown cannot reproduce proprietary ChatGPT Intelligence components or undocumented interactions; font, spacing and automatic Mermaid layout depend on the renderer. Original PNGs are reference-only attachments."
+  ],
+  "presentation": {
+    "primary": "native_markdown_rich_text",
+    "screenshotsEmbeddedInBody": false,
+    "kernelDuties": "five_numbered_heading_and_paragraph_sections",
+    "comparisons": "native_markdown_tables",
+    "codeTree": "text_code_fence",
+    "formula": "tex_math",
+    "relationshipDiagram": "expanded_mermaid",
+    "originalImages": "unchanged_reference_links_only",
+    "proprietaryChatGPTComponentsReproduced": false
+  }
 }
