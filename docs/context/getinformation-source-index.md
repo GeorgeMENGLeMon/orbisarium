@@ -2,6 +2,8 @@
 
 Status: active source catalogue; subordinate to the [complete Orbisarium reference book](getinformation-chat-handoff.md#master-start).
 
+2026-11-06 Research Partner prototype: [reference book](getinformation-chat-handoff.md#prototype-preview), [interaction notes and checks](../../prototypes/make-bilingual/README.md#research-partner-interaction). User-approved avatar-anchored work window, contextual local task drafts, source references and explicit demo review. No chat sidebar, model execution, canonical writes or production/Figma adoption.
+
 2026-11-06 bilingual prototype: [canonical book entry](getinformation-chat-handoff.md#prototype-preview), [implementation and build instructions](../../prototypes/make-bilingual/README.md). UI-only English/Chinese switch, isolated locale preference and shared canonical fixture/contract; original source quotations and recovered Make snapshot unchanged. Not production localization or a new visual baseline.
 
 2026-11-06 prototype shortcut: [reference book §13.3.3](getinformation-chat-handoff.md#prototype-preview), [static preview launcher](../../scripts/preview_prototype.py) and [zsh function](../../scripts/orbisarium.zsh). Opens the retained Make demo without backend/database/model access; not a new product capability. Local shell configuration and recovered build remain excluded from Git.

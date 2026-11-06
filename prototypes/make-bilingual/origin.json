@@ -3,7 +3,7 @@
   "upstreamRepository": "https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype",
   "upstreamCommit": "3fa2d6a69906bacbe331e616407b04198f38743e",
   "status": "LOCALIZED_PROTOTYPE_DERIVATIVE_NOT_NEW_PRODUCT_OR_APPROVED_VISUAL_BASELINE",
-  "originalSource": "Retained unchanged; this derivative adds UI localization only.",
+  "originalSource": "Retained unchanged; this derivative adds UI localization and a local-only Research Partner interaction.",
   "sharedCanonicalResources": [
     {
       "path": "docs/contracts/ui-read-model-v0.1.ts",
@@ -18,7 +18,7 @@
     {
       "path": "src/App.tsx",
       "upstreamSha256": "c40ebbd93fbe0797ba06c4e3609ffce69362294533369f0ec34c2a7740c24ee9",
-      "derivedSha256": "dc75d257a8792419fe89242b1a95b3d2c6083d7ff81958da0620b9db692ab54f"
+      "derivedSha256": "a89ba9380927b5c737c619b1610b6bd53e6123c1aeffd0544f11a16ca29e9ea1"
     },
     {
       "path": "src/components/library/LibraryColumn.tsx",
@@ -43,7 +43,7 @@
     {
       "path": "src/components/library/TargetContext.tsx",
       "upstreamSha256": "d872a50700ba6700f8611d6652d122a553a72fd4538775d8d81247f0fb5cbeab",
-      "derivedSha256": "c6dc7c2c53baa3321848324e3dc4bcd14764056269c3c6bcb19b7b3e42ed7bdf"
+      "derivedSha256": "30ef91c5d52edfaee1071395c91c35e654abc24ef8d784dba995ef05142ae6c2"
     },
     {
       "path": "src/components/library/TargetProfile.tsx",
@@ -53,7 +53,22 @@
     {
       "path": "src/components/operations/OperationsDrawer.tsx",
       "upstreamSha256": "7d15decd217827e630d41f6f10ebb63f6bea068975651ccb719acd0bb871e0e0",
-      "derivedSha256": "f50df78ad8ca6cfba67a9d41bbfe2b4578c845a680820d17316e7ca2289e3140"
+      "derivedSha256": "611da22c6e6db9c16864c184a1c81f5db6e6df39e3b231a479671cf1f8927987"
+    },
+    {
+      "path": "src/components/partner/ResearchPartner.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "604be3a267fe07503d5724bf511db830d92c02766a9322243df05cc330dc6c4d"
+    },
+    {
+      "path": "src/components/partner/currentContext.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "ece1ea592833785a3b27ffed57d7583890289d75cb9767502f8972af21e48b46"
+    },
+    {
+      "path": "src/components/partner/taskModel.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "9121bc340ebbabbb2d5c50f55974743c29dec983e40675e8c53b9eab043e648f"
     },
     {
       "path": "src/components/reader/AnnotationToolbar.tsx",
@@ -153,12 +168,12 @@
     {
       "path": "src/i18n/messages.json",
       "upstreamSha256": null,
-      "derivedSha256": "d7f7d4a0d6f14d20d382dfe57e58204bc1fee62b0bed6ab92a0bbf079d4bc672"
+      "derivedSha256": "40c03a6fb6d1f1f2c5e0b0a06d01504be1c2d8ca0fd06060b10b7094d13d3930"
     },
     {
       "path": "src/index.css",
       "upstreamSha256": "925f3ee34489ba109def711227f43c09445fb62af6a484e19638233b9cef3739",
-      "derivedSha256": "edcd559f64b4826365b3d7160827771d2a8221f434caae85ddfce3191e9fcb42"
+      "derivedSha256": "142f17db44eaae89c73b2c4142bc9a8d4b2a6b3476388eff41a4a9a139cd1c36"
     },
     {
       "path": "src/main.tsx",

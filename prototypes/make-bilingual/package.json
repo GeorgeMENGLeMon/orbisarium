@@ -7,8 +7,9 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/locale.test.ts tests/coverage.test.cjs",
-    "test:browser": "node tests/browser.cjs"
+    "test": "node --experimental-strip-types --test tests/locale.test.ts tests/partner.test.ts tests/coverage.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:partner:browser": "node tests/partner-browser.cjs"
   },
   "dependencies": {
     "d3-force": "^3.0.0",

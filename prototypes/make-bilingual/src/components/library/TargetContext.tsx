@@ -51,7 +51,7 @@ export function TargetContext({ width = 320 }: { width?: number }) {
   const relations = getRelationsForObject(state.datasetClass, state.selectedObject)
 
   return <aside className="gi-context-rail h-full shrink-0 space-y-6 overflow-y-auto px-4 py-6" style={{ width }}>
-    <div className="flex items-center justify-between"><h2 className="text-[15px] font-semibold">{t("Target context")}</h2><span className="text-[9px] font-medium tracking-[.08em] text-[var(--gi-text-muted)]">{t(getDatasetLabel(state.datasetClass))}</span></div>
+    <div className="flex flex-wrap items-center justify-between gap-2 pr-12"><h2 className="text-[15px] font-semibold">{t("Target context")}</h2><span className="text-[9px] font-medium tracking-[.08em] text-[var(--gi-text-muted)]">{t(getDatasetLabel(state.datasetClass))}</span></div>
     {relation ? <>
       <Group title={t("Relationship")}>
         <p className="font-medium text-[var(--gi-text-primary)]">{objectDisplayName(state.datasetClass, relation.from)} → {objectDisplayName(state.datasetClass, relation.to)}</p>

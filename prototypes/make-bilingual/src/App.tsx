@@ -10,6 +10,7 @@ import { Reader } from './components/reader/Reader'
 import { NavRail } from './components/shell/NavRail'
 import { ResizeDivider } from './components/shell/ResizeDivider'
 import { StreamColumn } from './components/stream/StreamColumn'
+import { ResearchPartner } from './components/partner/ResearchPartner'
 
 function StreamView() {
   const { state } = useAppState()
@@ -52,6 +53,7 @@ function WorkspaceInner() {
   return <div className="flex h-screen w-full overflow-hidden bg-[var(--gi-bg-subtle)]">
     <NavRail />
     {state.activeWorkspace === 'stream' ? <StreamView /> : <LibraryView />}
+    <ResearchPartner />
     <OperationsDrawer />
   </div>
 }

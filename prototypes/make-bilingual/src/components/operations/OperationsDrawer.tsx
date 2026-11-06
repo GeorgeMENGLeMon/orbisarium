@@ -9,6 +9,7 @@ export function OperationsDrawer() {
   const { state, dispatch } = useAppState()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (!state.operationsOpen) return
     const onPointerDown = (event: PointerEvent) => {
       if (ref.current && !ref.current.contains(event.target as Node)) dispatch({ type: 'TOGGLE_OPERATIONS' })
     }
@@ -21,7 +22,7 @@ export function OperationsDrawer() {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [dispatch])
+  }, [dispatch, state.operationsOpen])
   if (!state.operationsOpen) return null
 
   return <>

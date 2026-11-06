@@ -71,3 +71,43 @@ English Stream search input was also measured at zero width in the unchanged
 Make build; that inherited layout defect is not silently declared fixed here.
 Library search is used for the localized-query regression. No Figma file, real
 Workbench behavior, private data, source claims or execution permissions change.
+
+## Research Partner Interaction
+
+Approved prototype direction (2026-11-06): an upper-right colleague-style avatar
+opens a small, anchored work window; outside click or Escape closes it. This was
+chosen instead of a draggable permanent window or a traditional chat sidebar.
+Keep the Stream/Library panes and original Make source unchanged. The avatar is
+an AI identity illustration, not a researcher portrait or online-status claim.
+
+The window uses the selected article/object as context and offers task drafts,
+available source material and a clearly labeled permission preview. There are
+no message bubbles, invented discoveries, fake live execution or model/API calls.
+Drafts freeze their original context; changing the selected object cannot silently
+retarget an existing task. Demo review changes only transient prototype state.
+
+Implementation and checks:
+
+- [x] Add pure task-draft/review tests, including frozen context and terminal
+  review decisions; observe the missing implementation fail.
+- [x] Add the local model and anchored window using existing React, Lucide and
+  theme tokens. Reuse the current source adapter and navigation actions.
+- [x] Test English/Chinese, external click/Escape/focus return, task continuity,
+  unchanged source text/pane widths, denied network and compact/phone geometry.
+- [x] Rebuild, review screenshots, refresh source hashes and book links; commit
+  only reviewed prototype changes. Do not merge main or change production UI.
+
+`pnpm --dir prototypes/make-bilingual run test:partner:browser http://127.0.0.1:5182/`
+checks the anchored work window. Both locale and partner browser suites use
+isolated Chrome contexts and block external requests. User notes and demo
+decisions remain in memory for this visit; only the language preference persists.
+There are no backend/model calls or simulated live progress. Findings stay empty
+until a real executor is deliberately integrated; existing packet material keeps
+its original source IDs and GROUNDED/SYNTHETIC designation.
+
+Verified locally: 15 prototype unit/coverage/provenance tests, 17 related
+launcher/book tests, typecheck/build and 13 browser scenario groups (seven
+existing bilingual, six partner) pass. Partner checks also distinguish multiple
+pending drafts by note/ID and retain keyboard focus after cancellation. Actual
+port 5176 serves this build; screenshots cover 1440, 876, 390 and 320px. The
+underlying inherited phone workspace remains limited, independently of popup fit.
