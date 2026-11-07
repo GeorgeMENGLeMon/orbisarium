@@ -1,50 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="710" viewBox="0 0 960 710" role="img" aria-labelledby="title desc">
-<title id="title">Following Is Not Authorship</title><desc id="desc">Scholar 相关研究提醒先形成候选材料；分别核对论文与作者身份、原文研究问题和个人相关性。只有证据支持时才区分本人作品、相关作品或证据不足；提醒价值另行判断。</desc>
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#63736e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<style>text{fill:#181d1b;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","PingFang SC",Arial,sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.copy{font-size:17px}.footer{font-size:13px;fill:#53605b}</style>
-<rect width="960" height="710" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="854" viewBox="0 0 960 854" role="img" aria-labelledby="title desc">
+<title id="title">Following Is Not Authorship</title><desc id="desc">邮件只形成候选。作者身份、研究相关性和证据独立性并列核验；未知单独记录，并不成为与本人作品互斥的类别。提醒价值另判。图是验收设计，不是产品执行回执。</desc>
+<metadata>{&quot;modelSha256&quot;:&quot;84ebf26f83b0f313b9adef80992ca590d5a7b8d3d4d55a522889186914295c0a&quot;,&quot;style&quot;:{&quot;family&quot;:&quot;mechanism-overview&quot;,&quot;scope&quot;:&quot;reference-book figures only; not a product UI or global style&quot;,&quot;palette&quot;:{&quot;id&quot;:&quot;classic-paper-c&quot;,&quot;colors&quot;:{&quot;blue&quot;:&quot;#BED8EF&quot;,&quot;orange&quot;:&quot;#F0C7A6&quot;,&quot;green&quot;:&quot;#CFE3CF&quot;,&quot;purple&quot;:&quot;#DDD0EC&quot;},&quot;origin&quot;:{&quot;sourceLabel&quot;:&quot;StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map&quot;,&quot;sha256&quot;:&quot;175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911&quot;,&quot;classification&quot;:&quot;local diagram palette; preserved snapshot&quot;},&quot;snapshotSha256&quot;:&quot;994cef467617ab0efff5fabfba0219660c581eed1b6cc6e67dd9caa5d3f16ba1&quot;},&quot;nodeFill&quot;:&quot;#FFFFFF&quot;,&quot;text&quot;:&quot;#111111&quot;,&quot;edge&quot;:&quot;#111111&quot;,&quot;outline&quot;:&quot;original palette colors, no untracked per-node overrides&quot;,&quot;font&quot;:&quot;Chalkboard SE for short English headings; PingFang SC for Chinese; system fallbacks; no font embedded&quot;,&quot;sizes&quot;:{&quot;title&quot;:29,&quot;module&quot;:19,&quot;body&quot;:17,&quot;edge&quot;:17,&quot;auxiliary&quot;:13},&quot;route&quot;:&quot;orthogonal centerline with radius-12 quadratic bends, clamped for short segments; open-V marker in drawing units&quot;,&quot;rolePolicy&quot;:&quot;Named hues are assigned explicitly per figure, not a global status, trust or quality scale; labels carry meaning.&quot;},&quot;question&quot;:&quot;一篇 Scholar 推荐论文在什么依据下可与研究者关联，什么时候才值得提醒？&quot;,&quot;answer&quot;:&quot;沿发现线索到候选材料，分别检查作者身份、研究内容和证据独立性；不能消歧或只有推荐标签时保留缺口，不制造关系。本人作品也不自动重要，非本人作品也可相关；提醒另评新意、关联、可行动性和打断成本。&quot;,&quot;source&quot;:&quot;../../getinformation-chat-handoff.md&quot;,&quot;chapter&quot;:&quot;2.3&quot;}</metadata>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>
+<rect width="960" height="854" fill="#fff"/>
 <text class="title" x="32" y="44">Following Is Not Authorship</text>
 <text class="subtitle" x="32" y="76">Scholar 的推荐关系是线索，不是作者关系，也不是研究价值证明。</text>
-<polyline id="alert-candidate" data-meaning="邮件成为可检查线索" points="308,158 350,158" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<polyline id="candidate-verify" data-meaning="分别核验作者与内容" points="488,220 488,294" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<polyline id="verify-author" data-meaning="有精确署名身份依据" points="410,424 410,454 170,454 170,500" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<polyline id="verify-related" data-meaning="相关内容有可解释的依据" points="488,424 488,500" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<polyline id="verify-unknown" data-meaning="必要证据未齐全" points="566,424 566,454 798,454 798,500" fill="none" stroke="#63736e" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<g id="alert" data-node="true"><rect x="32" y="108" width="276" height="112" rx="8" fill="#fff" stroke="#ac8555" stroke-width="1.8"/>
-<svg x="48" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>
-<text class="node-title" x="82" y="143">Scholar Alert</text>
-<text class="copy" x="48" y="172">邮件声明：Related Research</text>
-<text class="copy" x="48" y="195">不等于该研究者署名</text>
+<g id="verify" data-group="true" data-role="purple"><rect x="32" y="304" width="896" height="220" rx="14" fill="#fff" stroke="#DDD0EC" stroke-width="3"/><svg data-icon="SearchCheck" x="50" y="320" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><text class="group-title" x="94" y="343">Verify Separately · 三项并列核验</text></g>
+<path id="alert-candidate" data-edge="true" data-from="alert" data-to="candidate" data-meaning="邮件成为可检查的发现线索，不是作者事实" d="M312 166 L486 166" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="candidate-verify" data-edge="true" data-from="candidate" data-to="verify" data-meaning="同一候选的作者、研究内容和证据独立性分别核验" d="M710 226 L710 268 Q710 280 698 280 L489 280 Q480 280 480 289 L480 298" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="verify-attention" data-edge="true" data-from="verify" data-to="attention" data-meaning="核验结果带依据进入提醒判断，不由署名或推荐标签自动决定" d="M794 528 L794 676" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<g id="alert" data-node="true" data-role="blue" data-kind="card"><title>Scholar Alert</title>
+<rect data-frame="true" x="32" y="110" width="276" height="112" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="Radar" x="50" y="126" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>
+<text class="node-title" x="94" y="149">Scholar Alert</text>
+<text class="copy" x="50" y="182">邮件声明：Related Research</text>
+<text class="copy" x="50" y="208">不等于该研究者署名</text>
 </g>
-<g id="candidate" data-node="true"><rect x="350" y="108" width="276" height="112" rx="8" fill="#fff" stroke="#74859a" stroke-width="1.8"/>
-<svg x="366" y="125" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-<text class="node-title" x="400" y="143">Candidate Material</text>
-<text class="copy" x="366" y="172">保留邮件与外部材料的区别</text>
-<text class="copy" x="366" y="195">核对出处、版本与日期</text>
+<g id="candidate" data-node="true" data-role="blue" data-kind="card"><title>Candidate Material</title>
+<rect data-frame="true" x="492" y="110" width="436" height="112" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="FileText" x="510" y="126" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="554" y="149">Candidate Material</text>
+<text class="copy" x="510" y="182">区分邮件声称与外部材料</text>
+<text class="copy" x="510" y="208">核对出处、版本与日期</text>
 </g>
-<g id="verify" data-node="true"><rect x="350" y="294" width="276" height="130" rx="8" fill="#fff" stroke="#397261" stroke-width="1.8"/>
-<svg x="366" y="311" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-<text class="node-title" x="400" y="329">Verify Separately</text>
-<text class="copy" x="366" y="358">作者／身份是否有明确依据？</text>
-<text class="copy" x="366" y="381">内容与当前问题如何相关？</text>
-<text class="copy" x="366" y="404">独立判断，不靠推荐标签补全</text>
+<g id="authored" data-node="true" data-role="purple" data-kind="plain"><title>Authorship</title>
+<rect data-frame="true" x="48" y="368" width="272" height="148" rx="13" fill="#fff" stroke="none" stroke-width="4"/>
+<svg data-icon="Link" x="66" y="384" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+<text class="node-title" x="110" y="407">Authorship</text>
+<text class="copy" x="66" y="440">核对有序作者与精确身份</text>
+<text class="copy" x="66" y="466">有依据才关联“本人作品”</text>
+<text class="copy" x="66" y="492">不能消歧时保持未知</text>
 </g>
-<g id="authored" data-node="true"><rect x="32" y="500" width="276" height="112" rx="8" fill="#fff" stroke="#478170" stroke-width="1.8"/>
-<svg x="48" y="517" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-<text class="node-title" x="82" y="535">Authored Work</text>
-<text class="copy" x="48" y="564">精确作者身份得到核对</text>
-<text class="copy" x="48" y="587">作品仍需评估实际研究价值</text>
+<g id="related" data-node="true" data-role="green" data-kind="plain"><title>Research Relevance</title>
+<rect data-frame="true" x="344" y="368" width="272" height="148" rx="13" fill="#fff" stroke="none" stroke-width="4"/>
+<svg data-icon="Network" x="362" y="384" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+<text class="node-title" x="406" y="407">Research Relevance</text>
+<text class="copy" x="362" y="440">精读研究问题、方法与条件</text>
+<text class="copy" x="362" y="466">不是本人作品也可能相关</text>
+<text class="copy" x="362" y="492">不靠相似关键词补全关系</text>
 </g>
-<g id="related" data-node="true"><rect x="350" y="500" width="276" height="112" rx="8" fill="#fff" stroke="#74859a" stroke-width="1.8"/>
-<svg x="366" y="517" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
-<text class="node-title" x="400" y="535">Related Work</text>
-<text class="copy" x="366" y="564">非本人作品，也可能值得读</text>
-<text class="copy" x="366" y="587">说明机制、需求与适用条件</text>
+<g id="independence" data-node="true" data-role="blue" data-kind="plain"><title>Evidence Lineage</title>
+<rect data-frame="true" x="640" y="368" width="272" height="148" rx="13" fill="#fff" stroke="none" stroke-width="4"/>
+<svg data-icon="GitBranch" x="658" y="384" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>
+<text class="node-title" x="702" y="407">Evidence Lineage</text>
+<text class="copy" x="658" y="440">区分原始依据与转载链</text>
+<text class="copy" x="658" y="466">推荐、作者归属与内容相关</text>
+<text class="copy" x="658" y="492">都不能替代证据独立性</text>
 </g>
-<g id="unknown" data-node="true"><rect x="668" y="500" width="260" height="112" rx="8" fill="#fff" stroke="#ac8555" stroke-width="1.8"/>
-<svg x="684" y="517" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-<text class="node-title" x="718" y="535">Insufficient Evidence</text>
-<text class="copy" x="684" y="564">明确缺口，保留普通线索</text>
-<text class="copy" x="684" y="587">不制造作者或强相关关系</text>
+<g id="unknown" data-node="true" data-role="purple" data-kind="plain"><title>Insufficient Evidence</title>
+<rect data-frame="true" x="32" y="550" width="644" height="116" rx="13" fill="#fff" stroke="none" stroke-width="4"/>
+<svg data-icon="FileText" x="50" y="566" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="94" y="589">Insufficient Evidence</text>
+<text class="copy" x="50" y="622">只有推荐标签：仅保留算法发现线索</text>
+<text class="copy" x="50" y="648">标出身份或内容缺口，不制造作者或强相关关系</text>
 </g>
-<text class="footer" x="480" y="692" text-anchor="middle">三种结果都不能自动触发重要提醒：还要比较新意、关联、可行动性与打断成本。</text></svg>
+<g id="attention" data-node="true" data-role="orange" data-kind="card"><title>Attention Value · 另行判断</title>
+<rect data-frame="true" x="32" y="682" width="896" height="116" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="Lightbulb" x="50" y="698" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+<text class="node-title" x="94" y="721">Attention Value · 另行判断</text>
+<text class="copy" x="50" y="754">比较新意、关联、可行动性与打断成本</text>
+<text class="copy" x="50" y="780">普通资料安静入流；重要改变才形成提醒／调查候选</text>
+</g>
+<g data-for="alert-candidate" data-edge-label="alert-candidate" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="338" y="128" width="124" height="28" fill="#fff"/><text x="400" y="148" text-anchor="middle">仅作发现线索</text></g>
+<g data-for="candidate-verify" data-edge-label="candidate-verify" data-segment="1" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="531" y="242" width="128" height="28" fill="#fff"/><text x="595" y="262" text-anchor="middle">基于同一候选</text></g>
+<g data-for="verify-attention" data-edge-label="verify-attention" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="721" y="583" width="146" height="28" fill="#fff"/><text x="794" y="603" text-anchor="middle">带依据进入判断</text></g>
+<text class="footer" x="480" y="836" text-anchor="middle">ACCEPTANCE DESIGN · NOT AN EXECUTION RECEIPT · NO AUTOMATIC IMPORTANT ALERT</text></svg>

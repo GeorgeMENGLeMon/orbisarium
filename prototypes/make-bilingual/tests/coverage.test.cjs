@@ -9,8 +9,9 @@ const root = path.resolve(__dirname, '..');
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'src/i18n/messages.json'), 'utf8'));
 
 test('component interface text and accessible labels use localization', () => {
-  const folder = path.join(root, 'src/components');
   const missing = [];
+  for (const directory of ['src/components', 'src/local']) {
+  const folder = path.join(root, directory);
   for (const file of fs.readdirSync(folder, { recursive: true }).filter(f => f.endsWith('.tsx'))) {
     const source = ts.createSourceFile(file, fs.readFileSync(path.join(folder, file), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     function visit(node) {
@@ -20,6 +21,7 @@ test('component interface text and accessible labels use localization', () => {
       ts.forEachChild(node, visit);
     }
     visit(source);
+  }
   }
   assert.deepEqual(missing, []);
 });

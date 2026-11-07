@@ -7,15 +7,18 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/locale.test.ts tests/partner.test.ts tests/coverage.test.cjs",
+    "test": "node --experimental-strip-types --test tests/locale.test.ts tests/partner.test.ts tests/local-model.test.ts tests/coverage.test.cjs",
     "test:browser": "node tests/browser.cjs",
-    "test:partner:browser": "node tests/partner-browser.cjs"
+    "test:partner:browser": "node tests/partner-browser.cjs",
+    "test:local:browser": "node tests/local-browser.cjs"
   },
   "dependencies": {
     "d3-force": "^3.0.0",
     "lucide-react": "^1.51.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

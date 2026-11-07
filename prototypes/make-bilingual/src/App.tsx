@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { I18nProvider } from './i18n/I18n'
+import { lazy, Suspense, useEffect } from 'react'
+import { I18nProvider, useI18n } from './i18n/I18n'
 import { AppProvider, useAppState } from './state/AppState'
 import { LibraryColumn } from './components/library/LibraryColumn'
 import { TargetContext } from './components/library/TargetContext'
@@ -11,6 +11,12 @@ import { NavRail } from './components/shell/NavRail'
 import { ResizeDivider } from './components/shell/ResizeDivider'
 import { StreamColumn } from './components/stream/StreamColumn'
 import { ResearchPartner } from './components/partner/ResearchPartner'
+const LocalWorkspace = lazy(() => import('./local/LocalWorkspace').then(module => ({ default: module.LocalWorkspace })))
+
+function LocalLoading() {
+  const { t } = useI18n()
+  return <p role="status">{t('Loading local data…')}</p>
+}
 
 function StreamView() {
   const { state } = useAppState()
@@ -59,5 +65,6 @@ function WorkspaceInner() {
 }
 
 export default function App() {
-  return <I18nProvider><AppProvider><WorkspaceInner /></AppProvider></I18nProvider>
+  const local = new URLSearchParams(location.search).get('mode') === 'local'
+  return <I18nProvider><AppProvider>{local ? <Suspense fallback={<LocalLoading />}><LocalWorkspace /></Suspense> : <WorkspaceInner />}</AppProvider></I18nProvider>
 }
