@@ -54,17 +54,27 @@ function roleColor(n) {
   return c;
 }
 function node(n) {
-  const plain = n.kind === 'plain', stacked = n.kind === 'stacked', foundation = n.kind === 'foundation';
+  const plain = n.kind === 'plain';
+  const foundation = n.kind === 'foundation';
+  const stacked = n.kind === 'stacked' || foundation;
+  const lineHeight = 26;
+  const textHeight = n.lines.length * lineHeight;
   const out = [`<g id="${n.id}" data-node="true" data-role="${n.role}" data-kind="${n.kind || 'card'}"><title>${esc(n.fullTitle || n.title)}</title>`];
   out.push(`<rect data-frame="true" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${foundation ? 14 : 13}" fill="#fff" stroke="${plain?'none':roleColor(n)}" stroke-width="${foundation||n.core?5:4}"/>`);
   if (stacked) {
-    out.push(icon(n.icon,n.x+n.w/2-18,n.y+14,36));
-    out.push(`<text class="node-title" x="${n.x+n.w/2}" y="${n.y+76}" text-anchor="middle">${esc(n.title)}</text>`);
-    n.lines.forEach((s,i)=>out.push(`<text class="copy" x="${n.x+n.w/2}" y="${n.y+104+i*26}" text-anchor="middle">${esc(s)}</text>`));
+    const center = n.x + n.w / 2;
+    const headingHeight = foundation ? 32 : 26;
+    const top = n.y + (n.h - 32 - 8 - headingHeight - textHeight) / 2;
+    const baseline = top + 40 + headingHeight - 6;
+    out.push(icon(n.icon, center - 16, top, 32));
+    out.push(`<text class="node-title${foundation ? ' foundation-title' : ''}" x="${center}" y="${baseline}" text-anchor="middle">${esc(n.title)}</text>`);
+    n.lines.forEach((line, i) => out.push(`<text class="copy" x="${center}" y="${baseline + (i + 1) * lineHeight}" text-anchor="middle">${esc(line)}</text>`));
   } else {
-    out.push(icon(n.icon,n.x+18,n.y+16,foundation?40:32));
-    out.push(`<text class="node-title${foundation?' foundation-title':''}" x="${n.x+(foundation?72:62)}" y="${n.y+39}">${esc(n.title)}</text>`);
-    n.lines.forEach((s,i)=>out.push(`<text class="copy" x="${n.x+18}" y="${n.y+72+i*26}">${esc(s)}</text>`));
+    const x = n.x + 60;
+    const baseline = n.y + (n.h - 28 - textHeight) / 2 + 20;
+    out.push(icon(n.icon, n.x + 16, n.y + (n.h - 32) / 2));
+    out.push(`<text class="node-title" x="${x}" y="${baseline}">${esc(n.title)}</text>`);
+    n.lines.forEach((line, i) => out.push(`<text class="copy" x="${x}" y="${baseline + (i + 1) * lineHeight}">${esc(line)}</text>`));
   }
   out.push('</g>'); return out.join('\n');
 }
@@ -85,8 +95,8 @@ function svg(f) {
     '<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>',
     '<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>',
     `<rect width="${f.width}" height="${f.height}" fill="#fff"/>`,
-    `<text class="title" x="32" y="44">${esc(f.title)}</text>`,
-    `<text class="subtitle" x="32" y="76">${esc(f.subtitle)}</text>`];
+    `<text class="title" x="32" y="44">${esc(f.title)}</text>`];
+  if (f.subtitle) out.push(`<text class="subtitle" x="32" y="76">${esc(f.subtitle)}</text>`);
   for (const g of f.groups || []) {
     out.push(`<g id="${g.id}" data-group="true" data-role="${g.role}"><rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="14" fill="#fff" stroke="${roleColor(g)}" stroke-width="3"/>${icon(g.icon,g.x+18,g.y+16)}<text class="group-title" x="${g.x+62}" y="${g.y+39}">${esc(g.title)}</text></g>`);
   }
@@ -94,7 +104,8 @@ function svg(f) {
   f.nodes.forEach(n=>out.push(node(n)));
   f.edges.forEach(e=>out.push(label(e)));
   for (const n of f.notes || []) out.push(`<text class="copy" x="${n.x}" y="${n.y}" text-anchor="${n.anchor||'middle'}">${esc(n.text)}</text>`);
-  out.push(`<text class="footer" x="${f.width/2}" y="${f.height-18}" text-anchor="middle">${esc(f.footer)}</text></svg>`);
+  if (f.footer) out.push(`<text class="footer" x="${f.width/2}" y="${f.height-18}" text-anchor="middle">${esc(f.footer)}</text>`);
+  out.push('</svg>');
   return out.join('\n')+'\n';
 }
 async function main() {
