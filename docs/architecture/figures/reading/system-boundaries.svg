@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
+<title id="title">AF-01  Current Runtime Boundaries</title><desc id="desc">当前正式 WebUI 的读取边界。调用和依赖，不是部署或数据同步。</desc>
+<metadata>{&quot;modelSha256&quot;:&quot;a3024e6d5d074d4d236a7379d7f13d769b5c1758065d32e6395546449850e744&quot;,&quot;style&quot;:{&quot;family&quot;:&quot;mechanism-overview&quot;,&quot;scope&quot;:&quot;reference-book figures only; not a product UI or global style&quot;,&quot;palette&quot;:{&quot;id&quot;:&quot;classic-paper-c&quot;,&quot;colors&quot;:{&quot;blue&quot;:&quot;#BED8EF&quot;,&quot;orange&quot;:&quot;#F0C7A6&quot;,&quot;green&quot;:&quot;#CFE3CF&quot;,&quot;purple&quot;:&quot;#DDD0EC&quot;},&quot;origin&quot;:{&quot;sourceLabel&quot;:&quot;StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map&quot;,&quot;sha256&quot;:&quot;175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911&quot;,&quot;classification&quot;:&quot;local diagram palette; preserved snapshot&quot;},&quot;snapshotSha256&quot;:&quot;994cef467617ab0efff5fabfba0219660c581eed1b6cc6e67dd9caa5d3f16ba1&quot;},&quot;nodeFill&quot;:&quot;#FFFFFF&quot;,&quot;text&quot;:&quot;#111111&quot;,&quot;edge&quot;:&quot;#111111&quot;,&quot;outline&quot;:&quot;original palette colors, no untracked per-node overrides&quot;,&quot;font&quot;:&quot;Chalkboard SE for short English headings; PingFang SC for Chinese; system fallbacks; no font embedded&quot;,&quot;sizes&quot;:{&quot;title&quot;:29,&quot;module&quot;:19,&quot;body&quot;:17,&quot;edge&quot;:17,&quot;auxiliary&quot;:13},&quot;route&quot;:&quot;orthogonal centerline with radius-12 quadratic bends, clamped for short segments; open-V marker in drawing units&quot;,&quot;rolePolicy&quot;:&quot;Named hues are assigned explicitly per figure, not a global status, trust or quality scale; labels carry meaning.&quot;},&quot;question&quot;:&quot;Which UI uses which read namespace and storage scope?&quot;,&quot;answer&quot;:&quot;Workbench articles and configured research datasets share DTOs, not implicit identity or synchronization.&quot;,&quot;source&quot;:&quot;../../reading-architecture.md&quot;,&quot;chapter&quot;:&quot;2&quot;,&quot;status&quot;:&quot;Current Implementation&quot;,&quot;sourceBindings&quot;:[&quot;app&quot;,&quot;routes&quot;,&quot;local&quot;,&quot;prepared&quot;,&quot;reader&quot;,&quot;graph&quot;,&quot;store&quot;,&quot;version&quot;,&quot;inspector&quot;]}</metadata>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>
+<rect width="1200" height="880" fill="#fff"/>
+<text class="title" x="32" y="44">AF-01  Current Runtime Boundaries</text>
+<text class="subtitle" x="32" y="76">Explicit clients, read-only projections; no graph database or default Agent execution.</text>
+<g id="browser" data-group="true" data-role="blue"><rect x="40" y="110" width="1120" height="170" rx="14" fill="#fff" stroke="#BED8EF" stroke-width="3"/><svg data-icon="Monitor" x="58" y="126" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><text class="group-title" x="102" y="149">Browser / WebUI</text></g>
+<g id="api" data-group="true" data-role="purple"><rect x="40" y="350" width="1120" height="200" rx="14" fill="#fff" stroke="#DDD0EC" stroke-width="3"/><svg data-icon="ShieldCheck" x="58" y="366" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><text class="group-title" x="102" y="389">FastAPI</text></g>
+<g id="storage" data-group="true" data-role="orange"><rect x="40" y="630" width="1120" height="175" rx="14" fill="#fff" stroke="#F0C7A6" stroke-width="3"/><svg data-icon="Database" x="58" y="646" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><text class="group-title" x="102" y="669">Storage</text></g>
+<path id="read-entry" data-edge="true" data-from="reader" data-to="wb-api" data-meaning="Read the stored entry, not a recreated article." d="M230 254 L230 414" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="read-neighbors" data-edge="true" data-from="graph" data-to="article-api" data-meaning="Reader entry uses the local public-document namespace." d="M600 254 L600 414" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="read-dataset" data-edge="true" data-from="library" data-to="prepared-api" data-meaning="Research Library reads the explicit dataset." d="M970 254 L970 414" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="item-state" data-edge="true" data-from="wb-api" data-to="wb-state" data-meaning="Workbench read dependency." d="M230 524 L230 684" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="public-versions" data-edge="true" data-from="article-api" data-to="versions" data-meaning="Only captured public source identities are projected." d="M600 524 L600 684" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="public-items" data-edge="true" data-from="article-api" data-to="wb-state" data-meaning="ArticleJournal also reads wb_items without mutation." d="M446 480 L422 480 Q410 480 410 492 L410 608 Q410 620 398 620 L362 620 Q350 620 350 632 L350 684" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="configured-records" data-edge="true" data-from="prepared-api" data-to="prepared-store" data-meaning="Prepared dataset location is explicit; not merged by display name." d="M970 524 L970 684" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="item-version" data-edge="true" data-from="wb-state" data-to="versions" data-meaning="Service reference, not a new SQL FK." d="M384 735 L444 735" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<g id="reader" data-node="true" data-role="blue" data-kind="card"><title>Stream / Reader</title>
+<rect data-frame="true" x="80" y="170" width="300" height="80" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="BookOpen" x="96" y="194" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+<text class="node-title" x="140" y="203">Stream / Reader</text>
+<text class="copy" x="140" y="229">event + document + version</text>
+</g>
+<g id="graph" data-node="true" data-role="blue" data-kind="card"><title>Local Graph / Inspector</title>
+<rect data-frame="true" x="450" y="170" width="300" height="80" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="Network" x="466" y="194" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+<text class="node-title" x="510" y="203">Local Graph / Inspector</text>
+<text class="copy" x="510" y="229">client stays scoped</text>
+</g>
+<g id="library" data-node="true" data-role="blue" data-kind="card"><title>Research Library</title>
+<rect data-frame="true" x="820" y="170" width="300" height="80" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="Layers" x="836" y="194" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+<text class="node-title" x="880" y="203">Research Library</text>
+<text class="copy" x="880" y="229">explicit dataset selection</text>
+</g>
+<g id="wb-api" data-node="true" data-role="purple" data-kind="card"><title>Workbench Reads</title>
+<rect data-frame="true" x="80" y="420" width="300" height="100" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="FileText" x="96" y="454" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="140" y="450">Workbench Reads</text>
+<text class="copy" x="140" y="476">/workbench/events</text>
+<text class="copy" x="140" y="502">ReaderEntry + read state</text>
+</g>
+<g id="article-api" data-node="true" data-role="purple" data-kind="card"><title>ArticleJournal</title>
+<rect data-frame="true" x="450" y="420" width="300" height="100" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="ShieldCheck" x="466" y="454" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<text class="node-title" x="510" y="450">ArticleJournal</text>
+<text class="copy" x="510" y="476">public article namespace</text>
+<text class="copy" x="510" y="502">query_only; exact versions</text>
+</g>
+<g id="prepared-api" data-node="true" data-role="purple" data-kind="card"><title>ResearchApplication</title>
+<rect data-frame="true" x="820" y="420" width="300" height="100" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="SearchCheck" x="836" y="454" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<text class="node-title" x="880" y="450">ResearchApplication</text>
+<text class="copy" x="880" y="476">/research/{dataset}</text>
+<text class="copy" x="880" y="502">explicit configured root</text>
+</g>
+<g id="wb-state" data-node="true" data-role="orange" data-kind="card"><title>Workbench SQLite</title>
+<rect data-frame="true" x="80" y="690" width="300" height="90" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="Database" x="96" y="719" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<text class="node-title" x="140" y="728">Workbench SQLite</text>
+<text class="copy" x="140" y="754">items / state / annotations</text>
+</g>
+<g id="versions" data-node="true" data-role="orange" data-kind="card"><title>Versions &amp; Objects</title>
+<rect data-frame="true" x="450" y="690" width="300" height="90" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="FileText" x="466" y="719" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="510" y="728">Versions &amp; Objects</text>
+<text class="copy" x="510" y="754">SQLite IDs + source files</text>
+</g>
+<g id="prepared-store" data-node="true" data-role="orange" data-kind="card"><title>Configured Research</title>
+<rect data-frame="true" x="820" y="690" width="300" height="90" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="Database" x="836" y="719" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<text class="node-title" x="880" y="728">Configured Research</text>
+<text class="copy" x="880" y="754">journal / prepared records</text>
+</g>
+<g data-for="read-entry" data-edge-label="read-entry" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="170" y="315" width="120" height="28" fill="#fff"/><text x="230" y="335" text-anchor="middle">ReaderEntry</text></g>
+<g data-for="read-neighbors" data-edge-label="read-neighbors" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="515" y="315" width="170" height="28" fill="#fff"/><text x="600" y="335" text-anchor="middle">local article client</text></g>
+<g data-for="read-dataset" data-edge-label="read-dataset" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="885" y="315" width="170" height="28" fill="#fff"/><text x="970" y="335" text-anchor="middle">configured client</text></g>
+<g data-for="item-state" data-edge-label="item-state" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="155" y="585" width="150" height="28" fill="#fff"/><text x="230" y="605" text-anchor="middle">read item / state</text></g>
+<g data-for="public-versions" data-edge-label="public-versions" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="505" y="585" width="190" height="28" fill="#fff"/><text x="600" y="605" text-anchor="middle">exact public versions</text></g>
+<g data-for="public-items" data-edge-label="public-items" data-segment="1" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="355" y="565" width="110" height="28" fill="#fff"/><text x="410" y="585" text-anchor="middle">public items</text></g>
+<g data-for="configured-records" data-edge-label="configured-records" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="880" y="585" width="180" height="28" fill="#fff"/><text x="970" y="605" text-anchor="middle">configured records</text></g>
+<g data-for="item-version" data-edge-label="item-version" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="397" y="697" width="36" height="28" fill="#fff"/><text x="415" y="717" text-anchor="middle">IDs</text></g>
+<text class="copy" x="600" y="844" text-anchor="middle">Read dependencies; /api/v1 prefix omitted. Explicit roots may differ; no implicit synchronization.</text>
+</svg>

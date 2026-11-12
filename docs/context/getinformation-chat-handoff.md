@@ -124,6 +124,8 @@ flowchart LR
 ### 0.4 当前能力、依据与距离愿景的缺口
 
 <!-- book:current-state:start -->
+**2026-11-12 架构图文检查点：**新增[当前阅读与证据架构](../architecture/reading-architecture.md)，以四张可编辑图核对运行边界、版本／证据、跨视图返回和 Collection 失败恢复；保留旧图，补充依赖变更提示与导出一致性检查。仅为文档交付，不改变产品能力，也不把并行未提交的 Reader 产品化修复记为已发布。
+
 **2026-11-12 正式 WebUI 集成检查点：**功能分支 `codex/integrated-reading-v01`，已验证代码 `489c1eb`。此前 Reader／Graph 的隔离验证已接入实际 `webui/`：中性深浅主题、≤980px 阅读优先、同版正文／列表锚点、安全 Markdown／HTML 和批注兼容、按需 Local Graph，以及复用正式 Evidence／Library 的回跳。新增只读本地研究投影，不迁移数据库，不运行采集或 Agent。179 项相关后端测试、89 项前端测试、类型／构建、32 项浏览器回归及4项延迟批注／主动滚动检查通过；另有真实公开资料副本的12组宽度／主题往返检查。ReAct 的固定 arXiv v3 证据与10篇日常文章的真实空邻域分开验收，不能宣称完整跨文章图已通过。原数据／私有材料不外发；正式用户使用验收仍待确认。[实现、数据契约、复现与 Agent Note 下一切片](../architecture/integrated-reading-v0.1.md)。以下11月6日记录保留为历史能力基线，不代表本次重新执行了其中的模型或采集。
 
 **截至 2026-11-06 的文档核对：已有可运行的本地阅读与查证工作台，研究服务和 Agent 调查完成过有限验证；尚不是稳定、独立、持续运行的完整世界研究系统。** 本轮核对了现有入口、公开预设配置和代码边界，没有重新运行真实站点或模型。
@@ -1054,7 +1056,7 @@ flowchart TB
     COL["受限采集传输"] --> MAT
 ```
 
-**图 GI-D02｜现有逻辑架构。** 普通导入也可直接经过 Workbench 入库，不强制先走调查桥。研究查询与工作台查询有不同入口；不能把此图解释成所有数据已合成同一事实投影。
+**图 GI-D02｜现有逻辑模块依赖。** 普通导入也可直接经过 Workbench 入库，不强制先走调查桥。研究查询与工作台查询有不同入口；不能把此图解释成所有数据已合成同一事实投影或共用同一个 SQLite root。当前读取命名空间与可配置存储范围另见 [AF-01](../architecture/reading-architecture.md#runtime-boundaries)。
 
 系统更接近模块化单体加隔离 Worker。依赖方向是 UI／工具调用应用能力，应用通过既有存储操作资料；模型供应商类型不应进入领域契约。API 和 AI 工具不互相调用来模拟业务层，Agent 也不直接执行 SQL、私有文件读取或任意终端。
 <!-- book:architecture-map:end -->
@@ -1074,6 +1076,14 @@ flowchart TB
 | 安装与演进 | [core.py](../../src/getinfo/core.py)、[安装器](../../scripts/install_lean_core.py)、[迁移](../../src/getinfo/storage/migration_runner.py) | 安装后读取／交接、静态资源及 SQL 包装，不启用旧实验路由。 |
 
 旧 Azure、专家链和实验模块仍在代码库，部分用于兼容回归，不属于默认架构。不能按目录名一概删除；也不能因它们存在就把它们加入新的基本依赖。
+
+### 3.3 当前实现图与持续核对
+
+**2026-11-12 文档检查点，不增加产品能力。**正式 Reader 已有当前工作区公开文章的研究投影；Library 的显式 prepared dataset 仍可来自另一 root。两者共用 DTO 不代表身份、来源或证据已自动合并。SQLite 记录与原件文件共同构成存储，Local Graph 是读取视图而不是图数据库；Agent 执行不属于这条只读路径。
+
+![AF-01 正式阅读工作台的调用边界与存储范围](../architecture/figures/reading/system-boundaries.svg)
+
+**AF-01｜Current Implementation。**这是调用／读取依赖而非部署图，响应省略；写入继续受独立权限控制。[完整文字、版本／证据图、跨视图时序、获取失败与恢复、Figure Inventory 和更新触发条件](../architecture/reading-architecture.md)是本章的实现展开。[可编辑源](../architecture/figures/reading/model.cjs)复用现有图稿风格；保留本书既有 DFD、ERD 与状态图，不把未来 Agent Reading Note 或 Evidence Graph 绘成已实现能力。
 
 <a id="dataflow"></a>
 

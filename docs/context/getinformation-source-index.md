@@ -2,6 +2,8 @@
 
 Status: active source catalogue; subordinate to the [complete Orbisarium reference book](getinformation-chat-handoff.md#master-start).
 
+2026-11-12: [Current reading architecture and Figure Inventory](../architecture/reading-architecture.md) maps implementation/prototype/adopted/proposed status, editable figure sources, version/evidence boundaries and bounded change-impact checks. Documentation checkpoint only; no collection, monitoring or Agent execution.
+
 2026-11-12: [Integrated Reading V0.1](../architecture/integrated-reading-v0.1.md) connects the actual WebUI Reader, local public-document Graph and existing Evidence/Library. [Current authority](getinformation-chat-handoff.md#book-current-state) distinguishes integration, isolated real-data verification and pending user acceptance; Agent Reading Note remains a specification.
 
 2026-11-06 local prototype entry sync: `orbi-proto` defaults to the existing manual local workpad; `--demo` and `--original` explicitly retain static demos. [Startup and separation](getinformation-chat-handoff.md#local-research-workpad). Same built UI, no automatic data sync/import, models or collection.

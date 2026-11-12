@@ -85,13 +85,17 @@ function label(e) {
   const x=num(a[0]+(b[0]-a[0])*t), y=num(a[1]+(b[1]-a[1])*t-(a[1]===b[1]?18:0));
   const width=l.width;
   if (!(width>0)) throw new Error(`Label width missing: ${e.id}`);
+  if (l.lines) {
+    const top = y - 22 * (l.lines.length - 1);
+    return `<g data-for="${e.id}" data-edge-label="${e.id}" class="edge-label"><rect data-label-backdrop="true" x="${num(x-width/2)}" y="${top-20}" width="${width}" height="${l.lines.length*22+6}" fill="#fff"/><text x="${x}" y="${top}" text-anchor="middle">${l.lines.map((s,i)=>`<tspan x="${x}" dy="${i?22:0}">${esc(s)}</tspan>`).join('')}</text></g>`;
+  }
   return `<g data-for="${e.id}" data-edge-label="${e.id}" data-segment="${l.segment}" data-placement="${a[1]===b[1]?'above':'inline'}" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="${num(x-width/2)}" y="${y-20}" width="${width}" height="28" fill="#fff"/><text x="${x}" y="${y}" text-anchor="middle">${esc(l.text)}</text></g>`;
 }
-function svg(f) {
-  const hash=crypto.createHash('sha256').update(source).digest('hex');
+function svg(f, model=data, modelSource=source) {
+  const hash=crypto.createHash('sha256').update(modelSource).digest('hex');
   const out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${f.width}" height="${f.height}" viewBox="0 0 ${f.width} ${f.height}" role="img" aria-labelledby="title desc">`,
     `<title id="title">${esc(f.title)}</title><desc id="desc">${esc(f.description)}</desc>`,
-    `<metadata>${esc(JSON.stringify({modelSha256:hash,style:data.style,question:f.question,answer:f.answer,source:data.source,chapter:f.chapter}))}</metadata>`,
+    `<metadata>${esc(JSON.stringify({modelSha256:hash,style:model.style,question:f.question,answer:f.answer,source:model.source,chapter:f.chapter,...(f.status?{status:f.status,sourceBindings:f.sourceRefs}: {})}))}</metadata>`,
     '<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>',
     '<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>',
     `<rect width="${f.width}" height="${f.height}" fill="#fff"/>`,
@@ -100,6 +104,7 @@ function svg(f) {
   for (const g of f.groups || []) {
     out.push(`<g id="${g.id}" data-group="true" data-role="${g.role}"><rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="14" fill="#fff" stroke="${roleColor(g)}" stroke-width="3"/>${icon(g.icon,g.x+18,g.y+16)}<text class="group-title" x="${g.x+62}" y="${g.y+39}">${esc(g.title)}</text></g>`);
   }
+  for (const g of f.guides || []) out.push(`<path data-guide="${esc(g.id)}" d="${roundedRoute(g.points,0)}" fill="none" stroke="#aaa" stroke-width="1.2" stroke-dasharray="5 6"/>`);
   for (const e of f.edges) out.push(`<path id="${e.id}" data-edge="true" data-from="${e.from}" data-to="${e.to}" data-meaning="${esc(e.meaning)}" d="${roundedRoute(routedPoints(e),12)}" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"${e.dashed?' stroke-dasharray="7 6"':''}/>`);
   f.nodes.forEach(n=>out.push(node(n)));
   f.edges.forEach(e=>out.push(label(e)));

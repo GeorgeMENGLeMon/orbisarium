@@ -72,6 +72,9 @@ For substantial Work tasks:
 
 ## Document Writing and Visuals
 
+- Architecture/system-design/data-flow/lifecycle documentation is document-first: explain modules, data, calls, exceptions and permissions completely, then include the smallest meaningful figure set. Small unrelated edits need no new diagram.
+- Figures must preserve implementation/prototype/adopted/proposed status, exact version/evidence identity and significant failure/return paths. Trace depicted modules and relations to prose and implementation; no inferred graph edges or invented API calls.
+- Preserve editable sources and verified SVG/PNG alongside the owning document. Reuse the installed shared Visual Authoring workflow and existing project style; do not fork or concurrently edit the shared Skill. Consult the [figure inventory and impact map](docs/architecture/reading-architecture.md#figure-maintenance) when relevant code/contracts change, rerender affected figures and inspect their actual document embedding; lexical/hash checks are not semantic certification.
 - For documents and reader-facing reports, follow the [text-first visual-authoring agreement](docs/context/getinformation-chat-handoff.md#document-visual-authoring). Text must independently explain all substantive content; figures supplement rather than replace explanations, definitions, assumptions, formulas, evidence and limitations.
 - Proactively use component-based rich text, icon-led sections, columns, connected architecture views, vertical steps, diagrams and figures where they improve understanding. Match the content and reading task; do not impose decorative cards or a figure quota.
 - Preserve editable component/diagram sources. For Markdown delivery, export the relevant bounded component or figure as a portable SVG or PNG and embed it with a relative path, useful alt text and caption. Retain a link to the editable/interactive original when relevant.

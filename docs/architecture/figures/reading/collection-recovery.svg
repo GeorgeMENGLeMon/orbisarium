@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1040" viewBox="0 0 1240 1040" role="img" aria-labelledby="title desc">
+<title id="title">AF-04  Collection Quality &amp; Recovery</title><desc id="desc">显式公开阅读 Collection 模式：发现、正文质量、保存和手动恢复。不是旧 wb_jobs 状态机。</desc>
+<metadata>{&quot;modelSha256&quot;:&quot;a3024e6d5d074d4d236a7379d7f13d769b5c1758065d32e6395546449850e744&quot;,&quot;style&quot;:{&quot;family&quot;:&quot;mechanism-overview&quot;,&quot;scope&quot;:&quot;reference-book figures only; not a product UI or global style&quot;,&quot;palette&quot;:{&quot;id&quot;:&quot;classic-paper-c&quot;,&quot;colors&quot;:{&quot;blue&quot;:&quot;#BED8EF&quot;,&quot;orange&quot;:&quot;#F0C7A6&quot;,&quot;green&quot;:&quot;#CFE3CF&quot;,&quot;purple&quot;:&quot;#DDD0EC&quot;},&quot;origin&quot;:{&quot;sourceLabel&quot;:&quot;StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map&quot;,&quot;sha256&quot;:&quot;175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911&quot;,&quot;classification&quot;:&quot;local diagram palette; preserved snapshot&quot;},&quot;snapshotSha256&quot;:&quot;994cef467617ab0efff5fabfba0219660c581eed1b6cc6e67dd9caa5d3f16ba1&quot;},&quot;nodeFill&quot;:&quot;#FFFFFF&quot;,&quot;text&quot;:&quot;#111111&quot;,&quot;edge&quot;:&quot;#111111&quot;,&quot;outline&quot;:&quot;original palette colors, no untracked per-node overrides&quot;,&quot;font&quot;:&quot;Chalkboard SE for short English headings; PingFang SC for Chinese; system fallbacks; no font embedded&quot;,&quot;sizes&quot;:{&quot;title&quot;:29,&quot;module&quot;:19,&quot;body&quot;:17,&quot;edge&quot;:17,&quot;auxiliary&quot;:13},&quot;route&quot;:&quot;orthogonal centerline with radius-12 quadratic bends, clamped for short segments; open-V marker in drawing units&quot;,&quot;rolePolicy&quot;:&quot;Named hues are assigned explicitly per figure, not a global status, trust or quality scale; labels carry meaning.&quot;},&quot;question&quot;:&quot;How can discovery succeed while reading fails, and how is an interrupted run retried?&quot;,&quot;answer&quot;:&quot;Source health, per-entry reader quality and run outcome remain independent; only saved full text yields version references.&quot;,&quot;source&quot;:&quot;../../reading-architecture.md&quot;,&quot;chapter&quot;:&quot;5&quot;,&quot;status&quot;:&quot;Current Implementation&quot;,&quot;sourceBindings&quot;:[&quot;collection&quot;,&quot;quality&quot;,&quot;material&quot;,&quot;store&quot;]}</metadata>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>
+<rect width="1240" height="1040" fill="#fff"/>
+<text class="title" x="32" y="44">AF-04  Collection Quality &amp; Recovery</text>
+<text class="subtitle" x="32" y="76">Opt-in Collection only. Discovery success ≠ full text ≠ verified research. No scheduling enabled.</text>
+<path id="discover" data-edge="true" data-from="presets" data-to="discovery" data-meaning="Only enabled sources within PublicSession constraints." d="M349 205 L459 205" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="discovery-health" data-edge="true" data-from="discovery" data-to="health" data-meaning="Discovery health is tracked independently of article body quality." d="M769 205 L869 205" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="body" data-edge="true" data-from="discovery" data-to="quality" data-meaning="Not every discovered URL receives a full-text request." d="M615 264 L615 449" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="fulltext" data-edge="true" data-from="quality" data-to="saved" data-meaning="Successful save yields event/version refs; quality alone is not persistence." d="M461 510 L351 510" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="no-body" data-edge="true" data-from="quality" data-to="unreadable" data-meaning="Persist reason; do not fabricate readable content." d="M769 510 L869 510" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="saved-outcome" data-edge="true" data-from="saved" data-to="run" data-meaning="Successful saved outcomes contribute to run state, not fact promotion." d="M200 579 L200 693 Q200 705 212 705 L518 705 Q530 705 530 717 L530 799" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="unreadable-outcome" data-edge="true" data-from="unreadable" data-to="run" data-meaning="Record per-entry state and aggregate body errors separately." d="M1025 579 L1025 708 Q1025 720 1013 720 L712 720 Q700 720 700 732 L700 799" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="recover" data-edge="true" data-from="run" data-to="retry" data-meaning="startup marks a still-running prior run interrupted, not all completed runs." d="M461 862 L351 862" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path id="refresh" data-edge="true" data-from="retry" data-to="presets" data-meaning="Explicit Refresh creates the next bounded run." d="M200 924 L200 948 Q200 960 188 960 L32 960 Q20 960 20 948 L20 217 Q20 205 32 205 L49 205" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<g id="presets" data-node="true" data-role="blue" data-kind="card"><title>Enabled Sources</title>
+<rect data-frame="true" x="55" y="150" width="290" height="110" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="Radar" x="71" y="189" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>
+<text class="node-title" x="115" y="185">Enabled Sources</text>
+<text class="copy" x="115" y="211">bounded initialization</text>
+<text class="copy" x="115" y="237">or manual Refresh</text>
+</g>
+<g id="discovery" data-node="true" data-role="blue" data-kind="card"><title>Public Discovery</title>
+<rect data-frame="true" x="465" y="150" width="300" height="110" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="SearchCheck" x="481" y="189" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<text class="node-title" x="525" y="185">Public Discovery</text>
+<text class="copy" x="525" y="211">RSS / public metadata</text>
+<text class="copy" x="525" y="237">bounded PublicSession</text>
+</g>
+<g id="health" data-node="true" data-role="purple" data-kind="card"><title>Source Health</title>
+<rect data-frame="true" x="875" y="150" width="300" height="110" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="ChartNoAxesCombined" x="891" y="189" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
+<text class="node-title" x="935" y="185">Source Health</text>
+<text class="copy" x="935" y="211">ok / partial / failed</text>
+<text class="copy" x="935" y="237">per-source counts</text>
+</g>
+<g id="saved" data-node="true" data-role="orange" data-kind="card"><title>Saved Material</title>
+<rect data-frame="true" x="55" y="455" width="290" height="120" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="FileText" x="71" y="499" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="115" y="495">Saved Material</text>
+<text class="copy" x="115" y="521">event + document + version</text>
+<text class="copy" x="115" y="547">old versions preserved</text>
+</g>
+<g id="quality" data-node="true" data-role="purple" data-kind="card"><title>Reader Quality</title>
+<rect data-frame="true" x="465" y="455" width="300" height="120" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="ShieldCheck" x="481" y="499" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<text class="node-title" x="525" y="495">Reader Quality</text>
+<text class="copy" x="525" y="521">classify_html + title check</text>
+<text class="copy" x="525" y="547">per-entry availability</text>
+</g>
+<g id="unreadable" data-node="true" data-role="orange" data-kind="card"><title>No New Full Text</title>
+<rect data-frame="true" x="875" y="455" width="300" height="120" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="FileText" x="891" y="499" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="935" y="495">No New Full Text</text>
+<text class="copy" x="935" y="521">excerpt / metadata</text>
+<text class="copy" x="935" y="547">blocked / failed; keep URL</text>
+</g>
+<g id="retry" data-node="true" data-role="green" data-kind="card"><title>Explicit Recovery</title>
+<rect data-frame="true" x="55" y="805" width="290" height="115" rx="13" fill="#fff" stroke="#CFE3CF" stroke-width="4"/>
+<svg data-icon="Workflow" x="71" y="846.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+<text class="node-title" x="115" y="842.5">Explicit Recovery</text>
+<text class="copy" x="115" y="868.5">running → interrupted</text>
+<text class="copy" x="115" y="894.5">manual Refresh; new run</text>
+</g>
+<g id="run" data-node="true" data-role="purple" data-kind="card"><title>Run State</title>
+<rect data-frame="true" x="465" y="805" width="300" height="115" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="Database" x="481" y="846.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<text class="node-title" x="525" y="842.5">Run State</text>
+<text class="copy" x="525" y="868.5">running → success / partial</text>
+<text class="copy" x="525" y="894.5">failed / cancelled; finally</text>
+</g>
+<g data-for="discover" data-edge-label="discover" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="365" y="167" width="80" height="28" fill="#fff"/><text x="405" y="187" text-anchor="middle">request</text></g>
+<g data-for="discovery-health" data-edge-label="discovery-health" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="785" y="167" width="70" height="28" fill="#fff"/><text x="820" y="187" text-anchor="middle">health</text></g>
+<g data-for="body" data-edge-label="body" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="515" y="337.5" width="200" height="28" fill="#fff"/><text x="615" y="357.5" text-anchor="middle">bounded body attempt</text></g>
+<g data-for="fulltext" data-edge-label="fulltext" class="edge-label"><rect data-label-backdrop="true" x="352.5" y="450" width="105" height="50" fill="#fff"/><text x="405" y="470" text-anchor="middle"><tspan x="405" dy="0">FULL_TEXT</tspan><tspan x="405" dy="22">+ save OK</tspan></text></g>
+<g data-for="no-body" data-edge-label="no-body" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="767" y="472" width="106" height="28" fill="#fff"/><text x="820" y="492" text-anchor="middle">not full text</text></g>
+<g data-for="saved-outcome" data-edge-label="saved-outcome" data-segment="1" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="242.5" y="667" width="245" height="28" fill="#fff"/><text x="365" y="687" text-anchor="middle">saved / duplicate / updated</text></g>
+<g data-for="unreadable-outcome" data-edge-label="unreadable-outcome" data-segment="1" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="747.5" y="682" width="230" height="28" fill="#fff"/><text x="862.5" y="702" text-anchor="middle">availability / body errors</text></g>
+<g data-for="recover" data-edge-label="recover" class="edge-label"><rect data-label-backdrop="true" x="352.5" y="802" width="105" height="50" fill="#fff"/><text x="405" y="822" text-anchor="middle"><tspan x="405" dy="0">at restart:</tspan><tspan x="405" dy="22">if running</tspan></text></g>
+<g data-for="refresh" data-edge-label="refresh" data-segment="1" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="42.5" y="922" width="135" height="28" fill="#fff"/><text x="110" y="942" text-anchor="middle">manual Refresh</text></g>
+<text class="copy" x="620" y="977" text-anchor="middle">Legacy wb_jobs / JobRunner has a separate queued → running → interrupted/retry lifecycle.</text>
+<text class="copy" x="620" y="1008" text-anchor="middle">No activity claim follows from a blocked source. No capture result directly updates a canonical fact.</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940" role="img" aria-labelledby="title desc">
+<title id="title">AF-02  Version-bound Records &amp; Evidence</title><desc id="desc">实际版本存储与类型化研究引用。实线为选定 SQL FK，虚线为服务或契约引用。</desc>
+<metadata>{&quot;modelSha256&quot;:&quot;a3024e6d5d074d4d236a7379d7f13d769b5c1758065d32e6395546449850e744&quot;,&quot;style&quot;:{&quot;family&quot;:&quot;mechanism-overview&quot;,&quot;scope&quot;:&quot;reference-book figures only; not a product UI or global style&quot;,&quot;palette&quot;:{&quot;id&quot;:&quot;classic-paper-c&quot;,&quot;colors&quot;:{&quot;blue&quot;:&quot;#BED8EF&quot;,&quot;orange&quot;:&quot;#F0C7A6&quot;,&quot;green&quot;:&quot;#CFE3CF&quot;,&quot;purple&quot;:&quot;#DDD0EC&quot;},&quot;origin&quot;:{&quot;sourceLabel&quot;:&quot;StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map&quot;,&quot;sha256&quot;:&quot;175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911&quot;,&quot;classification&quot;:&quot;local diagram palette; preserved snapshot&quot;},&quot;snapshotSha256&quot;:&quot;994cef467617ab0efff5fabfba0219660c581eed1b6cc6e67dd9caa5d3f16ba1&quot;},&quot;nodeFill&quot;:&quot;#FFFFFF&quot;,&quot;text&quot;:&quot;#111111&quot;,&quot;edge&quot;:&quot;#111111&quot;,&quot;outline&quot;:&quot;original palette colors, no untracked per-node overrides&quot;,&quot;font&quot;:&quot;Chalkboard SE for short English headings; PingFang SC for Chinese; system fallbacks; no font embedded&quot;,&quot;sizes&quot;:{&quot;title&quot;:29,&quot;module&quot;:19,&quot;body&quot;:17,&quot;edge&quot;:17,&quot;auxiliary&quot;:13},&quot;route&quot;:&quot;orthogonal centerline with radius-12 quadratic bends, clamped for short segments; open-V marker in drawing units&quot;,&quot;rolePolicy&quot;:&quot;Named hues are assigned explicitly per figure, not a global status, trust or quality scale; labels carry meaning.&quot;},&quot;question&quot;:&quot;What binds visible text, annotations and evidence to an exact version?&quot;,&quot;answer&quot;:&quot;Raw content, clean representation and displayed body have distinct hashes; typed evidence uses exact revision references.&quot;,&quot;source&quot;:&quot;../../reading-architecture.md&quot;,&quot;chapter&quot;:&quot;3&quot;,&quot;status&quot;:&quot;Current Implementation&quot;,&quot;sourceBindings&quot;:[&quot;version&quot;,&quot;sql&quot;,&quot;store&quot;,&quot;dto&quot;,&quot;local&quot;]}</metadata>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>
+<rect width="1200" height="940" fill="#fff"/>
+<text class="title" x="32" y="44">AF-02  Version-bound Records &amp; Evidence</text>
+<text class="subtitle" x="32" y="76">Solid: selected SQL foreign keys. Dashed: service / typed references, not database constraints.</text>
+<path id="document-versions" data-edge="true" data-from="document" data-to="version" data-meaning="Version.document_id is a declared SQL FK." d="M344 190 L444 190" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="version-representations" data-edge="true" data-from="version" data-to="representation" data-meaning="Representation.original_version_id is a declared SQL FK." d="M754 190 L854 190" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="rep-anchors" data-edge="true" data-from="representation" data-to="anchor" data-meaning="PassageAnchor may bind one clean representation." d="M1010 249 L1010 434" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="version-anchors" data-edge="true" data-from="version" data-to="anchor" data-meaning="PassageAnchor.version_id is required even when representation_id is null." d="M754 220 L788 220 Q800 220 800 232 L800 446 Q800 458 812 458 L854 458" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="version-item" data-edge="true" data-from="version" data-to="wbitem" data-meaning="wb_items IDs are service references, not declared SQL FKs." d="M446 210 L402 210 Q390 210 390 222 L390 348 Q390 360 378 360 L202 360 Q190 360 190 372 L190 434" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path id="version-evidence" data-edge="true" data-from="version" data-to="evidence" data-meaning="The local EvidenceReference source pins the exact source version." d="M600 249 L600 434" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path id="evidence-anchor" data-edge="true" data-from="evidence" data-to="anchor" data-meaning="Optional source anchor in the document_version evidence branch." d="M754 510 L854 510" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path id="item-annotation" data-edge="true" data-from="wbitem" data-to="annotation" data-meaning="wb_annotations.event_id references wb_items; version/body are independently checked." d="M190 549 L190 734" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="evidence-use" data-edge="true" data-from="evidence" data-to="assertion" data-meaning="Evidence use targets a revision, not a free-text conclusion." d="M600 549 L600 734" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path id="assertion-relation" data-edge="true" data-from="assertion" data-to="relation" data-meaning="Relation read model is derived, not a graph-table mutation." d="M754 795 L854 795" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<g id="document" data-node="true" data-role="orange" data-kind="card"><title>SourceDocument</title>
+<rect data-frame="true" x="40" y="140" width="300" height="105" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="FileText" x="56" y="176.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="100" y="185.5">SourceDocument</text>
+<text class="copy" x="100" y="211.5">canonical URL / stable ID</text>
+</g>
+<g id="version" data-node="true" data-role="orange" data-kind="card"><title>DocumentVersion</title>
+<rect data-frame="true" x="450" y="140" width="300" height="105" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="Copy" x="466" y="176.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<text class="node-title" x="510" y="185.5">DocumentVersion</text>
+<text class="copy" x="510" y="211.5">raw hash / capture time</text>
+</g>
+<g id="representation" data-node="true" data-role="orange" data-kind="card"><title>CleanRepresentation</title>
+<rect data-frame="true" x="860" y="140" width="300" height="105" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="Layers" x="876" y="176.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+<text class="node-title" x="920" y="185.5">CleanRepresentation</text>
+<text class="copy" x="920" y="211.5">cleaner version / rep hash</text>
+</g>
+<g id="wbitem" data-node="true" data-role="blue" data-kind="card"><title>Workbench Item</title>
+<rect data-frame="true" x="40" y="440" width="300" height="105" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="BookOpen" x="56" y="476.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+<text class="node-title" x="100" y="485.5">Workbench Item</text>
+<text class="copy" x="100" y="511.5">documentId / versionId</text>
+</g>
+<g id="evidence" data-node="true" data-role="purple" data-kind="card"><title>EvidenceReference</title>
+<rect data-frame="true" x="450" y="440" width="300" height="105" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="SearchCheck" x="466" y="476.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<text class="node-title" x="510" y="485.5">EvidenceReference</text>
+<text class="copy" x="510" y="511.5">version + hash / anchorId?</text>
+</g>
+<g id="anchor" data-node="true" data-role="orange" data-kind="card"><title>PassageAnchor</title>
+<rect data-frame="true" x="860" y="440" width="300" height="105" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="4"/>
+<svg data-icon="Waypoints" x="876" y="476.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg>
+<text class="node-title" x="920" y="485.5">PassageAnchor</text>
+<text class="copy" x="920" y="511.5">versionId / representationId?</text>
+</g>
+<g id="annotation" data-node="true" data-role="blue" data-kind="card"><title>Annotation</title>
+<rect data-frame="true" x="40" y="740" width="300" height="115" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="FileText" x="56" y="781.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="100" y="777.5">Annotation</text>
+<text class="copy" x="100" y="803.5">bodyHash / block / UTF-16</text>
+<text class="copy" x="100" y="829.5">exact quote; no promotion</text>
+</g>
+<g id="assertion" data-node="true" data-role="purple" data-kind="card"><title>Target Revision</title>
+<rect data-frame="true" x="450" y="740" width="300" height="115" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="GitBranch" x="466" y="781.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>
+<text class="node-title" x="510" y="777.5">Target Revision</text>
+<text class="copy" x="510" y="803.5">supports / contradicts</text>
+<text class="copy" x="510" y="829.5">qualifies; revision-bound</text>
+</g>
+<g id="relation" data-node="true" data-role="purple" data-kind="card"><title>Relation View</title>
+<rect data-frame="true" x="860" y="740" width="300" height="115" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="Network" x="876" y="781.5" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+<text class="node-title" x="920" y="790.5">Relation View</text>
+<text class="copy" x="920" y="816.5">derived; verification separate</text>
+</g>
+<g data-for="document-versions" data-edge-label="document-versions" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="362.5" y="152" width="65" height="28" fill="#fff"/><text x="395" y="172" text-anchor="middle">1 : N</text></g>
+<g data-for="version-representations" data-edge-label="version-representations" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="772.5" y="152" width="65" height="28" fill="#fff"/><text x="805" y="172" text-anchor="middle">1 : N</text></g>
+<g data-for="rep-anchors" data-edge-label="rep-anchors" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="935" y="322.5" width="150" height="28" fill="#fff"/><text x="1010" y="342.5" text-anchor="middle">optional rep FK</text></g>
+<g data-for="version-anchors" data-edge-label="version-anchors" data-segment="1" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="750" y="319" width="100" height="28" fill="#fff"/><text x="800" y="339" text-anchor="middle">version FK</text></g>
+<g data-for="version-item" data-edge-label="version-item" data-segment="2" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="212.5" y="322" width="155" height="28" fill="#fff"/><text x="290" y="342" text-anchor="middle">service reference</text></g>
+<g data-for="version-evidence" data-edge-label="version-evidence" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="505" y="322.5" width="190" height="28" fill="#fff"/><text x="600" y="342.5" text-anchor="middle">version + contentHash</text></g>
+<g data-for="evidence-anchor" data-edge-label="evidence-anchor" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="760" y="472" width="90" height="28" fill="#fff"/><text x="805" y="492" text-anchor="middle">anchorId?</text></g>
+<g data-for="item-annotation" data-edge-label="item-annotation" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="130" y="622.5" width="120" height="28" fill="#fff"/><text x="190" y="642.5" text-anchor="middle">event_id FK</text></g>
+<g data-for="evidence-use" data-edge-label="evidence-use" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="510" y="622.5" width="180" height="28" fill="#fff"/><text x="600" y="642.5" text-anchor="middle">uses: ID + revision</text></g>
+<g data-for="assertion-relation" data-edge-label="assertion-relation" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="756" y="757" width="98" height="28" fill="#fff"/><text x="805" y="777" text-anchor="middle">projection</text></g>
+<text class="copy" x="600" y="902" text-anchor="middle">External-source evidence stays external. Annotation ≠ Evidence. Reference layout does not imply a DAG.</text>
+</svg>

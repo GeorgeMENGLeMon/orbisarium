@@ -4,6 +4,10 @@ Scope: 2026-11-12 user-approved promotion of the validated Reader and Local
 Graph interactions into the actual WebUI. This is not a new domain model,
 visual redesign, monitoring deployment or approval to publish research data.
 
+Current mechanism explanation and editable figures: [Reading Architecture](reading-architecture.md).
+This companion separates actual storage/API boundaries from future Agent Note design;
+it does not replace or expand this implementation's acceptance evidence.
+
 ## Contract Review
 
 | UI object | Existing authority / stable linkage |
