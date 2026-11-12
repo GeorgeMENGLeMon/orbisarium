@@ -60,6 +60,12 @@ class ArchitectureFigures(unittest.TestCase):
             self.assertEqual(len(ids), len(set(ids)))
 
     def test_document_links_and_required_captions(self):
+        reference = node("const x=require('./scripts/export_architecture_figures.cjs');"
+                         "console.log(x.localReference(process.cwd()+'/docs/architecture/reading-architecture.md',"
+                         "'../context/getinformation-chat-handoff.md#architecture'))")
+        self.assertEqual(reference.returncode, 0, reference.stderr)
+        self.assertTrue(reference.stdout.strip().endswith(".md#architecture"))
+        self.assertNotIn("%23", reference.stdout)
         doc = ROOT / "docs/architecture/reading-architecture.md"
         text = doc.read_text()
         for figure in json.loads((DIR / "manifest.json").read_text())["figures"]:

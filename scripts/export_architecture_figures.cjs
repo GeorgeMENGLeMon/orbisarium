@@ -107,13 +107,15 @@ function verifyPng(receipt=JSON.parse(fs.readFileSync(path.join(dir,'png-exports
   }
   return true;
 }
+function localReference(doc, url) {
+  return /^[a-z]+:/i.test(url) ? url : new URL(url,pathToFileURL(doc)).href;
+}
 function preview() {
   const doc=path.join(root,'docs/architecture/reading-architecture.md');
   let html=execFileSync('python3',['-c','from markdown_it import MarkdownIt; import sys; print(MarkdownIt("commonmark", {"html":True}).enable("table").render(sys.stdin.read()))'],
     {input:fs.readFileSync(doc,'utf8'),encoding:'utf8'});
   html=html.replace(/(src|href)="([^"#]+)"/g,(m,attr,url)=>{
-    if(/^[a-z]+:/i.test(url))return m;
-    return `${attr}="${pathToFileURL(path.resolve(path.dirname(doc),url)).href}"`;
+    return `${attr}="${localReference(doc,url)}"`;
   });
   html=html.replace(/<img ([^>]+)>/g,(m,attrs)=>`<div class="figure-scroll" tabindex="0" role="group" aria-label="Architecture figure; scroll horizontally at narrow widths"><img ${attrs}></div>`);
   const folder=path.join(root,'artifacts/runs/2026-11-12/architecture-figures-v01');
@@ -146,4 +148,4 @@ async function main(args=process.argv.slice(2)) {
   console.log(`Architecture figures: ${model.figures.length} ${check?'checked':'exported'}; ${Object.keys(model.sources).length} source bindings checked.`);
 }
 if(require.main===module) main().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={validate,verifyPng,affected,generated,model};
+module.exports={validate,verifyPng,localReference,affected,generated,model};
