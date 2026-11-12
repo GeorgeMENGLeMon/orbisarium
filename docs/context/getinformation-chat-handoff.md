@@ -1541,7 +1541,7 @@ flowchart LR
 
 旧 Make repository／ZIP 是固定视觉与交互参考，不是生产依赖，不把示例人物关系、相对时间、实验数字或错误状态导入真实库。变化先核对 Figma 与 [UI 行为约定](../architecture/ui-backend-contract-v0.2.md)，再以真实接口实现，不整体覆盖 WebUI。
 
-**2026-11-12 状态更新：Integrated in WebUI / Backend Connected。**用户本轮明确批准把上述已验证阅读交互接入正式代码，范围和已执行验收见[集成记录](../architecture/integrated-reading-v0.1.md)。不再把安全渲染、阅读连续性、中性主题和按需局部图仅归类为原型；真实来源仍在隔离副本中验收，跨文章正向关系、Agent Note 和 User Workflow Accepted 仍未完成。上面的11月11日原型记录保留为演变依据，不冒充今日能力或新增 Figma 批准稿。
+**2026-11-12 状态更新：Integrated in WebUI / Backend Connected。**用户本轮明确批准把已验证的阅读交互接入正式代码，范围和已执行验收见[集成记录](../architecture/integrated-reading-v0.1.md)。不再把安全渲染、阅读连续性、中性主题和按需局部图仅归类为原型；真实来源仍在隔离副本中验收，跨文章正向关系、Agent Note 和 User Workflow Accepted 仍未完成。此前原型记录保留为演变依据，不冒充今日能力或新增 Figma 批准稿。
 
 ### 8.1 多领域大图与关注视图：需求候选
 
