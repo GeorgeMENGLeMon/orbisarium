@@ -3,6 +3,7 @@ import { ArrowLeft, ExternalLink, RefreshCw, Square } from "lucide-react";
 import type { CollectionArticle, CollectionSnapshot } from "../../api/collectionTypes";
 import { countLabel, dateLabel } from "../../api/workbench";
 import type { CollectionState } from "./useCollection";
+import { useStreamAnchor } from "../reader/readingContinuity";
 
 const windows = { recent: "Recent 72h", important: "Important 14d", other: "Other" };
 type Window = keyof typeof windows;
@@ -59,6 +60,7 @@ export function CollectionStream({ data, state, selected, onSelect }: {
     && (!reading || (reading === "saved" ? a.saved : a.read === false))
     && (!needle || [a.title, a.author, a.excerpt, a.reason, a.importantReason].some(text => text?.toLowerCase().includes(needle))))
     .sort((a, b) => b.time - a.time);
+  const anchor = useStreamAnchor(JSON.stringify([window, source, quality, reading, query]), rows.map(row => articleKey(row.article)).join("|"));
   return <>
     <header className="timeline-header"><h1>Collection</h1>
       {state.active ? <button className="icon-button" disabled={state.pending || ["cancelling", "cancel_requested"].includes(data.job!.status)}
@@ -84,9 +86,9 @@ export function CollectionStream({ data, state, selected, onSelect }: {
     </div>
     {state.error && <div role="alert" className="error-banner">{state.error} <button onClick={() => void state.reload()}>Retry</button></div>}
     {data.job && <p role="status" className="status-note">Refresh: {label(data.job.status)} · {data.job.processed}/{data.job.total}{data.job.error && ` · ${data.job.error}`}</p>}
-    <div className="timeline-list">
+    <div className="timeline-list" ref={anchor.ref} onScroll={anchor.onScroll} tabIndex={-1}>
       {!rows.length && <p className="empty-state">No matching articles</p>}
-      {rows.map(({article: a, date}) => <article key={articleKey(a)} className={`timeline-item ${selected === articleKey(a) ? "selected" : ""}`}>
+      {rows.map(({article: a, date}) => <article data-stream-entry={a.eventId ?? articleKey(a)} key={articleKey(a)} className={`timeline-item ${selected === articleKey(a) ? "selected" : ""}`}>
         <div className="item-meta"><span className="entity-name">{a.author || sources.get(a.sourceId)}</span>
           <span className="item-time">{date ? (date === a.updatedAt ? "Updated " : "Published ") + dateLabel(date) : "No eligible date"}</span></div>
         <button className="item-select" aria-label={a.title} aria-pressed={selected === articleKey(a)} onClick={() => onSelect(a)}>

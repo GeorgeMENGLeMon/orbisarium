@@ -6,6 +6,16 @@ Updated: 2026-09-29.
 
 ## Decision
 
+### Scoped Integration Approval: 2026-11-12
+
+The user explicitly approved promoting the tested neutral Reader themes,
+content-driven compact reading, Local Graph overlay and versioned return into
+the real WebUI in this batch. See
+[Integrated Reading V0.1](integrated-reading-v0.1.md). This scoped exception
+does not approve a general redesign or claim that Figma was updated. Desktop
+rail/Stream/Context dimensions remain; the compact Reader may temporarily
+replace the list. All other Approved Visual Spec constraints still apply.
+
 For GetInformation WebUI, **approved visual design is authored in Figma first and is the visual source of truth for implementation**.
 
 Work/Codex must not reinterpret or silently improve approved visual choices while implementing them. This applies to layout, widths, spacing, border treatment, density, hierarchy, typography, visual grouping, pane composition, and intended motion.

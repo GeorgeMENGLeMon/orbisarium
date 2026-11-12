@@ -1,0 +1,20 @@
+/* Shared candidate palette. Imported by the two isolated previews only. */
+[data-reader-theme] {
+  color-scheme: light dark;
+  --reader-canvas: light-dark(#fafafa, #181818);
+  --reader-sidebar: light-dark(#f5f5f5, #202020);
+  --reader-surface: light-dark(#fff, #181818);
+  --reader-overlay: light-dark(#fff, #222);
+  --reader-hover: light-dark(#efefef, #292929);
+  --reader-selected: light-dark(#e8e8e8, #303030);
+  --reader-border: light-dark(#dedede, #383838);
+  --reader-text: light-dark(#232323, #e8e8e8);
+  --reader-prose: light-dark(#333, #d6d6d6);
+  --reader-muted: light-dark(#5d5d5d, #b9b9b9);
+  --reader-link: light-dark(#235f73, #a3cbd9);
+  --reader-focus: light-dark(#27718a, #a3cbd9);
+  --reader-scrim: light-dark(rgb(0 0 0 / 32%), rgb(0 0 0 / 55%));
+}
+
+[data-reader-theme="light"] { color-scheme: light; }
+[data-reader-theme="dark"] { color-scheme: dark; }

@@ -7,6 +7,9 @@ test("compact English Stream and Library exploration preserve both contexts", as
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
+  await page.locator(".reader-document > h1").waitFor({state:"attached"});
+  if(page.viewportSize()!.width <= 980 && await page.getByRole("button",{name:"Back to Stream"}).isVisible())
+    await page.getByRole("button",{name:"Back to Stream"}).click();
   await page.getByRole("button", { name: "Stream", exact: true }).click();
   await expect(page.locator(".timeline-item").first()).toBeVisible();
   const first = await page.locator(".timeline-list").boundingBox();
@@ -28,6 +31,8 @@ test("compact English Stream and Library exploration preserve both contexts", as
   await page.locator(".reader-scroll").evaluate((element) => {
     element.scrollTop = 350;
   });
+  if(page.viewportSize()!.width <= 980)
+    await page.getByRole("button",{name:"Back to Stream"}).click();
   await page.getByRole("button", { name: "Library", exact: true }).click();
   await page.getByRole("button", { name: "Directory", exact: true }).click();
   const index = page.getByRole("region", { name: "Library index" });
@@ -103,6 +108,8 @@ test("compact English Stream and Library exploration preserve both contexts", as
   await expect
     .poll(() => page.locator(".reader-scroll").evaluate((e) => e.scrollTop))
     .toBe(350);
+  if(page.viewportSize()!.width <= 980)
+    await page.getByRole("button",{name:"Back to Stream"}).click();
   await page.getByRole("button", { name: "Library", exact: true }).click();
   await expect
     .poll(() => detail.evaluate((e) => e.scrollTop))

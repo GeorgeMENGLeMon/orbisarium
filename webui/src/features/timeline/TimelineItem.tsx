@@ -24,7 +24,7 @@ export function TimelineItem({
     </>
   );
   return (
-    <article className={`timeline-item ${selected ? "selected" : ""}`}>
+    <article data-stream-entry={item.id} className={`timeline-item ${selected ? "selected" : ""}`}>
       <div className="item-meta">
         {entity && onTarget ? (
           <button

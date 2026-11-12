@@ -14,6 +14,7 @@ import {
   type SourceRef,
 } from "../../api/research";
 import { typeLabel } from "../targets/TargetProfile";
+import { EntityGraphEntry, GraphReturn, versionedUrl } from "../graph/entry-context";
 
 function useRead<T>(
   key: string | null,
@@ -446,6 +447,7 @@ export function ResearchLibraryWorkspace({
           ) : (
             <>
               <div className="research-detail-actions">
+                <GraphReturn />
                 <button
                   className="text-button"
                   onClick={() => {
@@ -633,7 +635,7 @@ function SearchRow({
   );
 }
 
-function Snapshot({
+export function Snapshot({
   snapshot: s,
   client,
   onEntity,
@@ -672,6 +674,7 @@ function Snapshot({
     <article className="research-snapshot" data-entity-id={s.ref.id}>
       <header className="library-detail-heading">
         <h1 tabIndex={-1}>{s.displayName}</h1>
+        <EntityGraphEntry snapshot={s} client={client} />
         <p className="muted">
           {typeLabel(s.ref.kind)} · Identity {s.identityState} · Tracking{" "}
           {s.tracking}
@@ -1100,7 +1103,7 @@ function shortLabel(value: string) {
   return value.length > 32 ? value.slice(0, 29) + "…" : value;
 }
 
-function RelationInspector({
+export function RelationInspector({
   id,
   client,
   onBack,
@@ -1183,7 +1186,7 @@ function RelationInspector({
   );
 }
 
-function ResearchEvidence({
+export function ResearchEvidence({
   id,
   client,
   onBack,
@@ -1241,7 +1244,7 @@ function EvidenceSource({
   if (source.kind === "external_source")
     return (
       <>
-        <Link url={source.url}>Open original source</Link>
+        <Link url={versionedUrl(source.url, source.versionLabel)}>Open original source</Link>
         <p className="muted">
           {source.versionLabel} · {source.locator} · Checked{" "}
           {knownDate(source.checkedOn)}
@@ -1281,7 +1284,7 @@ function EvidenceSource({
   return <p className="status-note">Fictional evidence · {source.caseId}</p>;
 }
 
-function ResearchSource({
+export function ResearchSource({
   selection,
   client,
   onBack,

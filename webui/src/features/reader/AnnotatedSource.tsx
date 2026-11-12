@@ -1,7 +1,7 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, Highlighter, StickyNote, X } from "lucide-react";
-import Markdown, { type Components } from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { SourceMarkup } from "./SourceMarkup";
+import { unavailableAnnotation } from "./sourceMarkupPolicy";
 import type {
   AnnotationInput,
   AnnotationList,
@@ -49,65 +49,19 @@ function rangeFor(block: Element, start: number, end: number): Range | null {
   return null;
 }
 
-function annotatable(tag: "p" | "h2" | "h3") {
-  return ({ node, children, ...props }: any) => {
-    const id = node?.position?.start?.line;
-    const TagName = tag;
-    return (
-      <TagName {...props} data-annotation-block={id ? `line:${id}` : undefined}>
-        {children}
-      </TagName>
-    );
-  };
-}
-
-// Stable component identities keep the browser selection attached during toolbar updates.
-const sourceComponents: Components = {
-  p: annotatable("p"),
-  h2: annotatable("h2"),
-  h3: annotatable("h3"),
-  a: (props) => <a {...props} target="_blank" rel="noreferrer" />,
-  img: ({ alt, src }) => (
-    <span className="image-reference">
-      {alt || "Source illustration"}
-      {src?.startsWith("http") && (
-        <>
-          {" "}
-          ·{" "}
-          <a href={src} target="_blank" rel="noreferrer">
-            View image
-          </a>
-        </>
-      )}
-    </span>
-  ),
-};
-
 export function AnnotatedSource({
   entry,
   client,
   onError,
   onOpenEvent,
+  onReady,
 }: {
   entry: ReaderEntry;
   client: WorkbenchClient;
   onError: (reason: unknown) => void;
   onOpenEvent?: (id: string) => void;
+  onReady?: (entry: ReaderEntry) => void;
 }) {
-  const openEvent = useRef(onOpenEvent);
-  openEvent.current = onOpenEvent;
-  const components = useMemo<Components>(() => ({
-    ...sourceComponents,
-    a: ({ href, children, ...props }) => {
-      const event = /^\?event=([A-Za-z0-9_-]{1,128})$/.exec(href || "")?.[1];
-      return event ? <a {...props} href={href} onClick={(e) => {
-        if (openEvent.current && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-          e.preventDefault();
-          openEvent.current(event);
-        }
-      }}>{children}</a> : <a {...props} href={href} target="_blank" rel="noreferrer">{children}</a>;
-    },
-  }), []);
   const surface = useRef<HTMLDivElement>(null);
   const [list, setList] = useState<AnnotationList>({
     active: [],
@@ -122,16 +76,17 @@ export function AnnotatedSource({
   const [rects, setRects] = useState<Rect[]>([]);
   const key = `${entry.id}:${entry.versionId}:${entry.bodyHash}`;
   const activeKey = useRef(key);
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     const expected = key;
     client
       .annotations(entry.id)
       .then((result) => {
-        if (activeKey.current === expected) setList(result);
+        if (activeKey.current === expected) { setList(result); setLoadedFor(expected); }
       })
       .catch((reason) => {
-        if (activeKey.current === expected) onError(reason);
+        if (activeKey.current === expected) { onError(reason); setLoadedFor(expected); }
       });
   }, [client, entry.id, key, onError]);
   useLayoutEffect(() => {
@@ -142,6 +97,9 @@ export function AnnotatedSource({
     setSelectionMessage("");
     reload();
   }, [key, reload]);
+  useLayoutEffect(() => {
+    if (loadedFor === key) onReady?.(entry);
+  }, [loadedFor, key, onReady, entry]);
 
   const redraw = useCallback(() => {
     const root = surface.current;
@@ -181,7 +139,7 @@ export function AnnotatedSource({
       window.removeEventListener("resize", redraw);
       scroller?.removeEventListener("scroll", redraw);
     };
-  }, [redraw, entry.body]);
+  }, [redraw, entry.body, selectionMessage]);
 
   function capture() {
     if (!entry.bodyHash) return;
@@ -190,6 +148,15 @@ export function AnnotatedSource({
     const range = selection.getRangeAt(0);
     const root = surface.current;
     if (!root?.contains(range.commonAncestorContainer)) return;
+    const elementFor = (node: Node) => node.nodeType === Node.ELEMENT_NODE
+      ? node as Element : node.parentElement;
+    if ([range.startContainer, range.endContainer].some(node =>
+      elementFor(node)?.closest("[data-annotation-block], [data-annotation-disabled]")
+        ?.hasAttribute("data-annotation-disabled"))) {
+      setPending(null);
+      setSelectionMessage(unavailableAnnotation);
+      return;
+    }
     const start = (
       range.startContainer.nodeType === Node.ELEMENT_NODE
         ? (range.startContainer as Element)
@@ -304,9 +271,7 @@ export function AnnotatedSource({
         ))}
       </div>
       <div className="prose">
-        <Markdown remarkPlugins={[remarkGfm]} components={components}>
-          {entry.body}
-        </Markdown>
+        <SourceMarkup body={entry.body} title={entry.title} sourceUrl={entry.sourceUrl} onOpenEvent={onOpenEvent} />
       </div>
       {pending && (
         <div

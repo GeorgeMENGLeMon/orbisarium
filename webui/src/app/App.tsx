@@ -42,11 +42,15 @@ import type { CollectionArticle } from "../api/collectionTypes";
 import { ContextPanel } from "../features/reader/ContextPanel";
 import { EvidencePanel } from "../features/reader/EvidencePanel";
 import { AnnotatedSource } from "../features/reader/AnnotatedSource";
+import { Appearance } from "../features/reader/Appearance";
+import { captureAnchor, restoreAnchor, readerKey, useStreamAnchor, type ReadingAnchor } from "../features/reader/readingContinuity";
+import { GraphEntries, GraphButton, type GraphEntry } from "../features/graph/entry-context";
+import { GraphModal, type GraphMemory } from "../features/graph/GraphModal";
 import { TargetProfile } from "../features/targets/TargetProfile";
 import { FocusLens } from "../features/timeline/FocusLens";
 import { LibraryWorkspace } from "../features/library/LibraryWorkspace";
 import type { Entity } from "../api/workbench";
-import { researchApi, type ResearchClient } from "../api/research";
+import { researchApi, localResearchApi, resolveLocalArticle, type ResearchClient } from "../api/research";
 import { ResearchLibraryWorkspace } from "../features/library/ResearchLibraryWorkspace";
 import { discoveryApi, type DiscoveryClient, type Investigation, type ResearchMaterial } from "../api/discovery";
 import { InvestigationActivity, InvestigationContext, InvestigationReader, useInvestigation } from "../features/discovery/InvestigationPanels";
@@ -89,6 +93,15 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   })());
   const [selected, setSelected] = useState<string | null>(mvp ? requestedEvent.current ?? collection.snapshot?.selectedId ?? null : null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
+  const [annotationReady, setAnnotationReady] = useState<string | null>(null);
+  const sourceReady = useCallback((entry: ReaderEntry) => setAnnotationReady(readerKey(entry)), []);
+  const positions = useRef(new Map<string, ReadingAnchor>());
+  const graphMemories = useRef(new Map<string, GraphMemory>());
+  const [graphEntry, setGraphEntry] = useState<GraphEntry | null>(null);
+  const [pausedGraph, setPausedGraph] = useState<GraphEntry | null>(null);
+  const graphTrigger = useRef<HTMLElement | null>(null);
+  const returnFocus = useRef(false);
+  const readerFocus = useRef(false);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -150,6 +163,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const selectedVersion =
     timeline.items.find((item) => item.id === selected)?.versionId ??
     (reader?.id === selected ? reader.versionId : null);
+  const listAnchor = useStreamAnchor(JSON.stringify([query, view, entities]), timeline.items.map(item => item.id).join("|"));
   const reportError = useCallback(
     (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
     [],
@@ -178,6 +192,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
     clearTimeout(scrollTimer.current);
     const item = current.current;
     if (item && scroll.current && scroll.current.clientHeight > 0) {
+      positions.current.set(readerKey(item), captureAnchor(scroll.current));
       void client
         .state(item.id, {
           position: scroll.current.scrollTop,
@@ -268,15 +283,26 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
       item &&
       item.id === reader?.id &&
       item.versionId === reader?.versionId &&
+      (item.bodyStatus !== "available" || annotationReady === readerKey(item)) &&
       scroll.current &&
       scroll.current.clientHeight > 0
     ) {
       // Restore only after the article exists; a pre-commit animation frame can clamp to zero.
-      scroll.current.scrollTop = item.state.position;
+      restoreAnchor(scroll.current, positions.current.get(readerKey(item)) ?? {top: item.state.position});
       current.current = item;
       pendingRestore.current = null;
+      if (readerFocus.current) scroll.current.focus({preventScroll: true});
+      readerFocus.current = false;
     }
-  }, [reading, reader?.id, reader?.versionId, mobileReader, workspace, investigationId]);
+  }, [reading, reader?.id, reader?.versionId, mobileReader, workspace, investigationId, annotationReady]);
+  useLayoutEffect(() => {
+    if (!mobileReader && workspace === "stream" && returnFocus.current) {
+      const list = document.querySelector<HTMLElement>(".timeline-list");
+      const row = [...(list?.querySelectorAll<HTMLElement>("[data-stream-entry]") ?? [])].find(el => el.dataset.streamEntry === selected);
+      (row?.querySelector<HTMLElement>(".item-select") ?? list)?.focus({preventScroll: true});
+      returnFocus.current = false;
+    }
+  }, [mobileReader, workspace, selected]);
   useLayoutEffect(() => {
     if (
       workspace === "stream" &&
@@ -284,7 +310,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
       !pendingRestore.current &&
       current.current
     ) {
-      scroll.current.scrollTop = streamPosition.current;
+      restoreAnchor(scroll.current, positions.current.get(readerKey(current.current)) ?? {top: streamPosition.current});
     }
   }, [workspace]);
   useLayoutEffect(() => {
@@ -344,6 +370,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   }, [panel, client, revision, reportError, mvp]);
 
   function select(id: string) {
+    readerFocus.current = true;
     setMetadata(false);
     setPicked(null);
     const url = new URL(window.location.href);
@@ -360,6 +387,27 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
       setSelected(id);
     }
     setMobileReader(true);
+  }
+  function backToStream() {
+    persistPosition();
+    returnFocus.current = true;
+    setMobileReader(false);
+  }
+  function keepUserPosition() {
+    if (pendingRestore.current && reader?.id === selected && !reading) {
+      current.current = reader;
+      pendingRestore.current = null;
+      readerFocus.current = false;
+    }
+  }
+  function openGraph(entry: GraphEntry) {
+    persistPosition();
+    graphTrigger.current = document.activeElement as HTMLElement;
+    setGraphEntry(entry);
+  }
+  function closeGraph() {
+    setGraphEntry(null);
+    requestAnimationFrame(() => { if (graphTrigger.current?.isConnected) graphTrigger.current.focus({preventScroll: true}); });
   }
   function selectCollection(article: CollectionArticle) {
     setLibraryOrigin(false);
@@ -468,7 +516,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const isDemo = timeline.items.some((item) => item.dataKind === "demo");
   const busy = jobs.some((job) => ["queued", "running"].includes(job.status));
   return (
-    <div
+    <GraphEntries open={openGraph} resume={pausedGraph ? () => {openGraph(pausedGraph); setPausedGraph(null);} : undefined}><div
       className={`workbench ${workspace === "library" ? "library-open" : ""} ${mobileReader ? "show-reader" : ""}`}
     >
       <nav className="nav-rail" aria-label="Workspace">
@@ -509,6 +557,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
           <Library size={20} />
         </button>
         <div className="nav-spacer" />
+        <Appearance />
         <button
           className="icon-button"
           title="Sources"
@@ -624,7 +673,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
           ))}
           <span className="dataset-count">{countLabel(timeline.total, "item")}</span>
         </div>
-        <div className="timeline-list" aria-busy={loading}>
+        <div className="timeline-list" aria-busy={loading} ref={listAnchor.ref} onScroll={listAnchor.onScroll} tabIndex={-1}>
           {loading && !timeline.items.length && (
             <p className="empty-state">Loading articles…</p>
           )}
@@ -733,10 +782,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                       className="icon-button back-button"
                       title="Back to Stream"
                       aria-label="Back to Stream"
-                      onClick={() => {
-                        persistPosition();
-                        setMobileReader(false);
-                      }}
+                      onClick={backToStream}
                     >
                       <ArrowLeft size={18} />
                     </button>
@@ -747,6 +793,8 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                   <div className="reader-actions">
                     {reader && (
                       <>
+                        <GraphButton label="Local Graph" entry={{center: {id: reader.documentId, kind: "document"}, label: reader.title, client: localResearchApi, scope: "local",
+                          onDocument: async id => {const item = await resolveLocalArticle(id); select(item.eventId); return true;}}}/>
                         <button
                           className={`icon-button ${reader.state.saved ? "active" : ""}`}
                           aria-label={
@@ -831,7 +879,19 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                 <article
                   className="reader-scroll"
                   ref={scroll}
+                  tabIndex={0}
+                  aria-label="Article body"
+                  data-reader-version={reader?.versionId}
+                  data-reading-ready={!reading && reader && (reader.bodyStatus !== "available" || annotationReady === readerKey(reader)) ? "true" : "false"}
+                  onWheel={keepUserPosition}
+                  onPointerDown={keepUserPosition}
+                  onKeyDown={event => {
+                    if (["PageDown","PageUp","Home","End","ArrowDown","ArrowUp"," "].includes(event.key))
+                      keepUserPosition();
+                  }}
                   onScroll={() => {
+                    const item = current.current;
+                    if (item && scroll.current?.clientHeight) positions.current.set(readerKey(item), captureAnchor(scroll.current));
                     clearTimeout(scrollTimer.current);
                     scrollTimer.current = setTimeout(persistPosition, 350);
                   }}
@@ -886,6 +946,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                           client={client}
                           onOpenEvent={select}
                           onError={reportError}
+                          onReady={sourceReady}
                         />
                       ) : (
                         <p className="status-note">
@@ -1143,5 +1204,13 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         </form>
       </dialog>
     </div>
+    {graphEntry && <GraphModal entry={graphEntry} memories={graphMemories.current} onClose={closeGraph} onPaper={snapshot => {
+      setPausedGraph(graphEntry);
+      setLibraryScope("research");
+      setLibraryObject(old => ({id:snapshot.ref.id, sequence:(old?.sequence ?? 0)+1}));
+      switchWorkspace("library");
+      closeGraph();
+    }}/>}
+    </GraphEntries>
   );
 }

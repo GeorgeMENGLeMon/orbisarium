@@ -155,6 +155,9 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
         response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
+    from getinfo.workbench.research_routes import install_routes as install_research_routes
+    install_research_routes(app)
+
     @app.exception_handler(KeyError)
     async def missing(request, exc):
         return JSONResponse({"error": {"message": "Item not found"}}, status_code=404)
