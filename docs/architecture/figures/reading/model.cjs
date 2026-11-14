@@ -154,4 +154,4 @@ const figures = [
     ],
   },
 ];
-module.exports={source:'../../reading-architecture.md', sources, figures};
+module.exports={source:'../../reading-architecture.md', typography:'technical', sources, figures};

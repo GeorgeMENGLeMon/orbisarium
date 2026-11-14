@@ -18,7 +18,7 @@
           "x": 32,
           "y": 86,
           "w": 272,
-          "h": 90,
+          "h": 94,
           "title": "Code & Tests",
           "icon": "CodeXml",
           "role": "blue",
@@ -30,7 +30,7 @@
           "x": 344,
           "y": 86,
           "w": 272,
-          "h": 90,
+          "h": 94,
           "title": "Approved Contracts",
           "icon": "ShieldCheck",
           "role": "purple",
@@ -42,7 +42,7 @@
           "x": 656,
           "y": 86,
           "w": 272,
-          "h": 90,
+          "h": 94,
           "title": "Sources & Evidence",
           "icon": "FileText",
           "role": "orange",
@@ -102,7 +102,7 @@
           "points": [
             [
               168,
-              176
+              180
             ],
             [
               168,
@@ -132,7 +132,7 @@
           "points": [
             [
               480,
-              176
+              180
             ],
             [
               480,
@@ -154,7 +154,7 @@
           "points": [
             [
               792,
-              176
+              180
             ],
             [
               792,
@@ -296,9 +296,9 @@
         {
           "id": "authored",
           "x": 48,
-          "y": 366,
+          "y": 364,
           "w": 272,
-          "h": 76,
+          "h": 80,
           "title": "Authorship",
           "icon": "Link",
           "role": "purple",
@@ -310,9 +310,9 @@
         {
           "id": "related",
           "x": 344,
-          "y": 366,
+          "y": 364,
           "w": 272,
-          "h": 76,
+          "h": 80,
           "title": "Research Relevance",
           "icon": "Network",
           "role": "green",
@@ -324,9 +324,9 @@
         {
           "id": "independence",
           "x": 640,
-          "y": 366,
+          "y": 364,
           "w": 272,
-          "h": 76,
+          "h": 80,
           "title": "Evidence Lineage",
           "icon": "GitBranch",
           "role": "blue",
@@ -503,9 +503,9 @@
         },
         {
           "id": "run",
-          "x": 422,
+          "x": 418,
           "y": 86,
-          "w": 276,
+          "w": 284,
           "h": 88,
           "title": "Bounded Investigation",
           "icon": "Bot",
@@ -518,9 +518,9 @@
         },
         {
           "id": "outputs",
-          "x": 848,
+          "x": 844,
           "y": 86,
-          "w": 240,
+          "w": 248,
           "h": 88,
           "title": "Evidence / Drafts",
           "icon": "FileText",
@@ -547,9 +547,9 @@
         },
         {
           "id": "review",
-          "x": 848,
+          "x": 844,
           "y": 294,
-          "w": 240,
+          "w": 248,
           "h": 88,
           "title": "Review & Approval",
           "icon": "ShieldCheck",
@@ -561,10 +561,10 @@
         },
         {
           "id": "state",
-          "x": 32,
+          "x": 28,
           "y": 510,
-          "w": 1056,
-          "h": 126,
+          "w": 1064,
+          "h": 130,
           "title": "Persistent Research",
           "icon": "Database",
           "role": "green",
@@ -585,7 +585,7 @@
               130
             ],
             [
-              422,
+              418,
               130
             ]
           ],
@@ -603,11 +603,11 @@
           "to": "outputs",
           "points": [
             [
-              698,
+              702,
               130
             ],
             [
-              848,
+              844,
               130
             ]
           ],
@@ -773,7 +773,12 @@
     "text": "#111111",
     "edge": "#111111",
     "outline": "original palette colors, no untracked per-node overrides",
-    "font": "Chalkboard SE for short English headings; PingFang SC for Chinese; system fallbacks; no font embedded",
+    "font": "Conceptual headings: Chalkboard SE; technical headings and Latin copy: Arial; Chinese: PingFang SC; explicit fallbacks; no fonts embedded",
+    "typography": {
+      "conceptualHeading": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", sans-serif",
+      "technicalHeading": "Arial, \"PingFang SC\", sans-serif",
+      "body": "Arial, \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif"
+    },
     "sizes": {
       "title": 29,
       "module": 19,

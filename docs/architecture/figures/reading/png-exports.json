@@ -4,29 +4,29 @@
   "exports": [
     {
       "id": "system-boundaries",
-      "svgSha256": "b80c2f47f6d1949ae10fb8a276e3e4ca037dae969d79bfb2be97aab5d0956033",
-      "pngSha256": "58f36156195bbfeb34920282565592a7d6941da519e4eac90bdf277241cf244c",
+      "svgSha256": "5b011c4f9c7033b78b76529393a055ba580b29274be286d64b01ca244a2fa63f",
+      "pngSha256": "73800f9aacebf60a3e016abc9511ffffd181d18375ffbd31471a994d5c8c9d2e",
       "width": 2400,
       "height": 1760
     },
     {
       "id": "version-evidence",
-      "svgSha256": "a3baacc3ddde8664dd9455d430739b5f292c1b9173cac30924dd05ba5069b037",
-      "pngSha256": "5216025110aca1849a3ba4974b4879a2dd6f0bb57cfcb341eeb0e846434dee91",
+      "svgSha256": "349c5fb06fb441a987b9b5735dedb3bdd0abd417f46e6aef3217724e45677a61",
+      "pngSha256": "dbd72255fe680a1c0f326722132c14ab16a2650f369a593672b8ca666c58d417",
       "width": 2400,
       "height": 1880
     },
     {
       "id": "navigation-sequence",
-      "svgSha256": "1155a1439ed670a348c8c499ab68e05dbe417616466fa2a0e48746bbd6ea05b7",
-      "pngSha256": "18d3073e47c6835ebb94eebbef7159828200637a55966584d672b0f1557b522d",
+      "svgSha256": "c90e59c6e94c711f01ddc955cf7df224e3406f633ec56e45285db8615680372b",
+      "pngSha256": "3f6c8c20ba100f0034462d471a367e11b31859926cb2aa7da701a19b2fd412a6",
       "width": 2520,
       "height": 2560
     },
     {
       "id": "collection-recovery",
-      "svgSha256": "3fe0becc0f904fc38801a13d616012e37f0c47c22038946867e62e90d3ac3c5e",
-      "pngSha256": "90473b4bcf87cf0169cdb590570007b1c353bb51f8516db6d80075a2fd2c2796",
+      "svgSha256": "7a04ef0d6e7e71536ff6b4b83d2254350568e571394984d98c2baaeac9619bfb",
+      "pngSha256": "d3c66962af099dbc2db314a98c1f826fe3f9036bfc3ad74380b7319ba8877786",
       "width": 2480,
       "height": 2080
     }

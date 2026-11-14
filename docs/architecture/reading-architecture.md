@@ -96,6 +96,16 @@ Collection 启动发现上次运行仍为 running 时，将其记为 interrupted
 
 更新顺序是：先改完整说明和相关接口依据；按下表确定受影响 Figure；改相同 ID 的源；导出 SVG／PNG；检查正文到图、图到来源两个方向；实际渲染并修复几何；最后更新提交与验收记录。不因其他图的 hash 变化重绘合格旧图。静态 source binding、hash 或绿色测试不能代替人工判断语义、真实设备体验或用户理解。
 
+<a id="figure-typography"></a>
+
+### 字体角色与可读性
+
+技术图 AF-01—04 使用清晰的 Arial 标题与说明，标题半粗、说明常规；长类型名称不再套用概念图的粗手写体。总书三张概念图仍保留 Chalkboard SE 标题，英文说明优先 Arial，中文由 PingFang SC／系统后备提供。两种角色共用同一 style 源、配色、字号层级和导出器，不建立另一套视觉系统。节点标题／说明仍为 19／17px，没有用缩小字号、`textLength` 拉压或转曲线掩盖拥挤。
+
+字体声明不等于实际字形。检查须记录平台真正使用的字体，核对完整名称、字符回退、图标间距、上下留白、标签底衬及画布边界，并实际看图。缺少可选手写字体时也要核对后备字形；为此扩大了研究循环图的长标题节点，并微调三张概念图的内容组和端点。窄窗保持原生文字尺寸及局部横向滚动；缩小的整图只能辅助看构图，不能代替原生字号检查。SVG 不嵌入字体，跨系统字形一致性仍有边界；DPR2 PNG 固定本次渲染，可供不支持 SVG 的宿主回退。
+
+本项目的有界检查入口是 `node scripts/check_figure_typography.cjs --screenshots`，覆盖 AF-01—04 和共用导出器的三张 reference-book 图。它检查实际文字边界、留白、图标间距、文字重叠、标签底衬，记录实际平台字体，检验 PNG 非空与尺寸，并复验原生图的窄窗嵌入和一种字体回退。阈值是本图族的回归门，不是共享制图方法的通用常数。它不能证明语义、箭头可理解性或读者体验；最终输出仍要逐张看图，历史附录和 Mermaid 不在此脚本的七图范围内。
+
 | 变化 | 至少复核 |
 | --- | --- |
 | App/API 组装、工作区 root、prepared/local 读取范围或访问权限 | AF-01；总书 §3／6／12 |
@@ -110,6 +120,8 @@ node scripts/export_architecture_figures.cjs --png
 node scripts/export_architecture_figures.cjs --check --preview
 node scripts/export_architecture_figures.cjs --check --changed-since HEAD~1
 python3 -m pytest -q tests/test_architecture_figures.py
+python3 -m pytest -q tests/test_figure_typography.py
+node scripts/check_figure_typography.cjs --screenshots
 ```
 
 `--changed-since` 只针对登记的文件报告需要人工复核的图；不启动 Agent、修改图源或自动确认新架构。代码重构、TS 类型、迁移与真实 trace 可以帮助识别变化，但不能仅从 import／外键推导完整权限、失败和调用语义。
@@ -125,3 +137,5 @@ python3 -m pytest -q tests/test_architecture_figures.py
 已有运行验收见 [Integrated Reading](integrated-reading-v0.1.md#executed-acceptance)，并行未提交的产品化结果见其后续明确标注段落；本轮不将旧测试数当成新的全产品通过证据。图文检查、导出回放、实际渲染和本轮选跑测试在交付中分别报告。未实现跨文章关系、模型生成精读或持续监控的限制保持不变。
 
 本轮已实际执行：四张 SVG／DPR2 PNG 导出、17 组代码／契约／测试定位检查，以及本文 HTML 阅读版在 390／900／1440px 的嵌入检查。窄窗图内可横向滚动，页面本身没有横向溢出；四张图均可加载。七项文档防回归检查连同本地公开投影、journal 读取测试共 51 项通过。几何检查与人工看图分别执行，已修复文本越框、标识重复、标签遮挡箭头、分组标题穿线及来源分支标题重叠。诊断器仍保留字体替换、语义和读者理解的人工复核项；没有据此宣称所有宿主或产品全链路已通过。
+
+**2026-11-15 字体复验。** 从用户报告的 AF-02 出发，复核七张现行 SVG／PNG，保留修订前源与图。原生渲染确认技术标题为 Chalkboard SE Bold、英文说明由 PingFang SC 渲染；新增诊断在原图发现 12 项留白／图标间距问题。先区分技术与概念字体，再修复内容组和后备字体下的长标题空间；最终七图在本机 Chromium 的原生测量、Arial 回退及 390／700／1440px 图像嵌入检查中没有已登记的字体／留白错误，DPR2 PNG 非空且尺寸正确。语义投影逐项比较，名称、正文、来源定位、状态、关系及条件保持不变。原生截图已逐张审查；这些检查不等于全产品测试、其他宿主验收或用户阅读认可。ChatGPT 内置浏览器本轮尝试读取超时，不能声称该宿主已复验；用户截图底部的宿主浮层不属于 SVG 裁切。证据和前后对照保留于本机 `artifacts/runs/2026-11-14/figure-typography-v02/`（任务开始日目录），不包含产品数据库或私有研究正文。

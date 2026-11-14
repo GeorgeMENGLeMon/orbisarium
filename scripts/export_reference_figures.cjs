@@ -64,8 +64,8 @@ function node(n) {
   if (stacked) {
     const center = n.x + n.w / 2;
     const headingHeight = foundation ? 32 : 26;
-    const top = n.y + (n.h - 32 - 8 - headingHeight - textHeight) / 2;
-    const baseline = top + 40 + headingHeight - 6;
+    const top = n.y + (n.h - 32 - 12 - headingHeight - textHeight) / 2;
+    const baseline = top + 44 + headingHeight - 6;
     out.push(icon(n.icon, center - 16, top, 32));
     out.push(`<text class="node-title${foundation ? ' foundation-title' : ''}" x="${center}" y="${baseline}" text-anchor="middle">${esc(n.title)}</text>`);
     n.lines.forEach((line, i) => out.push(`<text class="copy" x="${center}" y="${baseline + (i + 1) * lineHeight}" text-anchor="middle">${esc(line)}</text>`));
@@ -92,12 +92,16 @@ function label(e) {
   return `<g data-for="${e.id}" data-edge-label="${e.id}" data-segment="${l.segment}" data-placement="${a[1]===b[1]?'above':'inline'}" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="${num(x-width/2)}" y="${y-20}" width="${width}" height="28" fill="#fff"/><text x="${x}" y="${y}" text-anchor="middle">${esc(l.text)}</text></g>`;
 }
 function svg(f, model=data, modelSource=source) {
+  const typography = model.typography || 'conceptual';
+  if (!['technical','conceptual'].includes(typography)) throw Error('Unknown typography profile');
+  const fonts = data.style.typography;
+  const heading = typography === 'technical' ? fonts.technicalHeading : fonts.conceptualHeading;
   const hash=crypto.createHash('sha256').update(modelSource).digest('hex');
-  const out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${f.width}" height="${f.height}" viewBox="0 0 ${f.width} ${f.height}" role="img" aria-labelledby="title desc">`,
+  const out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${f.width}" height="${f.height}" viewBox="0 0 ${f.width} ${f.height}" role="img" aria-labelledby="title desc" data-typography="${typography}">`,
     `<title id="title">${esc(f.title)}</title><desc id="desc">${esc(f.description)}</desc>`,
     `<metadata>${esc(JSON.stringify({modelSha256:hash,style:model.style,question:f.question,answer:f.answer,source:model.source,chapter:f.chapter,...(f.status?{status:f.status,sourceBindings:f.sourceRefs}: {})}))}</metadata>`,
     '<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>',
-    '<style>text{fill:#111;font-family:"PingFang SC","Noto Sans CJK SC",Arial,sans-serif}.title,.node-title{font-family:"Chalkboard SE","Comic Neue","PingFang SC",sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>',
+    `<style>text{fill:#111;font-family:${fonts.body};font-weight:400}.title,.node-title{font-family:${heading}}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>`,
     `<rect width="${f.width}" height="${f.height}" fill="#fff"/>`,
     `<text class="title" x="32" y="44">${esc(f.title)}</text>`];
   if (f.subtitle) out.push(`<text class="subtitle" x="32" y="76">${esc(f.subtitle)}</text>`);

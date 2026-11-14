@@ -2,14 +2,14 @@
   "kind": "DOCUMENTATION_EXPORT_NOT_RUNTIME_ACCEPTANCE",
   "schemaVersion": 1,
   "source": "docs/architecture/figures/reading/model.cjs",
-  "modelSha256": "a3024e6d5d074d4d236a7379d7f13d769b5c1758065d32e6395546449850e744",
+  "modelSha256": "856c29334dd373006adc04c817f872214f5e5aa5a63b83884bb54d6a71abd12f",
   "styleSource": "docs/context/figures/reference-book/figures.json",
-  "styleSha256": "81bfedf5dcafcc2a052434ee460f877c273e9f126aa1288022866e053523a4b4",
+  "styleSha256": "4b10521fcc2aba6bf6c62a51e7af42dfc4e62bd708c8c1e7b1dfc04f52d5e14f",
   "renderer": "scripts/export_reference_figures.cjs",
-  "rendererSha256": "ab5483be1bc56078cedf0114fd90ccd4157106bc801705e31361b81bdec5597e",
+  "rendererSha256": "0a162b7fec0d697766cd0598bf83f10eef0b5973b093aadaaaae80093f5a694f",
   "iconsSha256": "f0a545ae05998e375350d3c7b350b617613b46e6839ba61afd904aae4887001c",
   "document": "docs/architecture/reading-architecture.md",
-  "documentSha256": "69f334eed7bcc543d7681900b8d1b286ea0c131d8df37cf07907cbea7043501b",
+  "documentSha256": "bb20392c715fe4a81de4e210156d63e762f296b207e20bcac3a69c359cf2c187",
   "scope": "Lexical bindings and reproducible SVG; manual semantic/rendering review is still required.",
   "figures": [
     {
@@ -29,7 +29,7 @@
       ],
       "editable": "docs/architecture/figures/reading/model.cjs",
       "svg": "system-boundaries.svg",
-      "svgSha256": "b80c2f47f6d1949ae10fb8a276e3e4ca037dae969d79bfb2be97aab5d0956033",
+      "svgSha256": "5b011c4f9c7033b78b76529393a055ba580b29274be286d64b01ca244a2fa63f",
       "png": "system-boundaries.png"
     },
     {
@@ -45,7 +45,7 @@
       ],
       "editable": "docs/architecture/figures/reading/model.cjs",
       "svg": "version-evidence.svg",
-      "svgSha256": "a3baacc3ddde8664dd9455d430739b5f292c1b9173cac30924dd05ba5069b037",
+      "svgSha256": "349c5fb06fb441a987b9b5735dedb3bdd0abd417f46e6aef3217724e45677a61",
       "png": "version-evidence.png"
     },
     {
@@ -64,7 +64,7 @@
       ],
       "editable": "docs/architecture/figures/reading/model.cjs",
       "svg": "navigation-sequence.svg",
-      "svgSha256": "1155a1439ed670a348c8c499ab68e05dbe417616466fa2a0e48746bbd6ea05b7",
+      "svgSha256": "c90e59c6e94c711f01ddc955cf7df224e3406f633ec56e45285db8615680372b",
       "png": "navigation-sequence.png"
     },
     {
@@ -79,7 +79,7 @@
       ],
       "editable": "docs/architecture/figures/reading/model.cjs",
       "svg": "collection-recovery.svg",
-      "svgSha256": "3fe0becc0f904fc38801a13d616012e37f0c47c22038946867e62e90d3ac3c5e",
+      "svgSha256": "7a04ef0d6e7e71536ff6b4b83d2254350568e571394984d98c2baaeac9619bfb",
       "png": "collection-recovery.png"
     }
   ],
