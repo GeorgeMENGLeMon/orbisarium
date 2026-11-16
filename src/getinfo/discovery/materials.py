@@ -28,7 +28,9 @@ class WorkspaceResearch:
             conn = sqlite3.connect(self.store.db.as_uri() + "?mode=ro", uri=True)
             conn.row_factory = sqlite3.Row
             try:
-                journal = Journal(conn, "grounded", self.clock)
+                conn.execute("PRAGMA query_only=ON")
+                conn.execute("BEGIN")
+                journal = Journal(conn, "grounded", self.clock, read_only=True)
                 yield ResearchApplication(SliceService(journal, self.store.repository(conn)), as_of=self.clock())
             finally:
                 conn.close()

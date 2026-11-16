@@ -68,8 +68,9 @@ export interface ResearchClient {
 
 export function createResearchClient(
   dataset: ResearchClient["dataset"] = "grounded",
+  namespace = "/api/v1/research",
 ): ResearchClient {
-  const base = `/api/v1/research/${dataset}`;
+  const base = `${namespace}/${dataset}`;
   async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
     const response = await fetch(base + path, { signal });
     const payload = await response.json().catch(() => null);
@@ -117,6 +118,16 @@ export function createResearchClient(
   };
 }
 export const researchApi = createResearchClient();
+export const localResearchApi = createResearchClient("grounded", "/api/v1/workbench/research");
+export async function resolveLocalArticle(documentId: string): Promise<{eventId: string; documentId: string; versionId: string}> {
+  const response = await fetch("/api/v1/workbench/research/grounded/documents/" + encodeURIComponent(documentId) + "/event");
+  const value = await response.json().catch(() => null);
+  if (!response.ok || response.headers.get("x-research-store") !== "workbench" ||
+      response.headers.get("x-read-contract") !== "ui-read.v0.1" || value?.documentId !== documentId ||
+      typeof value?.eventId !== "string" || typeof value?.versionId !== "string")
+    throw new Error("The related article is unavailable in this local Library.");
+  return value;
+}
 
 export function safeExternalUrl(
   value: string | null | undefined,

@@ -4,7 +4,7 @@ test("Figma geometry and anchored focus preserve reading context", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
-  const mobile = testInfo.project.name === "narrow";
+  const mobile = page.viewportSize()!.width <= 980;
   await expect(page.locator(".timeline-item").first()).toBeAttached();
   if (
     mobile &&
@@ -135,8 +135,9 @@ test("real API reading, keyboard, saved state, import and source refresh", async
     }
   });
   await page.goto("/");
-  if (testInfo.project.name === "narrow") {
+  if (page.viewportSize()!.width <= 980) {
     await expect(page.locator(".timeline-item").first()).toBeAttached();
+    await page.locator(".reader-document > h1").waitFor({state:"attached"});
     if (await page.getByRole("button", { name: "Back to Stream" }).isVisible())
       await page.getByRole("button", { name: "Back to Stream" }).click();
   }
@@ -187,7 +188,7 @@ test("real API reading, keyboard, saved state, import and source refresh", async
     path: testInfo.outputPath("reading.png"),
     fullPage: true,
   });
-  if (testInfo.project.name === "narrow")
+  if (page.viewportSize()!.width <= 980)
     await page.getByRole("button", { name: "Back to Stream" }).click();
   await page.getByRole("button", { name: "Add article link" }).click();
   await page
@@ -204,6 +205,8 @@ test("real API reading, keyboard, saved state, import and source refresh", async
   await expect(
     page.getByRole("heading", { name: "测试导入: Public article fixture" }),
   ).toBeVisible();
+  if(page.viewportSize()!.width <= 980)
+    await page.getByRole("button",{name:"Back to Stream"}).click();
   await page.getByRole("button", { name: "Sources", exact: true }).click();
   await page.getByRole("button", { name: "Refresh three sources" }).click();
   await expect(page.getByText("fixture_source_failure").first()).toBeVisible({
@@ -227,8 +230,9 @@ test("real API reading, keyboard, saved state, import and source refresh", async
 
 test("source annotation persists and stays anchored to selected text", async ({ page }, testInfo) => {
   await page.goto("/");
-  if (testInfo.project.name === "narrow") {
+  if (page.viewportSize()!.width <= 980) {
     await expect(page.locator(".timeline-item").first()).toBeAttached();
+    await page.locator(".reader-document > h1").waitFor({state:"attached"});
     if (await page.getByRole("button", { name: "Back to Stream" }).isVisible())
       await page.getByRole("button", { name: "Back to Stream" }).click();
   }

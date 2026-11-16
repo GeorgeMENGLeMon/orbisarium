@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from typing import Any
 
 from getinfo.dossiers.models import DossierStatus, ResearchDossier
@@ -12,14 +12,15 @@ from getinfo.dossiers.sqlite_repository import SQLiteDossierRepository
 class Journal:
     """Bounded append-only adapter over existing Dossier events, not a new ontology."""
 
-    def __init__(self, connection, dataset: str, clock):
+    def __init__(self, connection, dataset: str, clock, *, read_only=False):
         if dataset not in {"grounded", "synthetic"}:
             raise ValueError("explicit dataset class required")
         self.connection = connection
         self.repository = SQLiteDossierRepository(connection)
         self.dataset, self.clock = dataset, clock
+        self.read_only = read_only
         self.id = "read_slice_journal_" + dataset
-        with self.atomic():
+        with nullcontext() if read_only else self.atomic():
             other = self.repository.get_by_slug("read_slice_journal_" + ("grounded" if dataset == "synthetic" else "synthetic"))
             if other:
                 raise ValueError("grounded and synthetic require a separate database")
@@ -27,7 +28,7 @@ class Journal:
             if existing:
                 if existing.raw.get("datasetClass") != dataset:
                     raise ValueError("journal dataset mismatch")
-            else:
+            elif not read_only:
                 now = clock()
                 self.repository.create(ResearchDossier(
                     self.id, self.id, "Local read-slice journal: " + dataset,
@@ -63,6 +64,8 @@ class Journal:
         return json.loads(row[0])["record"] if row else None
 
     def append(self, kind: str, key: str, value: dict):
+        if self.read_only:
+            raise PermissionError("read-only journal")
         with self.atomic():
             old = self.get(kind, key)
             if old is not None:
