@@ -29,6 +29,14 @@ function auditMeasurements(m) {
   return errors;
 }
 
+function fontFindings(texts, fonts) {
+  return texts.flatMap((t,i)=>{
+    const required=(t.text.match(/[A-Za-z0-9]/g)||[]).length;
+    const actual=(fonts[i]||[]).filter(f=>f.familyName==='Chalkboard SE').reduce((sum,f)=>sum+f.glyphCount,0);
+    return required>actual?[{kind:'rendered-font',text:t.text,expected:'Chalkboard SE'}]:[];
+  });
+}
+
 function measure() {
   const box = el => {const b=el.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height};};
   const union = bs => ({x:Math.min(...bs.map(b=>b.x)),y:Math.min(...bs.map(b=>b.y)),
@@ -109,13 +117,13 @@ async function inspectRaster(page, file, width, height) {
 function comparison(out, before) {
   const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
   const sections=families.flatMap(([dir,figures])=>figures.map(f=>`<section id="${f.id}"><h2>${esc(f.title)}</h2><div class="pair">${[
-    ['Before',path.join(before,dir,f.id+'.svg')],['After',path.join(root,dir,f.id+'.svg')],
-  ].map(([label,file])=>`<div><h3>${label}</h3><div class="scroll" tabindex="0"><img src="${pathToFileURL(file).href}" alt="${label}: ${esc(f.title)}"></div><a href="${pathToFileURL(file).href}">SVG</a></div>`).join('')}</div></section>`));
+    ['After',path.join(root,dir,f.id)],['Before',path.join(before,dir,f.id)],
+  ].map(([label,file])=>`<div><h3>${label}</h3><div class="scroll" tabindex="0"><img src="${pathToFileURL(file+'.png').href}" width="${f.width}" height="${f.height}" alt="${label}: ${esc(f.title)}"></div><a href="${pathToFileURL(file+'.svg').href}">SVG</a> · <a href="${pathToFileURL(file+'.png').href}">PNG</a></div>`).join('')}</div></section>`));
   fs.writeFileSync(path.join(out,'review.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Orbisarium · Figure Typography Review</title>
-<style>body{margin:24px;color:#111;background:#fff;font:16px/1.6 -apple-system,"PingFang SC",sans-serif}h1{font-size:28px}h2{font-size:22px}h3{font-size:17px}a{color:#245b7e}section{border-top:1px solid #ddd;padding:20px 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.scroll{overflow:auto;max-width:100%}img{display:block}#fit:checked~section img{width:100%;height:auto}.scroll:focus-visible{outline:2px solid #245b7e}label{margin-right:20px}@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}body{margin:16px}}</style>
-<h1>Orbisarium · 图中文字与留白对照</h1><p>同一份内容、同一画布和字号。Before 是修订前的保留源，After 是当前导出。原生大小保留图内横向滚动；全图预览仅供检查构图，不代表原生文字尺寸。技术图使用清晰技术字体，概念图保留既有风格。无产品数据或外部资源请求。</p>
-<input id="fit" name="size" type="radio" checked><label for="fit">全图对照</label><input id="native" name="size" type="radio"><label for="native">100% 原生字号</label>
-${sections.join('\n')}<p>本机 Chromium 复验；未宣称其他系统字体、GitHub Markdown 或当前 ChatGPT 宿主已通过。<a href="measurements.json">实际测量与平台字形记录</a></p></html>`);
+<style>body{margin:24px;color:#111;background:#fff;font:16px/1.6 -apple-system,"PingFang SC",sans-serif}h1{font-size:28px}h2{font-size:22px}h3{font-size:17px}a{color:#245b7e}section{border-top:1px solid #ddd;padding:20px 0}.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.scroll{overflow:auto;max-width:100%}img{display:block}#fit:checked~section img{width:100%;max-width:1200px;height:auto}.scroll:focus-visible{outline:2px solid #245b7e}label{margin-right:20px}@media(max-width:800px){body{margin:16px}}</style>
+<h1>Orbisarium · 图中文字与留白对照</h1><p>After 是当前导出，Before 是本轮修订前的保留源；标题、说明小字、字段和箭头标签的英文均使用 Chalkboard SE，中文保留系统回退。这里用 DPR2 PNG 按图的原生尺寸展示，固定实际字形，不依赖宿主安装字体；可编辑 SVG 仍可独立打开。默认单栏、100% 原生字号，可在图内横向滚动；整图缩略仅辅助看构图，不能代替小字检验。无产品数据或外部资源请求。</p>
+<input id="native" name="size" type="radio" checked><label for="native">100% 原生字号</label><input id="fit" name="size" type="radio"><label for="fit">整图缩略</label>
+${sections.join('\n')}<p>本机 Chromium 复验；未宣称其他系统的 SVG 字体、GitHub Markdown 或当前 ChatGPT 宿主已通过。<a href="${pathToFileURL(path.join(out,'measurements.json')).href}">实际测量与平台字形记录</a></p></html>`);
 }
 
 async function main(args=process.argv.slice(2)) {
@@ -137,7 +145,7 @@ async function main(args=process.argv.slice(2)) {
       await page.goto(pathToFileURL(file).href); await page.evaluate(()=>document.fonts.ready);
       const measurements=await page.evaluate(measure);
       const fonts=await platformFonts(page);
-      const errors=auditMeasurements(measurements);
+      const errors=[...auditMeasurements(measurements),...fontFindings(measurements.texts,fonts)];
       const png=await inspectRaster(page,path.join(base,dir,f.id+'.png'),f.width,f.height);
       report.figures.push({id:f.id,source:path.relative(root,file),svgSha256:hash(fs.readFileSync(file)),measurements,fonts,png,errors});
       if (args.includes('--screenshots')) await capture(page,path.join(out,f.id+'-native.png'));
@@ -178,4 +186,4 @@ async function main(args=process.argv.slice(2)) {
   if (failures) process.exitCode=1;
 }
 if(require.main===module) main().catch(e=>{console.error(e);process.exitCode=1;});
-module.exports={auditMeasurements,measure};
+module.exports={auditMeasurements,fontFindings,measure,comparison};

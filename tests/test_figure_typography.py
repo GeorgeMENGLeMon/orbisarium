@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +13,7 @@ def js(script):
 
 
 class FigureTypography(unittest.TestCase):
-    def test_technical_labels_do_not_inherit_conceptual_handwriting(self):
+    def test_technical_figures_retain_their_profile_identity(self):
         result = js("const x=require('./scripts/export_architecture_figures.cjs');"
                     "console.log(JSON.stringify(Object.values(x.generated().outputs).map(s=>"
                     "s.includes('data-typography=\"technical\"'))))")
@@ -27,16 +28,44 @@ class FigureTypography(unittest.TestCase):
         self.assertIn('Chalkboard SE', result.stdout)
         self.assertNotIn('textLength=', result.stdout)
 
-    def test_technical_style_uses_clear_type_without_shrinking_labels(self):
+    def test_all_diagram_text_uses_requested_chalkboard_without_shrinking(self):
         result = js("const x=require('./scripts/export_architecture_figures.cjs');"
                     "console.log(Object.values(x.generated().outputs)[1])")
         self.assertEqual(result.returncode, 0, result.stderr)
         style = result.stdout.split('<style>')[1].split('</style>')[0]
-        self.assertIn('font-family:Arial', style)
-        self.assertNotIn('Chalkboard', style)
+        self.assertIn('text{fill:#111;font-family:"Chalkboard SE"', style)
+        self.assertNotIn('font-family:Arial', style)
         self.assertIn('font-size:19px', style)
         self.assertIn('font-size:17px', style)
         self.assertNotIn('textLength=', result.stdout)
+
+    def test_arrow_and_copy_font_checks_use_rendered_faces(self):
+        result = js("const {fontFindings}=require('./scripts/check_figure_typography.cjs');"
+                    "console.log(JSON.stringify(fontFindings([{text:'version FK',class:null},"
+                    "{text:'raw hash',class:'copy'}],[[{familyName:'Arial',glyphCount:10}],"
+                    "[{familyName:'Chalkboard SE',glyphCount:8}]])))")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [
+            {'kind': 'rendered-font', 'text': 'version FK', 'expected': 'Chalkboard SE'}
+        ])
+
+    def test_chinese_fallback_does_not_require_chalkboard_glyphs(self):
+        result = js("const {fontFindings}=require('./scripts/check_figure_typography.cjs');"
+                    "console.log(JSON.stringify(fontFindings([{text:'出处与证据',class:'copy'}],"
+                    "[[{familyName:'PingFang SC',glyphCount:5}]])))")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [])
+
+    def test_review_defaults_to_native_single_column_fixed_glyph_png(self):
+        with tempfile.TemporaryDirectory(prefix='orbi-figure-review-') as folder:
+            result = js("const fs=require('node:fs');const p=" + json.dumps(folder) + ";"
+                        "require('./scripts/check_figure_typography.cjs').comparison(p,process.cwd());"
+                        "console.log(fs.readFileSync(p+'/review.html','utf8'))")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('id="native" name="size" type="radio" checked', result.stdout)
+        self.assertNotIn('repeat(2', result.stdout)
+        self.assertIn('version-evidence.png" width="1200" height="940"', result.stdout)
+        self.assertIn('version-evidence.svg', result.stdout)
 
     def test_canvas_and_text_collisions_are_not_silent(self):
         result = js("const {auditMeasurements}=require('./scripts/check_figure_typography.cjs');"

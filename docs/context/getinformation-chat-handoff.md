@@ -124,6 +124,8 @@ flowchart LR
 ### 0.4 当前能力、依据与距离愿景的缺口
 
 <!-- book:current-state:start -->
+**2026-11-16 图内字体明确修订：**按用户选择，现行七张图的英文标题、说明小字、字段、箭头标签及注记统一使用 Chalkboard SE；中文和缺失符号保留系统回退。前次技术／概念分用字体的方案被替代，不将此前测试通过当作阅读接受。图源与 SVG／PNG 同步，具体范围及验收边界见[图内字体约定](../architecture/reading-architecture.md#figure-typography)；不改变产品 UI 或资料。
+
 **2026-11-15 图中文字复验：**修复四张现行架构图的技术字体，并复核共用导出器的三张总书概念图；保留概念图风格，改善内容组留白和字体回退空间。SVG、DPR2 PNG、实际平台字形、窄窗嵌入及语义一致性分别检查；仅为文档图示修订，不改变产品能力。范围与宿主限制见[字体复验记录](../architecture/reading-architecture.md#figure-typography)。
 
 **2026-11-12 架构图文检查点：**新增[当前阅读与证据架构](../architecture/reading-architecture.md)，以四张可编辑图核对运行边界、版本／证据、跨视图返回和 Collection 失败恢复；保留旧图，补充依赖变更提示与导出一致性检查。仅为文档交付，不改变产品能力，也不把并行未提交的 Reader 产品化修复记为已发布。

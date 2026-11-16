@@ -773,11 +773,11 @@
     "text": "#111111",
     "edge": "#111111",
     "outline": "original palette colors, no untracked per-node overrides",
-    "font": "Conceptual headings: Chalkboard SE; technical headings and Latin copy: Arial; Chinese: PingFang SC; explicit fallbacks; no fonts embedded",
+    "font": "User-approved Chalkboard SE throughout diagram titles, copy, field descriptions, arrow labels and notes; Chinese: PingFang SC fallback; no fonts embedded",
     "typography": {
       "conceptualHeading": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", sans-serif",
-      "technicalHeading": "Arial, \"PingFang SC\", sans-serif",
-      "body": "Arial, \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif"
+      "technicalHeading": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", sans-serif",
+      "body": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif"
     },
     "sizes": {
       "title": 29,

@@ -87,9 +87,9 @@ function label(e) {
   if (!(width>0)) throw new Error(`Label width missing: ${e.id}`);
   if (l.lines) {
     const top = y - 22 * (l.lines.length - 1);
-    return `<g data-for="${e.id}" data-edge-label="${e.id}" class="edge-label"><rect data-label-backdrop="true" x="${num(x-width/2)}" y="${top-20}" width="${width}" height="${l.lines.length*22+6}" fill="#fff"/><text x="${x}" y="${top}" text-anchor="middle">${l.lines.map((s,i)=>`<tspan x="${x}" dy="${i?22:0}">${esc(s)}</tspan>`).join('')}</text></g>`;
+    return `<g data-for="${e.id}" data-edge-label="${e.id}" class="edge-label"><rect data-label-backdrop="true" x="${num(x-width/2)}" y="${top-22}" width="${width}" height="${l.lines.length*22+8}" fill="#fff"/><text x="${x}" y="${top}" text-anchor="middle">${l.lines.map((s,i)=>`<tspan x="${x}" dy="${i?22:0}">${esc(s)}</tspan>`).join('')}</text></g>`;
   }
-  return `<g data-for="${e.id}" data-edge-label="${e.id}" data-segment="${l.segment}" data-placement="${a[1]===b[1]?'above':'inline'}" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="${num(x-width/2)}" y="${y-20}" width="${width}" height="28" fill="#fff"/><text x="${x}" y="${y}" text-anchor="middle">${esc(l.text)}</text></g>`;
+  return `<g data-for="${e.id}" data-edge-label="${e.id}" data-segment="${l.segment}" data-placement="${a[1]===b[1]?'above':'inline'}" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="${num(x-width/2)}" y="${y-22}" width="${width}" height="30" fill="#fff"/><text x="${x}" y="${y}" text-anchor="middle">${esc(l.text)}</text></g>`;
 }
 function svg(f, model=data, modelSource=source) {
   const typography = model.typography || 'conceptual';

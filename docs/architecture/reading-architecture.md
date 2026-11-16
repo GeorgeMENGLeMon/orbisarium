@@ -100,11 +100,13 @@ Collection 启动发现上次运行仍为 running 时，将其记为 interrupted
 
 ### 字体角色与可读性
 
-技术图 AF-01—04 使用清晰的 Arial 标题与说明，标题半粗、说明常规；长类型名称不再套用概念图的粗手写体。总书三张概念图仍保留 Chalkboard SE 标题，英文说明优先 Arial，中文由 PingFang SC／系统后备提供。两种角色共用同一 style 源、配色、字号层级和导出器，不建立另一套视觉系统。节点标题／说明仍为 19／17px，没有用缩小字号、`textLength` 拉压或转曲线掩盖拥挤。
+**2026-11-16 用户明确修订：**现行七张图的英文标题、说明小字、字段说明、箭头标签、图内副标题和注记均使用 Chalkboard SE。标题保持半粗，说明和关系标签使用常规字重；中文和缺失符号由 PingFang SC／系统字体回退，不伪造手写字形。技术／概念是图的用途分类，不再决定是否使用 Arial。此前只改标题／区分两种字体的方案已被本次明确选择替代；这项偏好仅限本图族，不改产品 UI、文档正文或其他项目字体。七图仍共用同一 style 源、配色、字号层级和导出器。节点标题／说明仍为 19／17px，不用缩字、`textLength` 拉压或转曲线掩盖拥挤。
 
 字体声明不等于实际字形。检查须记录平台真正使用的字体，核对完整名称、字符回退、图标间距、上下留白、标签底衬及画布边界，并实际看图。缺少可选手写字体时也要核对后备字形；为此扩大了研究循环图的长标题节点，并微调三张概念图的内容组和端点。窄窗保持原生文字尺寸及局部横向滚动；缩小的整图只能辅助看构图，不能代替原生字号检查。SVG 不嵌入字体，跨系统字形一致性仍有边界；DPR2 PNG 固定本次渲染，可供不支持 SVG 的宿主回退。
 
-本项目的有界检查入口是 `node scripts/check_figure_typography.cjs --screenshots`，覆盖 AF-01—04 和共用导出器的三张 reference-book 图。它检查实际文字边界、留白、图标间距、文字重叠、标签底衬，记录实际平台字体，检验 PNG 非空与尺寸，并复验原生图的窄窗嵌入和一种字体回退。阈值是本图族的回归门，不是共享制图方法的通用常数。它不能证明语义、箭头可理解性或读者体验；最终输出仍要逐张看图，历史附录和 Mermaid 不在此脚本的七图范围内。
+本项目的有界检查入口是 `node scripts/check_figure_typography.cjs --screenshots`，覆盖 AF-01—04 和共用导出器的三张 reference-book 图。它检查实际文字边界、留白、图标间距、文字重叠、标签底衬；对每一处包含英文或数字的文字检查实际平台字形是否由 Chalkboard SE 提供，而非仅看 CSS 声明，箭头标签不例外。另检验 PNG 非空与尺寸，并复验原生图的窄窗嵌入和一种字体回退。阈值是本图族的回归门，不是共享制图方法的通用常数。它不能证明语义、箭头可理解性或读者体验；最终输出仍要逐张看图，历史附录和 Mermaid 不在此脚本的七图范围内。
+
+字体对照页默认单栏、After 在前和 100% 原生字号，以 DPR2 PNG 按原图尺寸展示来固定实际字形，同时保留可编辑 SVG 链接；不嵌入或分发字体。整图缩略仅是构图辅助，不是小字验收状态；旧双栏缩略默认值在 801px 等宽度会把说明降到很小，已退出本次评阅入口。原生横向滚动仍是查看宽图的方式之一，不代表窄窗的完整研究阅读体验已经被验收。展示页控件和本文正文不套用图内手写字体。
 
 | 变化 | 至少复核 |
 | --- | --- |
@@ -131,6 +133,10 @@ node scripts/check_figure_typography.cjs --screenshots
 后续优先级：**P0** 在普通文档检查中运行这组有界校验；**P1** 让类型／迁移差异指出受影响图和契约；**P2** 将脱敏真实 trace 与 AF-03 的逻辑消息逐项比较；**P3** 再增加多宿主 SVG/Markdown 兼容与过期提示。没有配置新的 CI、持续调度、自动制图或 trace 上传。GitHub Markdown、Obsidian、Safari 等宿主没有本轮实际打开的，仍标为未验收。
 
 ## 8. 来源与验证边界
+
+下方 11月12日和 11月15日记录是当时的技术检查，不是用户的阅读接受。11月16日用户明确指出 After 仍不满足目标，并选定说明小字和箭头标签也使用 Chalkboard SE；现行字体约定以 §7 为准。旧计数和旧配色／字体方案不能替代新导出的实际检查。
+
+**2026-11-16 本轮字体导出：**七张图重新导出 SVG／DPR2 PNG，逐张查看，182 个文字节点记录实际字形；英文及数字检查确由 Chalkboard SE 提供，包括说明与箭头标签，常规说明记录为 `ChalkboardSE-Regular`。为新字形增加三处节点高度并调整相应端点，扩大标签顶部底衬，不缩小文字、不改字段或关系。语义投影与修订前逐项相同；27 项 Python 文档检查和 8 项 Node 图示检查通过。独立 Chromium 验证 390／700／800／801／900／1440px 的默认原生阅读、PNG 加载与缩略切换；这不等于 ChatGPT 当前标签或完整窄窗研究体验已获用户接受。新的平台字形记录、原尺寸小字／箭头 PNG 样本和前后对照保留在本机 `artifacts/runs/2026-11-16/chalkboard-all-text-v01/`；旧入口已更新，不分发字体文件、资料或产品数据库。
 
 主要实现：[Workbench 组装](../../src/getinfo/workbench/app.py)、[本地研究投影](../../src/getinfo/workbench/research.py)、[只读路由](../../src/getinfo/workbench/research_routes.py)、[版本类型](../../src/getinfo/source_documents/versioning.py)、[Workbench 存储](../../src/getinfo/workbench/store.py)、[Collection](../../src/getinfo/workbench/collection.py)、[正文质量](../../src/getinfo/workbench/ingest.py)、[GraphModal](../../webui/src/features/graph/GraphModal.tsx)、[阅读连续性](../../webui/src/features/reader/readingContinuity.ts)、[冻结 DTO](../contracts/ui-read-model-v0.1.ts)。
 
