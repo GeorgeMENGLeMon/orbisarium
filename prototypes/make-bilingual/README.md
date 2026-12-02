@@ -9,6 +9,117 @@ or creates a new approved visual baseline. The original recovered source/build
 is unchanged. [The reference book](../../docs/context/getinformation-chat-handoff.md#prototype-preview)
 remains the complete product explanation.
 
+## Stream Arrival Demo
+
+Open the static prototype with `?demo=arrival` to try the opt-in motion study.
+The Stream header's plus button replays one real public-source record per click
+(five items from four sources). This simulates delivery, not publication or
+live collection. The notice separates item count from source count;
+`+N` counts additional sources. Click the notice or press Enter or Space to
+add the batch without changing the Reader or clearing the active filter.
+The confirmation reports when that filter hides items. Open an item to clear
+its unread dot; it remains unverified and unanalyzed. With Unread selected,
+keyboard focus moves to a nearby demo item or returns to the Unread filter.
+In replay mode, each Focus toggle updates the list immediately and keeps the
+popover open for multi-select. The default prototype's Focus is unchanged.
+Only a newly added batch animates; reduced motion skips the effect. Reload
+to restart. Demo arrivals do not create source records, evidence, tasks, or
+API requests. The normal prototype and `?mode=local` do not expose these controls.
+
+The two Anthropic records and the GitHub Blog record come from the existing
+grounded packet. Google DeepMind and OpenAI replay public titles, URLs, and
+capture times reviewed from the local workpad snapshot; their short descriptions
+are not quotations. No private records or full articles are bundled. Reader
+links open the corresponding original article. Organization marks are bundled
+only to identify sources: [Anthropic favicon](https://www.anthropic.com/images/icons/favicon-32x32.png),
+[GitHub Blog favicon](https://github.blog/wp-content/uploads/2019/01/cropped-github-favicon-512.png?fit=32%2C32),
+[Google DeepMind organization avatar](https://github.com/google-deepmind),
+and [OpenAI organization avatar](https://github.com/openai).
+
+To review without replacing the regular prototype build, run from the repo root:
+
+```sh
+pnpm --dir prototypes/make-bilingual run build --outDir ../../output/prototype-reading-continuity/after
+python3 scripts/preview_prototype.py --directory output/prototype-reading-continuity/after --port 5208 --no-browser
+```
+
+Open `http://127.0.0.1:5208/?demo=arrival` (or use the port printed by the
+launcher). Browser checks: `pnpm --dir prototypes/make-bilingual run test:arrival:browser http://127.0.0.1:5208/ <artifact-directory>`.
+This is a demo experiment, not an update to the approved production visuals.
+
+### Reading Continuity
+
+- At the top of Stream, adding a batch shows the new rows. Below the top,
+  Stream retains the visible row ID and its relative offset; it also restores
+  that list position when returning from Library. If a row is no longer
+  present, the browser clamps the saved pixel position to the available range.
+- Reader restores the visible block and offset on the same article and
+  representation. The demo key includes the available source version ID and
+  the bundled text, so a different body does not inherit the old position.
+  The memory is tab-session-only and resets on refresh.
+- Stream and Reader scroll independently. Restoring either does not select
+  an article, take focus, mark an item read, or alter its verification or
+  analysis. The row fade does not change row height. Later reflow in a
+  mounted pane uses browser scroll anchoring; reserve dimensions for media
+  when possible. No cross-version paragraph matching is attempted.
+
+Measure the same scenarios on an isolated static build with
+`node prototypes/make-bilingual/tests/reading-continuity-browser.cjs http://127.0.0.1:5208/ <artifact-directory>`.
+Use `--baseline` against the prior build to record measurements without
+requiring the new behavior. Keep the current narrow stacked layout while
+evaluating a dedicated full-width reader separately.
+
+### Focused Reader Comparison
+
+In the Arrival demo, add `&reading=focused` to the URL for a list-first flow
+at 760px or narrower. Open a row explicitly, then use **Back to Stream** to
+restore its position and focus. If Unread has removed that row, focus the
+Stream region instead. Desktop keeps the side-by-side layout. Without the
+parameter, narrow screens keep the stacked baseline.
+
+The demo serves replay excerpts, not full local articles. The browser test
+uses a clearly labeled, in-memory synthetic long passage to measure page-down
+behavior, then tests position and focus restoration on unmodified excerpts.
+
+```sh
+pnpm --dir prototypes/make-bilingual run build --outDir ../../output/reader-uix-arrival/dist
+python3 scripts/preview_prototype.py --directory output/reader-uix-arrival/dist --port 5210 --no-browser
+node prototypes/make-bilingual/tests/focused-reader-browser.cjs http://127.0.0.1:5210/ <artifact-directory>
+```
+
+The opt-in page is `http://127.0.0.1:5210/?demo=arrival&reading=focused`.
+It does not apply to `?mode=local` or the separate read-only Graph preview.
+
+### Adaptive Reader Preview
+
+`?demo=arrival&reading=adaptive` uses the same continuity logic and an
+opt-in, list-first layout through 900px. The shared candidate palette follows
+system appearance, not the ChatGPT host setting. Replay excerpts are rendered
+as safe Markdown (no remote image loads); the original records are unchanged.
+Use a different build folder and port to retain the 5210 comparison.
+
+```sh
+pnpm --dir prototypes/make-bilingual run build --outDir ../../output/reader-uix-arrival/dist-unified
+python3 scripts/preview_prototype.py --directory output/reader-uix-arrival/dist-unified --port 5212 --no-browser
+node prototypes/make-bilingual/tests/focused-reader-browser.cjs http://127.0.0.1:5212/ <artifact-directory> --adaptive
+```
+
+### Mail-style Stream Preview
+
+`?reading=mail` opens a scan-friendly Stream using the existing public-source
+fixtures and replay excerpts. At wider widths a selection changes the Reader
+without moving the list. Through 900px, Back restores the list anchor and row
+focus when the row still matches. **Continue my research** lists articles
+opened in the current preview session, without writing to the local workspace.
+Unread is preview state; row dates are observation dates, not publication dates.
+Use `?reading=mail&demo=arrival` to start with the replay batch hidden.
+
+```sh
+pnpm --dir prototypes/make-bilingual run build --outDir ../../output/prototype-mail-reading/dist
+python3 scripts/preview_prototype.py --directory output/prototype-mail-reading/dist --port 5227 --no-browser
+node prototypes/make-bilingual/tests/mail-reader-browser.cjs http://127.0.0.1:5227/ <artifact-directory>
+```
+
 ## Open Locally
 
 On the configured Mac, run `source ~/.zshrc` once in an existing terminal, then

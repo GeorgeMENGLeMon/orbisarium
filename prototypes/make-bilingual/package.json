@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --test tests/locale.test.ts tests/partner.test.ts tests/local-model.test.ts tests/coverage.test.cjs",
     "test:browser": "node tests/browser.cjs",
     "test:partner:browser": "node tests/partner-browser.cjs",
-    "test:local:browser": "node tests/local-browser.cjs"
+    "test:local:browser": "node tests/local-browser.cjs",
+    "test:arrival:browser": "node tests/arrival-browser.cjs"
   },
   "dependencies": {
     "d3-force": "^3.0.0",

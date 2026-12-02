@@ -67,6 +67,7 @@ type Action =
   | { type: 'OPEN_FOCUS_SELECTOR' }
   | { type: 'CLOSE_FOCUS_SELECTOR' }
   | { type: 'TOGGLE_PENDING_FOCUS'; entityId: string }
+  | { type: 'TOGGLE_FOCUS'; entityId: string }
   | { type: 'APPLY_FOCUS' }
   | { type: 'CLEAR_FOCUS' }
   | { type: 'SET_READER_CONTEXT_MODE'; mode: ReaderContextMode }
@@ -153,6 +154,10 @@ function reducer(state: AppState, action: Action): AppState {
           : [...state.pendingFocusEntities, action.entityId],
       }
     }
+    case 'TOGGLE_FOCUS':
+      return { ...state, focusEntities: state.focusEntities.includes(action.entityId)
+        ? state.focusEntities.filter(id => id !== action.entityId)
+        : [...state.focusEntities, action.entityId] }
     case 'APPLY_FOCUS':
       return { ...state, focusEntities: state.pendingFocusEntities, focusSelectorOpen: false }
     case 'CLEAR_FOCUS':

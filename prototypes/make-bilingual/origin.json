@@ -16,13 +16,17 @@
     {
       "path": "webui/src/api/workbench.ts",
       "sha256": "508c7a55b368e36442a946e217c5573e4eb8645a9d959075ebd5d516a1fadd03"
+    },
+    {
+      "path": "webui/src/styles/reader-preview-tokens.css",
+      "sha256": "272064797ac3f40fc6fedfe5c94504122b24f7cddaba3f0f668c0023516cdca3"
     }
   ],
   "sourceFiles": [
     {
       "path": "src/App.tsx",
       "upstreamSha256": "c40ebbd93fbe0797ba06c4e3609ffce69362294533369f0ec34c2a7740c24ee9",
-      "derivedSha256": "f3ebaa86b0cef7485f18d1ebc1e64f71cc4df4c803e99f261e5537ff6df9d117"
+      "derivedSha256": "63b634479a2f6e5118d8077abb266def263f19a9c4e1e2e839d547ec59e09f8a"
     },
     {
       "path": "src/components/library/LibraryColumn.tsx",
@@ -87,7 +91,7 @@
     {
       "path": "src/components/reader/Reader.tsx",
       "upstreamSha256": "74c0eeefdcef03020820c220390c6cbcdd287d70f175257d31d667960e095960",
-      "derivedSha256": "68a704ec3944d40f6052f184613bad6037193f776ec0a672d43938e73455108e"
+      "derivedSha256": "b27418cb88d417ff0d33a2e2a34ce57c2ef2cb89a88f9b6aeb189575089fd39c"
     },
     {
       "path": "src/components/reader/ReaderContextRail.tsx",
@@ -120,24 +124,59 @@
       "derivedSha256": "2c0eb40b0ec205f4535d90448ad90347b58546b4271856fe3b4764389392492c"
     },
     {
+      "path": "src/components/stream/ArrivalNotice.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "c1f000f8b0e9219ebe6401284a32406f3ef6754765032d22e2a5f2bca12b3c07"
+    },
+    {
       "path": "src/components/stream/FocusSelector.tsx",
       "upstreamSha256": "a9384eb7c0d4011cd0cbc0cd907f1ad34cfbda0e203460a4cf0d52fc2cc5e310",
-      "derivedSha256": "291dbfaf91e5248c00013ea442dcc0fe8aab021a2240df4fdd8e94622a666e24"
+      "derivedSha256": "ca6cfe9be66fa8f91ed0f9bfb843788fd59c37c458748ded77bc6db0db82abea"
+    },
+    {
+      "path": "src/components/stream/SourceLogo.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "12978b8f0ae65f7a26e051a601a64a13ce88d10ab2c90a60979e158ee87ac55a"
     },
     {
       "path": "src/components/stream/StreamColumn.tsx",
       "upstreamSha256": "916a2031b11d0cf637ead7175d6b7ab2e6dd834bca5feefe4a67631b424e43e7",
-      "derivedSha256": "118d2c7c1be05eae954979f45119fbed6eb77d25f5b5e0e76fb3e24f8113c76a"
+      "derivedSha256": "18405a358e74638bacd5303d8dcfbcec7c8fe3ffb0ee687720b8951b17d67ee2"
     },
     {
       "path": "src/components/stream/StreamEvent.tsx",
       "upstreamSha256": "2324f347333859991dd0dcca2edffa1e14f2042a349b0b39850ace8303cc0ef1",
-      "derivedSha256": "c14ae95f7e6716ac8fbcddced3756bd440418ef9ccab332612d4e004b1bf2401"
+      "derivedSha256": "3ce53bf5c85c66e3d13e4df55b4d30535a2d7bce42a2731cc4e66b9d9e6eee6a"
     },
     {
       "path": "src/components/stream/StreamTimeline.tsx",
       "upstreamSha256": "9dcd2ee79364c06c377efc2428ea0fdd7f9d6b85f52ce4587713bcda8ca839f7",
-      "derivedSha256": "1683774087041b7a5b085324f52cba4e19f658ecaf25ac7a43b0c7218713b43a"
+      "derivedSha256": "b8391103dd7441cae49fdfab9a5e96487091839bd70272303d60fd293ca17e89"
+    },
+    {
+      "path": "src/components/stream/arrivalDemo.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "ce23e861879220abddab52dbd48fa9c9b35b5533b7718e133e6d9da490321e0a"
+    },
+    {
+      "path": "src/components/stream/source-logos/anthropic.png",
+      "upstreamSha256": null,
+      "derivedSha256": "47718065aeeb968b381b070c66c90d9c3ae95b09a0ee24e78b9e12ae5c4f11c7"
+    },
+    {
+      "path": "src/components/stream/source-logos/deepmind.png",
+      "upstreamSha256": null,
+      "derivedSha256": "b29326b6bdb17de6d5c471b712d5ed46a157f7d97c4cb45028bb9427ac35520f"
+    },
+    {
+      "path": "src/components/stream/source-logos/github.png",
+      "upstreamSha256": null,
+      "derivedSha256": "aa2638b3981e059592808876ba423662d9d2398cec5b097bcdd26afb24fe2954"
+    },
+    {
+      "path": "src/components/stream/source-logos/openai.png",
+      "upstreamSha256": null,
+      "derivedSha256": "43bbb341ad6c6996668e1e3ff39b296c8a7e46c0e254eaea2734a68315f4c8d9"
     },
     {
       "path": "src/contracts/ui-read-model-v0.1.ts",
@@ -172,12 +211,12 @@
     {
       "path": "src/i18n/messages.json",
       "upstreamSha256": null,
-      "derivedSha256": "e05b12b9183a38586845bf7b5145ab39d8cc6df9bd960e9357a53c3c9d27ed63"
+      "derivedSha256": "278d6f707364a09d5f4ec23718e9fb9017e222fce7bbeeb58fdf8f891e004f11"
     },
     {
       "path": "src/index.css",
       "upstreamSha256": "925f3ee34489ba109def711227f43c09445fb62af6a484e19638233b9cef3739",
-      "derivedSha256": "aa7e0c43b80227770ee1569891615fc8df8d5dbf386a8911342556443f6b20ff"
+      "derivedSha256": "2104ac0c1def11d0bbe2cfae52f73f9ec322f7ef11a12e81da328ab5f2413089"
     },
     {
       "path": "src/local/LocalPartner.tsx",
@@ -222,7 +261,12 @@
     {
       "path": "src/state/AppState.tsx",
       "upstreamSha256": "d1bc6443124987edded09dbc78316e78fcec90c4df90a41064a6357f4cfdc0a8",
-      "derivedSha256": "d1bc6443124987edded09dbc78316e78fcec90c4df90a41064a6357f4cfdc0a8"
+      "derivedSha256": "033f18cd54a3d71c38761c2373867bbc68b43d1a9a1fb92bbd51bdd52700dec2"
+    },
+    {
+      "path": "src/state/readingContinuity.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "d9340b2b92cbe09715e19a8461077d9052c7607e8590813ee3d23975572697b0"
     },
     {
       "path": "src/vite-env.d.ts",
