@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="370" viewBox="0 0 800 370" role="img" aria-labelledby="title">
+<title id="title">本机读取路径与需另行授权的调查路径</title>
+<defs><marker id="a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#435b60"/></marker></defs>
+<rect width="800" height="370" fill="white"/>
+<g fill="none" stroke="#435b60" stroke-width="3" marker-end="url(#a)"><path d="M241 96H279"/><path d="M513 96H551"/><path d="M125 226V154H364V145" stroke-dasharray="8 5"/><path d="M398 226V145" stroke-dasharray="8 5"/><path d="M673 226V145" stroke-dasharray="8 5"/></g>
+<g fill="#435b60"><path d="M281 96l-11 -6v12z M553 96l-11 -6v12z M364 142l-6 10h12z M398 142l-6 10h12z M673 142l-6 10h12z"/></g>
+<g stroke="#64777b" stroke-width="2" fill="#eaf2f0"><rect x="14" y="50" width="224" height="90" rx="6"/><rect x="285" y="50" width="226" height="90" rx="6"/><rect x="558" y="50" width="228" height="90" rx="6"/></g>
+<g stroke="#64777b" stroke-width="2" fill="#f5f4ee"><rect x="14" y="228" width="224" height="80" rx="6"/><rect x="285" y="228" width="226" height="80" rx="6"/><rect x="558" y="228" width="228" height="80" rx="6"/></g>
+<g font-family="PingFang SC, sans-serif" text-anchor="middle" fill="#172c2b" font-size="25" font-weight="600"><text x="126" y="87">React界面</text><text x="398" y="87">业务服务</text><text x="672" y="87">本地资料库</text><text x="126" y="260">Agent工具</text><text x="398" y="260">研究内核</text><text x="672" y="260">Collector</text></g>
+<g font-family="PingFang SC, sans-serif" text-anchor="middle" fill="#354b48" font-size="19"><text x="126" y="118">阅读、引用、研究笺</text><text x="398" y="118">FastAPI请求与校验</text><text x="672" y="118">SQLite索引、原文文件</text><text x="126" y="288">按授权提出动作</text><text x="398" y="288">问题、依据与提案</text><text x="672" y="288">取得并保存版本</text><text x="400" y="346">实线：本机演示的调用方向　　虚线：有条件接入，不因阅读自动启动</text></g></svg>

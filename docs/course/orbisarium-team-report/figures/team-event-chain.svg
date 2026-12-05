@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386" role="img" aria-labelledby="t d">
+<title id="t">机房投用延期：从候选解释到下一项变化</title><desc id="d">假设场景。需求调整、融资安排、供货、并网及其他线索分别指向待核事件；它又可能影响扩容排期与可用算力。虚线不是已证实因果。</desc>
+<rect width="900" height="386" fill="white"/>
+<g font-family="PingFang SC,sans-serif" font-size="22" font-weight="600" fill="#294744"><text x="20" y="32">有哪些候选解释？</text><text x="329" y="32">先核实事件本身</text><text x="643" y="32">接下来可能影响谁？</text></g>
+<g fill="none" stroke="#566f70" stroke-width="2.6" stroke-dasharray="7 5"><path d="M207 74C268 74 267 150 325 150 M207 128C264 128 269 169 325 169 M207 182H325 M207 236C264 236 269 201 325 201 M207 290C268 290 267 222 325 222 M562 170C603 170 598 116 641 116 M562 205C601 205 600 245 641 245"/></g>
+<g fill="#566f70"><path d="M331 150l-9 -5v10z M331 169l-9 -5v10z M331 182l-9 -5v10z M331 201l-9 -5v10z M331 222l-9 -5v10z M647 116l-9 -5v10z M647 245l-9 -5v10z"/></g>
+<g fill="#f3f6f6" stroke="#8c9d9d" stroke-width="2"><rect x="16" y="53" width="190" height="41" rx="5"/><rect x="16" y="107" width="190" height="41" rx="5"/><rect x="16" y="161" width="190" height="41" rx="5"/><rect x="16" y="215" width="190" height="41" rx="5"/><rect x="16" y="269" width="190" height="41" rx="5"/></g>
+<rect x="334" y="116" width="224" height="131" rx="6" fill="#e4efeb" stroke="#517b70" stroke-width="2.5"/>
+<g fill="#f7f4ed" stroke="#9d9382" stroke-width="2"><rect x="650" y="82" width="231" height="69" rx="5"/><rect x="650" y="211" width="231" height="69" rx="5"/></g>
+<g font-family="PingFang SC,sans-serif" text-anchor="middle" font-size="23" fill="#20353a"><text x="111" y="82">客户需求调整？</text><text x="111" y="136">融资条件变化？</text><text x="111" y="190">设备交付晚了？</text><text x="111" y="244">并网没有就绪？</text><text x="111" y="298">其他线索……</text><text x="446" y="164" font-weight="600">甲机房投用延期？</text><text x="446" y="197" font-size="19">项目、计划与实际日期</text><text x="446" y="223" font-size="19">能否在原文中对齐？</text><text x="765" y="125">云客户推迟扩容？</text><text x="765" y="254">可用算力晚到？</text></g>
+<path d="M18 332H882" stroke="#c7cecc"/><text x="18" y="363" font-family="PingFang SC,sans-serif" font-size="21" fill="#425559">虚线是待查的影响方向；每跨过一条线，都需要该环节自己的证据。</text></svg>

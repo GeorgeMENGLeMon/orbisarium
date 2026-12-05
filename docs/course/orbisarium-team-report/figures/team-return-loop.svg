@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="305" viewBox="0 0 800 305" role="img" aria-labelledby="title">
+<title id="title">新的独立材料如何把读者带回旧问题</title>
+<defs><marker id="a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#41625f"/></marker></defs>
+<rect width="800" height="305" fill="white"/>
+<g fill="none" stroke="#41625f" stroke-width="3" marker-end="url(#a)">
+<path d="M240 83H278"/><path d="M513 83H551"/><path d="M670 128V192H518"/><path d="M282 224H134V131"/></g>
+<g fill="#41625f"><path d="M282 83l-12 -6v12z M555 83l-12 -6v12z M514 192l12 -6v12z M134 127l-6 12h12z"/></g>
+<g stroke="#657975" stroke-width="2"><rect x="14" y="43" width="224" height="82" rx="7" fill="#edf3f1"/><rect x="285" y="43" width="226" height="82" rx="7" fill="#f4f6f7"/><rect x="558" y="43" width="228" height="82" rx="7" fill="#f4f6f7"/><rect x="285" y="176" width="226" height="80" rx="7" fill="#edf3f1"/></g>
+<g font-family="PingFang SC, sans-serif" text-anchor="middle" fill="#172c2b" font-size="26" font-weight="600"><text x="126" y="79">带着问题阅读</text><text x="398" y="79">回到原文核查</text><text x="672" y="79">留下一个疑问</text><text x="398" y="211">再次核查旧问题</text></g>
+<g font-family="PingFang SC, sans-serif" text-anchor="middle" fill="#354b48" font-size="20"><text x="126" y="108">或先关注一个人</text><text x="398" y="108">区分发布与转述</text><text x="672" y="108">保存所引版本</text><text x="398" y="239">决定继续还是放下</text><text x="568" y="166">独立材料到来</text><text x="145" y="264">修正关注方向</text></g></svg>
