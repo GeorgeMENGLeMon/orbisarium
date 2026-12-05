@@ -1,5 +1,7 @@
 # Orbisarium
 
+[软件工程课程报告：目录、系统设计与验收范围](docs/course/orbisarium-team-report/README.md)
+
 ## Make Possibility Visible.
 
 **让世界的变化，成为每个人能够发现、理解和探索的可能性。**
