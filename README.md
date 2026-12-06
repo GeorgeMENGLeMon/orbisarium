@@ -33,22 +33,19 @@ npm --prefix webui run build:course
 
 打开 `http://127.0.0.1:5193`，详细使用与测试说明见 [demo/README.md](demo/README.md)。
 
-### 2. 运行主工程（`app/`）
+### 2. 运行主工程与受控 Agents API 演示（`app/`）
 
-主工程支持公开来源阅读模式与最新隔离阅读流 Demo，详见 [app/README.md](app/README.md)：
+主工程提供一套**单命令可启动的完整工作台与可插拔 Agent 演示**（内置报告第 2 章 Azure Cobalt 200 + OpenAI 值班案例 + FlashAttention-2 对照材料，无密钥自动降级为离线本地摘录；配置限额 `.env.local` 后可显式勾选外发至 OpenAI Agents API）：
 
 ```bash
 cd app
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
-npm --prefix webui ci --ignore-scripts
-npm --prefix webui run build
-# 方式一：公开来源阅读工作台
-.venv/bin/python -m getinfo.core serve --collection --root "$HOME/Orbisarium-Public-Reading" --assets webui/dist --port 5196
-# 方式二：最新隔离阅读流 Demo（需 Pandoc）
-# .venv/bin/python scripts/prepare_stream_demo.py
-# .venv/bin/python scripts/serve_reading_stream.py --build --public-copy --port 5258
+# 无密钥直接离线启动；若需启用 OpenAI Agents API，参考 .env.example 创建 chmod 600 的 .env.local
+.venv/bin/python scripts/run_orbisarium_demo.py --port 5260
 ```
+
+打开 `http://127.0.0.1:5260/`（若本机需代理访问 OpenAI，可追加 `--proxy http://127.0.0.1:7892`）。其他高级入口（公开来源收集模式 `getinfo.core serve --collection` 与隔离阅读流 Demo `scripts/serve_reading_stream.py`）见 [app/README.md](app/README.md)。
 
 ### 3. 重建课程报告 Word（`swe-report/`）
 

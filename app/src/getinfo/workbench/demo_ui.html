@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbisarium · 研究工作台与受控 Agent 演示</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-muted: #f1efe9;
+      --border: #e2ded5;
+      --text: #1c1b18;
+      --muted: #625f57;
+      --accent: #1d4e68;
+      --accent-soft: #e8f1f5;
+      --ok: #1f6b47;
+      --ok-soft: #e7f4ed;
+      --warn: #8c4a14;
+      --warn-soft: #fdf2e6;
+      --bad: #992b2b;
+      --bad-soft: #fcecec;
+      --highlight: #fff0b3;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #141618;
+      --surface: #1b1e21;
+      --surface-muted: #23272b;
+      --border: #30353b;
+      --text: #eceae4;
+      --muted: #9da2a8;
+      --accent: #7cb7d4;
+      --accent-soft: #1c2e38;
+      --ok: #6cc99b;
+      --ok-soft: #1a2f25;
+      --warn: #e5a96b;
+      --warn-soft: #31261a;
+      --bad: #ec8787;
+      --bad-soft: #331e1e;
+      --highlight: #5a4a12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+      line-height: 1.65; height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    header {
+      height: 52px; padding: 0 18px; border-bottom: 1px solid var(--border);
+      background: var(--surface); display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .pill {
+      font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-muted); color: var(--muted); font-weight: 500;
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    button {
+      font-family: inherit; font-size: 13px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); border-radius: 7px;
+      padding: 6px 11px; cursor: pointer; transition: background 0.12s;
+    }
+    button:hover:not(:disabled) { background: var(--surface-muted); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover:not(:disabled) { opacity: 0.92; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    main {
+      flex: 1; display: grid; grid-template-columns: 270px minmax(360px, 1fr) 410px;
+      min-height: 0; overflow: hidden;
+    }
+    @media (max-width: 1080px) {
+      body { height: auto; overflow: auto; }
+      main { grid-template-columns: 1fr; overflow: visible; }
+    }
+    aside, section {
+      overflow-y: auto; padding: 16px; border-right: 1px solid var(--border); min-height: 0;
+    }
+    section:last-child { border-right: none; }
+    .col-title {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin: 0 0 10px; font-weight: 600;
+    }
+    .stream-card {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); margin-bottom: 10px; cursor: pointer;
+    }
+    .stream-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .stream-card h4 { margin: 0 0 4px; font-size: 14px; line-height: 1.4; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    code { font-family: var(--mono); font-size: 11.5px; background: var(--surface-muted); padding: 1px 4px; border-radius: 4px; }
+    .reader-wrap { max-width: 720px; margin: 0 auto; }
+    .reader-head { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    .reader-head h1 { font-size: 21px; margin: 0 0 8px; line-height: 1.35; }
+    .reader-body h2 { font-size: 16px; margin: 22px 0 8px; }
+    .reader-body p { margin: 0 0 12px; white-space: pre-wrap; }
+    mark.jump-hit { background: var(--highlight); color: inherit; padding: 1px 2px; border-radius: 3px; }
+    .annot-box {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .annot-item {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--surface); margin-bottom: 8px; font-size: 13px;
+    }
+    .panel-block {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 8px; font-size: 13px; margin: 6px 0;
+    }
+    textarea {
+      width: 100%; min-height: 76px; font-family: inherit; font-size: 13px;
+      padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); resize: vertical;
+    }
+    .consent-box {
+      margin: 10px 0; padding: 9px 10px; border-radius: 7px;
+      background: var(--warn-soft); border: 1px solid var(--border); font-size: 12.5px;
+    }
+    .draft-md {
+      font-size: 13.5px; white-space: pre-wrap; background: var(--bg);
+      padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border);
+      max-height: 300px; overflow-y: auto;
+    }
+    .cite-btn {
+      display: block; width: 100%; text-align: left; margin-top: 7px;
+      padding: 8px 10px; font-size: 12.5px; background: var(--bg);
+    }
+    .cite-quote { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; }
+    .status-msg { font-size: 12.5px; margin-top: 8px; color: var(--muted); }
+    .status-msg.err { color: var(--bad); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Orbisarium</span>
+      <span class="pill" id="runtimeBadge">检测运行模式…</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="themeBtn">切换深浅主题</button>
+    </div>
+  </header>
+
+  <main>
+    <aside aria-label="资料时间线">
+      <h3 class="col-title">时间线 · 已保存版本</h3>
+      <div id="streamList"></div>
+      <h3 class="col-title" style="margin-top:20px;">已保存研究笺草稿</h3>
+      <div id="historyList" class="meta">暂无历史草稿</div>
+    </aside>
+
+    <section aria-label="版本绑定阅读器" id="readerPane">
+      <div class="reader-wrap" id="readerWrap">请选择左侧材料开始阅读。</div>
+    </section>
+
+    <section aria-label="Ion 受控研究调查">
+      <h3 class="col-title">Ion · 受控研究助手</h3>
+      <div class="panel-block">
+        <div class="meta" style="margin-bottom:6px;">
+          <span>步骤 1：明确勾选本次获准参与调查的材料版本</span>
+        </div>
+        <div id="sourceCheckboxes"></div>
+
+        <div class="meta" style="margin:10px 0 6px;">步骤 2：提出研究问题</div>
+        <textarea id="questionInput">如果 Azure Cobalt 200 只把部分工具执行提速最高 1.5 倍，从生产告警到确认恢复的整次处置耗时一定会明显缩短吗？请对照两份原文列出依据、推断和缺失证据。</textarea>
+
+        <div class="consent-box">
+          <label class="check-row" style="margin:0;">
+            <input type="checkbox" id="allowExternalBox" />
+            <span>
+              <strong>允许将以上勾选的公开版本外发至 OpenAI Agents API</strong><br />
+              <span id="externalHint" style="color:var(--muted);">未勾选时仅在本机运行离线原文摘录（modelUsed=false）。</span>
+            </span>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="primary" id="runBtn">生成研究笺草稿</button>
+          <span class="pill">仅存草稿 · 不改正式事实</span>
+        </div>
+        <div class="status-msg" id="runStatus"></div>
+      </div>
+
+      <div id="draftContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    let token = "";
+    let items = [];
+    let activeId = null;
+    let activeDetail = null;
+    let activeHighlight = "";
+    let invStatus = null;
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+      if (token) headers["x-workbench-token"] = token;
+      const res = await fetch("/api/v1/workbench" + path, {
+        credentials: "same-origin", ...opts, headers,
+      });
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try { const j = await res.json(); msg = j.detail || j.error?.message || msg; } catch {}
+        throw new Error(msg);
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderBody(markdown, highlightQuote) {
+      const lines = (markdown || "").split("\n");
+      let html = "";
+      for (const line of lines) {
+        if (line.startsWith("## ")) {
+          html += `<h2>${escapeHtml(line.slice(3))}</h2>`;
+        } else if (line.trim()) {
+          let safe = escapeHtml(line);
+          if (highlightQuote) {
+            const safeQ = escapeHtml(highlightQuote);
+            if (safe.includes(safeQ)) {
+              safe = safe.replace(safeQ, `<mark class="jump-hit">${safeQ}</mark>`);
+            }
+          }
+          html += `<p>${safe}</p>`;
+        }
+      }
+      return html;
+    }
+
+    function renderStream() {
+      const box = document.getElementById("streamList");
+      box.innerHTML = items.map(it => `
+        <div class="stream-card ${it.id === activeId ? "active" : ""}" data-id="${escapeHtml(it.id)}">
+          <h4>${escapeHtml(it.title)}</h4>
+          <div class="meta">
+            <span>${escapeHtml(it.sourceLabel || it.author || "Source")}</span>
+            ${it.state?.saved ? '<span class="pill ok">已收藏</span>' : ""}
+          </div>
+          <div class="meta" style="margin-top:4px;"><code>${escapeHtml(it.versionId.slice(0, 26))}…</code></div>
+        </div>
+      `).join("");
+      box.querySelectorAll(".stream-card").forEach(el => {
+        el.onclick = () => openItem(el.dataset.id, "");
+      });
+
+      const checks = document.getElementById("sourceCheckboxes");
+      checks.innerHTML = items.map((it, idx) => `
+        <label class="check-row">
+          <input type="checkbox" class="src-chk" value="${escapeHtml(it.id)}" data-ver="${escapeHtml(it.versionId)}" ${idx < 2 ? "checked" : ""} />
+          <span>${escapeHtml(it.title)} <br /><code>${escapeHtml(it.versionId)}</code></span>
+        </label>
+      `).join("");
+    }
+
+    async function openItem(id, highlightQuote = "") {
+      activeId = id;
+      activeHighlight = highlightQuote;
+      activeDetail = await api(`/events/${encodeURIComponent(id)}`);
+      const annots = await api(`/events/${encodeURIComponent(id)}/annotations`);
+      renderStream();
+
+      const wrap = document.getElementById("readerWrap");
+      wrap.innerHTML = `
+        <div class="reader-head">
+          <h1>${escapeHtml(activeDetail.title)}</h1>
+          <div class="meta">
+            <span>来源：${escapeHtml(activeDetail.sourceLabel || activeDetail.author || "-")}</span>
+            <span>发布：${escapeHtml(activeDetail.publishedAt || "-")}</span>
+            <span>版本：<code>${escapeHtml(activeDetail.versionId)}</code></span>
+            ${activeDetail.sourceUrl ? `<a href="${escapeHtml(activeDetail.sourceUrl)}" target="_blank" rel="noreferrer">查看原站</a>` : ""}
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button type="button" id="saveToggleBtn">${activeDetail.state.saved ? "取消收藏" : "收藏材料"}</button>
+            <button type="button" id="quickAnnotBtn">对首段记一条版本批注</button>
+          </div>
+        </div>
+        <div class="reader-body">${renderBody(activeDetail.body, highlightQuote)}</div>
+        <div class="annot-box">
+          <h3 class="col-title">本版本批注（有效 ${annots.active.length} · 过期 ${annots.staleCount}）</h3>
+          ${annots.active.length ? annots.active.map(a => `
+            <div class="annot-item">
+              <div><q>${escapeHtml(a.quoteText)}</q></div>
+              <div style="margin-top:4px; color:var(--accent);">${escapeHtml(a.note || "")}</div>
+              <div class="meta" style="margin-top:4px;"><code>${escapeHtml(a.blockId)}</code> · UTF-16 [${a.startOffset}, ${a.endOffset}]</div>
+            </div>
+          `).join("") : '<div class="meta">暂无批注。点击上方按钮即可测试版本绑定批注落库与重启持久化。</div>'}
+        </div>
+      `;
+
+      document.getElementById("saveToggleBtn").onclick = async () => {
+        await api(`/events/${encodeURIComponent(id)}/state`, {
+          method: "PATCH",
+          body: JSON.stringify({ saved: !activeDetail.state.saved }),
+        });
+        items = (await api("/timeline")).items;
+        await openItem(id, activeHighlight);
+      };
+
+      document.getElementById("quickAnnotBtn").onclick = async () => {
+        const noteText = prompt("输入要绑定到当前版本的批注笔记：", "需核对真实事故的分段耗时与恢复口径");
+        if (!noteText) return;
+        const lines = activeDetail.body.split("\n");
+        let lineNo = 1, quote = "";
+        for (let i = 0; i < lines.length; i++) {
+          const t = lines[i].trim();
+          if (t && !t.startsWith("#")) { lineNo = i + 1; quote = t.slice(0, 24); break; }
+        }
+        try {
+          await api(`/events/${encodeURIComponent(id)}/annotations`, {
+            method: "POST",
+            body: JSON.stringify({
+              versionId: activeDetail.versionId,
+              bodyHash: activeDetail.bodyHash,
+              blockId: `line:${lineNo}`,
+              startOffset: 0,
+              endOffset: quote.length,
+              quoteText: quote,
+              note: noteText,
+            }),
+          });
+          await openItem(id, quote);
+        } catch (err) {
+          alert("批注校验失败：" + err.message);
+        }
+      };
+
+      const hit = wrap.querySelector("mark.jump-hit");
+      if (hit) hit.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderDraft(run) {
+      const c = document.getElementById("draftContainer");
+      const summary = run.citationSummary || { verifiedLocal: 0, unverifiedLocal: 0, webSources: 0 };
+      const usageText = run.usage ? `Tokens: in ${run.usage.input_tokens || 0} / out ${run.usage.output_tokens || 0}` : "离线零消耗";
+      c.innerHTML = `
+        <div class="panel-block">
+          <div class="meta" style="margin-bottom:8px;">
+            <span class="pill ${run.modelUsed ? "ok" : ""}">${run.modelUsed ? `OpenAI Agents API (${escapeHtml(run.modelName || "")})` : "本地摘录（未调用模型）"}</span>
+            <span class="pill ok">已验真本地引文 ${summary.verifiedLocal}</span>
+            ${summary.unverifiedLocal ? `<span class="pill bad">未通过核验 ${summary.unverifiedLocal}</span>` : ""}
+            ${summary.webSources ? `<span class="pill warn">外部检索出处 ${summary.webSources}</span>` : ""}
+          </div>
+          <div class="meta" style="margin-bottom:8px;">
+            <span>草稿 ID：<code>${escapeHtml(run.id)}</code></span>
+            <span>${escapeHtml(usageText)}</span>
+            ${run.remoteSessionId ? `<span>远端会话已清理：${run.remoteSessionDeleted ? "是" : "否"}</span>` : ""}
+          </div>
+          <div class="draft-md">${escapeHtml(run.answerMarkdown)}</div>
+          <h4 class="col-title" style="margin-top:12px;">可回跳引文（Kernel 逐字核验结果）</h4>
+          ${(run.citations || []).map((cite, idx) => {
+            const badge = cite.verification === "verified_local"
+              ? '<span class="pill ok">已核验原文</span>'
+              : cite.verification === "web_unfetched"
+                ? '<span class="pill warn">外部网页出处</span>'
+                : '<span class="pill bad">未匹配原文（不可作为已证依据）</span>';
+            return `<button type="button" class="cite-btn" data-cidx="${idx}">
+              ${badge} <strong>${escapeHtml(cite.claimKind)}</strong>
+              ${cite.versionId ? `<code>${escapeHtml(cite.versionId.slice(0, 22))}…</code>` : ""}
+              <span class="cite-quote">${escapeHtml(cite.quote || cite.url || "")}</span>
+            </button>`;
+          }).join("") || '<div class="meta">本次草稿未返回引文条目。</div>'}
+        </div>
+      `;
+      c.querySelectorAll(".cite-btn").forEach(btn => {
+        btn.onclick = () => {
+          const cite = run.citations[Number(btn.dataset.cidx)];
+          if (cite.sourceType === "web" && cite.url) {
+            window.open(cite.url, "_blank", "noopener,noreferrer");
+          } else if (cite.itemId) {
+            openItem(cite.itemId, cite.quote);
+          }
+        };
+      });
+    }
+
+    async function loadHistory() {
+      const res = await api("/agent-investigations");
+      const box = document.getElementById("historyList");
+      if (!res.items.length) {
+        box.innerHTML = "暂无历史草稿";
+        return;
+      }
+      box.innerHTML = res.items.map(r => `
+        <div class="stream-card" data-run="${escapeHtml(r.id)}">
+          <div style="font-size:13px; font-weight:600;">${escapeHtml(r.question.slice(0, 42))}${r.question.length > 42 ? "…" : ""}</div>
+          <div class="meta" style="margin-top:4px;">
+            <span class="pill ${r.modelUsed ? "ok" : ""}">${r.modelUsed ? "Agents API" : "本地摘录"}</span>
+            <span>验真 ${r.citationSummary.verifiedLocal}</span>
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll("[data-run]").forEach(el => {
+        el.onclick = async () => renderDraft(await api(`/agent-investigations/${encodeURIComponent(el.dataset.run)}`));
+      });
+    }
+
+    async function boot() {
+      const sess = await api("/session");
+      token = sess.token;
+      invStatus = await api("/agent-investigations/status");
+      const badge = document.getElementById("runtimeBadge");
+      const extBox = document.getElementById("allowExternalBox");
+      const extHint = document.getElementById("externalHint");
+      if (invStatus.externalAvailable) {
+        badge.textContent = `OpenAI Agents API 就绪 (${invStatus.agentId || "inline"})`;
+        badge.className = "pill ok";
+        extHint.textContent = `已配置受控代理 ${invStatus.agentId || ""}；勾选后才会把所选公开版本外发给 OpenAI。`;
+      } else {
+        badge.textContent = "离线本地模式（未配置 API Key）";
+        badge.className = "pill warn";
+        extBox.disabled = true;
+        extHint.textContent = "未检测到 OPENAI_API_KEY；自动运行离线本地摘录模式，无需密钥。";
+      }
+
+      items = (await api("/timeline")).items;
+      renderStream();
+      if (items.length) await openItem(items[0].id);
+      await loadHistory();
+    }
+
+    document.getElementById("runBtn").onclick = async () => {
+      const btn = document.getElementById("runBtn");
+      const status = document.getElementById("runStatus");
+      const selected = Array.from(document.querySelectorAll(".src-chk:checked")).map(el => ({
+        itemId: el.value, versionId: el.dataset.ver,
+      }));
+      const question = document.getElementById("questionInput").value.trim();
+      const allowExternal = document.getElementById("allowExternalBox").checked;
+      if (!selected.length) { status.textContent = "请至少勾选 1 份材料版本。"; status.className = "status-msg err"; return; }
+      if (!question) { status.textContent = "请输入要核查的问题。"; status.className = "status-msg err"; return; }
+
+      btn.disabled = true;
+      status.className = "status-msg";
+      status.textContent = allowExternal
+        ? "正在通过 OpenAI Agents API 核查所选版本（完成后自动校验引文并清理远端会话）…"
+        : "正在本机生成确定性原文摘录…";
+      try {
+        const run = await api("/agent-investigations", {
+          method: "POST",
+          body: JSON.stringify({ question, sources: selected, allowExternal }),
+        });
+        renderDraft(run);
+        await loadHistory();
+        status.textContent = `已保存草稿 ${run.id}（不会修改原文或正式事实）。`;
+      } catch (err) {
+        status.textContent = "运行失败：" + err.message;
+        status.className = "status-msg err";
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById("themeBtn").onclick = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+    };
+
+    boot().catch(err => {
+      document.getElementById("runtimeBadge").textContent = "启动失败：" + err.message;
+      document.getElementById("runtimeBadge").className = "pill bad";
+    });
+  </script>
+</body>
+</html>

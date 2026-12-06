@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-06 18:10（CST）**
+> 最后更新：**2026-12-06 21:10（CST）**
 
 ## 1. 当前首要目标与硬截止时间
 
@@ -39,7 +39,11 @@
 ## 4. 已验证的测试与环境基线（2026-12-06）
 
 - `demo/tests/test_course_preview.py`（11）+ `demo/tests/test_workbench_reading_loop.py`（7）：**18 passed**
-- `app/tests/test_workbench_reading_loop.py`（7）+ `app/tests/test_reading_note_tool.py`（9）+ `app/tests/test_reading_stream_agent.py`（43）+ `app/tests/test_research_application.py`（19）：**78 passed**
+- `app/tests/test_agent_runtime.py`（6）+ `app/tests/test_workbench_reading_loop.py`（7）+ `app/tests/test_reading_note_tool.py`（9）+ `app/tests/test_reading_stream_agent.py`（43）+ `app/tests/test_research_application.py`（19）：**84 passed**
+- **单命令工作台 + 可插拔 OpenAI Agents API 骨架已实测跑通**：
+  - 核心模块：`app/src/getinfo/workbench/agent_runtime.py`（`AgentRuntime`、`LocalExcerptRuntime`、`OpenAIAgentsApiRuntime`、`verify_citations`、`InvestigationService`）、`investigation_routes.py`、`demo_ui.html`、`app/scripts/run_orbisarium_demo.py`。
+  - 无 Key 默认离线运行 `LocalExcerptRuntime`（`modelUsed=false`）；配置受限权限 `.env.local`（绝不入库）后可显式勾选外发至 OpenAI Agents API（`OpenAI-Beta: agents=v1`，`environment={"type":"none"}`）。
+  - **真实联调验收（2026-12-06 21:09）**：通过本机代理 `127.0.0.1:7892` 调用保存的 `Research Evidence Verifier`（`agent_6b155abf9a3c81919034802ebefa502f`，`gpt-6.2-sol`）核查 Azure Cobalt 200 + OpenAI 值班案例：HTTP 201 完成、**5/5 条本地引文全部通过 `CitationVerifier` 逐字核验（0 幻觉）**、远端会话自动删除（`remoteSessionDeleted=true`）、草稿落盘 SQLite、消耗 `15,447 input (14,461 cached) / 1,694 output`。
 - 报告正文 20 张配图全部存在、0 缺失；`生成印刷插图.py` 16/16 SVG 矢量转曲通过；`生成校样.py --team-wps --office-vectors` 生成真实封面 DOCX 通过。
 
 ## 5. 双仓同步命令速查（本机）
