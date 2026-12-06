@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="433" viewBox="0 0 820 433" role="img" aria-labelledby="title desc">
+  <title id="title">三层调查验收与本机双文摘录幂等路径</title>
+  <desc id="desc">由确定性接线到受控核验再到开放取证和扩库压力。右侧给出NoteRequest的请求标识与版本选材的三种结果。</desc>
+  <defs>
+    <marker id="blue" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#456A86" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="edge" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#718CA0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="gold" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#965716" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="red" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#943F33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="433" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" />
+  <g id="figure-content">
+    <text x="25" y="42" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">分层调查验收</text>
+    <text x="478" y="42" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">L1 的幂等判定</text>
+    <rect x="24" y="62" width="404" height="96" rx="6" fill="#ECF3F8" stroke="#456A86" stroke-width="1.6" />
+    <text x="226.0" y="90" text-anchor="middle" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">L1  确定性离线摘录</text>
+    <text x="226.0" y="117" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">两条引文分别回到原版</text>
+    <text x="226.0" y="143" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">已实现 · 不调用模型</text>
+    <path d="M226 160L226 175" fill="none" stroke="#718CA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edge)" />
+    <rect x="41" y="178" width="370" height="96" rx="6" fill="#FFFFFF" stroke="#456A86" stroke-width="1.6" />
+    <text x="226.0" y="206" text-anchor="middle" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">L2  单文与跨文核验</text>
+    <text x="226.0" y="233" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">按原句区分事实与推断</text>
+    <text x="226.0" y="259" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">受控样本 · 内部验收</text>
+    <path d="M226 276L226 291" fill="none" stroke="#718CA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edge)" />
+    <rect x="59" y="294" width="334" height="96" rx="6" fill="#FFFFFF" stroke="#456A86" stroke-width="1.6" stroke-dasharray="6 4" />
+    <text x="226.0" y="322" text-anchor="middle" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">L3  开放取证与扩库</text>
+    <text x="226.0" y="349" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">记录反例、规模与延迟</text>
+    <text x="226.0" y="375" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">目标 · 待验收</text>
+    <path d="M453 59L453 394" fill="none" stroke="#B2C5D2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="478" y="92" text-anchor="start" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">requestId + 两对版本选材</text>
+    <text x="478" y="124" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">在同一事务内查询已有资料笺</text>
+    <rect x="478" y="155" width="5" height="54" rx="0" fill="#456A86" stroke="none" stroke-width="0" />
+    <text x="498" y="174" text-anchor="start" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#456A86" font-weight="700">新请求</text>
+    <text x="498" y="203" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">验证选材后新建一份资料笺</text>
+    <rect x="478" y="239" width="5" height="54" rx="0" fill="#456A86" stroke="none" stroke-width="0" />
+    <text x="498" y="258" text-anchor="start" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#456A86" font-weight="700">同标识、同选材</text>
+    <text x="498" y="287" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">返回原有资料笺</text>
+    <rect x="478" y="323" width="5" height="54" rx="0" fill="#943F33" stroke="none" stroke-width="0" />
+    <text x="498" y="342" text-anchor="start" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#943F33" font-weight="700">同标识、更换选材</text>
+    <text x="498" y="371" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">返回409，保留原文档</text>
+  </g>
+</svg>

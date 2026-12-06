@@ -465,6 +465,9 @@ def test_transport_ignores_proxy_no_redirect_no_retry_and_never_reflects_error(e
 def test_explicit_proxy_uses_connect_to_official_tls_origin(monkeypatch):
     from pydantic import SecretStr
 
+    paths = agent.ssl.get_default_verify_paths()
+    missing = paths._replace(openssl_cafile="/nonexistent-orbisarium-ca/cert.pem")
+    monkeypatch.setattr(agent.ssl, "get_default_verify_paths", lambda: missing)
     connection = MagicMock()
     make_connection = MagicMock(return_value=connection)
     monkeypatch.setattr(agent, "HTTPSConnection", make_connection)

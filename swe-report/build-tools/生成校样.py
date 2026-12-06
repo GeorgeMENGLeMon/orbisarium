@@ -9,7 +9,13 @@ import shutil
 import argparse
 import re
 import os
+import sys
 import zipfile
+import ast
+import math
+import statistics
+import tokenize
+from io import StringIO
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
@@ -34,7 +40,11 @@ parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="学
 parser.add_argument("--date", default="2026年12月7日", help="团队稿封面报告日期（仅 --team-wps 生效）")
 parser.add_argument("--team-wps", action="store_true", help="生成团队DOCX，由WPS更新目录并导出PDF，不启动Word")
 parser.add_argument("--office-vectors", type=Path, help="使用印刷插图脚本生成的矢量副本；未指定时采用高分辨率PNG")
+parser.add_argument("--preview-pdf", action="store_true", help="用LibreOffice导出PDF，将实际页码写入Word可更新目录的缓存（需PyMuPDF）")
 args=parser.parse_args()
+if args.preview_pdf and not args.team_wps:
+    parser.error("--preview-pdf 需与 --team-wps 同用")
+args.outdir.mkdir(parents=True, exist_ok=True)
 SRC=args.source.resolve(strict=True)
 TEMPLATE=args.template.resolve(strict=True)
 OUT=args.outdir.resolve(strict=True)/(SRC.stem+".docx")
@@ -186,7 +196,7 @@ n.space_before=Pt(0)
 n.first_line_indent=Pt(24)
 n.widow_control=True
 n_ppr=normal._element.get_or_add_pPr()
-set_prop(n_ppr,"spacing",before=0,after=0,line=440,lineRule="atLeast")
+set_prop(n_ppr,"spacing",before=0,after=0,line=360,lineRule="auto")
 spacing(n_ppr)
 for lvl,pt in [(1,18),(2,14),(3,12)]:
     s=get_style(f"Heading {lvl}")
@@ -208,7 +218,7 @@ for level in (1,2,3):
     s.paragraph_format.first_line_indent=Pt(0)
     s.paragraph_format.space_after=Pt(2 if args.team_wps else 4)
     s.paragraph_format.left_indent=Pt(14*(level-1))
-    s.paragraph_format.line_spacing=Pt(18) if args.team_wps else 1.5
+    s.paragraph_format.line_spacing=Pt(22) if args.team_wps else 1.5
     if args.team_wps:
         spacing(s._element.get_or_add_pPr())
 for name,east,pt in [("Course Caption",HEI,12),("Course Table",SONG,10.5)]:
@@ -338,12 +348,12 @@ def build_code_card(code_paras, tok_styles):
         if ppr is None:
             ppr = elem("pPr")
             cp.insert(0, ppr)
-        for old_tag in ("pStyle", "ind", "spacing"):
+        for old_tag in ("ind", "spacing"):
             old = ppr.find(qn("w:" + old_tag))
             if old is not None:
                 ppr.remove(old)
         ppr.append(elem("ind", left=0, firstLine=0))
-        ppr.append(elem("spacing", before=0, after=0, line=276, lineRule="auto"))
+        ppr.append(elem("spacing", before=0, after=0, line=283, lineRule="auto"))
         spacing(ppr)
         for r in cp.iter(qn("w:r")):
             rpr = r.find(qn("w:rPr"))
@@ -352,8 +362,6 @@ def build_code_card(code_paras, tok_styles):
                 r.insert(0, rpr)
             rs = rpr.find(qn("w:rStyle"))
             sid = rs.get(qn("w:val")) if rs is not None else ""
-            if rs is not None:
-                rpr.remove(rs)
             col, is_bold, is_italic = tok_styles.get(sid, ("1E293B", False, False))
             set_prop(rpr, "rFonts", ascii="Consolas", hAnsi="Consolas", cs="Consolas", eastAsia=SONG)
             set_prop(rpr, "sz", val=18)
@@ -373,45 +381,244 @@ def build_code_card(code_paras, tok_styles):
     return tbl
 
 
+FIGURE_HEIGHT_CM={
+    "图5-1":6.45, "图1-1":5.05, "图3-1":7.7, "图3-5":7.15, "图3-15":7.9, "图4-2":7.85,
+    "图2-8":9.4, "图2-9":9.4, "图2-10":8.5, "图2-11":9.8,
+    "图3-3":9.4, "图3-6":9.6, "图3-7":9.8, "图3-10":9.4, "图3-12":9.4,
+    "图4-1":8.6, "图4-3":9.4, "图4-4":9.4,
+}
+
+
+def format_appendix_code(source):
+    """Use implicit Python continuation only, then prove syntax-tree equivalence."""
+    start=re.search(r"^#{1,2} (?:附录[ 　]*)?A[ 　．.]",source,re.M)
+    if start is None:
+        return source
+    def wrap_block(match):
+        block=match[1]
+        tree=ast.dump(ast.parse(block))
+        while True:
+            lines=block.splitlines()
+            row=next((i for i,line in enumerate(lines,1) if len(line)>74),None)
+            if row is None:
+                break
+            line=lines[row-1]
+            depth=0
+            cuts=[]
+            for tok in tokenize.generate_tokens(StringIO(block).readline):
+                if tok.start[0]>row:
+                    break
+                if tok.type!=tokenize.OP:
+                    continue
+                if tok.string in ("(", "[", "{"):
+                    depth+=1
+                elif tok.string in (")", "]", "}"):
+                    depth-=1
+                if tok.start[0]==row and depth and tok.string in (",","(","[","+","-","*","/"):
+                    if len(line)-len(line.lstrip())+4 < tok.end[1] <= 74:
+                        cuts.append(tok.end[1])
+            if not cuts:
+                raise ValueError(f"附录代码第{row}行不能安全自动折行：{line}")
+            col=cuts[-1]
+            indent=len(line)-len(line.lstrip())+4
+            lines[row-1:row]=[line[:col].rstrip()," "*indent+line[col:].lstrip()]
+            block="\n".join(lines)
+        if ast.dump(ast.parse(block))!=tree:
+            raise ValueError("附录代码折行改变了语法树")
+        return "```python\n"+block+"\n```"
+    return source[:start.start()]+re.sub(r"^```python\n(.*?)\n```",wrap_block,source[start.start():],flags=re.S|re.M)
+
+
+def merge_numbering(target, imported):
+    """Import native multilevel list definitions with unique IDs, including start overrides."""
+    part=imported.part.numbering_part
+    src=part.element
+    if RT.NUMBERING not in {r.reltype for r in target.part.rels.values()}:
+        target.part.relate_to(part,RT.NUMBERING)
+        return {n.get(qn("w:numId")):n.get(qn("w:numId")) for n in src.findall(qn("w:num"))}
+    dst=target.part.numbering_part.element
+    next_abs=max((int(n.get(qn("w:abstractNumId"))) for n in dst.findall(qn("w:abstractNum"))),default=-1)+1
+    next_num=max((int(n.get(qn("w:numId"))) for n in dst.findall(qn("w:num"))),default=0)+1
+    abstract_map={}
+    for item in src.findall(qn("w:abstractNum")):
+        copy=deepcopy(item)
+        old=copy.get(qn("w:abstractNumId"))
+        abstract_map[old]=str(next_abs)
+        copy.set(qn("w:abstractNumId"),str(next_abs))
+        first=dst.find(qn("w:num"))
+        if first is None:
+            dst.append(copy)
+        else:
+            first.addprevious(copy)
+        next_abs+=1
+    result={}
+    for item in src.findall(qn("w:num")):
+        old=item.get(qn("w:numId"))
+        copy=deepcopy(item)
+        copy.set(qn("w:numId"),str(next_num))
+        ref=copy.find(qn("w:abstractNumId"))
+        ref.set(qn("w:val"),abstract_map[ref.get(qn("w:val"))])
+        dst.append(copy)
+        result[old]=str(next_num)
+        next_num+=1
+    return result
+
+
+def column_widths(table):
+    """Fit the 14.6 cm grid to identifier length and average cell content in each column."""
+    data=[[c.text for c in row.cells] for row in table.rows]
+    weights=[]
+    for column in zip(*data):
+        longest=max((len(t) for text in column for t in re.findall(r"[A-Za-z0-9_./:{}-]+",text)),default=0)
+        mean=statistics.mean(min(110,len(t)) for t in column)
+        weights.append(1.0+0.52*math.sqrt(mean)+0.10*min(48,longest))
+    if len(weights)==3 and "关键数据项" in data[0][1]:
+        # A dense SQL signature occupies many short tokens; a long identifier
+        # alone underestimates this column compared with plain-language prose.
+        weights=[score*factor for score,factor in zip(weights,(0.85,1.4,0.86))]
+    widths=[14.6*w/sum(weights) for w in weights]
+    return [Cm(x) for x in widths]
+
+
+def linux_print_copy(source, target):
+    """Use installed, named CJK faces in the temporary PDF input only."""
+    fonts={"SimSun":"Noto Serif CJK SC","宋体":"Noto Serif CJK SC",
+           "SimHei":"Noto Sans CJK SC","黑体":"Noto Sans CJK SC",
+           "Times New Roman":"Liberation Serif","Consolas":"Liberation Mono"}
+    with zipfile.ZipFile(source) as src, zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            blob=src.read(item)
+            if item.filename.startswith("word/") and item.filename.endswith(".xml"):
+                tree=etree.fromstring(blob)
+                for rfonts in tree.iter(qn("w:rFonts")):
+                    for key,value in rfonts.attrib.items():
+                        if value in fonts:
+                            rfonts.set(key,fonts[value])
+                # Writer bases "auto" leading on the very tall fallback CJK line box.
+                # Preserve the 1.5 declaration in Word and reproduce the expected
+                # Chinese 12 pt body / 10.5 pt cell leading in this PDF-only copy.
+                if item.filename in {"word/document.xml","word/styles.xml"}:
+                    for sp in tree.iter(qn("w:spacing")):
+                        if sp.getparent().tag!=qn("w:pPr") or sp.get(qn("w:lineRule"))!="auto":
+                            continue
+                        owner=sp.getparent().getparent()
+                        if owner.tag==qn("w:style"):
+                            name=owner.find(qn("w:name"))
+                            style_name=name.get(qn("w:val"),"") if name is not None else ""
+                            if style_name.lower()=="normal":
+                                sp.set(qn("w:line"),"395");sp.set(qn("w:lineRule"),"exact")
+                            elif style_name.startswith("heading"):
+                                size=owner.find(".//"+qn("w:sz"))
+                                if size is not None:
+                                    sp.set(qn("w:line"),str(int(size.get(qn("w:val")))*16))
+                                    sp.set(qn("w:lineRule"),"atLeast")
+                            elif style_name in {"Course Caption","Course Table"}:
+                                sp.set(qn("w:line"),"325");sp.set(qn("w:lineRule"),"atLeast")
+                        elif owner.tag==qn("w:p"):
+                            line=sp.get(qn("w:line"),"")
+                            if line not in {"283","300"}:
+                                continue
+                            code=owner.find(".//"+qn("w:pStyle"))
+                            is_code=code is not None and code.get(qn("w:val"))=="SourceCode"
+                            sp.set(qn("w:line"),"238" if is_code else "310")
+                            sp.set(qn("w:lineRule"),"atLeast")
+                if item.filename=="word/document.xml":
+                    for math_para in tree.iter(qn("m:oMathPara")):
+                        para=math_para.getparent()
+                        if para.tag==qn("w:p"):
+                            pp=para.find(qn("w:pPr"))
+                            if pp is None:
+                                pp=elem("pPr")
+                                para.insert(0,pp)
+                            set_prop(pp,"spacing",line=410,lineRule="atLeast")
+                blob=etree.tostring(tree,encoding="UTF-8",xml_declaration=True,standalone=True)
+            dst.writestr(item,blob)
+
+
+def render_with_contents(document, content, output):
+    """Populate the standard TOC field without round-tripping editable OOXML through Writer."""
+    import pymupdf
+    office=shutil.which("soffice") or shutil.which("libreoffice")
+    if not office:
+        raise RuntimeError("--preview-pdf 需要LibreOffice (soffice)")
+    headings=[p for p in document.paragraphs if p.style.name in {"Heading 1","Heading 2"}]
+    ids=[int(n.get(qn("w:id"))) for n in document._element.xpath('//w:bookmarkStart') if (n.get(qn("w:id")) or "").isdigit()]
+    for n,p in enumerate(headings,max(ids,default=0)+1):
+        start=elem("bookmarkStart",id=n,name=f"_OrbiH{n}")
+        p._p.insert(1 if p._p.pPr is not None else 0,start)
+        p._p.append(elem("bookmarkEnd",id=n))
+    labels=["" for _ in headings]
+    with TemporaryDirectory(prefix="orbi-print-") as dirname:
+        root=Path(dirname)
+        staged=root/output.name
+        pdf=staged.with_suffix(".pdf")
+        for attempt in range(5):
+            for el in list(content):
+                content.remove(el)
+            for i,(p,label) in enumerate(zip(headings,labels)):
+                level=int(p.style.name[-1])
+                para=Paragraph(elem("p"),document._body)
+                content.append(para._p)
+                para.style=next(st for st in document.styles if st.name.lower()==f"toc {level}")
+                pf=para.paragraph_format
+                pf.keep_with_next=False
+                pf.keep_together=True
+                pf.page_break_before=p.text.startswith("3　")
+                pp=para._p.get_or_add_pPr()
+                tabs=elem("tabs");tabs.append(elem("tab",val="right",leader="dot",pos=8270))
+                pp.append(tabs)
+                if i==0:
+                    para.add_run()._r.append(elem("fldChar",fldCharType="begin"))
+                    instr=elem("instrText")
+                    instr.set("{http://www.w3.org/XML/1998/namespace}space","preserve")
+                    instr.text=' TOC \\o "1-2" \\h \\z \\u '
+                    para.add_run()._r.append(instr)
+                    para.add_run()._r.append(elem("fldChar",fldCharType="separate"))
+                mark=next(x for x in p._p.findall(qn("w:bookmarkStart")) if x.get(qn("w:name"),"").startswith("_OrbiH"))
+                hl=elem("hyperlink",anchor=mark.get(qn("w:name")))
+                para._p.append(hl)
+                r=elem("r");t=elem("t");t.text=p.text;r.append(t);hl.append(r)
+                para.add_run("\t"+label)
+                if i==len(headings)-1:
+                    para.add_run()._r.append(elem("fldChar",fldCharType="end"))
+            document.save(staged)
+            preview_input=staged
+            if sys.platform.startswith("linux"):
+                files=root/"preview-input"
+                files.mkdir(exist_ok=True)
+                preview_input=files/staged.name
+                linux_print_copy(staged,preview_input)
+            subprocess.run([office,f"-env:UserInstallation={(root/'profile').as_uri()}","--headless","--convert-to","pdf:writer_pdf_Export","--outdir",str(root),str(preview_input)],check=True,stdout=subprocess.PIPE)
+            with pymupdf.open(pdf) as preview:
+                names={title.strip():page for lvl,title,page in preview.get_toc() if lvl<=2}
+                missing=[p.text for p in headings if p.text not in names]
+                if missing:
+                    raise ValueError(f"PDF缺少标题书签：{missing}")
+                first=next(names[p.text] for p in headings if re.match(r"^1[　 ]",p.text))
+                current=["I" if p.text=="任务书" else str(names[p.text]-first+1) for p in headings]
+            if current==labels:
+                shutil.copyfile(staged,output)
+                shutil.copyfile(pdf,output.with_suffix(".pdf"))
+                return
+            labels=current
+        raise RuntimeError("LibreOffice目录页码未在5轮导出内稳定")
+
+
 with TemporaryDirectory() as tmp:
     path=Path(tmp)/"body.docx"
     # Pandoc discards raw HTML tags in DOCX; use unambiguous temporary tokens converted to [N] in OOXML.
     source=SRC.read_text(encoding="utf-8")
+    source=format_appendix_code(source)
     source=re.sub(r'<sup>\[(\d+)\]\(#ref-\1\)</sup>',r'^[〔\1〕](#ref-\1)^',source)
     source=re.sub(r'<a id="ref-(\d+)"></a>(?:\[\1\]|〔\1〕)\s*',r'[〔\1〕]{#ref-\1} ',source)
     subprocess.run(["pandoc","-f","markdown-implicit_figures","--highlight-style=kate","-o",str(path)],input=source, text=True,cwd=SRC.parent,check=True)
     body=Document(path)
-    num_fmt={}
-    num_start={}
-    with zipfile.ZipFile(path) as bz:
-        if "word/numbering.xml" in bz.namelist():
-            nroot=etree.fromstring(bz.read("word/numbering.xml"))
-            abs_fmt={}
-            abs_start={}
-            for an in nroot.findall(qn("w:abstractNum")):
-                aid=an.get(qn("w:abstractNumId"))
-                lvl0=an.find(qn("w:lvl"))
-                if aid is not None and lvl0 is not None:
-                    nf=lvl0.find(qn("w:numFmt"))
-                    st_el=lvl0.find(qn("w:start"))
-                    if nf is not None:
-                        abs_fmt[aid]=nf.get(qn("w:val"))
-                    if st_el is not None and (st_el.get(qn("w:val")) or "").isdigit():
-                        abs_start[aid]=int(st_el.get(qn("w:val")))
-            for nm in nroot.findall(qn("w:num")):
-                nid=nm.get(qn("w:numId"))
-                aid_el=nm.find(qn("w:abstractNumId"))
-                if nid is not None and aid_el is not None:
-                    aid=aid_el.get(qn("w:val"))
-                    num_fmt[nid]=abs_fmt.get(aid,"bullet")
-                    start_val=abs_start.get(aid,1)
-                    lov=nm.find(qn("w:lvlOverride"))
-                    if lov is not None:
-                        so=lov.find(qn("w:startOverride"))
-                        if so is not None and (so.get(qn("w:val")) or "").isdigit():
-                            start_val=int(so.get(qn("w:val")))
-                    num_start[nid]=start_val
-    list_counters={}
+    # Keep Pandoc styles referenced by the four native cards and their direct run overrides.
+    style_ids={s.style_id for s in doc.styles}
+    for source_style in body.styles:
+        if source_style.style_id not in style_ids and (source_style.style_id in {"SourceCode","VerbatimChar"} or source_style.style_id.endswith("Tok")):
+            doc.styles._element.append(deepcopy(source_style._element))
+    num_map=merge_numbering(doc, body)
     tok_styles={}
     for st_el in body.styles._element.findall(qn("w:style")):
         if st_el.get(qn("w:type"))!="character":
@@ -502,7 +709,7 @@ with TemporaryDirectory() as tmp:
                 pf=p.paragraph_format
                 pf.first_line_indent=Pt(0)
                 pf.line_spacing=1
-                pf.space_before=Pt(8)
+                pf.space_before=Pt(3)
                 pf.keep_with_next=True
                 p.alignment=WD_ALIGN_PARAGRAPH.CENTER
                 frame=copy.xpath(".//wp:inline")[0]
@@ -519,7 +726,11 @@ with TemporaryDirectory() as tmp:
                         etree.SubElement(extn,"{"+ns+"}svgBlip",nsmap={"asvg":ns}).set(qn("r:embed"),rid)
                 ext=frame.xpath("./wp:extent")[0]
                 w,h=(int(ext.get(k)) for k in ("cx","cy"))
-                scale=min(Cm(14.3)/w,Cm(9.6)/h,1)
+                title=frame.xpath("./wp:docPr")[0].get("descr") or ""
+                number=title.split("　")[0]
+                # Dense UML, square screenshots and wide plots need different constraints.
+                cap_cm=FIGURE_HEIGHT_CM.get(number,9.4)
+                scale=min(Cm(14.3)/w,Cm(cap_cm)/h)
                 for el in (ext,*frame.xpath(".//a:xfrm/a:ext")):
                     el.set("cx",str(round(w*scale)))
                     el.set("cy",str(round(h*scale)))
@@ -530,11 +741,11 @@ with TemporaryDirectory() as tmp:
                 if next_node is None or next_node.tag!=qn("w:p") or Paragraph(next_node,body._body).text!=title:
                     cp_p=doc.add_paragraph(title)
                     figcap(cp_p)
-                    cp_p.paragraph_format.space_after=Pt(10)
+                    cp_p.paragraph_format.space_after=Pt(5)
             elif node.getprevious() is not None and node.getprevious().xpath(".//wp:inline/wp:docPr[@descr]") and p.text==node.getprevious().xpath(".//wp:inline/wp:docPr")[0].get("descr"):
                 figcap(p)
-                p.paragraph_format.space_after=Pt(10)
-            elif name=="TableCaption" or p.text.startswith("表2-1") or (args.team_wps and p.text.startswith("表") and p.text[1:2].isdigit()):
+                p.paragraph_format.space_after=Pt(5)
+            elif name=="TableCaption" or re.match(r"^表\d+-\d+　",p.text):
                 figcap(p)
                 p.paragraph_format.space_before=Pt(10)
                 p.paragraph_format.space_after=Pt(4)
@@ -546,28 +757,12 @@ with TemporaryDirectory() as tmp:
                 if num_pr is not None:
                     nid_el=num_pr.find(qn("w:numId"))
                     nid=nid_el.get(qn("w:val")) if nid_el is not None else ""
-                    num_pr.getparent().remove(num_pr)
-                    if num_fmt.get(nid)=="decimal":
-                        if nid not in list_counters:
-                            list_counters[nid]=num_start.get(nid,1)
-                        else:
-                            list_counters[nid]+=1
-                        marker=f"{list_counters[nid]}. "
-                    else:
-                        marker="•  "
-                    mr=elem("r")
-                    mrpr=elem("rPr")
-                    set_prop(mrpr,"rFonts",ascii=LATIN,hAnsi=LATIN,cs=LATIN,eastAsia=SONG)
-                    set_prop(mrpr,"color",val="111111")
-                    mr.append(mrpr)
-                    mt=elem("t")
-                    mt.set("{http://www.w3.org/XML/1998/namespace}space","preserve")
-                    mt.text=marker
-                    mr.append(mt)
-                    ppr_el=copy.find(qn("w:pPr"))
-                    copy.insert(1 if ppr_el is not None else 0,mr)
+                    if nid not in num_map:
+                        raise ValueError(f"找不到列表定义 {nid}")
+                    nid_el.set(qn("w:val"),num_map[nid])
+                    p.alignment=WD_ALIGN_PARAGRAPH.LEFT
                     p.paragraph_format.left_indent=Pt(24)
-                    p.paragraph_format.first_line_indent=Pt(-18)
+                    p.paragraph_format.first_line_indent=Pt(-17)
                 elif in_refs and p.text.strip().startswith(("[", "〔")):
                     p.paragraph_format.left_indent=Pt(24)
                     p.paragraph_format.first_line_indent=Pt(-24)
@@ -583,7 +778,8 @@ with TemporaryDirectory() as tmp:
                         if rs is not None:
                             rpr.remove(rs)
                         set_prop(rpr,"rFonts",ascii=LATIN,hAnsi=LATIN,cs=LATIN,eastAsia=SONG)
-                        set_prop(rpr,"color",val="111111")
+                        link=r_el.getparent().tag==qn("w:hyperlink")
+                        set_prop(rpr,"color",val="1E3A5F" if link else "111111")
                         set_prop(rpr,"sz",val=21)
                         set_prop(rpr,"szCs",val=21)
                         set_prop(rpr,"u",val="none")
@@ -602,7 +798,7 @@ for t in doc.tables:
         continue
     following=t._tbl.getnext()
     if following is not None and following.tag==qn("w:p"):
-        Paragraph(following,doc._body).paragraph_format.space_before=Pt(18)
+        Paragraph(following,doc._body).paragraph_format.space_before=Pt(5)
     t.autofit=False
     total_chars=sum(len(c.text) for r in t.rows for c in r.cells)
     dense=len(t.rows)>6 or total_chars>700
@@ -610,25 +806,23 @@ for t in doc.tables:
     edge=elem("tblBorders")
     for loc in ("top","bottom","insideH","left","right","insideV"):
         if loc in ("top","bottom"):
-            edge.append(elem(loc,val="single",sz=10,color="333333"))
+            edge.append(elem(loc,val="single",sz=12,color="333333"))
         elif loc=="insideH" and dense:
-            edge.append(elem(loc,val="single",sz=2,color="DCDCDC"))
+            edge.append(elem(loc,val="single",sz=2,color="E2E8F0"))
         else:
             edge.append(elem(loc,val="nil",sz=0,color="auto"))
     props.append(edge)
     ncols=len(t.columns)
-    if ncols==3:
-        max_c0=max((len(tok) for r in t.rows[1:] for tok in re.findall(r"[A-Za-z0-9_./:{}-]+",r.cells[0].text)),default=0)
-        widths=[Cm(x) for x in ((4.7,5.3,4.6) if max_c0>=20 else (3.6,6.0,5.0))]
-    else:
-        widths=[Cm(14.6/ncols)]*ncols
-    compact=args.team_wps and len(t.rows)<=6 and total_chars<=500
+    widths=column_widths(t)
+    set_prop(props,"tblW",type="dxa",w=round(sum(widths)/635))
+    # Keeping all rows chained forces complete tables onto a new page. Pair the first
+    # data row with its header, and the last two data rows to avoid isolated continuations.
     for i,col in enumerate(t.columns):
         col.width=widths[i]
     for ix,row in enumerate(t.rows):
         pr=row._tr.get_or_add_trPr()
         pr.append(elem("cantSplit"))
-        if ix==0: pr.append(elem("tblHeader"))
+        if ix==0: set_prop(pr,"tblHeader",val=1)
         for j,c in enumerate(row.cells):
             c.width=widths[j]
             if ix==0:
@@ -639,9 +833,21 @@ for t in doc.tables:
                 tcPr.append(elem("shd",val="clear",color="auto",fill="F5F7FA"))
             for p in c.paragraphs:
                 p.style=get_style("Course Table")
-                if compact:
-                    p.paragraph_format.keep_with_next=ix<len(t.rows)-1
+                p.paragraph_format.keep_with_next=ix==0 or (
+                    ix==len(t.rows)-2 and
+                    (sum(len(c.text) for c in t.rows[-1].cells)<85 or "关键数据项" in t.rows[0].cells[1].text))
+                p.paragraph_format.space_before=Pt(2)
+                p.paragraph_format.space_after=Pt(2)
+                p.paragraph_format.line_spacing=1.18
+                p.alignment=WD_ALIGN_PARAGRAPH.LEFT
                 for r in p.runs: face(r,SONG,10.5,ix==0)
+# Apply code styling after table typography, including code nested in hyperlinks.
+for rs in doc._element.xpath('//w:rPr/w:rStyle[@w:val="VerbatimChar"]'):
+    rp=rs.getparent()
+    set_prop(rp,"rFonts",ascii="Consolas",hAnsi="Consolas",cs="Consolas",eastAsia=SONG)
+    set_prop(rp,"sz",val=21)
+    set_prop(rp,"szCs",val=21)
+    set_prop(rp,"color",val="1E293B")
 for i,sec in enumerate(doc.sections):
     sec.footer.is_linked_to_previous=False
     foot=sec.footer
@@ -661,7 +867,10 @@ if args.team_wps:
     if OUT.exists():
         raise SystemExit("输出目录已有同名DOCX。请使用空目录，避免覆盖组员填写的学号或审阅。")
     doc.core_properties.title="Orbisarium：主动研究伙伴"
-    doc.save(OUT)
+    if args.preview_pdf:
+        render_with_contents(doc, toc_content, OUT)
+    else:
+        doc.save(OUT)
     print(OUT)
     raise SystemExit(0)
 # Isolate native Word I/O from other open documents and the user's source directory.

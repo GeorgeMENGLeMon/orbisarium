@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380" role="img" aria-labelledby="t d">
+<title id="t">同源去重与四领域交叉核验矩阵</title><desc id="d">先追溯四类材料是否源自独立观察，再按四个使用场景提出不同核查项。格内文字为待核查事项。</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#456A86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="820" height="380" fill="#FFFFFF"/>
+<text x="18" y="40" font-size="22" font-weight="600" fill="#172B3C">媒体转载</text>
+<path d="M117 34H155" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="167" y="40" font-size="22" font-weight="400" fill="#172B3C">追溯原始出处</text>
+<path d="M307 34H345" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="358" y="12" width="444" height="46" fill="#EAF2F8" stroke="#BDD1E0" stroke-width="1.4" rx="4"/>
+<text x="374" y="42" font-size="21" font-weight="600" fill="#456A86">同一组基准只算一份证据</text>
+<rect x="18" y="79" width="784" height="51" fill="#EAF2F8"/>
+<text x="93.5" y="112" font-size="20" font-weight="650" fill="#456A86" text-anchor="middle">独立来源</text>
+<text x="250.0" y="112" font-size="20" font-weight="650" fill="#456A86" text-anchor="middle">云基础设施</text>
+<text x="411.5" y="112" font-size="20" font-weight="650" fill="#456A86" text-anchor="middle">端侧部署</text>
+<text x="571.0" y="112" font-size="20" font-weight="650" fill="#456A86" text-anchor="middle">科研计算</text>
+<text x="726.0" y="112" font-size="20" font-weight="650" fill="#456A86" text-anchor="middle">上下游产业链</text>
+<path d="M18 79H802" fill="none" stroke="#456A86" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M18 130H802" fill="none" stroke="#456A86" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="130" width="151" height="58" fill="#F5F8FA"/>
+<text x="93.5" y="166" font-size="20" font-weight="600" fill="#172B3C" text-anchor="middle">一手原理</text>
+<text x="250.0" y="166" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">访存路径</text>
+<text x="411.5" y="166" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">芯片功耗预算</text>
+<text x="571.0" y="166" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">计算精度</text>
+<text x="726.0" y="166" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">制造约束</text>
+<path d="M18 188H802" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="188" width="151" height="58" fill="#F5F8FA"/>
+<text x="93.5" y="224" font-size="20" font-weight="600" fill="#172B3C" text-anchor="middle">开源复现</text>
+<text x="250.0" y="224" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">吞吐复测</text>
+<text x="411.5" y="224" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">板上时延</text>
+<text x="571.0" y="224" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">数值误差</text>
+<text x="726.0" y="224" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">适配代价</text>
+<path d="M18 246H802" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="246" width="151" height="58" fill="#F5F8FA"/>
+<text x="93.5" y="282" font-size="20" font-weight="600" fill="#172B3C" text-anchor="middle">产业采用</text>
+<text x="250.0" y="282" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">推理单价</text>
+<text x="411.5" y="282" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">设备续航</text>
+<text x="571.0" y="282" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">任务规模</text>
+<text x="726.0" y="282" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">交付周期</text>
+<path d="M18 304H802" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="304" width="151" height="58" fill="#F5F8FA"/>
+<text x="93.5" y="340" font-size="20" font-weight="600" fill="#9D4735" text-anchor="middle">第三方反例</text>
+<text x="250.0" y="340" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">高并发退化</text>
+<text x="411.5" y="340" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">过热降频</text>
+<text x="571.0" y="340" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">结果失稳</text>
+<text x="726.0" y="340" font-size="20" font-weight="400" fill="#172B3C" text-anchor="middle">供给瓶颈</text>
+<path d="M18 362H802" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M169 92V362" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M331 92V362" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M492 92V362" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M650 92V362" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

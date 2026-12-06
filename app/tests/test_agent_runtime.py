@@ -157,6 +157,10 @@ def test_openai_agents_api_runtime_protocol_and_cleanup(tmp_path):
     assert run["runtimeName"] == "openai_agents_api"
     assert run["remoteSessionId"] == "sess_mock_1"
     assert run["remoteSessionDeleted"] is True
+    from getinfo.workbench.agent_tools import FailClosedBudgetGuard
+
+    budget = FailClosedBudgetGuard(tmp_path / "runs.sqlite").status()
+    assert budget["pending"] is False and budget["calls"] == 1
     assert run["usage"]["total_tokens"] == 620
     assert run["citationSummary"]["verifiedLocal"] == 2
     assert ("DELETE", "/v1/agents/sessions/sess_mock_1") in calls
@@ -641,3 +645,37 @@ def test_agent_tools_kernel_scoring_entity_graph_multimodel_and_revision_demo(tm
     guard.confirm()
     with pytest.raises(BudgetBlockedError):
         guard.reserve()  # 30k + 30k > 50k limit blocks fail-closed
+
+
+def test_uncertain_session_creation_is_not_replayed_and_locks_portable_budget(tmp_path):
+    from getinfo.workbench.agent_tools import BudgetBlockedError, FailClosedBudgetGuard
+
+    def lose_response(request):
+        calls.append((request.method, request.url.path))
+        raise httpx.ReadError("response unavailable", request=request)
+
+    calls = []
+    runtime = OpenAIAgentsApiRuntime(api_key="test", transport=httpx.MockTransport(lose_response))
+    db = tmp_path / "workbench.sqlite"
+    service = InvestigationService(db, external_runtime=runtime)
+    with pytest.raises(RuntimeError, match="transport failed"):
+        service.run(question="What is the limitation?", sources=_sample_sources(), allow_external=True)
+    assert calls == [("POST", "/v1/agents/sessions")]
+    guard = FailClosedBudgetGuard(db)
+    assert guard.status()["pending"] is True
+    with pytest.raises(BudgetBlockedError):
+        guard.reserve()
+    reopened = InvestigationService(db, external_runtime=runtime)
+    with pytest.raises(BudgetBlockedError):
+        reopened.run(question="Try again?", sources=_sample_sources(), allow_external=True)
+    assert len(calls) == 1
+    assert reopened.run(question="Read locally", sources=_sample_sources())["modelUsed"] is False
+
+
+def test_launcher_includes_upper_port_boundary(monkeypatch):
+    from getinfo.workbench import demo_launcher
+    from unittest.mock import MagicMock
+    sock = MagicMock()
+    monkeypatch.setattr(demo_launcher.socket, "socket", lambda *args: sock)
+    assert demo_launcher._find_available_port(65535) == 65535
+    sock.__enter__.return_value.bind.assert_called_once_with(("127.0.0.1", 65535))

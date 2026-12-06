@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-07 04:30（CST）**（已统一合入 `main` 并完成云端视觉基线加固）
+> 最后更新于2026年12月7日。本轮审校基于 `main@5650483`，源文件与修复在独立审阅分支。
 
 ## 1. 当前首要目标与硬截止时间
 
@@ -15,10 +15,10 @@
 | 章节 | 当前状态 | 说明与待办 |
 | --- | --- | --- |
 | **第 1 章　项目背景与计划** | **已定稿（§1.1 精修完毕）** | `§1.1` 首段融合「今天刷屏的是Skills，明天焦点变成了Harness，后天又换成Loop」热词轮动，第二段改为「2026年11月英伟达的股价波动」。8 图 + 2 表。 |
-| **第 2 章　需求分析与使用体验** | **基线已更新（待 6 Pro 增补 4–5 张配图）** | `图2-3`/`图2-4` 已替换为最新 `orbi-run` 阅读台与分屏 Ion 实屏（且修复 `IonWorkspace.css` 长标题溢出 Bug）；`§2.1.1`–`§2.3` 长文字段将交由 ChatGPT 6 Pro 增补概念/结构图并审图。 |
-| **第 3 章　系统设计（35% 最高权重）** | **基线已就绪（待 6 Pro 补小节配图）** | 已有 13 图 + 8 表；已预置真实 `team-frontend-uix-settings.png`（含实时 Kernel 五维打分、UC-07 409 演示与 ToolHarness 账本）供 `§3.1.1` 直接嵌入，`§3.1.2`/`§3.3.3`/`§3.6` 交 6 Pro 补图。 |
-| **第 4 章　核心实现与验证（30%）** | **已完成（3 图 + 5 表，待补性能柱状图）** | `图4-2`/`图4-3` 已加细框线；前端 `ReadingRecall`/`StreamSettings`/`EntityGraphCanvas` 70 tests 通过 + `./orbi-run --check` 通过。 |
-| **第 5 章　用户验收、反馈与全文总结** | **待 6 Pro 补验收流程图（零编造反馈）** | 保留 5.1–5.4 与表 5-1；若截稿前补充 2–3 位同学真实盲测记录可直接填入表 5-1。 |
+| 第 2 章　需求分析与使用体验 | 11 图、4 表 | 增补单点追问、独立来源、机会候选、权限和本地/云端路径。原阅读与分屏实屏保留，现为图2-8、2-9。 |
+| 第 3 章　系统设计 | 18 图、8 表 | 设置实屏为图3-3。会话校验、前缀结构、预算预占与边缘检索分别配图；区分启发式评分与统计校准、应用文本前缀与推理服务物理缓存。 |
+| 第 4 章　核心实现与验证 | 6 图、5 表 | 两条启动路径、调查验收和原Mac小样本各有独立插图。原一跳图谱与分屏Ion实屏为图4-3、4-4。 |
+| 第 5 章　用户验收与反馈 | 1 图、1 表 | 图5-1为两轮独立试用与撤证流程；等待独立参与者验收。 |
 | **第 6 章　团队分工与体会** | **已完成（无需配图）** | **§6.1 表 6-1** 按王博文、蒙志侨、李思远、李嘉排序；**§6.2 体会**为团队统一体会。 |
 | **附录　关键实现与图像来源** | **已完成（71/71 标准 `[1]` 引用，零蓝链）** | 4 段核心边界代码（修复 Snippet #4 超宽换行）+ 附录 B（去除唯一蓝色外链，改为 `[41]`）+ 71 条参考资料。 |
 
@@ -29,7 +29,16 @@
   2. 已使用修复后的最新 `orbi-run`（`1440×900` 2x Retina，控制台 0 报错）重截并细框装裱 `图2-3`（`team-latest-reader-source.png`）、`图2-4`（`team-latest-reader-context.png`，含完整顶栏按钮与展开的「已核对 2 个版本」回执）、`图4-2`/`图4-3`，并新增实屏 `swe-report/design-media/team-frontend-uix-settings.png` 供 `§3.1.1` 嵌入；同步修正 `§2.4` 日期（`2026-11-18`）与节名（`Benchmark highlights over Cobalt 100`）；
   3. 已在云端实际编译 DOCX→PDF 并逐页检查，在 `swe-report/build-tools/生成校样.py` 中根治 4 处真实版式暗坑：封面全部 13 行左右边缘像素级对齐、按学校模板强制全部一级章新开一页、恢复 Pandoc 全部 `•` 与 `1. 2. 3.` 列表编号并防止长路径拉伸中文、跨平台统一 `22pt` 行距；在 `生成印刷插图.py` 中兼容 Linux 无头 Chrome。
 
-## 4. 仅剩交接动作（ChatGPT 6 Pro 增图/终审 → 我们二次 Review → 最终提交）
+## 4. 本轮审阅与交课
+
+本轮在 `cloud/20261207-architecture-print-review` 整理了报告 Markdown、13 组自制 SVG/PNG、两组修订的历史图、构建脚本和软件修复。UTF-16、受控付费调查、最高可用端口与跨平台 CA 路径有相应回归。12月6日历史记录和本轮12月7日复验按样本范围分别记载。Word封面与表6-1各自保留基线顺序。在Linux从仓库根目录重建本轮审版时使用：
+
+```bash
+python swe-report/build-tools/生成校样.py --source swe-report/Orbisarium团队项目报告.md --team-wps --date 2026年12月7日 --outdir proof --preview-pdf
+python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报告.pdf
+```
+
+以下步骤用于回到学校WPS环境核版、双面打印与交课。
 
 1. **[本机 Mac · 拉取统一 `main`]**
    ```bash
@@ -46,7 +55,7 @@
 4. **[仅本机 Mac · 组装交付包与同步 Gitee]** 在干净目录验证 `./orbi-run` 与 `demo/`，将最终 Word/PDF、干净可运行代码（剔除 `.venv`/`node_modules`/`.runtime`/`.env.local`）与根目录 `README.md` 整理进 `submission/Orbisarium：主动研究伙伴+蒙志侨/`，核对老师原通知邮箱后发送；同步推至 Gitee `main`。
 5. **[本机收工后 · 交课后]** 把公开仓 `swe-report/` 里的 DOCX/PDF 替换为脱敏封面并推送至 GitHub 与 Gitee。
 
-## 5. 已验证的测试与环境基线（2026-12-07 统一 `main`）
+## 5. 修订前的测试与环境基线（`main@5650483`）
 
 - `demo/tests/test_course_preview.py`（11）+ `demo/tests/test_workbench_reading_loop.py`（7）：**18 passed**
 - `app/` 核心 6 组 `pytest` 套件（`test_workbench_reading_loop.py`、`test_reading_note_tool.py`、`test_reading_stream_agent.py`、`test_research_application.py`、`test_agent_runtime.py`、`test_reading_graph_entities.py`）：**91 passed**

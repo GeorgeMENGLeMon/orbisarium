@@ -134,6 +134,9 @@ def test_annotation_offsets_match_browser_utf16_selection(tmp_path):
         "quoteText": "with",
     }
     assert store.create_annotation(event_id, payload)["quoteText"] == "with"
+    # The emoji starts at offset 8 and occupies two UTF-16 code units.
+    with pytest.raises(ValueError, match="splits a character"):
+        store.create_annotation(event_id, {**payload, "startOffset": 8, "endOffset": 9})
 
 
 def test_annotation_writes_require_local_session(tmp_path):

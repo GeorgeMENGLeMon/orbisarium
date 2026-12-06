@@ -78,7 +78,7 @@ def _resolve_env_file(explicit: Path | None) -> Path | None:
 
 
 def _find_available_port(preferred: int, span: int = 20) -> int:
-    for port in range(preferred, min(preferred + span, 65535)):
+    for port in range(preferred, min(preferred + span, 65536)):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             try:
                 sock.bind(("127.0.0.1", port))

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="397" viewBox="0 0 820 397" role="img" aria-labelledby="title desc">
+  <title id="title">两类启动入口、静态前端与状态目录</title>
+  <desc id="desc">课程版从源码构建并默认监听5193；主工程便携版装载预编译资产，优先5260并可选择空闲端口。两种数据根分开。</desc>
+  <defs>
+    <marker id="blue" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#456A86" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="edge" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#718CA0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="gold" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#965716" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="red" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#943F33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="397" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" />
+  <g id="figure-content">
+    <rect x="24" y="20" width="373" height="39" rx="5" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.4" />
+    <text x="210.5" y="47" text-anchor="middle" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">课程离线版 · demo/</text>
+    <rect x="423" y="20" width="372" height="39" rx="5" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.4" />
+    <text x="609.0" y="47" text-anchor="middle" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">公开阅读台 · app/</text>
+    <rect x="24" y="81" width="372" height="74" rx="5" fill="#FFFFFF" stroke="#B2C5D2" stroke-width="1.5" />
+    <text x="210" y="110" text-anchor="middle" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">在 demo/webui 构建前端</text>
+    <text x="210" y="139" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">npm run build:course</text>
+    <path d="M210 157L210 178" fill="none" stroke="#718CA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edge)" />
+    <rect x="423" y="81" width="372" height="74" rx="5" fill="#FFFFFF" stroke="#B2C5D2" stroke-width="1.5" />
+    <text x="609" y="110" text-anchor="middle" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">根目录运行 orbi-run</text>
+    <text x="609" y="139" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">装载预编译前端，运行免Node.js</text>
+    <path d="M609 157L609 178" fill="none" stroke="#718CA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edge)" />
+    <rect x="24" y="183" width="372" height="74" rx="5" fill="#FFFFFF" stroke="#B2C5D2" stroke-width="1.5" />
+    <text x="210" y="212" text-anchor="middle" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">python -m course_preview</text>
+    <text x="210" y="241" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">回环端口 5193</text>
+    <path d="M210 259L210 280" fill="none" stroke="#718CA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edge)" />
+    <rect x="423" y="183" width="372" height="74" rx="5" fill="#FFFFFF" stroke="#B2C5D2" stroke-width="1.5" />
+    <text x="609" y="212" text-anchor="middle" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">demo_launcher</text>
+    <text x="609" y="241" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">首选 5260，占用时寻找空闲端口</text>
+    <path d="M609 259L609 280" fill="none" stroke="#718CA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edge)" />
+    <rect x="24" y="285" width="372" height="74" rx="5" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.5" />
+    <text x="210" y="314" text-anchor="middle" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">课程专用目录 demo/.runtime</text>
+    <text x="210" y="343" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">三篇合成文章与本机读者状态</text>
+    <rect x="423" y="285" width="372" height="74" rx="5" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.5" />
+    <text x="609" y="314" text-anchor="middle" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">app/.runtime/</text>
+    <text x="609" y="343" text-anchor="middle" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">orbisarium-reading-stream/</text>
+    <path d="M410 77L410 356" fill="none" stroke="#B2C5D2" stroke-width="1.2" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

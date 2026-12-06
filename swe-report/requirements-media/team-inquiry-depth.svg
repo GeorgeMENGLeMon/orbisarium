@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="374" viewBox="0 0 820 374" role="img" aria-labelledby="t d">
+<title id="t">单条基准消息的四维追问与版本绑定研究笺</title><desc id="d">以Azure Cobalt 200工具负载基准为例，先核对四个问题，再把证据和缺口带回原版。</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#456A86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="820" height="374" fill="#FFFFFF"/>
+<rect x="16" y="13" width="788" height="56" fill="#EAF2F8" stroke="#BDD1E0" stroke-width="1.5" rx="5"/>
+<text x="33" y="48" font-size="22" font-weight="650" fill="#456A86">来源主张</text>
+<text x="147" y="48" font-size="22" font-weight="400" fill="#172B3C">Cobalt 200部分工具负载的性能最高达对照组的1.5倍</text>
+<text x="44" y="110" font-size="21" font-weight="650" fill="#456A86">要追问的条件</text>
+<text x="220" y="110" font-size="21" font-weight="650" fill="#456A86">在这个案例中怎么查</text>
+<path d="M18 124H535" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32 150V322" fill="none" stroke="#BDD1E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="153" r="5" fill="#FFFFFF" stroke="#456A86" stroke-width="2"/>
+<text x="49" y="159" font-size="22" font-weight="600" fill="#172B3C">真实机制</text>
+<text x="195" y="159" font-size="20" font-weight="400" fill="#172B3C">提速的是哪一段工具执行？</text>
+<path d="M48 179H532" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="208" r="5" fill="#FFFFFF" stroke="#456A86" stroke-width="2"/>
+<text x="49" y="214" font-size="22" font-weight="600" fill="#172B3C">实验前提</text>
+<text x="195" y="214" font-size="20" font-weight="400" fill="#172B3C">两代机器是否跑同一负载？</text>
+<path d="M48 234H532" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="263" r="5" fill="#FFFFFF" stroke="#456A86" stroke-width="2"/>
+<text x="49" y="269" font-size="22" font-weight="600" fill="#172B3C">消融边界</text>
+<text x="195" y="269" font-size="20" font-weight="400" fill="#172B3C">单独替换硬件，收益还在吗？</text>
+<path d="M48 289H532" fill="none" stroke="#C9D6DD" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="318" r="5" fill="#FFFFFF" stroke="#456A86" stroke-width="2"/>
+<text x="49" y="324" font-size="22" font-weight="600" fill="#172B3C">反例裂缝</text>
+<text x="195" y="324" font-size="20" font-weight="400" fill="#172B3C">若等待审批占主导，还能快多少？</text>
+<path d="M540 235H566" fill="none" stroke="#456A86" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="576" y="92" width="228" height="264" fill="#F5F8FA" stroke="#456A86" stroke-width="1.5" rx="5"/>
+<rect x="576" y="92" width="5" height="264" fill="#456A86"/>
+<text x="592" y="125" font-size="22" font-weight="650" fill="#456A86">版本绑定研究笺</text>
+<path d="M593 142H786" fill="none" stroke="#C9D6DD" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="593" y="170" font-size="19" font-weight="650" fill="#456A86">出处</text>
+<text x="593" y="199" font-size="20" font-weight="400" fill="#172B3C">原文版本与段落</text>
+<text x="593" y="232" font-size="19" font-weight="650" fill="#456A86">已知</text>
+<text x="593" y="261" font-size="20" font-weight="400" fill="#172B3C">工具负载的对照结果</text>
+<text x="593" y="294" font-size="19" font-weight="650" fill="#456A86">待补</text>
+<text x="593" y="323" font-size="20" font-weight="400" fill="#172B3C">生产事故分段耗时</text>
+</g>
+</svg>

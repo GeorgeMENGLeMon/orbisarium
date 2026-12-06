@@ -11,6 +11,7 @@ import re
 import ssl
 from typing import Literal
 
+import certifi
 from fastapi.responses import JSONResponse
 from markdown_it import MarkdownIt
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
@@ -143,7 +144,12 @@ def post_responses(body: bytes, key: SecretStr, *, connect_proxy_port=None):
     try:
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         trust = ssl.get_default_verify_paths()
-        tls.load_verify_locations(cafile=trust.openssl_cafile)
+        try:
+            tls.load_verify_locations(cafile=trust.openssl_cafile)
+        except FileNotFoundError:
+            # Portable Python builds may point to their build host's CA file.
+            # Keep hostname and certificate verification, without environment overrides.
+            tls.load_verify_locations(cafile=certifi.where())
         connection = (HTTPSConnection("api.openai.com", timeout=12, context=tls) if connect_proxy_port is None
                       else HTTPSConnection("127.0.0.1", connect_proxy_port, timeout=12, context=tls))
         with closing(connection) as conn:

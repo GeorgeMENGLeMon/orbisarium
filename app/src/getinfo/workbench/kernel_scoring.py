@@ -1,4 +1,4 @@
-"""Kernel probabilistic value scoring & Hot/Warm/Cold tiering (Report §3.3.2).
+"""Kernel heuristic value scoring & Hot/Warm/Cold tiering (Report §3.3.2).
 
 Computes five interpretable, deterministic dimensions for every candidate item:
   1. I(x)  Source independence & primary weight (same-source clusters capped)
@@ -7,8 +7,9 @@ Computes five interpretable, deterministic dimensions for every candidate item:
   4. C(x)  Cross-domain graph bridging potential (multi-publisher / multi-kind edges)
   5. -lambda*Cost(x) Time decay & inspection cost penalty
 
-Combines them into a calibrated probability P(V=1 | x, Q) in [0, 1] and maps
-each item to Hot / Warm / Cold tier with explicit reheat triggers.
+Combines them into a fixed-weight ranking score in [0, 1], with no fitted
+probability calibration. Thresholds assign Hot / Warm / Cold display tiers
+and flag potential reheat candidates.
 """
 from __future__ import annotations
 
@@ -141,7 +142,7 @@ def score_stream_items(
         length_penalty = min(0.15, len(full_text) / 40_000.0)
         decay_cost = round(age_penalty + length_penalty, 3)
 
-        # Calibrated linear utility -> probability P(V=1 | x, Q)
+        # A fixed-weight sigmoid ranks candidates. The API field is named probability.
         linear = (
             1.45 * independence
             + 1.35 * relevance

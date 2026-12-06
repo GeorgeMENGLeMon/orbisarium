@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="416" viewBox="0 0 820 416" role="img" aria-labelledby="title desc">
+  <title id="title">两轮独立盲测与英伟达机房材料抽证</title>
+  <desc id="desc">第一轮测试来源核查与原句回跳，第二轮测试能否区别同源转述和新增条件。英伟达反例试验撤出客户匹配依据后，检验是否撤回过度归因。图示为计划，未取得独立用户结果。</desc>
+  <defs>
+    <marker id="blue" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#456A86" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="edge" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#718CA0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="gold" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#965716" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="red" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#943F33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="416" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" />
+  <g id="figure-content">
+    <text x="25" y="44" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#27465E" font-weight="700">独立用户验收 · 待开展</text>
+    <text x="795" y="42" text-anchor="end" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">只给任务目标，由试用者寻找入口</text>
+    <rect x="25" y="66" width="366" height="91" rx="7" fill="#ECF3F8" stroke="#456A86" stroke-width="1.65" />
+    <text x="208.0" y="96" text-anchor="middle" font-size="22" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">首轮 · 当天</text>
+    <text x="208.0" y="125" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">找出处、留批注、重启后回跳原句</text>
+    <rect x="432" y="66" width="363" height="91" rx="7" fill="#ECF3F8" stroke="#456A86" stroke-width="1.65" />
+    <text x="613.5" y="96" text-anchor="middle" font-size="22" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">次轮 · 隔日</text>
+    <text x="613.5" y="125" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">区分同源转载与新增条件，说明理由</text>
+    <path d="M393 111L425 111" fill="none" stroke="#456A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" />
+    <path d="M25 182L795 182" fill="none" stroke="#B2C5D2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="25" y="219" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">英伟达案例：抽走一份证据，判断会怎样改变？</text>
+    <rect x="25" y="240" width="225" height="102" rx="7" fill="#F6F8FA" stroke="#456A86" stroke-width="1.65" />
+    <text x="137.5" y="270" text-anchor="middle" font-size="22" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">初步归因</text>
+    <text x="137.5" y="299" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">阅读行情与两份</text>
+    <text x="137.5" y="325" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">高管公告</text>
+    <rect x="282" y="240" width="238" height="102" rx="7" fill="#F6F8FA" stroke="#456A86" stroke-width="1.65" />
+    <text x="401.0" y="270" text-anchor="middle" font-size="22" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">核对机房材料</text>
+    <text x="401.0" y="299" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">同源转述 × 1、独立 × 2</text>
+    <text x="401.0" y="325" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">相似项目 × 1</text>
+    <rect x="552" y="240" width="243" height="102" rx="7" fill="#FBF1E4" stroke="#965716" stroke-width="1.65" />
+    <text x="673.5" y="270" text-anchor="middle" font-size="22" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">撤出客户对齐证据</text>
+    <text x="673.5" y="299" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">撤回失据的项目关联</text>
+    <text x="673.5" y="325" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">写明尚缺哪份材料</text>
+    <path d="M252 290L277 290" fill="none" stroke="#456A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" />
+    <path d="M523 290L546 290" fill="none" stroke="#456A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" />
+    <text x="25" y="386" text-anchor="start" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">观察记录</text>
+    <text x="143" y="386" text-anchor="start" font-size="20" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">停滞步骤、任务耗时、误认转述次数、重开理由与比例</text>
+  </g>
+</svg>

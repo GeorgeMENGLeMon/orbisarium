@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="412" viewBox="0 0 820 412" role="img" aria-labelledby="t d">
+<title id="t">重启、聚合与可证伪机会候选的审阅路径</title><desc id="d">前两条路径利用新能力与历史失败记录、不同来源的弱信号，从D1原文版本和D2历史记录提出待证伪候选。审阅结果保存在D2。</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#456A86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="820" height="412" fill="#FFFFFF"/>
+<rect x="16" y="13" width="788" height="48" fill="#F5F8FA" stroke="#BDD1E0" stroke-width="1.35" rx="4"/>
+<text x="32" y="45" font-size="21" font-weight="650" fill="#456A86">取证起点</text>
+<text x="145" y="45" font-size="21" font-weight="400" fill="#172B3C">D1原文版本、段落出处</text>
+<path d="M413 24V49" fill="none" stroke="#C9D6DD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="441" y="45" font-size="21" font-weight="400" fill="#172B3C">D2已留存的问题与反例</text>
+<text x="19" y="100" font-size="22" font-weight="650" fill="#456A86">发现路径（目标）</text>
+<text x="476" y="100" font-size="22" font-weight="650" fill="#456A86">机会候选（目标）</text>
+<rect x="17" y="114" width="369" height="82" fill="#EAF2F8" stroke="#BDD1E0" stroke-width="1.5" rx="5"/>
+<text x="34" y="145" font-size="22" font-weight="650" fill="#172B3C">重启搁置的旧问题</text>
+<text x="34" y="177" font-size="20" font-weight="400" fill="#172B3C">新能力是否松动了原有成本约束？</text>
+<rect x="17" y="209" width="369" height="82" fill="#EAF2F8" stroke="#BDD1E0" stroke-width="1.5" rx="5"/>
+<text x="34" y="240" font-size="22" font-weight="650" fill="#172B3C">聚合跨领域弱信号</text>
+<text x="34" y="272" font-size="20" font-weight="400" fill="#172B3C">独立来源是否指向同一个缺口？</text>
+<path d="M389 155H420V202H454" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M389 250H420V202" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="464" y="114" width="339" height="177" fill="#FFFFFF" stroke="#456A86" stroke-width="1.6" rx="5" stroke-dasharray="6 5"/>
+<text x="483" y="145" font-size="21" font-weight="650" fill="#172B3C">把直觉改写成可证伪的假设</text>
+<circle cx="487" cy="177" r="3.4" fill="#456A86"/>
+<text x="501" y="184" font-size="19" font-weight="400" fill="#172B3C">绑定原文版本，列出替代解释</text>
+<circle cx="487" cy="219" r="3.4" fill="#456A86"/>
+<text x="501" y="226" font-size="19" font-weight="400" fill="#172B3C">写出使假设失效的条件</text>
+<circle cx="487" cy="261" r="3.4" fill="#456A86"/>
+<text x="501" y="268" font-size="19" font-weight="400" fill="#172B3C">选一项低成本对照或补证动作</text>
+<path d="M635 295V316" fill="none" stroke="#456A86" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="17" y="324" width="786" height="71" fill="#F5F8FA" stroke="#BDD1E0" stroke-width="1.4" rx="4"/>
+<text x="31" y="356" font-size="21" font-weight="650" fill="#456A86">人工审阅</text>
+<text x="31" y="382" font-size="17" font-weight="400" fill="#465D6A">D2修订记录</text>
+<path d="M188 336V382" fill="none" stroke="#C9D6DD" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="207" y="350" font-size="19" font-weight="650" fill="#456A86">证据充分</text>
+<text x="207" y="380" font-size="20" font-weight="400" fill="#172B3C">连同依据更新判断</text>
+<path d="M478 336V382" fill="none" stroke="#C9D6DD" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="496" y="350" font-size="19" font-weight="650" fill="#9D4735">假设失效</text>
+<text x="496" y="380" font-size="20" font-weight="400" fill="#172B3C">保留负结果和否决理由</text>
+</g>
+</svg>

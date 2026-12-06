@@ -29,6 +29,8 @@ from uuid import uuid4
 
 import httpx
 
+from .agent_tools import FailClosedBudgetGuard
+
 
 OPENAI_API_BASE = "https://api.openai.com/v1"
 AGENTS_BETA_HEADER = "agents=v1"
@@ -466,8 +468,10 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
         return httpx.Client(**kwargs)
 
     def _request(self, client: httpx.Client, method: str, path: str, *, json_body: dict[str, Any] | None = None) -> httpx.Response:
-        last_exc: Exception | None = None
-        for attempt in range(3):
+        # A lost create response can already represent a billable session.
+        # GET and DELETE are idempotent; a POST has no provider idempotency key.
+        max_attempts = 3 if method in {"GET", "DELETE"} else 1
+        for attempt in range(max_attempts):
             try:
                 return client.request(
                     method,
@@ -476,14 +480,12 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
                     json=json_body,
                 )
             except (httpx.ConnectError, httpx.ReadError, httpx.RemoteProtocolError) as exc:
-                last_exc = exc
-                if attempt < 2:
+                if attempt + 1 < max_attempts:
                     time.sleep(0.5 * (attempt + 1))
                     continue
-                raise RuntimeError(f"OpenAI Agents API transport failed after retries: {exc}") from exc
+                raise RuntimeError(f"OpenAI Agents API transport failed for {method} {path}: {exc}") from exc
             except httpx.HTTPError as exc:
                 raise RuntimeError(f"OpenAI Agents API HTTP error: {exc}") from exc
-        raise RuntimeError(f"OpenAI Agents API transport failed: {last_exc}")
 
     def run_prompt(
         self,
@@ -661,11 +663,13 @@ class InvestigationService:
         if allow_external:
             if self.external_runtime is None:
                 raise RuntimeError("External OpenAI Agents API runtime is not configured; uncheck external authorization to use local excerpt mode")
-            runtime = self.external_runtime
+            # Same durable reservation as the portable Ion routes (same Workbench DB).
+            budget = FailClosedBudgetGuard(self.db_path)
+            budget.reserve()
+            output = self.external_runtime.run_investigation(question.strip(), sources)
+            budget.confirm()  # An exception leaves the reservation pending for reconciliation.
         else:
-            runtime = self.local_runtime
-
-        output = runtime.run_investigation(question.strip(), sources)
+            output = self.local_runtime.run_investigation(question.strip(), sources)
         verified = verify_citations(output.raw_citations, sources)
         run_id = "inv_" + uuid4().hex[:16]
         now = datetime.now(timezone.utc).isoformat()

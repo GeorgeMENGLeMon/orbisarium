@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="405" viewBox="0 0 820 405" role="img" aria-labelledby="t d">
+<title id="t">外挂问答与原生Ion的三层材料授权</title><desc id="d">对比脱离工作台状态的普通问答与按版本工作、分层授权的原生助手。完整逐步确认属于目标，本地双文摘录已实现。</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#456A86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="820" height="405" fill="#FFFFFF"/>
+<rect x="17" y="14" width="786" height="59" fill="#F5F8FA" stroke="#BDD1E0" stroke-width="1.4" rx="5"/>
+<text x="33" y="50" font-size="22" font-weight="650" fill="#456A86">外挂问答</text>
+<text x="162" y="50" font-size="21" font-weight="400" fill="#172B3C">手工粘贴上下文</text>
+<path d="M343 43H397" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="415" y="50" font-size="21" font-weight="400" fill="#172B3C">生成文本答复</text>
+<text x="18" y="110" font-size="23" font-weight="650" fill="#456A86">原生Ion的授权链</text>
+<text x="270" y="110" font-size="19" font-weight="400" fill="#465D6A">完整逐步确认属目标设计</text>
+<rect x="17" y="130" width="234" height="117" fill="#EAF2F8" stroke="#BDD1E0" stroke-width="1.5" rx="5"/>
+<text x="32" y="161" font-size="22" font-weight="650" fill="#172B3C">识别当前材料</text>
+<text x="32" y="195" font-size="20" font-weight="400" fill="#172B3C">仅交接标题、来源</text>
+<text x="32" y="224" font-size="20" font-weight="400" fill="#172B3C">和精确版本标识</text>
+<rect x="285" y="130" width="234" height="117" fill="#EAF2F8" stroke="#BDD1E0" stroke-width="1.5" rx="5"/>
+<text x="300" y="161" font-size="22" font-weight="650" fill="#172B3C">限定本机范围</text>
+<text x="300" y="195" font-size="20" font-weight="400" fill="#172B3C">读者选定材料版本</text>
+<text x="300" y="224" font-size="20" font-weight="400" fill="#172B3C">与获准操作</text>
+<rect x="553" y="130" width="250" height="117" fill="#FFFFFF" stroke="#456A86" stroke-width="1.5" rx="5" stroke-dasharray="6 5"/>
+<text x="568" y="161" font-size="22" font-weight="650" fill="#172B3C">确认对外发送</text>
+<text x="568" y="195" font-size="20" font-weight="400" fill="#172B3C">列明接收方与片段</text>
+<text x="568" y="224" font-size="20" font-weight="400" fill="#172B3C">单独确认后才外发</text>
+<path d="M255 188H280" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M523 188H548" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M403 250V268" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M680 250V268" fill="none" stroke="#456A86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="17" y="277" width="500" height="108" fill="#F5F8FA" stroke="#BDD1E0" stroke-width="1.5" rx="5"/>
+<text x="34" y="309" font-size="21" font-weight="650" fill="#456A86">本机摘录已实现</text>
+<text x="34" y="340" font-size="20" font-weight="400" fill="#172B3C">所选版本匹配：生成可回跳的双文摘录。</text>
+<text x="34" y="370" font-size="20" font-weight="400" fill="#9D4735">旧版位置写入：返回409，保留旧记录。</text>
+<rect x="553" y="277" width="250" height="108" fill="#FCF3E8" stroke="#C4A17F" stroke-width="1.5" rx="5"/>
+<text x="569" y="309" font-size="21" font-weight="650" fill="#965716">拒绝外发</text>
+<text x="569" y="340" font-size="20" font-weight="400" fill="#172B3C">留在原文继续阅读</text>
+<text x="569" y="370" font-size="20" font-weight="400" fill="#172B3C">与手工批注。</text>
+</g>
+</svg>
