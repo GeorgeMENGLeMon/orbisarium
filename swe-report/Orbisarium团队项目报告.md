@@ -227,6 +227,38 @@ Table: 表2-1　检验工具提速是否缩短整次处置
 
 因此，研究笺需要把数字和条件一起留下：它出自哪一版原文、比的是什么、哪些条件还没核对；另列一行，记下“整次处置耗时尚未测量”。如果后来拿到本队的记录，可以用同一类事故、相同的审批步骤和恢复标准，分别记下工具运行、等待批准和确认恢复的时间，再判断这次升级改的是哪一段。读者点回两处引文时，应能分辨哪些是原文给出的结果，哪些是这次调查提出的推断。
 
+## 2.6　需求模型、功能清单与非功能约束
+
+把2.1至2.5节的值班工程师场景收口为可追踪的软件工程规格，参与者分为三类：本机读者（日常阅读、核对出处、批注与审批委托）、外部公开信息源（官网博客、论文与RSS订阅，仅在许可范围内读取）以及可选的模型提供方（本地Ollama或用户自备API，不直接持有研究库写权限）。下表汇总核心用例及其实现阶段，避免将尚未接入的自动调查写成本轮验收功能。
+
+Table: 表2-2　核心用例清单与实现边界
+
+| 用例编号与名称 | 触发场景与预期结果 | 当前边界 |
+| --- | --- | --- |
+| UC-01 阅读并查证 | 从时间线打开原文，核对发布方、日期、原始链接与可绑定证据，不依赖模型配置 | 已实现（课程版与主工程） |
+| UC-02 批注与同版续读 | 在原文段落内高亮、记笔记、收藏并保存滚动位置，重启后恢复同一版本位置 | 已实现（课程版与主工程） |
+| UC-03 调查并接续 | 指定当前条目与已勾选的其他版本提出问题，交回带可回跳引文与缺口说明的研究笺草稿 | 目标设计（已实现受控上下文交接） |
+| UC-04 双文摘录与回跳 | 选定两份公开原文生成本地摘录笺，重启后按引文分别回到各自准确版本与段落 | 已实现（主工程公开原文版） |
+| UC-05 对象目录与追踪 | 在Library浏览研究员、机构与关联动态，按来源查看出处与缺失项提示 | 目录已实现；持续监测为目标设计 |
+| UC-06 手动刷新与诊断 | 手动触发许可清单来源抓取，分别呈现成功、部分失败、正文不足与失败原因 | 已实现（主工程公开阅读模式） |
+| UC-07 换版复核与拦截 | 原文更新后保留旧版与旧批注并标记待核对，拒绝把旧版滚动位置或批注写入新版 | 已实现（核心存储与接口） |
+| UC-08 受控使用Agent | 明确区分本机读取与外发授权，在预算账本和工具白名单内执行检索或对照，不写正式事实 | 目标设计（隔离Demo已验局部工具） |
+
+围绕上述用例，本轮将可检验的功能与非功能要求统一编号为`课程-R01`至`课程-R08`，分别对应第3章的数据、接口、隔离设计与第4章的自动测试用例。
+
+Table: 表2-3　核心功能与非功能需求追踪矩阵
+
+| 需求编号与类别 | 需求描述与可验证指标 | 设计与验收落点 |
+| --- | --- | --- |
+| 课程-R01 同版续读 | 同一文档版本、同一布局下切换材料再返回，恢复先前的阅读滚动位置；换版后不沿用旧位置 | 第3.2.1节事务更新；第4.2节浏览器与单测 |
+| 课程-R02 版本绑定批注 | 批注绑定文档、版本、正文指纹、段落标识与UTF-16起止偏移，核对摘录一致后才可保存 | 第3.2.2节与第3.3.1节；第4.2、4.4节 |
+| 课程-R03 过期写入拦截 | 提交过期版本的位置更新或批注保存时返回409冲突，不得污染新版状态或静默迁移旧批注 | 第3.2.1、3.4.1节；第4.2、4.4节 |
+| 课程-R04 双文幂等摘录 | 仅从用户显式选定的两份不同版本抽取唯一可定位段落；同请求标识幂等，换选材返409 | 第3.3.1、3.5.1节；第4.3、4.4节 |
+| 课程-R05 离线与隐私隔离 | 无需账号与模型密钥即可本地阅读与持久化；课程目录拒绝指向私有工作区，禁止跨站写入 | 第3.4.1节边界中间件；第4.1、4.4节 |
+| 课程-R06 来源失败降级 | 来源超时、正文缺失或无绑定主张时显式呈现状态与缺口，不删除上次可读版本、不补造证据 | 第3.1.1、3.4.1节；第4.4节 |
+| 课程-R07 本机交互响应 | 小规模资料集本机回环读取时间线与正文，中位响应低于20毫秒，打开原文不发外站请求 | 第3.2节索引设计；第4.4节实测 |
+| 课程-R08 预算失败关闭 | 启用付费模型实验时须经过本地单行账本原子预占，异常中断后锁定直至人工对账 | 第3.4.1节预算账本；第4.4节工具测试 |
+
 # 3　系统设计：总体架构与关键流程
 
 ## 3.1　总体架构
@@ -265,11 +297,26 @@ Orbisarium把操作入口和资料的保存规则分开。同一段原文既可�
 
 来源版本和研究记录分开保存后，两种变化就不会相互覆盖。出版社更新了一篇论文，资料库可以登记新版，读者之前写的判断仍引用初版；读者修正自己对论文的理解，系统新增的是研究笺修订，并不产生一份新的论文原件。下一轮调查可以分别查到原来读了什么，以及为什么改了看法。
 
+### 3.1.2　核心模块划分与职责边界
+
+按照“界面可替换、核心服务复用、存储单一真源”的原则，代码组织为前端交互层、HTTP入口与隔离中间件、业务存储服务、原文版本库、受控工具与预算层五个职责域。课程版仅在装配层替换合成资料与禁用中间件，不另写一套阅读存储。
+
+Table: 表3-1　系统核心模块职责、代码位置与实现状态
+
+| 模块域 | 核心职责与依赖方向 | 对应源码与状态 |
+| --- | --- | --- |
+| 界面与交互层 | 时间线、原文安全渲染、段落选区、局部关系图、Ion研究面板与状态恢复；仅通过HTTP调用后端 | `app/webui/src/` 与 `demo/webui/src/`（已实现） |
+| 入口与边界中间件 | 绑定回环主机、拦截跨站请求、核验同源会话Cookie与令牌、按运行模式限制路由白名单 | `workbench/app.py`、`demo/src/course_preview.py`（已实现） |
+| 阅读与目录服务 | 管理时间线条目、阅读状态、版本绑定批注、任务去重队列、来源健康与人物机构目录 | `workbench/store.py`、`workbench/library.py`（已实现） |
+| 原文版本库 | 规范化URL、保存不可变原始快照文件、生成清洗正文表示并维护内容与语义指纹 | `source_documents/repository.py`、`versioning.py`（已实现） |
+| 摘录与受控工具层 | 处理显式选材上下文、双文唯一段落摘录、本地检索与隔离Demo下的模型调用及预算预占 | `reading_stream.py`、`reading_note_tool.py`、`reading_stream_agent.py`、`reading_agent_budget.py`（已实现；自主调查为目标设计） |
+| 研究内核与事件库 | 保存研究问题、假设、证据关联与追加式修订事件流，支撑跨文复查与审批晋级 | `application/research.py`、`storage/schema.sql`（基础已建，全自动闭环为目标设计） |
+
 ## 3.2　资料放在哪里，怎样查得快
 
 Markdown适合让人读、携带或导出一条研究线，不适合用一份长文件承载所有关系和并发更新。课程版以本机SQLite保存标识、状态和版本关联，用文件保存原文内容。引用指向文档版本及片段，不只存网址；原网页改过，旧笔记仍须说明它引用的是哪一版。搜索列表、局部关系图和简报均可从这些记录重新整理。
 
-Table: 表3-1　同一份资料支持的三种查询
+Table: 表3-2　同一份资料支持的三种查询
 
 | 读者想找什么 | 设计选择 | 结果怎么检验 |
 | --- | --- | --- |
@@ -290,6 +337,24 @@ Table: 表3-1　同一份资料支持的三种查询
 图3-4　阅读入口可以换版，旧引文仍属于初版
 
 在SQLite中，阅读入口保存当前材料与版本；批注另存版本、正文指纹、段落标识、选区起止位置和摘录。用户圈出一段含中文和表情的文字时，服务端按浏览器使用的UTF-16码元解释位置，再逐字核对摘录。保存滚动位置则有另一个约束：读取当前版本和写位置须在同一事务内完成，否则刷新恰好夹在两步之间，旧页面的滚动位置就会写到新文章上。同一原始版本重新分段后，跨重启找回完全相同的一句，仍是这条链的限制。
+
+### 3.2.2　核心数据模型与持久化表结构
+
+系统以关系型SQLite（`data/runtime.sqlite`）保存元数据、版本指针、阅读状态、批注与研究记录，以本地对象目录（`data/source-objects/`）保存不可变原件及清洗正文文件。实体关系遵循两条主轴：其一，“来源记录（`source_document_records_v2`）→ 不可变版本（`source_document_versions_v2`）→ 清洗正文表示（`source_document_representations_v2`）”形成严格的一对多版本链，批注与研究证据均引用具体版本与正文指纹；其二，“实体档案（`entity_profiles_v2`）→ 多渠道入口与带有效期主张（`entity_profile_channels_v2`、`entity_profile_claims_v2`）”同“研究档案（`research_dossiers`）→ 问题、主张、假设与追加式事件（`dossier_events`）”相分离，保证主观判断修订不改写客观原件。
+
+Table: 表3-3　核心SQLite数据表结构与约束设计
+
+| 数据表（所属层） | 关键字段与索引约束 | 职责与一致性规则 |
+| --- | --- | --- |
+| `source_document_records_v2`（原文层） | `id`、`canonical_url`、`source_id`、`title`、`author`、`privacy_scope`、`rights_basis` | 标识同一来源文档的逻辑身份，区分公开与私有权限范围 |
+| `source_document_versions_v2`（原文层） | `id`、`document_id`、`version_number`、`content_sha256`、`semantic_sha256`、`object_path`、`captured_at` | 记录每次原文抓拍的不可变快照；内容变更产生新版本而不覆盖旧版 |
+| `source_document_representations_v2`（原文层） | `id`、`document_id`、`original_version_id`、`cleaner_version`、`representation_sha256`、`object_path` | 关联原件与清洗后Markdown正文；清洗器升级时单独生成新指纹 |
+| `wb_items` 与 `wb_read_state`（阅读层） | `id`、`url UNIQUE`、`document_id`、`version_id`、`captured_at`（建降序索引）；`event_id`、`read`、`saved`、`position`、`version_id` | 承载时间线列表与当前阅读状态；收藏与已读可跨版保留，位置受版本约束 |
+| `wb_annotations`（阅读层） | `id`、`event_id`、`document_id`、`version_id`、`body_hash`、`block_id`、`start_offset`、`end_offset`、`quote_text`、`note`；复合索引`(event_id,version_id,body_hash)` | 精确锚定到特定版本与正文指纹的段落选区；换版后自动归入待核对集合 |
+| `wb_jobs` 与 `wb_source_health`（调度与诊断） | `id`、`dedup_key`、`kind`、`status`（部分唯一索引`wb_active_job`限`queued/running`）；`source_id`、`status`、`last_success`、`last_attempt` | 防止同一导入或刷新任务重复排队；启动恢复时将未完任务置为`interrupted` |
+| `wb_stream_note`（摘录层） | `id PRIMARY KEY`、`request_id TEXT NOT NULL UNIQUE`、`document`（JSON含双文摘录与`modelUsed=false`） | 保存公开原文版的本地双文资料笺，通过唯一`request_id`保证重试幂等 |
+| `entity_profiles_v2` 与 `dossier_*`（研究层） | `entity_id`、`verification_status`、`valid_from`、`valid_to`；`research_dossiers`、`dossier_questions`、`dossier_claims`、`dossier_hypotheses`、`dossier_events` | 管理人物/机构多渠道档案及研究问题、假设与追加式事件日志，保留修订脉络 |
+| `budget`（安全账本） | 单行`STRICT`表：`id CHECK(id=1)`、`committed>=0`、`pending IN (0,1)` | 记录隔离Demo下付费模型累计预占额度，确保跨进程原子扣占与失败关闭 |
 
 ## 3.3　怎样决定下一步，又怎样写成读得懂的结果
 
@@ -317,6 +382,15 @@ Agent可提出去公开网页补查，Collector负责取回、清洗并留存获
 
 Claude和Jev对应不同的接入问题。Claude Agent SDK<sup>[34](#ref-34)</sup>是可选的执行框架；接入前要在受限工作区验证工具能否连续调用、能否中止，以及恢复后旧许可是否失效。Jev<sup>[35](#ref-35)</sup>则是类型化决策的参考。前者要验证能否可靠完成受托工作，后者要比较是否更会选下一步。两者都不是课程阅读程序的安装依赖。
 
+### 3.3.1　核心算法与状态流转设计
+
+除高层编排外，决定读者能否信任引文与状态的核心逻辑由四段确定性算法承担，均不依赖模型推理：
+
+1. **版本指纹与UTF-16批注锚点核对算法（`WorkbenchStore.create_annotation`）**。服务端先核对请求携带的`versionId`、`bodyHash`与当前可读版本一致；接着用`MarkdownIt`将清洗后正文解析为以`line:<起始行号>`为键的段落/标题文本块映射，排除代码块与非文本节点。由于浏览器`Range`偏移量按UTF-16码元计数（中文占1个码元，补充平面表情符号占2个代理对码元），服务端将目标块编码为`utf-16-le`字节流，校验`0 <= start < end`且`end*2 <= len(utf16)`，按字节切片`[start*2 : end*2]`解码（若切分代理对则直接拒绝），再逐字比对解码结果与`quoteText`完全一致。最后在`BEGIN IMMEDIATE`写事务中二次确认`wb_items.version_id`未被并发抓取替换，方才写入`wb_annotations`。读取批注时，凡`version_id`或`body_hash`不匹配当前版本者自动归入`stale`列表并返回`staleCount`，绝不静默漂移到新版。
+2. **同事务阅读位置更新算法（`WorkbenchStore.set_state`）**。在`BEGIN IMMEDIATE`事务内读取当前`wb_items.version_id`：若更新包含`position`，强制要求`patch.versionId == current_version_id`，不符即抛异常映射为HTTP 409，阻止延迟到达的旧页滚动事件污染新版；若仅修改`read`或`saved`，则允许更新，使读者收藏不因来源修订而失效。
+3. **双文唯一摘录与幂等写入算法（`reading_note_tool.create_note`）**。为保证生成的研究笺每条引文都能精确回到唯一段落，`_excerpt`仅遍历Markdown段落节点，跳过标题、代码块、图片替代文本和链接目标，按句末标点在320字符内截断原文且不添加省略号，随后检查`body.find(quote) == body.rfind(quote)`确认该句在章节中唯一出现。写入阶段在`BEGIN IMMEDIATE`事务中先按`request_id`查表：若已存在且选中的两对`(itemId, versionId)`完全一致，直接幂等返回已有文档；若沿用同一`request_id`却更换了材料或版本，则拒绝并返回409；若两份选成同一条目或任一版本过期，则分别返回422或409，确保不产生半成品文档。
+4. **事实晋级与调查收敛状态机（目标设计）**。外部材料按`CaptureResult → Observation → CandidateChange → verified Signal → optional AssertionRevision`五阶段推进：抓取成功只产出观察，与旧记录比对差异形成候选变化，核验对象身份、时间戳与独立出处后才发布为已验证信号，而正式判断的修订须经人工审阅触发。多线调查在每轮工具回执后检查收敛条件——命中同源转述无新增证据、达到调用或费用上限、关键来源持续受限或用户撤回许可——满足任一条即停止并输出已知缺口。
+
 ## 3.4　本机与云端怎样隔离
 
 手动阅读不需要沙盒执行代码。需要计算时，目标是按次提供隔离的工作目录、只读输入、临时输出和有限的运行时间；普通Python虚拟环境只隔离依赖，不是安全沙盒。若本机不能落实边界，就不开放执行。云任务是用户另行选择的服务，只传当次许可的版本，说明保存期限，允许取消；不默认上传资料库、浏览记录或密钥。
@@ -331,6 +405,28 @@ Claude和Jev对应不同的接入问题。Claude Agent SDK<sup>[34](#ref-34)</su
 
 任务结束后，研究者在应用内审阅草稿、引文和执行回执；拒绝或取消云端委托，不影响本机阅读和留笺。即使采用轻量动作选择器或更换外部模型，执行前检查照常进行，云端唤醒也不能扩大读取范围或绕过审批。
 
+### 3.4.1　安全边界、预算失败关闭与异常降级策略
+
+本机服务在传输、会话、目录和费用四个层面执行显式防线，而不是仅靠前端隐藏按钮：
+
+- **回环主机与同源双因子校验**：服务通过`TrustedHostMiddleware`仅接受`127.0.0.1`与`localhost`主机头；中间件拦截`sec-fetch-site: cross-site`或与当前主机不符的`Origin`。所有写操作必须同时携带`HttpOnly`且`SameSite=Strict`的会话Cookie，以及请求头`x-workbench-token`，并由服务端使用常时间比较`secrets.compare_digest`校验二者一致；响应统一附带`Cache-Control: no-store`与`X-Content-Type-Options: nosniff`。不同运行模式使用独立Cookie名（如`workbench_session`、`orbisarium_course_session`、`reading_stream_session`），避免同一本机不同端口互相覆盖会话。
+- **工作区目录隔离与模式互斥**：`create_workbench_app`在启动期强制校验各运行模式互斥（例如隔离阅读流不允许开启后台Worker或混用正式工作区）；课程版`create_course_app`显式拒绝任何位于私有主应用目录下的路径，并检查`.orbisarium-course.json`标记防止误覆盖非空普通目录；课程版中间件对除批注创建以外的全部`POST /api/*`直接返回403。
+- **失败关闭的项目预算账本**：在隔离Demo启用付费模型时，`reading_agent_budget.py`要求使用权限为`0600`、无符号链接的独立SQLite单行账本。每次外发调用前，`reserve(amount)`在`BEGIN IMMEDIATE`事务中执行原子条件更新（仅当`pending=0`且累计不超上限时预占额度并置`pending=1`）；仅在确认完成时调用`confirm_usage()`复位`pending=0`。若中途崩溃或扣费状态不明，`pending`保持锁定，跨进程阻止后续付费请求直至人工对账，且永不依据模型自报token数自动退款。
+
+下表汇总系统在运行期对典型异常的检测条件与降级策略。
+
+Table: 表3-4　主要异常场景、检测条件与降级策略
+
+| 异常场景 | 触发与检测条件 | 系统响应与降级行为 |
+| --- | --- | --- |
+| 跨站或缺失本机会话 | `sec-fetch-site=cross-site`、`Origin`不匹配或Cookie/令牌缺失 | 返回HTTP 403，阻断写入；提示刷新工作台重建本机会话 |
+| 阅读位置或批注版本过期 | `patch.versionId != wb_items.version_id`或`bodyHash`不匹配 | 返回HTTP 409，拒绝写入新版；保留旧批注并标记为`stale`待核对 |
+| 批注选区越界或切分字符 | UTF-16偏移越界、拆分代理对或解码文本与`quoteText`不符 | 返回HTTP 409，拒绝落库，保护锚点完整性 |
+| 双文摘录参数冲突 | 同`requestId`更换选材返409；选同篇或无唯一段落返422 | 事务回滚不产生半成品文档；已保存的历史资料笺不受影响 |
+| 课程版非法操作或误指目录 | 非法`POST /api/*`请求，或状态目录落入私有主库/非空目录 | 启动前直接抛`ValueError`中止；运行期禁用入口统一返回403 |
+| 来源超时或正文不可读 | 抓取失败、机器人协议限制或清洗正文为空 | 记入`wb_source_health`与`bodyStatus`，不删除上次可读版本、不补造主张 |
+| 付费预算耗尽或状态不明 | 账本权限异常、超出`LIMIT_MICRO_USD`或`pending=1`未对账 | 抛出`BudgetUnavailable`拒绝外发调用；本机阅读、批注与摘录继续可用 |
+
 ## 3.5　从一份委托到一份可重开的文档
 
 让助手“把这篇MIT报道与对应的论文整理成一页研究笺”，首先要说清是哪两份材料、要交回什么。读者只需面对一个研究负责人。第一版设计先让它依次做两件事：从论文找原始主张和适用条件，再从报道找它引用了什么、是否增加了独立依据。这里的两条调查线代表不同的核查职责，不要求启动两个模型。第二条线可以反驳第一条线；若只是转述同一项实验，研究笺就不应写成两方独立验证。
@@ -343,7 +439,7 @@ Claude和Jev对应不同的接入问题。Claude Agent SDK<sup>[34](#ref-34)</su
 
 比如论文修订了实验条件，读者打开旧研究笺时仍应先看到它原来引用的那一版，再自行决定是否对照新版。若旧段落无法定位，交付物保留摘录和版本信息，明确提示无法回跳，不能拿新版里的相似语句充作原句。委托、工具调用和交付的输入输出如下表。
 
-Table: 表3-2　委托、执行和交付的接口约定
+Table: 表3-5　委托、执行和交付的接口约定
 
 | 谁交给谁 | 必要的数据与结果 | 不满足条件时 |
 | --- | --- | --- |
@@ -352,6 +448,25 @@ Table: 表3-2　委托、执行和交付的接口约定
 | 业务服务向读者交付 | 新文档标识、助手署名、草稿修订、可回跳的引用；原文不变 | 引用无法核对时不标作已查证；事实和关系的晋级另走审批 |
 
 现有工具层逐次检查工具名称、参数和调用预算，运行记录保留读过的引用。独立执行进程处理单次有界任务，不负责定时唤醒。手动保存的研究笺署名为读者；助手受托写作则应另存草稿，不能覆盖它。真实模型的端到端验收仍待完成：从选中两份原文开始，直到读者重新打开研究笺并核对两条引文。
+
+### 3.5.1　核心HTTP接口契约清单
+
+前端界面与隔离Demo通过固定前缀的REST接口访问应用服务。下表列出已实现的阅读、目录、批注、上下文交接、双文摘录及课程边界接口契约，所有变更类端点均受3.4.1节同源会话中间件保护。
+
+Table: 表3-6　已实现核心HTTP接口契约
+
+| 方法与路径 | 核心参数与版本/权限校验 | 返回结果与主要错误码 |
+| --- | --- | --- |
+| `GET /api/v1/workbench/session` | 同源回环访问，签发`HttpOnly`且`SameSite=Strict`会话Cookie | 200返回`token`；跨域拒绝403 |
+| `GET /api/v1/workbench/timeline` | 查询参数`q`、`view(all/unread/saved)`、`entity_id`、`offset` | 200返回分页条目列表；非法筛选返回422 |
+| `GET /api/v1/workbench/events/{id}` | 路径参数`event_id`，另提供`/evidence`与`/annotations`子资源 | 200返回当前版本正文、状态与证据/批注；不存在返404 |
+| `GET /api/v1/workbench/library` | 分类`all/people/labs/concepts/works`、关键词与分页；另含`/targets/{id}` | 200返回对象档案、渠道与缺失项提示；未知实体返404 |
+| `POST /api/v1/workbench/events/{id}/annotations` | 携带`versionId`、`bodyHash`、`blockId`、UTF-16偏移与`quoteText` | 201返回新批注；版本/选区不符409，无会话403 |
+| `PATCH /api/v1/workbench/events/{id}/state` | 可选更新`read`、`saved`、`position`（含`position`时必校`versionId`） | 200返回最新状态；版本过期返409，不存在返404 |
+| `POST /api/v1/workbench/imports` 与 `/refresh` | 仅接受公开HTTP(S)无凭证URL；后台任务按`dedup_key`去重 | 202返回排队任务；非法URL返422，课程版统一返403 |
+| `POST .../reading-stream/context` | 严格校验`active`、`open`列表与`includeOpen`布尔标志，禁止未知字段 | 200返回最小元数据回执（不含正文）；过期版本返409 |
+| `POST .../reading-stream/tools/note` 与 `GET .../notes/{id}` | `requestId(UUID4)`与两对`active`/`other`版本引用；重开校验会话头 | 200返回双文摘录（`modelUsed=false`）；冲突409，同篇422，无会话403 |
+| `GET /api/course/status` | 仅课程版挂载，声明当前运行模式与禁用的能力集合 | 200返回`dataMode=synthetic`及能力边界标记 |
 
 ## 3.6　下一次打开时，该记得什么
 
@@ -367,15 +482,26 @@ Table: 表3-2　委托、执行和交付的接口约定
 
 主工程另有公开原文阅读版：五篇原文、一篇编者分析和一则待证想法。读者可以从MIT报道进入相应论文，从一句引文回到材料版本，也能选择两篇原文生成摘录笺。正文、读者草稿和材料清单分别保存。这些公开材料不随课程合成版分发；断网时不会用另一套材料补上缺失的私人收藏。
 
-两者的界面均以React和TypeScript编写，由Python和FastAPI提供材料、状态与证据。课程仓库保留独立代码及安装说明<sup>[36](#ref-36)</sup>，产品源码<sup>[37](#ref-37)</sup>仅对授权成员开放。课程环境使用Python 3.11以上和配套的Node版本，先按锁定的依赖构建课程前端，再以本机回环地址启动服务。首次使用者可从“关注研究员：从目录到原文”进入，在一段话上留笔记，关掉服务再用同一目录打开。安装依赖时需要网络，读这三篇示例时不需要。
+两者的界面均以React和TypeScript编写，由Python和FastAPI提供材料、状态与证据。课程仓库与主仓库的`main`分支已对齐为清晰结构，同步维护课程离线演示版（`demo/`）<sup>[36](#ref-36)</sup>、主工程源码（`app/`）<sup>[37](#ref-37)</sup>、愿景主文档（`Orbisarium.md`）与本报告（`swe-report/`），此前全部历史开发分支另行归档在`legacy/archive-20261206`。课程环境使用Python 3.11以上（推荐3.12）和Node 22.12以上，先按锁定依赖构建前端，再以本机回环地址启动服务。首次使用者可从“关注研究员：从目录到原文”进入，在一段话上留笔记，关掉服务再用同一目录打开。安装依赖时需要网络，读这三篇示例时不需要。
+
+Table: 表4-1　代码仓库关键目录与工程职责映射
+
+| 仓库路径 | 核心职责与入口 | 版本管理与运行要求 |
+| --- | --- | --- |
+| `demo/`（课程离线版） | `src/course_preview.py`、`webui/`与11+7项后端测试；三篇合成文章与虚构研究员/实验室 | 零密钥离线运行；`npm --prefix webui run build:course`后以`python -m course_preview --port 5193`启动 |
+| `app/src/getinfo/workbench/` | `app.py`、`store.py`、`library.py`、`reading_stream.py`、`reading_note_tool.py`、`reading_stream_agent.py`、`reading_agent_budget.py` | 复用同一阅读与存储内核；写接口受同源会话与模式互斥校验保护 |
+| `app/src/getinfo/source_documents/`与`storage/` | 原件快照仓、版本指纹、清洗表示与28版SQLite增量迁移脚本（`schema.sql`） | 不可变原件文件落盘，关系表通过`BEGIN IMMEDIATE`维护版本事务一致性 |
+| `app/webui/`与`app/tests/` | 统一React/TypeScript阅读界面、安全Markdown渲染、局部图谱与后端/浏览器回归测试 | 合并前执行`pytest`、TypeScript严格类型检查与Vite构建，禁止提交密钥与本地库 |
 
 ## 4.2　从一条要求查到实现和测试
 
 以“核查后继续阅读”为例：材料A的第一版读到一半，点开依据，再切到材料B。回到A时应该恢复第一版的阅读位置（课程-R01）。若A已换成第二版，原来的位置可能落在另一句话上，不能直接照搬（课程-R03）。前者要看读者回到了哪里，后者还要查那次晚到的写入有没有污染新版。
 
+围绕这一核心闭环，代码层面落地了四项关键机制：第一，`WorkbenchStore.set_state`在同一写事务内查验`wb_items.version_id`，仅对滚动位置`position`强校验版本一致，使收藏状态可跨版保留而位置永不跨版污染；第二，`WorkbenchStore.create_annotation`将Markdown解析为`line:<行号>`段落块，按UTF-16码元切片核对选区与原文一致后写入，换版后自动把旧批注归入`stale`集合；第三，`create_course_app`在启动期拒绝私有主库路径和非空非课程目录，并用独立Cookie与HTTP中间件阻断除批注外的全部`POST /api/*`；第四，`reading_note_tool.create_note`通过`wb_stream_note.request_id`唯一约束与唯一子串检查，保证双文摘录可重试、不重复建稿、不产生半成品。
+
 下表按读者实际能观察到的结果对照测试。恢复同版页面的滚动位置，只说明在相同排版下可以接着读；换了字号或重新分段后能否落在原句，是另一项要求。
 
-Table: 表4-1　阅读连续性的验证
+Table: 表4-2　阅读连续性的验证
 
 | 操作 | 预期结果 | 验证方式 |
 | --- | --- | --- |
@@ -395,26 +521,40 @@ Table: 表4-1　阅读连续性的验证
 
 公开原文版把这项操作挂在阅读服务的`POST /tools/note`下，完整前缀为`/api/v1/workbench/reading-stream`。请求中的`active`和`other`各带材料标识与版本标识。成功时返回新文档标识及两条摘录，每条注明章节、原句和版本；重开使用同一前缀下的`GET /notes/{note_id}`。版本已变返回409，两份都选成同一篇返回422，缺少本机会话返回403。日常私人工作区不注册这组接口。
 
-## 4.4　两套运行环境的实测结果
+## 4.4　实测结果、缺陷修复与安装验证
 
-下表各项均使用临时目录，不读取个人资料库。后端测试验证可观察的行为；浏览器另打开了课程版的时间线和原文。工具调用试验以固定响应替代外部模型，只把本地真正执行的工具和状态检查计入结果。
+下表汇总在干净整合工作区（2026年12月6日，Python 3.12）下使用临时目录实际重跑通过的自动化测试，全程不读取个人资料库。工具调用试验以受控模拟响应替代外部在线模型，只把本地真正执行的协议、权限与账本检查计入结果。
 
-Table: 表4-2　核心行为在何处得到验证
+Table: 表4-3　核心行为在两套运行环境中的实测验证
 
-| 环境与样本 | 实际操作 | 观察结果 |
+| 测试套件与用例数 | 覆盖的关键操作与异常路径 | 实测结果（2026-12-06） |
 | --- | --- | --- |
-| 课程合成版，11项 | 重开收藏与批注，提交禁止的采集命令，选择非课程目录 | 全部通过；重启后仍为三篇，拒绝的命令没有进入队列 |
-| 主工程阅读，10项 | 换版、正文缺失、无会话写入、选区含补充字符、原文没有已绑定的主张 | 全部通过；旧位置不写入新版，不补造证据 |
-| 主工程双文摘录，9项 | 重试、重启、换错版本、撤去一篇来源、混入未选材料 | 全部通过；失败不产生半份文档，已保存的原句保留 |
-| 主工程受控工具，33项 | 模拟服务返回工具请求，检查连续调用、停用、授权与计费未知状态 | 全部通过；仅核实协议与程序行为，未调用在线模型 |
+| 课程版预览（`demo/tests/test_course_preview.py`，11项） | 离线启动、重开收藏与批注、禁止采集/执行命令返回403、拒绝私有目录与非空目录、独立Cookie隔离 | 11/11全部通过；重启后仍为三篇，拒绝命令未入队 |
+| 阅读与版本回环（`demo`与`app`的`test_workbench_reading_loop.py`，各7项） | 换版拒写旧位置、旧批注转`stale`、无会话写入403、含补充字符UTF-16选区、缺失绑定主张显式降级 | 7/7全部通过；旧位置不污染新版，不补造证据 |
+| 主工程双文摘录（`app/tests/test_reading_note_tool.py`，9项） | 重复`requestId`幂等与冲突409、服务重启重开、版本过期、撤去来源、同篇选择422与未选材料隔离 | 9/9全部通过；失败不产生半份文档，已保存引文完整 |
+| 主工程受控工具与账本（`app/tests/test_reading_stream_agent.py`，43项） | 检索与打开确切版本、连续对话上下文、模式与权限校验、价格复核闸门、单行预算账本预占与未知扣费锁定 | 43/43全部通过；仅核实协议与程序边界，未计作在线模型评测 |
+| 研究读模型与应用层（`app/tests/test_research_application.py`，19项） | 隔离研究快照、对象邻域查询、研究问题与草稿读取契约 | 19/19全部通过；验证应用服务与数据边界稳定 |
 
-在配备Apple M2的Mac上（macOS 27.0.1、Python 3.12.6），以本机HTTP依次读取三条时间线记录和其中一篇正文，先各预热3次，再各测30次。时间从发起请求算到完整解析返回的JSON；列表的中位耗时为3.97毫秒，95分位为4.92毫秒（30个结果按耗时排列，取第29个）；正文分别为4.41和5.09毫秒。浏览器打开课程原文期间没有请求外站。这里量到的是小资料集上的服务响应，不含浏览器排版时间，也不能据此估算百万条记录的速度。
+在性能基准方面，在配备Apple M2的Mac上（macOS 27.0.1、Python 3.12.6），以本机HTTP依次读取三条时间线记录和其中一篇正文，先各预热3次，再各测30次。时间从发起请求算到完整解析返回的JSON；列表的中位耗时为3.97毫秒，95分位为4.92毫秒（30个结果按耗时排列，取第29个）；正文分别为4.41和5.09毫秒。浏览器打开课程原文期间没有请求外站。此外，既有正式WebUI集成验收记录（2026-11-12）覆盖了89项前端单测、32项浏览器回归及320至1440像素6档宽度的深浅主题往返检查。需要明确的是，上述响应耗时测自小规模本地数据集，不含浏览器排版耗时，也不能直接外推至百万级条目。
+
+在迭代集成与浏览器回归中，团队定位并修复了四项具有代表性的真实缺陷，并全部补充了回归用例：
+
+Table: 表4-4　典型缺陷发现与修复记录
+
+| 缺陷现象 | 根因定位 | 修复方案与回归验证 |
+| --- | --- | --- |
+| 已撤回的修订记录在局部视图中重新出现 | 列表查询先执行可见性过滤，再筛选最新修订头，导致前一条未撤回旧修订顶替出现 | 改为先确定对象修订头再做可见性过滤，并补充单测覆盖 |
+| 历史存储元数据遮蔽权威版本信息 | 投影读模型优先读取旧 provenance 缓存字段而非版本主表 | 统一改为以`source_document_versions_v2`作为唯一版本真源 |
+| 跨文章导航在翻页后跳转失效 | 导航逻辑错误依赖当前可见的时间线分页列表 | 改为直接按`eventId`/`documentId`向后端查询并渲染 |
+| 延迟加载已保存批注计数导致阅读区下移18像素 | 滚动位置恢复早于异步批注条渲染完成，挤压正文高度 | 改为待初始批注布局就绪后再恢复滚动；若用户已主动滚动则不再覆盖 |
+
+**面向评阅人的离线安装与运行核验步骤（`demo/`目录）**：在具备Python 3.11+与Node 22.12+的环境中，进入仓库`demo/`目录依次执行`python3 -m venv .venv`、`.venv/bin/python -m pip install -r requirements.lock`、`.venv/bin/python -m pip install --no-deps -e .`、`npm --prefix webui ci --ignore-scripts`、`npm --prefix webui run build:course`，随后执行`.venv/bin/python -m course_preview --port 5193`并在浏览器打开`http://127.0.0.1:5193`。核验顺序为：打开“关注研究员：从目录到原文”→ 查看人物档案与来源出处 → 收藏并选中一段文字添加笔记 → 刷新页面并重启服务确认收藏与批注均保留。
 
 # 5　用户验收与反馈
 
 ## 5.1　用户独立验收
 
-第一次试用只需课程版：打开一篇文章，辨认出处，选中一句话写下问题。关闭服务，用同一资料目录重新打开；试用者若能找回批注并指出原句，就完成了阅读任务。主工程另验双文研究笺：关掉页面再进来，两条引文应分别回到各自材料。两项任务都由试用者自己找入口；需要帮助时，观察者记下停在哪一步。现有结果来自本机操作，独立试用尚待开展。
+第一次试用只需课程版：打开一篇文章，辨认出处，选中一句话写下问题。关闭服务，用同一资料目录重新打开；试用者若能找回批注并指出原句，就完成了阅读任务。主工程另验双文研究笺：关掉页面再进来，两条引文应分别回到各自材料。两项任务都由试用者自己找入口；需要帮助时，观察者记下停在哪一步。现有结果来自团队本机走查，面向外部用户的独立试用尚待开展，不补造用户数据。
 
 第二轮才检验“为什么回来”：隔日给出同源转载和一份真正补充条件的独立材料，让读者决定哪条应重新打开旧问题，并说出理由。可记录完成时间、误认独立证据的次数、是否主动回到旧问题及原因；不以点击量代替判断质量。付费意愿另作访谈。
 
@@ -424,24 +564,107 @@ Table: 表4-2　核心行为在何处得到验证
 
 再拿掉能对齐项目的那份材料重做。正确的变化不是换一个更肯定的说法，而是撤回原有联系，指出缺什么资料。即使两份材料足以核实某个机房延期，它们也不足以解释英伟达的整体股价。能找到另一条经得起核对、值得读者继续追问的线索，同样达到这个用例的目的。
 
-## 5.3　反馈怎样改变设计
+## 5.3　走查改进与反馈闭环
 
 观察者分别记录试用者想找什么、停在哪一步、最后指出了哪句原文，再问“你为什么认为这是第二份依据”。未能发现按钮，和发现按钮却误解了证据，是两种缺陷：前者应检查入口是否可见，后者应检查出处与转述关系能否读懂。下一位用户在不受提示的条件下重试同一任务，才能看出修改是否有效。
 
+在正式外部盲测之前，团队已通过内部端到端走查收敛了三项直接影响读者信任的交互细节，并与待开展的独立验收分开记录如下表。
+
+Table: 表5-1　验收阶段状态与已落实的走查改进
+
+| 验收项目与状态 | 观察到的问题或待测指标 | 采取的改进决策 |
+| --- | --- | --- |
+| 本机内部走查：Ion版本核对与双文摘录（已完成） | 初版核对勾选后不复位，且摘录结果易被误解为模型已完成跨文分析 | 核对后自动复位勾选，仅回执「已核对2个版本」；本地摘录显式标注「未调用模型」 |
+| 本机内部走查：正文来源头去重（已完成） | 部分原文开头重复展示纯文本来源头，影响阅读但直接删除会破坏既有批注行号 | 仅在展示层精确去重无批注的纯文本元信息，保持底层原文行号与UTF-16坐标不变 |
+| 本机内部走查：离线课程边界与宽屏适配（已完成） | 窄屏320–680像素布局易挤压正文；需防止课程演示误连主库 | 锁定阅读优先宽度与响应式回退；启动期强校验隔离标记与私有目录拒绝规则 |
+| 外部独立试用与反例盲测（待开展） | 独立完成时长、卡点位置、误认独立证据次数、主动重开旧问题比例与付费访谈 | 按5.1–5.2方案执行并记录原始观察，后续按缺陷类型分流修复 |
+
 # 6　成员体会与结项依据
+
+## 6.1　工程取舍与团队总结
 
 对阅读功能来说，打开了正确的文章还不够。原文一旦修改，同一位置可能已是另一句话。我们因此把材料版本连同引文一起保存：旧笔记指向原来的依据，不会随网页悄悄改写。程序可以检查版本是否相符；读者会不会因为这份依据重新打开旧问题，仍要由实际使用来回答。
 
 另一个取舍出现在助手上。一开始看起来最值得展示的是生成一份流畅的分析；但只要把其中一篇原文换成同标题的修订版，读者就要知道每句话究竟引自哪里。于是我们先做了可重开的双文摘录。这个朴素的结果给后续模型留下了一条清楚的比较线：如果一份分析不能比两段准确引文多解释一个条件、少造成一次误读，那么回答更长也谈不上改进。
 
+按照第1.6节表1-1的四组工作安排，团队将产品愿景收敛为“先做好可复核的本地版本阅读与隔离交付，再沿受控工具与预算账本逐步接入研究助手”的工程路线，确保最终交付的文档、源码与实测结果一一对应，不以未验证的概念替代运行证据。
+
+## 6.2　成员个人体会
+
+**蒙志侨（项目统筹、总体架构与核心阅读存储实现）**：这次做Orbisarium最深的体会是，信息工具里“可靠”比“看起来聪明”难得多。前期很容易被宏大的主动研究愿景吸引，但在真正实现阅读位置恢复、UTF-16批注偏移校验和双文摘录幂等时，才发现哪怕一次并发刷新、一个补充平面表情符号，或者一条没有约束边界的Agent工具调用，都足以让整条证据链失真。因此我们在编码阶段刻意把确定性的版本存储、事务校验、同源会话与失败关闭预算账本做扎实，再把模型放在受控工具层之后。另一个收获是文档与证据纪律：把“目标设计、已实现、自动化实测、待用户验收”拆开写清楚，反而让架构讨论和排错更聚焦。下一步我会围绕真实研究问题补齐跨文反例查证和独立用户盲测，用真实使用结果检验这套架构的价值。
+
+**李思远**：【待成员结合本人在项目中的实际分工、遇到的具体问题与改进体会补充】
+
+**李嘉**：【待成员结合本人在项目中的实际分工、遇到的具体问题与改进体会补充】
+
+**王博文**：【待成员结合本人在项目中的实际分工、遇到的具体问题与改进体会补充】
+
 # 附录　关键实现与图像来源
 
-下面两行摘自阅读状态存储的版本判断<sup>[39](#ref-39)</sup>。前一步已经在写事务内读出当前版本；条件不符时退出，后续更新便不会发生。收藏和滚动位置是不同的动作，后者才依赖当时所读的版面。
+## 附录A　核心边界关键代码节选
+
+以下四段代码均直接节选自本仓库已通过测试的核心模块，对应第3章与第4章讨论的版本事务一致性、UTF-16批注核验、双文摘录幂等及课程离线隔离边界。
+
+**1. 同事务阅读位置版本检查**（`app/src/getinfo/workbench/store.py`，`WorkbenchStore.set_state`）<sup>[39](#ref-39)</sup>。写事务开始后先读出当前版本；只有包含滚动位置`position`时才强制比对版本一致，不符则拒绝写入，避免旧页延迟上报污染新版，同时不影响收藏与已读状态。
 
 ```python
-if "position" in patch and patch.get("versionId") != row[0]:
-    raise ValueError("reading position version mismatch")
+with self.connection() as conn:
+    conn.execute("BEGIN IMMEDIATE")
+    row = conn.execute("SELECT version_id FROM wb_items WHERE id=?", (event_id,)).fetchone()
+    if row is None:
+        raise KeyError(event_id)
+    if "position" in patch and patch.get("versionId") != row[0]:
+        raise ValueError("reading position version mismatch")
 ```
+
+**2. UTF-16码元批注选区校验与双阶段版本锁**（`app/src/getinfo/workbench/store.py`，`WorkbenchStore.create_annotation`）。服务端按浏览器`Range`语义将段落编码为`utf-16-le`切片解码，拒绝越界、拆分代理对及摘录失配，并在写事务内再次核对当前版本未变。
+
+```python
+utf16 = block.encode("utf-16-le")
+if start < 0 or end <= start or end * 2 > len(utf16):
+    raise ValueError("annotation offset out of range")
+selected = utf16[start * 2:end * 2].decode("utf-16-le")
+if selected != payload["quoteText"]:
+    raise ValueError("annotation quote does not match source")
+with self.connection() as conn:
+    conn.execute("BEGIN IMMEDIATE")
+    current = conn.execute("SELECT version_id FROM wb_items WHERE id=?", (event_id,)).fetchone()
+    if not current or current[0] != item["versionId"]:
+        raise ValueError("annotation version changed during save")
+```
+
+**3. 双文唯一段落摘录与请求幂等检查**（`app/src/getinfo/workbench/reading_note_tool.py`，`create_note`）。按`request_id`查重：同选材幂等返回原文档，换选材返409；新请求须先校验两份显式选中的不同版本，再显式标记`modelUsed=False`落库。
+
+```python
+with stream.store.connection() as db:
+    db.execute("BEGIN IMMEDIATE")
+    existing = db.execute("SELECT document FROM wb_stream_note WHERE request_id=?",
+                          (str(request.requestId),)).fetchone()
+    if existing:
+        note = json.loads(existing[0])
+        if [(e["itemId"], e["versionId"]) for e in note["excerpts"]] != [(r.itemId, r.versionId) for r in refs]:
+            raise HTTPException(409, "Request ID already used for a different selection")
+        return note
+```
+
+**4. 课程离线版私有目录保护与能力拦截**（`demo/src/course_preview.py`，`create_course_app`）。启动期拒绝指向私有主应用目录，运行期中间件仅放行批注创建，对其他全部`POST /api/*`返回403。
+
+```python
+private_root = (Path.home() / ".local/share/getinformation").resolve()
+if root.is_relative_to(private_root):
+    raise ValueError("Course state must stay outside the private product runtime")
+
+@app.middleware("http")
+async def course_boundary(request, call_next):
+    path = request.url.path.rstrip("/")
+    allowed_annotation = bool(re.fullmatch(r"/api/v1/workbench/events/[^/]+/annotations", path))
+    if request.method == "POST" and path.startswith("/api/") and not allowed_annotation:
+        return JSONResponse({"error": {"code": "course_capability_disabled",
+            "message": "Course preview: live acquisition and native execution are disabled."}}, status_code=403)
+    return await call_next(request)
+```
+
+## 附录B　图像来源与许可说明
 
 图1-1的历史收盘价与事件出处见第1章。黄仁勋照片摄于2024年，摄影Peter Dasilva，© European Union；图片取自Wikimedia Commons<sup>[40](#ref-40)</sup>，按CC BY 4.0<sup>[41](#ref-41)</sup>裁切、缩放用于人物识别。图2-3与图2-4取自最新版公开阅读原型，分别为原文阅读与材料核对的实屏。图2-5裁自Dao-AILab公开的FlashAttention基准图面板a；对应版本的实验代码<sup>[42](#ref-42)</sup>和BSD三条款许可<sup>[43](#ref-43)</sup>可查。图1-4的影像取自Salim等论文原图2a，按[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)裁切并缩放；统计图为据公开结果重绘。图1-5为Palantir官方架构原图，署名和图内标记保留，来源见〔64〕。其余结构与流程图围绕本文案例绘制。
 
@@ -521,7 +744,7 @@ if "position" in patch and patch.get("versionId") != row[0]:
 
 <a id="ref-36"></a>〔36〕[课程Gitee｜阅读程序源码与安装说明](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/366cbf2ee0684cf8e59059e744d6c68e459b49ff/implementation/orbisarium-reader)
 
-<a id="ref-37"></a>〔37〕[Orbisarium｜产品源码（需授权）](https://github.com/GeorgeMENGLeMon/orbisarium)
+<a id="ref-37"></a>〔37〕[Orbisarium｜公开主仓库源码与文档](https://github.com/GeorgeMENGLeMon/orbisarium)
 
 <a id="ref-38"></a>〔38〕[Orbisarium｜版本与批注测试](https://github.com/GeorgeMENGLeMon/orbisarium/blob/ed9e44ea87541312332f064835c9d02f0393f32c/tests/test_workbench_reading_loop.py#L74)
 
