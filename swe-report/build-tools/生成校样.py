@@ -30,7 +30,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE if DEFAULT_SOURCE.is_file() else BASE/"报告校样.md")
 parser.add_argument("--outdir", type=Path, default=BASE)
 parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="学校原始Word封面模板路径")
-parser.add_argument("--date", default="2026年12月6日", help="团队稿封面报告日期（仅 --team-wps 生效）")
+parser.add_argument("--date", default="2026年12月7日", help="团队稿封面报告日期（仅 --team-wps 生效）")
 parser.add_argument("--team-wps", action="store_true", help="生成团队DOCX，由WPS更新目录并导出PDF，不启动Word")
 parser.add_argument("--office-vectors", type=Path, help="使用印刷插图脚本生成的矢量副本；未指定时采用高分辨率PNG")
 args=parser.parse_args()
@@ -104,12 +104,12 @@ section_end = doc.paragraphs[29]._p
 for node in list(section_end.itersiblings()):
     if node is not end:
         doc._element.body.remove(node)
-values = {8:"Orbisarium多源研究观测台",14:"数据科学2402班",15:"待确认",
-          16:"U202312140",17:"蒙志侨",18:"待补",19:"李思远",
-          20:"待补",21:"李嘉",22:"待补",23:"王博文",
-          24:"冯琪",25:"2026年12月5日（校样）"}
+values = {8:"Orbisarium多源研究观测台",14:"数据科学2402班",15:"智能软件研究小组",
+          16:"U202312140",17:"蒙志侨",18:"U202410035",19:"李思远",
+          20:"U202414631",21:"李嘉",22:"U202414609",23:"王博文",
+          24:"冯琪",25:"2026年12月7日（校样）"}
 if args.team_wps:
-    values.update({8:"Orbisarium：主动研究伙伴",14:"数据科学2401班、2402班",15:"Orbisarium",18:"",20:"",22:"",25:args.date})
+    values.update({8:"Orbisarium：主动研究伙伴",14:"数据科学2401班、2402班",15:"智能软件研究小组",25:args.date})
 for idx, value in values.items():
     p=doc.paragraphs[idx]
     r=p.runs[-1]
@@ -230,6 +230,38 @@ def strip_run_bold(p_el):
                 rpr.remove(el)
 
 
+def format_citations(node_el):
+    """Convert Pandoc citation markers 〔N〕 to standard academic half-width [N]."""
+    for hl in node_el.iter(qn("w:hyperlink")):
+        anchor = hl.get(qn("w:anchor")) or ""
+        if not anchor.startswith("ref-"):
+            continue
+        for r in hl.iter(qn("w:r")):
+            for t in r.iter(qn("w:t")):
+                if t.text:
+                    t.text = re.sub(r"〔(\d+)〕", r"[\1]", t.text)
+            rpr = r.find(qn("w:rPr"))
+            if rpr is None:
+                rpr = elem("rPr")
+                r.insert(0, rpr)
+            rs = rpr.find(qn("w:rStyle"))
+            if rs is not None:
+                rpr.remove(rs)
+            set_prop(rpr, "rFonts", ascii=LATIN, hAnsi=LATIN, cs=LATIN, eastAsia=SONG)
+            set_prop(rpr, "color", val="111111")
+            set_prop(rpr, "u", val="none")
+            set_prop(rpr, "vertAlign", val="superscript")
+    for bms in node_el.iter(qn("w:bookmarkStart")):
+        if (bms.get(qn("w:name")) or "").startswith("ref-"):
+            sib = bms.getnext()
+            while sib is not None and sib.tag != qn("w:bookmarkEnd"):
+                if sib.tag == qn("w:r"):
+                    for t in sib.iter(qn("w:t")):
+                        if t.text:
+                            t.text = re.sub(r"〔(\d+)〕", r"[\1]", t.text)
+                sib = sib.getnext()
+
+
 def build_code_card(code_paras, tok_styles):
     tbl = elem("tbl")
     tblPr = elem("tblPr")
@@ -300,10 +332,10 @@ def build_code_card(code_paras, tok_styles):
 
 with TemporaryDirectory() as tmp:
     path=Path(tmp)/"body.docx"
-    # Pandoc discards raw HTML tags in DOCX; use native superscripts and bookmark spans.
+    # Pandoc discards raw HTML tags in DOCX; use unambiguous temporary tokens converted to [N] in OOXML.
     source=SRC.read_text(encoding="utf-8")
     source=re.sub(r'<sup>\[(\d+)\]\(#ref-\1\)</sup>',r'^[〔\1〕](#ref-\1)^',source)
-    source=re.sub(r'<a id="ref-(\d+)"></a>〔\1〕',r'[〔\1〕]{#ref-\1}',source)
+    source=re.sub(r'<a id="ref-(\d+)"></a>(?:\[\1\]|〔\1〕)\s*',r'[〔\1〕]{#ref-\1} ',source)
     subprocess.run(["pandoc","-f","markdown-implicit_figures","--highlight-style=kate","-o",str(path)],input=source, text=True,cwd=SRC.parent,check=True)
     body=Document(path)
     tok_styles={}
@@ -362,6 +394,7 @@ with TemporaryDirectory() as tmp:
                         raise ValueError("未适配的文档关系："+rel.reltype)
                     relations[rel_id]=new
                 e.set(key,relations[rel_id])
+        format_citations(copy)
         if copy.tag==qn("w:tbl"):
             tbl_ps=list(copy.iter(qn("w:p")))
             def _is_src(p0):
@@ -434,12 +467,24 @@ with TemporaryDirectory() as tmp:
                 strip_run_bold(copy)
                 if copy.find("w:pPr/w:numPr",copy.nsmap) is not None:
                     p.paragraph_format.first_line_indent=Pt(0)
-                elif in_refs and p.text.strip().startswith("〔"):
-                    p.paragraph_format.first_line_indent=Pt(0)
+                elif in_refs and p.text.strip().startswith(("[", "〔")):
+                    p.paragraph_format.left_indent=Pt(24)
+                    p.paragraph_format.first_line_indent=Pt(-24)
                     p.paragraph_format.line_spacing=1.25
                     p.paragraph_format.space_after=Pt(2)
-                    for r in p.runs:
-                        face(r,SONG,10.5,False)
+                    for r_el in copy.iter(qn("w:r")):
+                        rpr=r_el.find(qn("w:rPr"))
+                        if rpr is None:
+                            rpr=elem("rPr")
+                            r_el.insert(0,rpr)
+                        rs=rpr.find(qn("w:rStyle"))
+                        if rs is not None:
+                            rpr.remove(rs)
+                        set_prop(rpr,"rFonts",ascii=LATIN,hAnsi=LATIN,cs=LATIN,eastAsia=SONG)
+                        set_prop(rpr,"color",val="111111")
+                        set_prop(rpr,"sz",val=21)
+                        set_prop(rpr,"szCs",val=21)
+                        set_prop(rpr,"u",val="none")
         else:
             flush_code()
             end.addprevious(copy)

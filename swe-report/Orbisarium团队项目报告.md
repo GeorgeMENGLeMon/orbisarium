@@ -6,7 +6,7 @@ project-title: "Orbisarium：主动研究伙伴"
 
 ## 1.1　信息膨胀的时代
 
-早晨翻开资讯流，央行刚公布利率决定，科技公司的财报还没读完，一家实验室的新模型又已登上评测榜。等到真正想弄清这项进展的来龙去脉，却发现手边三篇报道引用的竟是同一张图；若再追问“它到底进步在哪儿”，仍得回到原始实验，逐项核对测的是训练还是推理、用的是哪一代芯片。AI让一份外文材料更容易读懂，也让同一段话更容易被转述十次。消息多了，能拿来判断的依据却未必多了。
+早晨翻开资讯流，一家实验室刚放出新的模型评测，开源社区还在讨论昨晚发布的推理框架，科技公司的季度财报与算力投入数据又紧跟着刷屏。点开热榜上的几篇解读，却发现彼此引用的竟是同一张曲线图；真想弄清一项进展到底进步在哪儿，仍得退回原始论文与技术公告，逐项核对测的是训练还是推理、用的是哪一代芯片。AI让一份外文材料更容易读懂，也让同一段话更容易被转述十次。消息多了，能拿来判断的依据却未必多了。
 
 拿英伟达那几周的股价来说。2026年11月12日，公司公布黄仁勋辞去首席执行官职务<sup>[1](#ref-1)</sup>。前一天还收在173.73美元的股票，到11月20日只剩125.53美元。对于从人事新闻开始关注这段行情的读者，“创始人走了，市场失去信心”是个自然的解释。但如果暂且把这条新闻放在一边，同一段时间还有什么值得看？
 
@@ -54,7 +54,7 @@ Transformer刚出现时，往哪条路投入算力，也不是一道已有答案
 
 第三份是经济账。瑞典研究者模拟了每千人多年接受筛查的成本：在其基本情形下，减少人工阅片约省下2.07万欧元，软件许可却约需2.08万欧元。模型估计的整体收益还包括后续诊疗，不能只看少读了多少张片。<sup>[47](#ref-47)</sup>第四份是技术和临床证据：瑞典ScreenTrustMRI研究从X线筛查阴性的人群中，以影像风险评分选出一小部分接受补充检查；2024年的论文报告，完成MRI的559人中检出36例癌症。<sup>[60](#ref-60)</sup>这个分母是实际完成MRI的入选者，不是所有参加常规筛查的人。
 
-美国的告知规则并不适用于瑞典的采购决策，两地的材料却提醒工程团队去看模型之外的同一处空白：即使软件提示了风险，谁来复核、谁负责跟进，提示出错或没有人接手时又由谁发现？由此值得带去和筛查中心核对的问题是：在MRI名额有限、转诊仍须医生确认时，能不能让中心看清，从风险提示、人工复核到真正完成检查，哪些人在哪一步等待，投入的名额最后换来了什么？ 生物学解释谁容易被漏掉，法规解释谁会收到信息，成本解释为什么不能一律加查，试验说明选择性加查值得继续研究。少了其中任何一面，做出来的产品都可能只优化了一个数字。
+美国的告知规则并不适用于瑞典的采购决策，两地的材料却提醒工程团队去看模型之外的同一处空白：即使软件提示了风险，谁来复核、谁负责跟进，提示出错或没有人接手时又由谁发现？由此值得带去和筛查中心核对的问题是：在MRI名额有限、转诊仍须医生确认时，能不能让中心看清，从风险提示、人工复核到真正完成检查，哪些人在哪一步等待，投入的名额最后换来了什么？生物学解释谁容易被漏掉，法规解释谁会收到信息，成本解释为什么不能一律加查，试验说明选择性加查值得继续研究。少了其中任何一面，做出来的产品都可能只优化了一个数字。
 
 如下图所示，四条线索汇成的是一个待验证的设想，还需要到筛查中心核对实际流程。
 
@@ -151,7 +151,7 @@ Table: 表1-2　Orbisarium的NABCD模型分析
 | C（Competitors 竞争） | 通用对话AI擅长单次生成却难固化版本血缘与审计边界；传统文献/RSS工具缺少跨源核验与原生Agent协作；Palantir Ontology面向大型企业而非个人研究 | 第1.5节与ChatGPT/Claude、Watson及Palantir对照 |
 | D（Delivery 推广） | 以零密钥开源本地免费版建立科研与工程早期用户口碑，提供可离线独立复验的演示环境与透明文档，中长期再按真实中断痛点演进可选云端托管 | 本机核心永久免费，云端托管为目标假设 |
 
-从软件工程可行性看，该项目在技术、经济与操作三个维度均具备扎实落地基础。在技术可行性上，系统复用React 19、TypeScript、FastAPI、Pydantic与SQLite等成熟开源技术栈，无需在首轮引入分布式图库或重型运维集群；不可变原件外置落盘配合SQLite事务版本锁、双端关系索引与UTF-16锚点校验，已经在本机实测中实现毫秒级响应与严格一致性，且推理层通过抽象运行时接口与外部模型解耦，既支持本地Ollama也兼容主流云端API。在经济可行性上，核心工作台完全开源免费运行于用户个人计算机，不产生强制服务器托管成本；仅当用户主动接入商业模型API时由其自有账户按量结算，避免团队前期背负高额算力开销，同时内置失败关闭预算账本防止失控扣费。在操作可行性上，系统不强迫用户迁移既有阅读习惯或一次性导入全部资料，先以“单篇原文查证与批注”实现开箱即用，再随资料积累自然过渡到多源对照与受控Agent协助；离线演示版更将部署收束为三条命令，显著降低了初次上手与独立验证门槛。
+从软件工程可行性看，该项目在技术、经济与操作三个维度均具备扎实落地基础。在技术可行性上，系统复用React 19、TypeScript、FastAPI、Pydantic与SQLite等成熟开源技术栈，无需在首轮引入分布式图库或重型运维集群；不可变原件外置落盘配合SQLite事务版本锁、双端关系索引与UTF-16锚点校验，已经在本机实测中实现毫秒级响应与严格一致性，且推理层通过抽象运行时接口与外部模型解耦，既支持本地Ollama也兼容主流云端API。在经济可行性上，核心工作台完全开源免费运行于用户个人计算机，不产生强制服务器托管成本；仅当用户主动接入商业模型API时由其自有账户按量结算，避免团队前期背负高额算力开销，同时内置失败关闭预算账本防止失控扣费。在操作可行性上，系统不强迫用户迁移既有阅读习惯或一次性导入全部资料，先以“单篇原文查证与批注”实现开箱即用，再随资料积累自然过渡到多源对照与受控Agent协助；便携启动入口与离线演示版更将部署收束为一键运行或三条本地命令，显著降低了初次上手与独立验证门槛。
 
 # 2　需求分析与使用体验
 
@@ -227,7 +227,7 @@ Table: 表2-2　从单点深挖到时代机遇发现的三层研究需求与实�
 
 ## 2.2　从问答机器人到系统原生Agent：入口与权限边界
 
-步入人工智能Agent时代之后，用户对软件内嵌AI的期待已经发生本质变化。过去不少产品只是在侧边栏挂一个聊天窗口（Chatbot），或者靠检索增强和轻量微调给模型灌入几页“软件使用手册”，结果助手只会用嘴回复“你可以到右上角点击某个按钮”，既看不懂当前工作台里打开了哪一版原文、挂着哪些未决问题与批注，也无法真正调用应用本身的能力。用户真正强烈需要的，是一个深度理解App自身结构与业务状态、并能在受控权限内直接操作软件能力的原生Agent——它懂时间线、懂不可变版本与段落锚点、懂实体目录与局部关系图，不仅能结合当前阅读上下文做跨文核验，还能替读者检索并调取库内资料、比对新旧版本、组织关注对象、挂载待核线索并沉淀可回跳的研究笺草稿，而不是站在软件门外隔空答疑的“外挂客服”。
+步入人工智能Agent时代之后，用户对软件内嵌AI的期待已经发生本质变化。过去不少产品只是在侧边栏挂一个聊天窗口（Chatbot），或者靠检索增强和轻量微调给模型灌入几页“软件使用手册”，结果助手只会以纯文本回复“你可以到右上角点击某个按钮”，既看不懂当前工作台里打开了哪一版原文、挂着哪些未决问题与批注，也无法真正调用应用本身的能力。用户真正强烈需要的，是一个深度理解App自身结构与业务状态、并能在受控权限内直接操作软件能力的原生Agent——它懂时间线、懂不可变版本与段落锚点、懂实体目录与局部关系图，不仅能结合当前阅读上下文做跨文核验，还能替读者检索并调取库内资料、比对新旧版本、组织关注对象、挂载待核线索并沉淀可回跳的研究笺草稿，而不是站在软件门外隔空答疑的“外挂客服”。
 
 正因为这个Agent被赋予了理解与操作App本身的能力，交互入口与权限边界就必须设计得更加严密，绝不能做成失控的黑盒接管。回到前述值班工程师对照Azure与OpenAI材料的场景：当他决定借助研究助手介入对照时，交互应当从眼前正在读的原文自然展开，而不是跳去一个脱离语境的空白聊天框。他从阅读页唤起助手，提出明确委托：“结合这段基准和我上次存下的值班案例，帮我看清哪些等待环节可能缩短，哪些目前还缺乏数据。”在真正执行前，工作台先清晰列出本次授权涉及的对象清单——当前材料的标题、来源与精确版本、工程师划出的基准段落、从收藏中选中的OpenAI原文以及勾选附带的旧疑问笔记，并允许随时移除其中任意一项。浏览器里同时开着的其他标签页，绝不会只因“处于打开状态”就被静默带入这次任务。
 
@@ -263,7 +263,7 @@ Table: 表2-2　从单点深挖到时代机遇发现的三层研究需求与实�
 
 面板中部的回执清晰显示为「已核对 2 个版本」，且复选框在核对完成后会自动复位为未勾选状态，确保下一次操作仍须重新确认资料范围。这条回执的含义被严格限定为两份材料的身份与版本已核对一致，绝不代表助手已经读完正文或替读者验证了结论。若工程师眼下只需把两处关键出处固定下来以便日后回查，可在下方的「整理成资料笺」区选定OpenAI案例并点击「新建资料笺」；按钮右侧醒目标注着「本地原文摘录 · 未调用模型」，将确定性原文摘录（`modelUsed=false`）与语言模型分析彻底区隔开来。
 
-需要坦诚指出的是，这版Ion界面仅代表早期工程验证阶段的落后版本形态。在早期联调与功能验证期，为了把每一条权限隔离、版本校验与选材契约都摊开在台面上便于逐项核查，面板刻意铺陈了多层复选框、下拉框与分步按钮——这虽然便于验证底层逻辑无误，却离真正优雅的日常使用体验仍有明显距离。对照2026年Grok Bot<sup>[65](#ref-65)</sup>、OpenAI Dots<sup>[67](#ref-67)</sup>等新一代Agent产品所揭示的交互共识，当代用户对应用的核心期待正强烈转向界面高度简化、流程直观且具备“一眼直觉感”。复杂性应当沉降到架构深处，而不应以密密麻麻的配置控件转嫁给读者。
+同时必须如实说明，这版Ion界面仍属于早期工程验证阶段的原型形态。在早期联调与功能验证期，为了把每一条权限隔离、版本校验与选材契约都摊开在台面上便于逐项核查，面板刻意铺陈了多层复选框、下拉框与分步按钮——这虽然便于验证底层逻辑无误，却离真正优雅的日常使用体验仍有明显距离。对照2026年Grok Bot<sup>[65](#ref-65)</sup>、OpenAI Dots<sup>[67](#ref-67)</sup>等新一代Agent产品所揭示的交互共识，当代用户对应用的核心期待正强烈转向界面高度简化、流程直观且具备“一眼直觉感”。复杂性应当沉降到架构深处，而不应以密密麻麻的配置控件转嫁给读者。
 
 因此，在目标产品形态中，Ion将被重塑为简洁优雅、近乎零学习负担的统一总控Agent入口（目标设计）。在普通用户的视野里，后端的SQLite三轴关系表、不可变原件仓、索引优化、局部关系图排布、受控工具路由以及Kernel调度与修订算法全部隐于幕后——读者完全不需要理解数据库或后台多步Agent是如何运转的；Ion本身就是用户望向整套软件内部的“眼睛”与总管。使用者只需以极简的自然指令或一键快捷动作表达意图（例如“对比库里上次存的值班案例和眼前这篇公告”“把最近关注的芯片微架构新动态里真正补充了实验条件的挑出来”），总控Agent便在既定权限边界内替用户透视、检索、管理并调取App内部的原文版本、批注、实体关系与待核问题；只有在涉及跨范围授权、数据外发或正式结论审阅的关键节点时，才弹出克制直观的轻量确认卡片。
 
@@ -273,7 +273,7 @@ Table: 表2-2　从单点深挖到时代机遇发现的三层研究需求与实�
 
 ## 2.5　读懂一项结果，需要哪些上下文
 
-无论前台Ion与局部关系图演进得多么简洁直观，研究工作台替用户省下的精力都绝不能以“隐去实验前提与条件裂缝”为代价——恰恰相反，前台越直觉，底层对结果上下文的约束就越要严格，这正是第2.1节单点深挖与多源验真的落脚点。顺着刚才在Azure原文中定位到的基准说明，工程师的第一步并不是直接记下“快了1.5倍”，而是把被标题省略的限定条件补全：微软在自家基准测试里，将Cobalt 200与Cobalt 100对照，报告部分AI Agent工具执行类负载的性能最高达到对照组的1.5倍<sup>[25](#ref-25)</sup>。“最高”不代表典型或平均表现，“工具执行”也远不等于从接警到确认恢复的全流程。要判断这组数字对自己团队有多少参考价值，他必须接着追问：测试跑的究竟是什么任务，两组虚拟机的规格与并发压力是否对等，衡量指标是单位时间吞吐量还是单次调用延迟。凡是原文没有交代的前提，在笔记里都应老老实实记作未知，绝不能用自家线上配置去替原文补齐假设。
+无论前台Ion与局部关系图演进得多么简洁直观，研究工作台替用户省下的精力都绝不能以“隐去实验前提与条件裂缝”为代价——恰恰相反，前台越直觉，底层对结果上下文的约束就越要严格，这正是第2.1节单点深挖与多源验真的落脚点。回到刚才在Azure原文中定位到的基准说明，工程师的第一步并不是直接记下“快了1.5倍”，而是把被标题省略的限定条件补全：微软在自家基准测试里，将Cobalt 200与Cobalt 100对照，报告部分AI Agent工具执行类负载的性能最高达到对照组的1.5倍<sup>[25](#ref-25)</sup>。“最高”不代表典型或平均表现，“工具执行”也远不等于从接警到确认恢复的全流程。要判断这组数字对自己团队有多少参考价值，他必须接着追问：测试跑的究竟是什么任务，两组虚拟机的规格与并发压力是否对等，衡量指标是单位时间吞吐量还是单次调用延迟。凡是原文没有交代的前提，在笔记里都应老老实实记作未知，绝不能用自家线上配置去替原文补齐假设。
 
 一份经得起推敲的性能基准应当交代哪些上下文？工程师从资料库里调出FlashAttention-2的经典性能对照图作为参照。该图清楚标明了测试硬件（A100 80GB）、掩码设置（不用因果掩码）与注意力头维度（64），横向列出从512到16k的序列长度，纵轴标明衡量的是注意力前向加反向的计算吞吐率（TFLOPs/s）而非端到端请求延迟<sup>[26](#ref-26)</sup>。正因为五种实现处在完全一致的实验条件下，读者才能放心地在序列长度为4k处对照各根柱子——例如PyTorch约为45 TFLOPs/s，而FlashAttention-2达到约171 TFLOPs/s，且PyTorch在16k处出现显存溢出（OOM）。
 
@@ -337,7 +337,7 @@ Table: 表2-4　核心功能与非功能需求追踪矩阵
 
 动手划分模块之前，先要把第2章提炼出的需求压力转成架构约束。Orbisarium并非一个套在聊天接口上的信息聚合器，它要同时满足四项相互牵制的工程诉求：第一，本地优先与零门槛运行——日常阅读、批注与离线演示都必须在本机开箱即用，不依赖外部数据库服务、云账号或模型密钥；第二，人机双入口共用同一真相——读者在浏览器里的手工操作，与研究助手在获准后的工具调用，面对的必须是同一份版本记录，执行同一套权限校验与版本锁，避免前端写一套规则、助手另写一套脚本导致状态分裂；第三，客观原件与主观判断解耦——外部文章抓取入库后就应保持不可篡改，而阅读进度、段落批注、关联线索和研究草稿会不断演化，两者绝不能互相覆盖；第四，前端与模型皆可替换——未来无论迭代交互界面还是更换底层语言模型，都不必迁移或重写既有研究资料库。
 
-顺着这四项约束往外生长，系统的软件结构自然收束为三层协同结构：顶层是面向浏览器的展示层（Frontend）与HTTP接口网关（HTTP API），以及面向研究助手的类型化工具入口（Agent Tools）；中层以共享应用服务（App Services）作为唯一规则枢纽，向下协调阅读与批注（Reader）、证据与修订（Research）两个领域模块；底层则拆成结构化关系库（SQLite）与不可变原件文件目录（Source Files）两条持久化通道。
+围绕这四项约束展开，系统的软件结构自然收束为三层协同结构：顶层是面向浏览器的展示层（Frontend）与HTTP接口网关（HTTP API），以及面向研究助手的类型化工具入口（Agent Tools）；中层以共享应用服务（App Services）作为唯一规则枢纽，向下协调阅读与批注（Reader）、证据与修订（Research）两个领域模块；底层则拆成结构化关系库（SQLite）与不可变原件文件目录（Source Files）两条持久化通道。
 
 ![图3-1　系统设计：界面、服务与存储](design-media/team-showcase-04-system-design.png)
 
@@ -392,7 +392,7 @@ Table: 表2-4　核心功能与非功能需求追踪矩阵
 
 图3-3　数据流：原文、版本与研究草稿
 
-刻意设置D1与D2两个彼此独立的数据存储，是整个系统防止状态串味的关键设计。一旦外部出版方修订了论文或博客，系统只需在D1中追加新版本，D2里先前写下的笔记与判断仍然稳稳指向当初读过的初版；反过来，当读者推翻自己上个月的看法、修订研究笺时，变化只作为新记录追加进D2，绝不会修改D1里的任何原始文件。顺着“界面可替换、核心服务复用、存储单一真源”的架构划分，仓库代码最终收束为六个清晰职责域，表3-1列出各域的依赖方向、核心源码路径与当前工程状态，其中课程离线版仅在装配入口层裁剪能力，不维护另一套平行的存储实现。
+刻意设置D1与D2两个彼此独立的数据存储，是整个系统防止状态串味的关键设计。一旦外部出版方修订了论文或博客，系统只需在D1中追加新版本，D2里先前写下的笔记与判断仍然稳稳指向当初读过的初版；反过来，当读者推翻自己上个月的看法、修订研究笺时，变化只作为新记录追加进D2，绝不会修改D1里的任何原始文件。基于“界面可替换、核心服务复用、存储单一真源”的架构划分，仓库代码最终收束为六个清晰职责域，表3-1列出各域的依赖方向、核心源码路径与当前工程状态，其中课程离线版仅在装配入口层裁剪能力，不维护另一套平行的存储实现。
 
 Table: 表3-1　系统核心模块职责、代码位置与实现状态
 
@@ -445,7 +445,7 @@ Table: 表3-2　同一份资料支持的三种查询
 
 图3-5　阅读入口可以换版，旧引文仍属于初版
 
-哪怕旧段落在V2里已被整段删去，保留原本的摘录文本与V1版本线索，也远比自作聪明地模糊跳到新版里一句长得像的话更可靠。落到SQLite实现层面，阅读入口表只维护当前材料指向的最新版本，而批注表额外固化了`version_id`、正文指纹`body_hash`、段落标识、选区起止偏移与原始摘录文本。当读者圈选一段夹杂中文、标点或表情符号的文字时，服务端严格按照浏览器`Range`使用的UTF-16码元计算偏移，再与提交的摘录逐字核对，确保坐标不偏不倚。滚动阅读位置的持久化则面临另一类并发隐患：如果页面正准备上报旧版本的滚动高度，恰好后台刷新把条目换成了V2，读取当前版本与写入位置只要分在两次操作里，旧高度就会张冠李戴地写到新文章上。因此服务端强制在同一个`BEGIN IMMEDIATE`写事务内先查当前版本再校验写入。需要坦诚说明的是，同一原始版本在清洗器升级并重新分段后，如何跨重启无损重锚到完全一致的句子，目前仍是这套机制的已知边界。
+哪怕旧段落在V2里已被整段删去，保留原本的摘录文本与V1版本线索，也远比自作聪明地模糊跳到新版里一句长得像的话更可靠。落到SQLite实现层面，阅读入口表只维护当前材料指向的最新版本，而批注表额外固化了`version_id`、正文指纹`body_hash`、段落标识、选区起止偏移与原始摘录文本。当读者圈选一段夹杂中文、标点或表情符号的文字时，服务端严格按照浏览器`Range`使用的UTF-16码元计算偏移，再与提交的摘录逐字核对，确保坐标不偏不倚。滚动阅读位置的持久化则面临另一类并发隐患：如果页面正准备上报旧版本的滚动高度，恰好后台刷新把条目换成了V2，读取当前版本与写入位置只要分在两次操作里，旧高度就会张冠李戴地写到新文章上。因此服务端强制在同一个`BEGIN IMMEDIATE`写事务内先查当前版本再校验写入。同时仍有一项已知边界：同一原始版本在清洗器升级并重新分段后，如何跨重启无损重锚到完全一致的句子，尚待后续版本演进。
 
 ### 3.2.2　核心数据库ER模型与持久化表结构
 
@@ -484,13 +484,13 @@ Table: 表3-4　四张核心表关键数据项与SQLite字段类型定义
 
 ### 3.2.3　查询加速策略、索引设计与真实数据流对照
 
-要让单机SQLite在资料持续累积后仍能维持毫秒级阅读与关系查证，不能只靠主键查询，而必须顺着真实高频访问路径精确定制索引结构。源码中围绕时间线扫描、批注切分、任务去重与实体关系遍历部署了五类核心加速机制：
+要让单机SQLite在资料持续累积后仍能维持毫秒级阅读与关系查证，不能只靠主键查询，而必须紧扣真实高频访问路径精确定制索引结构。源码中围绕时间线扫描、批注切分、任务去重与实体关系遍历部署了五类核心加速机制：
 
 - 时间线倒序复合索引（`wb_items_time(captured_at DESC, id)`）：首页时间线与分页刷新天然按收录时间倒序拉取。将`captured_at DESC`与稳定主键`id`组成复合索引后，SQLite无需临时排序即可直接按索引顺序分页；即便多篇文章在同一秒入库，也能凭借第二键`id`保持翻页顺序完全稳定、不重不漏。
 - 批注三列版本复合索引（`wb_annotations_event(event_id, version_id, body_hash)`）：每次点开文章都要加载该条目的全部批注，并立刻区分哪些匹配当前正文指纹、哪些属于换版后的`stale`待核批注。该三列复合索引让查询在单次B树范围定位中直接命中目标条目及其版本批注，避免全表扫描。
 - 任务队列部分唯一索引（`wb_active_job ON wb_jobs(dedup_key) WHERE status IN ('queued','running')`）：如果对`dedup_key`建普通唯一索引，同一来源刷新成功一次后就再也无法再次触发；而采用SQLite部分唯一索引后，系统既能在数据库层原子阻止同一URL或来源重复入队，又允许历史已完成或失败的任务记录完整留档供健康诊断。
 - 关系边双端复合索引（`idx_entity_edges_from(from_entity_id, edge_type)`与`idx_entity_edges_to(to_entity_id, edge_type)`）：研究查证既要查“某实体发出了哪些关联”（出边），也要查“哪些机构或事件指向了该实体”（入边）。在关系表两端分别建立带边类型的复合索引后，无需额外部署图数据库，单机SQLite即可在毫秒级完成一跳及两跳双向邻域检索；再配合目录索引`wb_directory_entity(entity_id)`与证据块索引`idx_document_blocks_doc(document_id, block_index)`，可从实体档案直接穿透到原始段落。
-- 大文本外置与指纹/幂等唯一索引：原始HTML与清洗正文按哈希独立落盘，防止大字段撑爆SQLite内存页缓存；同时利用`wb_stream_note.request_id UNIQUE`与`source_document_versions_v2`内容指纹实现去重与幂等保护。当单机资料规模向十万乃至百万版本演进时，再引入SQLite FTS5全文倒排索引并按统一查询集实测冷热延迟与重建开销。
+- 大文本外置与指纹/幂等唯一索引：原始HTML与清洗正文按哈希独立落盘，防止大字段撑爆SQLite内存页缓存；同时利用`wb_stream_note.request_id UNIQUE`与`source_document_versions_v2`内容指纹实现去重与幂等保护。当单机资料规模向十万乃至百万版本演进时，再依托SQLite FTS5全文倒排索引按统一查询集实测冷热延迟与重建开销。
 
 抽象的数据流与表结构究竟怎样承载真实世界里的跨领域线索？把第1章2026年11月英伟达股价波动的真实材料（黄仁勋离任与复职公告、Nebius新泽西机房延期股东信、CoreWeave利息费用财报）沿着系统四个处理阶段逐列展开，就能清楚看见每一步抽象操作对应的具体落库记录。
 
@@ -514,7 +514,7 @@ Table: 表3-4　四张核心表关键数据项与SQLite字段类型定义
 
 为了让每一次重开同一实体的关系图都具备可预期的空间记忆，画布刻意放弃了每次刷新都会随机抖动的力学模拟，改由`layout.ts`执行确定性径向排布：节点按标签优先级、度数与稳定ID排序，6个以内节点采用精选方位角，超过6个则按黄金角（137.508°）均匀展开，并在落位前通过Canvas实测文本像素宽高构造包围盒，执行`overlaps()`碰撞检测与线段距检查，确保标签不互压、不糊边；同时借助`GraphMemory`保存用户的缩放视口与选中态，切换标签返回时画布纹丝不动。点击画布上任意一条边（例如选中橙色虚线“Nebius新泽西机房→NVIDIA”），右侧的`RelationInspector`面板立刻展开该边的认识论状态、绑定版本坐标与原始摘录片段，点击底部回跳按钮即可直达`ResearchSource`原版正文并高亮原句，真正把关系可视化从“装饰性图谱”变成了可点击查证的证据导航器。
 
-在底层数据归属上，关系图严格恪守只读投影原则，绝不另建第二套独立的图数据库真相源。同一份SQLite底层事实向上支持四种读取视角：知识视角（谁提出或使用了哪项方法）、证据视角（哪一版哪一段支持或反驳哪次修订）、研究进度视角（什么问题未解、什么可复用、当前卡在哪里）与个人关注视角（为什么与用户关注对象及自身约束有关）。画布里的空间距离与径向或圆环位置只服务于探索与防重叠，绝不代表因果关系或证据强度；报道链接原始论文的`source_link`边也仅标明引用来源，绝不等同于独立复现。需要说明的是，局部关系图已在主工程统一阅读界面（`GraphModal.tsx`静态黄金角径向排布）与`orbi-run`便携阅读流（`EntityGraphCanvas`及待合入迭代中的`EntityGraphViewport`确定性种子静态收敛可拖拽画布）中落地一跳可视化与契约测试，面向全库多中心交互星图的演进仍属于后续目标设计，而离线课程版则按轻量定位保留目录与来源核查，不默认挂载探索式假设图谱。
+在底层数据归属上，关系图严格恪守只读投影原则，绝不另建第二套独立的图数据库真相源。同一份SQLite底层事实向上支持四种读取视角：知识视角（谁提出或使用了哪项方法）、证据视角（哪一版哪一段支持或反驳哪次修订）、研究进度视角（什么问题未解、什么可复用、当前卡在哪里）与个人关注视角（为什么与用户关注对象及自身约束有关）。画布里的空间距离与径向或圆环位置只服务于探索与防重叠，绝不代表因果关系或证据强度；报道链接原始论文的`source_link`边也仅标明引用来源，绝不等同于独立复现。就现阶段边界而言，局部关系图已在主工程统一阅读界面（`GraphModal.tsx`静态黄金角径向排布）与`orbi-run`便携阅读流（`EntityGraphCanvas`径向局部图，并同步迭代确定性种子静态收敛的可拖拽画布交互）中落地一跳可视化与契约测试，面向全库多中心交互星图的演进仍属于后续目标设计，而离线课程版则按轻量定位保留目录与来源核查，不默认挂载探索式假设图谱。
 
 ## 3.3　Agent研究编排、受控执行与核心算法
 
@@ -532,7 +532,7 @@ Table: 表3-4　四张核心表关键数据项与SQLite字段类型定义
 
 在更复杂的跨领域场景下，目标设计允许把一个大问题拆成多条并行推进的调查线，并让一条线的发现动态调整另一条线的检索方向。回到第1章的英伟达行情案例，客户线一旦查到具体机房项目与预计投用时间，便可把这两项条件同步交给供应线核查设备交付、交给能源线核查并网进度。多条调查线共享的是同一核心问题、目标对象、时间窗口、精确材料版本与待核矛盾，绝不把某一条线的未证实推测当成另一条线的前提；各线独立保存原句与反例，同源公告衍生的多篇转载只折算为一份证据。各线汇合前须先核对三件事：谈的是不是同一对象、同一时间区间、同一统计口径？口径一致时，把双方有出处的事实并列呈现，再单独标明它们之间可能的因果联系；条件冲突则保留分歧，必要时重新打开先前排除的解释。需要补抓公开网页时，统一交由采集器取回、清洗并入库成只读版本，不能拿搜索引擎摘要充当全文；遇到“哪些实验采用相同硬件”这类跨文筛选，则先由检索增强生成（RAG）在获准范围内召回候选片段，再由只读分析工具返回样本量、排除条件与所用版本。未来资料库扩容后，团队计划另行压测DuckDB读取Parquet文件的分析性能<sup>[33](#ref-33)</sup>，但无论底层分析引擎如何替换，研究助手都始终不持有任意SQL或本地文件读写权限。最终生成的短文按“发生了什么、原文在哪里、与旧问题有何联系、还缺什么依据”四段结构组织，并由FastAPI仅向前端返回页面所需字段。
 
-随着多轮调查趋于复杂，目标架构中也评估了两类可插拔的工程组件。其一是Claude Agent SDK这类外部执行框架<sup>[34](#ref-34)</sup>，接入前须在隔离工作区反复检验多步工具连续调用、运行中止以及中断恢复后旧授权自动失效等硬边界；其二是参考Jev类型化决策思路设计的轻量动作选择器（后文记作Jev-like）<sup>[35](#ref-35)</sup>，定位为可随时关闭的对照实验——在相同候选动作集合、材料与预算下，横向对比规则引擎、通用模型与轻量选择器在漏掉反例比例、无效阅读次数和总耗时上的表现。候选列表为空立即停止，越界动作一律拦截；即便轻量方案速度更快，只要它更容易把同源转载误判为第二份独立证据，就不会接入默认主链路。需要说明的是，这两项组件目前均属于目标设计与实验评估范畴，并不构成本机或课程阅读版的安装依赖。
+随着多轮调查趋于复杂，目标架构中也评估了两类可插拔的工程组件。其一是Claude Agent SDK这类外部执行框架<sup>[34](#ref-34)</sup>，接入前须在隔离工作区反复检验多步工具连续调用、运行中止以及中断恢复后旧授权自动失效等硬边界；其二是参考Jev类型化决策思路设计的轻量动作选择器（后文记作Jev-like）<sup>[35](#ref-35)</sup>，定位为可随时关闭的对照实验——在相同候选动作集合、材料与预算下，横向对比规则引擎、通用模型与轻量选择器在漏掉反例比例、无效阅读次数和总耗时上的表现。候选列表为空立即停止，越界动作一律拦截；即便轻量方案速度更快，只要它更容易把同源转载误判为第二份独立证据，就不会接入默认主链路。在依赖边界上，这两项组件目前均属于目标设计与实验评估范畴，并不构成本机或课程阅读版的安装依赖。
 
 ### 3.3.1　核心算法与状态流转设计
 
@@ -628,7 +628,7 @@ Table: 表3-6　主要异常场景、检测条件与降级策略
 
 图3-13　两条引文各自回到哪份原文（目标设计）
 
-顺着这套分工产出的研究笺，至少将“实验在哪些条件下成立”与“报道有无独立的依据”两项有出处的核查条目并列呈现，并在各自末尾挂上精确的回跳锚点——点选编号〔1〕直接回到论文原版的对应段落，点选编号〔2〕回到报道原版的对应出处，不必在同名文件堆里二次检索。即便日后论文发布了修改实验条件的新版本，读者重新打开这份旧研究笺，第一眼看到的依然是当初引用的初版原句，再由本人决定是否切去对照新版；万一旧段落在后续表示中无法定位，交付物也应完整保留原摘录与版本信息并明示回跳失效，绝不拿新版里一句相似的话充当原文。委托发起、受控执行与结果交付之间的接口约定归纳为表3-7。
+依照这套分工产出的研究笺，至少将“实验在哪些条件下成立”与“报道有无独立的依据”两项有出处的核查条目并列呈现，并在各自末尾挂上精确的回跳锚点——点选编号[1]直接回到论文原版的对应段落，点选编号[2]回到报道原版的对应出处，不必在同名文件堆里二次检索。即便日后论文发布了修改实验条件的新版本，读者重新打开这份旧研究笺，第一眼看到的依然是当初引用的初版原句，再由本人决定是否切去对照新版；万一旧段落在后续表示中无法定位，交付物也应完整保留原摘录与版本信息并明示回跳失效，绝不拿新版里一句相似的话充当原文。委托发起、受控执行与结果交付之间的接口约定归纳为表3-7。
 
 Table: 表3-7　委托、执行和交付的接口约定
 
@@ -638,7 +638,7 @@ Table: 表3-7　委托、执行和交付的接口约定
 | 执行器调用受控工具 | 按许可读版本、比较材料、记录所用引文；共享待核问题，各自保留原始依据 | 未授权的对象读不到；找不到独立佐证就留下缺口，取消后不再派工 |
 | 业务服务向读者交付 | 新文档标识、助手署名、草稿修订、可回跳的引用；原文不变 | 引用无法核对时不标作已查证；事实和关系的晋级另走审批 |
 
-对照当前工程状态，工具层已落实逐次校验工具名称、参数结构与调用预算，并在运行记录中留存读过的引用；独立执行进程只承担单次有界任务，不负责定时唤醒。文档署名权同样分明：读者手工保存的研究笺归属个人，助手受托写作则另存为独立草稿，不得覆写手写笔记。而“从界面选中两份原文、经真实模型分析到重开草稿核验双回跳”的完整端到端验收，仍属于待推进的目标设计。
+对照当前工程状态，工具层已落实逐次校验工具名称、参数结构与调用预算，并在运行记录中留存读过的引用；独立执行进程只承担单次有界任务，不负责定时唤醒。文档署名权同样分明：读者手工保存的研究笺归属个人，助手受托写作则另存为独立草稿，不得覆写手写笔记。当前在`orbi-run`便携阅读流中，团队已在可控样本上完成单文提问与MIT News/arXiv跨文章综合的外部运行时核验及原句高亮回跳（详见第4.4节）；而面向大规模多样样本的跨文反例查证、模型草稿跨重启双回跳持久化及外部用户独立盲测，仍属于后续演进目标。
 
 ### 3.5.1　核心HTTP接口契约清单
 
@@ -669,7 +669,7 @@ Table: 表3-8　已实现核心HTTP接口契约
 
 面向个人研究资料跨年累积与多终端协同的远期演进，单机SQLite与单中心云库之外，系统还预留了一套多边缘节点存储RAG有向图（Directed RAG Graph）来承载大规模个人关注库的分布式扩展构想。在该远期目标架构中，用户的长期关注库不再是一堆扁平的文档向量切片，而是被组织为带精确版本与出处权重的有向图：图节点分别映射人物、机构、核心概念、不可变原文片段（绑定`version_id`）及活跃研究问题，有向边显式表达“引用溯源、证据支持、反例反驳、前置条件依赖与时间演化”等方向性语义；检索阶段先沿有向图拓扑做多跳有界遍历，再在候选子图内执行检索增强生成（RAG），避免纯向量相似度检索丢失因果方向与版本约束。
 
-在物理部署层面，整张关注库有向图按领域主题簇（Topic Partition）与第3.3.2节的热冷活跃度切分到多个就近的边缘节点（例如用户的个人电脑、局域网边缘算力盒或就近轻量云节点）分布式存储：高分高频的活跃子图与热存原文片段常驻离用户最近的本机或边缘节点，实现低延迟离线召回与核心隐私不出端；跨边缘节点仅同步极简的跨簇有向边指针、版本哈希与主题路由表，当跨领域研究需要穿透到另一主题簇或冷存归档时，再按有向图边界按需向对应边缘节点发起受控切片拉取与校验。需要明确的是，多边缘节点RAG有向图属于面向超大规模个人研究库的远期目标演进方向，并非当前课程离线版或单机主工程的部署依赖，但现有的`version_id`不可变指纹、`entity_edges`有向边结构与热冷分层思想已为其保留了顺滑的数据契约接口。
+在物理部署层面，整张关注库有向图按领域主题簇（Topic Partition）与第3.3.2节的热冷活跃度切分到多个就近的边缘节点（例如用户的个人电脑、局域网边缘算力盒或就近轻量云节点）分布式存储：高分高频的活跃子图与热存原文片段常驻离用户最近的本机或边缘节点，实现低延迟离线召回与核心隐私不出端；跨边缘节点仅同步极简的跨簇有向边指针、版本哈希与主题路由表，当跨领域研究需要穿透到另一主题簇或冷存归档时，再按有向图边界按需向对应边缘节点发起受控切片拉取与校验。在交付定位上，多边缘节点RAG有向图属于面向超大规模个人研究库的远期目标演进方向，并非当前课程离线版或单机主工程的部署依赖，但现有的`version_id`不可变指纹、`entity_edges`有向边结构与热冷分层思想已为其保留了顺滑的数据契约接口。
 
 # 4　核心实现与验证
 
@@ -679,14 +679,14 @@ Table: 表3-8　已实现核心HTTP接口契约
 
 第一种是开箱即用的离线演示版（位于`demo/`目录）<sup>[36](#ref-36)</sup>，内置三篇合成文章、一位虚构研究员和一座示例实验室。初次启动后，用户无需注册账号或填写模型API密钥，即可直接完成阅读原文、核对出处、收藏材料和段落批注，关闭服务并用同一数据目录重启后，所有个人标记依然完整保留；同时，该版本在中间件层关闭了在线采集与模型调查入口，确保演示过程完全离线可控，也不依赖项目成员的私人资料库。第二种是主工程中的公开原文阅读版（位于`app/`目录）<sup>[37](#ref-37)</sup>，收录了五篇真实公开原文、一篇编者分析和一则待证想法。读者可以沿着MIT News报道直接跳入对应论文、从引文回到精确材料版本，或在Ion面板中显式选定两篇原文生成本地双文摘录笺。原文快照、读者草稿与材料清单严格分表分目录存放；这些公开案例不随合成演示版捆绑分发，断网状态下也不会用另一套预置数据去掩盖缺失的私人收藏。
 
-在代码与协作管理上，两套环境均基于React/TypeScript前端与Python/FastAPI后端构建，分别维护于Gitee协作仓与GitHub主仓库的干净`main`分支中，统一按离线演示版（`demo/`）、主工程源码（`app/`）、产品总规格（`Orbisarium.md`）和本项目报告（`swe-report/`）四个顶层目录组织。团队执行统一的工程编码规范与版本管理纪律：后端Python代码要求完整类型注解、职责按领域分包（采集、版本库、状态仓储、研究投影与受控工具严格分离）并使用锁定依赖文件`requirements.lock`确保可复现安装；前端TypeScript开启严格类型检查（`strict`模式）并由Vite产出受控静态构建；版本控制遵循语义化提交前缀（`feat:`、`fix:`、`docs:`）与特性分支隔离开发，合并前统一执行`pytest`、类型检查与构建验证，并通过`.gitignore`从源头阻断`.env`、密钥、SQLite运行库与缓存产物误入代码仓库。运行环境要求Python 3.11以上（推荐3.12）与Node 22.12以上，仅首次安装依赖需要联网，完成构建后阅读和批注三篇示例文章全程离线。首次体验时，推荐从列表里的“关注研究员：从目录到原文”切入，在正文中选段留下一条批注，再重启服务核对持久化效果。各核心目录的职责与运行约束见表4-1。
+在代码与协作管理上，两套环境均基于React/TypeScript前端与Python/FastAPI后端构建，分别维护于Gitee协作仓与GitHub主仓库的干净`main`分支中，统一按离线演示版（`demo/`）、主工程源码（`app/`）、产品总规格（`Orbisarium.md`）和本项目报告（`swe-report/`）四个顶层目录组织。团队执行统一的工程编码规范与版本管理纪律：后端Python代码要求完整类型注解、职责按领域分包（采集、版本库、状态仓储、研究投影与受控工具严格分离）并使用锁定依赖文件`requirements.lock`确保可复现安装；前端TypeScript开启严格类型检查（`strict`模式）并由Vite产出受控静态构建；版本控制遵循语义化提交前缀（`feat:`、`fix:`、`docs:`）与特性分支隔离开发，合并前统一执行`pytest`、类型检查与构建验证，并通过`.gitignore`从源头阻断`.env`、密钥、SQLite运行库与缓存产物误入代码仓库。从源码构建独立课程版需Python 3.11以上（推荐3.12）与Node 22.12以上，仅首次安装依赖需要联网，构建完成后离线运行三篇示例文章；若通过根目录便携入口`orbi-run`（或双击`启动 Orbisarium.command`/`启动 Orbisarium.bat`）体验预编译Reading Stream闭环，则无需安装Node.js。首次体验课程离线版时，推荐从列表里的“关注研究员：从目录到原文”切入，在正文中选段留下一条批注，再重启服务核对持久化效果。各核心目录的职责与运行约束见表4-1。
 
 Table: 表4-1　代码仓库关键目录与工程职责映射
 
 | 仓库路径 | 核心职责与入口 | 版本管理与运行要求 |
 | --- | --- | --- |
 | `demo/`（课程离线版） | `src/course_preview.py`、`webui/`与11+7项后端测试；三篇合成文章与虚构研究员/实验室 | 零密钥离线运行；`npm --prefix webui run build:course`后以`python -m course_preview --port 5193`启动 |
-| `app/src/getinfo/workbench/` | `app.py`、`store.py`、`library.py`、`reading_stream.py`、`reading_note_tool.py`、`reading_stream_agent.py`、`reading_agent_budget.py` | 复用同一阅读与存储内核；写接口受同源会话与模式互斥校验保护 |
+| `app/src/getinfo/workbench/` | `app.py`、`store.py`、`library.py`、`reading_stream.py`、`reading_note_tool.py`、`agent_runtime.py`、`agent_tools.py`、`kernel_scoring.py`、`reading_agent_budget.py` | 复用同一阅读与存储内核，根目录`orbi-run`一键启动预编译Reading Stream；写接口受同源会话与模式互斥保护 |
 | `app/src/getinfo/source_documents/`与`storage/` | 原件快照仓、版本指纹、清洗表示与28版SQLite增量迁移脚本（`schema.sql`） | 不可变原件文件落盘，关系表通过`BEGIN IMMEDIATE`维护版本事务一致性 |
 | `app/webui/`与`app/tests/` | 统一React/TypeScript阅读界面、安全Markdown渲染、局部图谱与后端/浏览器回归测试 | 合并前执行`pytest`、TypeScript严格类型检查与Vite构建，禁止提交密钥与本地库 |
 
@@ -702,7 +702,7 @@ Table: 表4-1　代码仓库关键目录与工程职责映射
 
 在主工程的实体关系可视化模块中，`GraphModal.tsx`与`layout.ts`将第3.2.4节的有界局部关系图落为纯前端SVG交互引擎：加载邻域数据前先在客户端对后端返回执行强契约断言（`contractVersion === "ui-read.v0.1"`、`maxHops === 1`、`nodes.length <= 20`且所有关系端点必须落在邻域节点集内）；默认过滤掉`research_hypothesis`与未复核关系，只有用户显式切换候选开关才纳入展示。排布阶段，节点标签先借助离屏Canvas的`measureText`按176像素最大行宽自动折成最多两行并计算精确像素宽高，再由`place()`函数把中心实体锚定在`(0, 0)`、按精选方位角或黄金角（137.508°）逐一排布外围节点，同时调用`overlaps()`与点到线段距函数`segmentDistance()`规避标签互压与压线；画布缩放和平移通过`SVGSVGElement.getScreenCTM().inverse()`结合`DOMPoint`完成指针坐标反算，并将布局与视口持久化到`GraphMemory`，确保切页返回时画布视角丝毫不乱。
 
-为降低本机验收与跨平台体验门槛，最新主干已进一步交付一键运行入口`orbi-run`（含macOS双击`启动 Orbisarium.command`与Windows`启动 Orbisarium.bat`），内置由`app/webui/reading-stream.html`编译产出的零Node.js静态Reading Stream前端与便携SQLite后端：在未配置API Key时即可全程离线支持阅读流、多标签固定、UTF-16行内批注、可编辑Report/Idea本地稿、双文资料笺、Library关注对象档案以及右栏一跳关系图（区分`published / source_link / cites / hypothesis`四类关系边）；在配置本机私有`.env.local`后则自动解锁可插拔`OpenAIAgentsApiRuntime`（基于OpenAI Agents API协议头`OpenAI-Beta: agents=v1`、`environment=none`，单次调查返回后自动`DELETE`远端会话并将核验结果持久化至SQLite表`wb_investigation_runs`）。
+为降低本机验收与跨平台体验门槛，最新主干已进一步交付一键运行入口`orbi-run`（含macOS双击`启动 Orbisarium.command`与Windows`启动 Orbisarium.bat`），内置由`app/webui/reading-stream.html`编译产出的零Node.js静态Reading Stream前端与便携SQLite后端：在未配置API Key时即可全程离线支持阅读流、多标签固定、UTF-16行内批注、V1/V2换版防污染演示、五维信息价值热冷分层原型、可编辑Report/Idea本地稿、双文资料笺、Library关注对象档案以及右栏一跳关系图（区分`published / source_link / cites / hypothesis`四类关系边）；在配置本机私有`.env.local`后则自动解锁可插拔`OpenAIAgentsApiRuntime`（基于OpenAI Agents API协议头`OpenAI-Beta: agents=v1`、`environment=none`，单次调查返回后自动`DELETE`远端会话并将核验结果持久化至SQLite表`wb_investigation_runs`）。
 
 ### 4.2.2　API鉴权网关、同事务版本锁与UTF-16锚点实现
 
@@ -770,7 +770,7 @@ Table: 表4-4　核心功能与边界条件代表性测试用例明细
 | `TC-08` 缺失主张与断网降级（证据读模型） | 构造无绑定原文主张的条目或模拟本机Ollama服务不可达 | 显式呈现缺口与服务离线状态，绝不编造引文或伪装“无匹配”（通过） |
 | `TC-09` 预算账本失败关闭（`reading_agent_budget`） | 模拟调用超额或预占`pending=1`后未完成确认即进程中断 | 抛出`BudgetUnavailable`跨进程阻断后续付费调用，直至人工对账（通过） |
 
-响应性能方面，团队在配备Apple M2芯片的Mac环境（macOS 27.0.1、Python 3.12.6）下，针对离线演示版的本地HTTP接口进行了基准采样：分别对三条时间线记录列表与单篇正文接口各预热3次、连续实测30次，计时涵盖发起HTTP请求到完整解析返回JSON的全过程。结果显示，列表接口中位耗时为3.97毫秒、95分位（按耗时升序取第29次）为4.92毫秒；正文接口中位耗时为4.41毫秒、95分位为5.09毫秒，均显著低于`课程-R07`设定的20毫秒上限，且浏览器打开原文期间零外站请求。此外，此前在2026年11月12日完成的正式WebUI集成验收基线中，已有89项前端单元测试、32项浏览器端到端回归，以及覆盖320至1440像素6档宽度的深浅主题往返检查全部通过。需要客观说明的是，上述毫秒级响应测自小规模本地数据集，未计入浏览器前端排版耗时，因此只用于证明当前单机阅读体验流畅，不能直接外推至百万级条目场景。
+响应性能方面，团队在配备Apple M2芯片的Mac环境（macOS 27.0.1、Python 3.12.6）下，针对离线演示版的本地HTTP接口进行了基准采样：分别对三条时间线记录列表与单篇正文接口各预热3次、连续实测30次，计时涵盖发起HTTP请求到完整解析返回JSON的全过程。结果显示，列表接口中位耗时为3.97毫秒、95分位（按耗时升序取第29次）为4.92毫秒；正文接口中位耗时为4.41毫秒、95分位为5.09毫秒，均显著低于`课程-R07`设定的20毫秒上限，且浏览器打开原文期间零外站请求。此外，此前在2026年11月12日完成的正式WebUI集成验收基线中，已有89项前端单元测试、32项浏览器端到端回归，以及覆盖320至1440像素6档宽度的深浅主题往返检查全部通过。就测试范围而言，上述毫秒级响应测自小规模本地数据集，未计入浏览器前端排版耗时，因此只用于证明当前单机阅读体验流畅，不能直接外推至百万级条目场景。
 
 在最新集成的`orbi-run`便携闭环实测中，主工程阅读流与可插拔运行时的5组`pytest`自动化套件（含新增的`test_agent_runtime.py`）共87项用例全部通过；在`1440×900`真实浏览器端到端验收`http://127.0.0.1:5262/`时，控制台报错与网络请求报错均为0。配置本机私有`.env.local`启用`OpenAIAgentsApiRuntime`后，单文提问「文中对人工审批有什么要求？」首轮即返回经核验的中文回答，并支持一键回跳高亮`#s3`原句；MIT News报道与arXiv论文`2609.20820v3`的「跨文章综合」请求返回「报道所述 / 论文所述 / 联合推断」三段式卡片，明确区分了86%厨房子集结果与74.2%跨任务均值并标注两者并非独立复现，点击引文同样一键跳转高亮论文原句。该项实测属于团队在可控样本上的本机端到端验收，独立外部用户盲测仍归入第5章待开展项。
 
@@ -832,7 +832,7 @@ Table: 表5-1　验收阶段状态与已落实的走查改进
 
 回顾整个软件工程设计与实现过程，团队始终围绕一个核心工程取舍推进：先做实“可复核、不断链、不串味”的确定性研究底座，再让AI Agent在其上受控发挥能力。对阅读功能而言，打开正确文章远远不够——原文一旦悄悄修订，同一行号就可能指向另一句话，因此我们把不可变原文版本（D1）与阅读批注及研究修订（D2）彻底解耦，让旧笔记永远锚定当初读过的初版。对助手功能而言，最容易博眼球的做法是直接生成大段流畅总结，但只要其中一篇原文换版或夹杂同源转述，缺乏版本锁定的长文反而会放大误判；于是我们先打通了确定性的双文摘录、同源会话鉴权与失败关闭预算账本，为后续接入更强模型留下一条客观可比的基线。
 
-总结本阶段已完成的工程成果，主要落点体现在三个方面：（1）确立了从单点纵深研究、多源交叉核验到跨源时代机遇发现的完整需求规格，并明确了系统原生总控Agent与“云端Agent + 云电脑 + 云数据库”可选演进边界；（2）完成了前后端分层架构、三轴SQLite数据模型与五类核心索引、Library局部关系图（Local Graph）以及安全隔离网关的详细设计与代码落地；（3）交付了可零密钥离线运行的演示环境与公开原文阅读原型，通过全部后端自动化套件、前端回归与本地毫秒级接口采样验证，确保文档、源码与实测严格一致。下一阶段，团队将按计划推进真实外部用户盲测、极简总控态Ion交互升级，以及接入真实模型后的跨文反例查证与规模化检索压测。
+总结本阶段已完成的工程成果，主要落点体现在三个方面：（1）确立了从单点纵深研究、多源交叉核验到跨源时代机遇发现的完整需求规格，并明确了系统原生总控Agent与“云端Agent + 云电脑 + 云数据库”可选演进边界；（2）完成了前后端分层架构、三轴SQLite数据模型与五类核心索引、Library局部关系图（Local Graph）以及安全隔离网关的详细设计与代码落地；（3）交付了零密钥离线课程演示版与一键启动的`orbi-run`便携阅读闭环（含可控样本下的外部运行时端到端核验），通过全部后端自动化套件、前端回归与本地毫秒级接口采样验证，确保文档、源码与实测严格一致。下一阶段，团队将按计划推进外部独立用户盲测、极简总控态Ion持续收敛，以及大规模多样样本下的跨文反例系统评测与高规模检索压测。
 
 # 6　团队分工与体会
 
@@ -946,150 +946,150 @@ async def course_boundary(request, call_next):
 
 ## 附录B　图像来源与许可说明
 
-图1-1的历史收盘价与事件出处见第1章。黄仁勋照片摄于2024年，摄影Peter Dasilva，© European Union；图片取自Wikimedia Commons<sup>[40](#ref-40)</sup>，按CC BY 4.0<sup>[41](#ref-41)</sup>裁切、缩放用于人物识别，并在图3-7的真实案例落库对照中复用同一裁切肖像。图2-3与图2-4取自最新版公开阅读原型，分别为原文阅读与材料核对的实屏。图2-5裁自Dao-AILab公开的FlashAttention基准图面板a；对应版本的实验代码<sup>[42](#ref-42)</sup>和BSD三条款许可<sup>[43](#ref-43)</sup>可查。图1-4的影像取自Salim等论文原图2a，按[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)裁切并缩放；统计图为据公开结果重绘。图1-5为Palantir官方架构原图，署名和图内标记保留，来源见〔64〕。其余UML用例、类图与状态机图以及结构、ER关系、局部关系图与执行时序图均围绕本仓库源码与本文案例按统一绘图规范绘制并保留可编辑SVG源文件。
+图1-1的历史收盘价与事件出处见第1章。黄仁勋照片摄于2024年，摄影Peter Dasilva，© European Union；图片取自Wikimedia Commons<sup>[40](#ref-40)</sup>，按CC BY 4.0<sup>[41](#ref-41)</sup>裁切、缩放用于人物识别，并在图3-7的真实案例落库对照中复用同一裁切肖像。图2-3与图2-4取自最新版公开阅读原型，分别为原文阅读与材料核对的实屏。图2-5裁自Dao-AILab公开的FlashAttention基准图面板a；对应版本的实验代码<sup>[42](#ref-42)</sup>和BSD三条款许可<sup>[43](#ref-43)</sup>可查。图1-4的影像取自Salim等论文原图2a，按[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)裁切并缩放；统计图为据公开结果重绘。图1-5为Palantir官方架构原图，署名和图内标记保留<sup>[64](#ref-64)</sup>。其余UML用例、类图与状态机图以及结构、ER关系、局部关系图与执行时序图均围绕本仓库源码与本文案例按统一绘图规范绘制并保留可编辑SVG源文件。
 
 正文中的五幅总体设计图改绘自课程仓库的设计图集<sup>[44](#ref-44)</sup>，包括宏观架构、用户交互、数据流、前后端分工和Agent与云端协作。
 
 ## 参考资料
 
-<a id="ref-1"></a>〔1〕[NVIDIA｜CEO职务变更公告，2026-11-12](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)
+<a id="ref-1"></a>[1] [NVIDIA｜CEO职务变更公告，2026-11-12](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)
 
-<a id="ref-2"></a>〔2〕[美联储｜2026年9月货币政策声明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm)
+<a id="ref-2"></a>[2] [美联储｜2026年9月货币政策声明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm)
 
-<a id="ref-3"></a>〔3〕[CoreWeave｜2026年第三季度财报](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm)
+<a id="ref-3"></a>[3] [CoreWeave｜2026年第三季度财报](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm)
 
-<a id="ref-4"></a>〔4〕[Meta｜2026年第三季度业绩与资本开支展望](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx)
+<a id="ref-4"></a>[4] [Meta｜2026年第三季度业绩与资本开支展望](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx)
 
-<a id="ref-5"></a>〔5〕[Nebius｜2026年第三季度股东信](https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm)
+<a id="ref-5"></a>[5] [Nebius｜2026年第三季度股东信](https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm)
 
-<a id="ref-6"></a>〔6〕[NVIDIA｜董事会宣布黄仁勋复职，2026-11-23](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/)
+<a id="ref-6"></a>[6] [NVIDIA｜董事会宣布黄仁勋复职，2026-11-23](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/)
 
-<a id="ref-7"></a>〔7〕[ChartExchange｜NVDA历史每日行情（收盘价）](https://chartexchange.com/symbol/nasdaq-nvda/historical/)
+<a id="ref-7"></a>[7] [ChartExchange｜NVDA历史每日行情（收盘价）](https://chartexchange.com/symbol/nasdaq-nvda/historical/)
 
-<a id="ref-8"></a>〔8〕[Axios｜2026年11月美国科技股表现](https://www.axios.com/2026/12/01/ai-stocks-nvidia-november)
+<a id="ref-8"></a>[8] [Axios｜2026年11月美国科技股表现](https://www.axios.com/2026/12/01/ai-stocks-nvidia-november)
 
-<a id="ref-9"></a>〔9〕[Invesco｜QQQ基金及其跟踪指数](https://www.invesco.com/us/en/financial-products/etfs/invesco-qqq-trust-series-1.html)
+<a id="ref-9"></a>[9] [Invesco｜QQQ基金及其跟踪指数](https://www.invesco.com/us/en/financial-products/etfs/invesco-qqq-trust-series-1.html)
 
-<a id="ref-10"></a>〔10〕[高盛历史档案｜互联网泡沫中纳斯达克的2000年高点与2002年秋行情](https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble.html)
+<a id="ref-10"></a>[10] [高盛历史档案｜互联网泡沫中纳斯达克的2000年高点与2002年秋行情](https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble.html)
 
-<a id="ref-11"></a>〔11〕[Amazon｜Amazon Web Services Launches Amazon S3，2006-03-14](https://press.aboutamazon.com/news-releases/news-release-details/amazon-web-services-launches-amazon-s3-simple-storage-service/)
+<a id="ref-11"></a>[11] [Amazon｜Amazon Web Services Launches Amazon S3，2006-03-14](https://press.aboutamazon.com/news-releases/news-release-details/amazon-web-services-launches-amazon-s3-simple-storage-service/)
 
-<a id="ref-12"></a>〔12〕[AWS｜Amazon EC2 Beta，2006-08-25](https://aws.amazon.com/blogs/aws/amazon_ec2_beta/)
+<a id="ref-12"></a>[12] [AWS｜Amazon EC2 Beta，2006-08-25](https://aws.amazon.com/blogs/aws/amazon_ec2_beta/)
 
-<a id="ref-13"></a>〔13〕[AWS｜用于模型训练的EC2 P4d实例](https://aws.amazon.com/ec2/instance-types/p4/)
+<a id="ref-13"></a>[13] [AWS｜用于模型训练的EC2 P4d实例](https://aws.amazon.com/ec2/instance-types/p4/)
 
-<a id="ref-14"></a>〔14〕[Vaswani等｜Attention Is All You Need，2017年首版](https://arxiv.org/abs/1706.03762v1)
+<a id="ref-14"></a>[14] [Vaswani等｜Attention Is All You Need，2017年首版](https://arxiv.org/abs/1706.03762v1)
 
-<a id="ref-15"></a>〔15〕[OpenAI｜Improving Language Understanding with Unsupervised Learning，2018](https://openai.com/index/language-unsupervised/)
+<a id="ref-15"></a>[15] [OpenAI｜Improving Language Understanding with Unsupervised Learning，2018](https://openai.com/index/language-unsupervised/)
 
-<a id="ref-16"></a>〔16〕[Tesla｜SI & Robotics：Optimus项目目标](https://www.tesla.com/SI)
+<a id="ref-16"></a>[16] [Tesla｜SI & Robotics：Optimus项目目标](https://www.tesla.com/SI)
 
-<a id="ref-17"></a>〔17〕[Palantir｜Foundry Ontology Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview)
+<a id="ref-17"></a>[17] [Palantir｜Foundry Ontology Overview](https://www.palantir.com/docs/foundry/ontologies/ontologies-overview)
 
-<a id="ref-18"></a>〔18〕[Zotero论坛｜如何在同一界面辨认下载过的文献](https://forums.zotero.org/discussion/110913/can-references-papers-downloaded-could-me-manifested-in-one-interface)
+<a id="ref-18"></a>[18] [Zotero论坛｜如何在同一界面辨认下载过的文献](https://forums.zotero.org/discussion/110913/can-references-papers-downloaded-could-me-manifested-in-one-interface)
 
-<a id="ref-19"></a>〔19〕[Zotero论坛｜Organising the articles](https://forums.zotero.org/discussion/98486/organising-the-articles)
+<a id="ref-19"></a>[19] [Zotero论坛｜Organising the articles](https://forums.zotero.org/discussion/98486/organising-the-articles)
 
-<a id="ref-20"></a>〔20〕[FreshRSS｜讨论6535：重复阅读条目](https://github.com/FreshRSS/FreshRSS/discussions/6535)
+<a id="ref-20"></a>[20] [FreshRSS｜讨论6535：重复阅读条目](https://github.com/FreshRSS/FreshRSS/discussions/6535)
 
-<a id="ref-21"></a>〔21〕[Academia Stack Exchange｜订阅arXiv跨学科交叉收录](https://academia.stackexchange.com/questions/76020/subscribe-to-cross-listings-on-arxiv)
+<a id="ref-21"></a>[21] [Academia Stack Exchange｜订阅arXiv跨学科交叉收录](https://academia.stackexchange.com/questions/76020/subscribe-to-cross-listings-on-arxiv)
 
-<a id="ref-22"></a>〔22〕[BrundageBot｜公开推荐清单](https://x.com/BrundageBot/status/919787416461938688)
+<a id="ref-22"></a>[22] [BrundageBot｜公开推荐清单](https://x.com/BrundageBot/status/919787416461938688)
 
-<a id="ref-23"></a>〔23〕[Hackernoon｜Building Brundage Bot](https://hackernoon.com/building-brundage-bot-10252facf3d1)
+<a id="ref-23"></a>[23] [Hackernoon｜Building Brundage Bot](https://hackernoon.com/building-brundage-bot-10252facf3d1)
 
-<a id="ref-24"></a>〔24〕[OpenAI｜Production monitoring with Codex](https://developers.openai.com/blog/production-monitoring-with-codex)
+<a id="ref-24"></a>[24] [OpenAI｜Production monitoring with Codex](https://developers.openai.com/blog/production-monitoring-with-codex)
 
-<a id="ref-25"></a>〔25〕[Microsoft Azure｜Azure Cobalt 200虚拟机与工作负载](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/)
+<a id="ref-25"></a>[25] [Microsoft Azure｜Azure Cobalt 200虚拟机与工作负载](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/)
 
-<a id="ref-26"></a>〔26〕[Dao-AILab｜FlashAttention基准图：A100前向与反向吞吐](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/assets/flash2_a100_fwd_bwd_benchmark.png)
+<a id="ref-26"></a>[26] [Dao-AILab｜FlashAttention基准图：A100前向与反向吞吐](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/assets/flash2_a100_fwd_bwd_benchmark.png)
 
-<a id="ref-27"></a>〔27〕[Dao-AILab｜同一修订README中的图像说明](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/README.md#speedup)
+<a id="ref-27"></a>[27] [Dao-AILab｜同一修订README中的图像说明](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/README.md#speedup)
 
-<a id="ref-28"></a>〔28〕[GitHub Docs｜About webhooks](https://docs.github.com/en/webhooks/about-webhooks)
+<a id="ref-28"></a>[28] [GitHub Docs｜About webhooks](https://docs.github.com/en/webhooks/about-webhooks)
 
-<a id="ref-29"></a>〔29〕[MIT News｜Artificial intelligence订阅源](https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml)
+<a id="ref-29"></a>[29] [MIT News｜Artificial intelligence订阅源](https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml)
 
-<a id="ref-30"></a>〔30〕[SQLite｜Query Planning](https://sqlite.org/queryplanner.html)
+<a id="ref-30"></a>[30] [SQLite｜Query Planning](https://sqlite.org/queryplanner.html)
 
-<a id="ref-31"></a>〔31〕[SQLite｜FTS5 Extension](https://sqlite.org/fts5.html)
+<a id="ref-31"></a>[31] [SQLite｜FTS5 Extension](https://sqlite.org/fts5.html)
 
-<a id="ref-32"></a>〔32〕[Google Search Central｜How Search Works](https://developers.google.com/search/docs/fundamentals/how-search-works)
+<a id="ref-32"></a>[32] [Google Search Central｜How Search Works](https://developers.google.com/search/docs/fundamentals/how-search-works)
 
-<a id="ref-33"></a>〔33〕[DuckDB｜Reading and Writing Parquet Files](https://duckdb.org/docs/stable/data/parquet/overview)
+<a id="ref-33"></a>[33] [DuckDB｜Reading and Writing Parquet Files](https://duckdb.org/docs/stable/data/parquet/overview)
 
-<a id="ref-34"></a>〔34〕[Anthropic｜Claude Agent SDK Overview](https://code.claude.com/docs/en/agent-sdk/overview)
+<a id="ref-34"></a>[34] [Anthropic｜Claude Agent SDK Overview](https://code.claude.com/docs/en/agent-sdk/overview)
 
-<a id="ref-35"></a>〔35〕[TypeSafe｜Jev with coding agents](https://docs.typesafe.ai/introduction/coding-agents)
+<a id="ref-35"></a>[35] [TypeSafe｜Jev with coding agents](https://docs.typesafe.ai/introduction/coding-agents)
 
-<a id="ref-36"></a>〔36〕[课程Gitee｜阅读程序源码与安装说明](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/366cbf2ee0684cf8e59059e744d6c68e459b49ff/implementation/orbisarium-reader)
+<a id="ref-36"></a>[36] [课程Gitee｜阅读程序源码与安装说明](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/366cbf2ee0684cf8e59059e744d6c68e459b49ff/implementation/orbisarium-reader)
 
-<a id="ref-37"></a>〔37〕[Orbisarium｜公开主仓库源码与文档](https://github.com/GeorgeMENGLeMon/orbisarium)
+<a id="ref-37"></a>[37] [Orbisarium｜公开主仓库源码与文档](https://github.com/GeorgeMENGLeMon/orbisarium)
 
-<a id="ref-38"></a>〔38〕[Orbisarium｜版本与批注测试](https://github.com/GeorgeMENGLeMon/orbisarium/blob/ed9e44ea87541312332f064835c9d02f0393f32c/tests/test_workbench_reading_loop.py#L74)
+<a id="ref-38"></a>[38] [Orbisarium｜版本与批注测试](https://github.com/GeorgeMENGLeMon/orbisarium/blob/ed9e44ea87541312332f064835c9d02f0393f32c/tests/test_workbench_reading_loop.py#L74)
 
-<a id="ref-39"></a>〔39〕[Orbisarium｜阅读状态写入的版本检查](https://github.com/GeorgeMENGLeMon/orbisarium/blob/ed9e44ea87541312332f064835c9d02f0393f32c/src/getinfo/workbench/store.py)
+<a id="ref-39"></a>[39] [Orbisarium｜阅读状态写入的版本检查](https://github.com/GeorgeMENGLeMon/orbisarium/blob/ed9e44ea87541312332f064835c9d02f0393f32c/src/getinfo/workbench/store.py)
 
-<a id="ref-40"></a>〔40〕[Wikimedia Commons｜黄仁勋肖像，Peter Dasilva，2024](https://commons.wikimedia.org/wiki/File:Jensen_Huang_%28cropped%29_%282024%29.jpg)
+<a id="ref-40"></a>[40] [Wikimedia Commons｜黄仁勋肖像，Peter Dasilva，2024](https://commons.wikimedia.org/wiki/File:Jensen_Huang_%28cropped%29_%282024%29.jpg)
 
-<a id="ref-41"></a>〔41〕[Creative Commons｜署名4.0许可](https://creativecommons.org/licenses/by/4.0/)
+<a id="ref-41"></a>[41] [Creative Commons｜署名4.0许可](https://creativecommons.org/licenses/by/4.0/)
 
-<a id="ref-42"></a>〔42〕[Dao-AILab｜FlashAttention实验代码与基准](https://github.com/Dao-AILab/flash-attention/tree/cee706055392ec091d41f43a03000dfd965e1709)
+<a id="ref-42"></a>[42] [Dao-AILab｜FlashAttention实验代码与基准](https://github.com/Dao-AILab/flash-attention/tree/cee706055392ec091d41f43a03000dfd965e1709)
 
-<a id="ref-43"></a>〔43〕[Dao-AILab｜BSD三条款许可](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/LICENSE)
+<a id="ref-43"></a>[43] [Dao-AILab｜BSD三条款许可](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/LICENSE)
 
-<a id="ref-44"></a>〔44〕[Orbisarium课程仓库｜五幅系统设计图与绘图源文件](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/366cbf2ee0684cf8e59059e744d6c68e459b49ff/showcase)
+<a id="ref-44"></a>[44] [Orbisarium课程仓库｜五幅系统设计图与绘图源文件](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026/tree/366cbf2ee0684cf8e59059e744d6c68e459b49ff/showcase)
 
-<a id="ref-45"></a>〔45〕[NCI｜乳腺密度与影像辨认](https://www.cancer.gov/types/breast/screening/dense-breasts)
+<a id="ref-45"></a>[45] [NCI｜乳腺密度与影像辨认](https://www.cancer.gov/types/breast/screening/dense-breasts)
 
-<a id="ref-46"></a>〔46〕[美国FDA｜乳腺密度告知要求与实施时间](https://www.fda.gov/radiation-emitting-products/mammography-quality-standards-act-mqsa-and-mqsa-program/important-information-final-rule-amend-mammography-quality-standards-act-mqsa)
+<a id="ref-46"></a>[46] [美国FDA｜乳腺密度告知要求与实施时间](https://www.fda.gov/radiation-emitting-products/mammography-quality-standards-act-mqsa-and-mqsa-program/important-information-final-rule-amend-mammography-quality-standards-act-mqsa)
 
-<a id="ref-47"></a>〔47〕[瑞典卫生经济模型｜AI辅助筛查的阅片成本与许可费用](https://link.springer.com/article/10.1007/s00330-025-11821-9)
+<a id="ref-47"></a>[47] [瑞典卫生经济模型｜AI辅助筛查的阅片成本与许可费用](https://link.springer.com/article/10.1007/s00330-025-11821-9)
 
-<a id="ref-48"></a>〔48〕[AWS｜面向模型推理的EC2 Inf1实例](https://aws.amazon.com/ec2/instance-types/inf1/)
+<a id="ref-48"></a>[48] [AWS｜面向模型推理的EC2 Inf1实例](https://aws.amazon.com/ec2/instance-types/inf1/)
 
-<a id="ref-49"></a>〔49〕[Devlin等｜BERT：面向语言理解的双向预训练](https://aclanthology.org/N19-1423/)
+<a id="ref-49"></a>[49] [Devlin等｜BERT：面向语言理解的双向预训练](https://aclanthology.org/N19-1423/)
 
-<a id="ref-50"></a>〔50〕[OpenAI｜语言模型规模定律，2020年1月](https://openai.com/index/scaling-laws-for-neural-language-models/)
+<a id="ref-50"></a>[50] [OpenAI｜语言模型规模定律，2020年1月](https://openai.com/index/scaling-laws-for-neural-language-models/)
 
-<a id="ref-51"></a>〔51〕[OpenAI｜GPT-3的少样本实验，2020年](https://openai.com/index/language-models-are-few-shot-learners/)
+<a id="ref-51"></a>[51] [OpenAI｜GPT-3的少样本实验，2020年](https://openai.com/index/language-models-are-few-shot-learners/)
 
-<a id="ref-52"></a>〔52〕[OpenAI｜ChatGPT研究预览，2022年11月30日](https://openai.com/index/chatgpt/)
+<a id="ref-52"></a>[52] [OpenAI｜ChatGPT研究预览，2022年11月30日](https://openai.com/index/chatgpt/)
 
-<a id="ref-53"></a>〔53〕[ECMWF｜AI气象预报系统投入业务运行，2025年2月](https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational)
+<a id="ref-53"></a>[53] [ECMWF｜AI气象预报系统投入业务运行，2025年2月](https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational)
 
-<a id="ref-54"></a>〔54〕[Kwon等｜PagedAttention：将虚拟内存分页用于语言模型服务，2023年](https://arxiv.org/abs/2309.06180)
+<a id="ref-54"></a>[54] [Kwon等｜PagedAttention：将虚拟内存分页用于语言模型服务，2023年](https://arxiv.org/abs/2309.06180)
 
-<a id="ref-55"></a>〔55〕[Karelia关于Watson和Sherlock 3的答复（同期转载）](https://www.powerpage.org/sherlock-3-steals-from-watson/)
+<a id="ref-55"></a>[55] [Karelia关于Watson和Sherlock 3的答复（同期转载）](https://www.powerpage.org/sherlock-3-steals-from-watson/)
 
-<a id="ref-56"></a>〔56〕[Macworld｜开发者Dan Wood谈Watson与苹果系统功能的重叠](https://www.macworld.com/article/156061/watson-7.html)
+<a id="ref-56"></a>[56] [Macworld｜开发者Dan Wood谈Watson与苹果系统功能的重叠](https://www.macworld.com/article/156061/watson-7.html)
 
-<a id="ref-57"></a>〔57〕[Google DeepMind｜AlphaEvolve的电路改写与正确性验证，2025](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
+<a id="ref-57"></a>[57] [Google DeepMind｜AlphaEvolve的电路改写与正确性验证，2025](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
 
-<a id="ref-58"></a>〔58〕[Obie Fernandez｜从Shopify内部测试评审到Roast，2025](https://shopify.engineering/introducing-roast)
+<a id="ref-58"></a>[58] [Obie Fernandez｜从Shopify内部测试评审到Roast，2025](https://shopify.engineering/introducing-roast)
 
-<a id="ref-59"></a>〔59〕[Talha Naqvi｜Shopify如何用Helix迁移与核对应用行为，2026](https://shopify.engineering/helix)
+<a id="ref-59"></a>[59] [Talha Naqvi｜Shopify如何用Helix迁移与核对应用行为，2026](https://shopify.engineering/helix)
 
-<a id="ref-60"></a>〔60〕[Salim等｜ScreenTrustMRI补充检查的首批结果及原图2，2024](https://www.nature.com/articles/s41591-024-03093-5)
+<a id="ref-60"></a>[60] [Salim等｜ScreenTrustMRI补充检查的首批结果及原图2，2024](https://www.nature.com/articles/s41591-024-03093-5)
 
-<a id="ref-61"></a>〔61〕[Salim等｜ScreenTrustMRI随机试验27个月随访，2026](https://doi.org/10.1016/S0140-6736(26)01728-9)
+<a id="ref-61"></a>[61] [Salim等｜ScreenTrustMRI随机试验27个月随访，2026](https://doi.org/10.1016/S0140-6736(26)01728-9)
 
-<a id="ref-62"></a>〔62〕[Gommers等｜MASAI随机试验的间期癌结局，2026](https://pubmed.ncbi.nlm.nih.gov/41620232/)
+<a id="ref-62"></a>[62] [Gommers等｜MASAI随机试验的间期癌结局，2026](https://pubmed.ncbi.nlm.nih.gov/41620232/)
 
-<a id="ref-63"></a>〔63〕[Alexander Novikov｜AlphaEvolve项目发布的X帖（发现入口）](https://x.com/sashavnovikov/status/1922670227763904805)
+<a id="ref-63"></a>[63] [Alexander Novikov｜AlphaEvolve项目发布的X帖（发现入口）](https://x.com/sashavnovikov/status/1922670227763904805)
 
-<a id="ref-64"></a>〔64〕[Palantir｜The Ontology system，含官方分层图与读写流程](https://www.palantir.com/docs/foundry/architecture-center/ontology-system)
+<a id="ref-64"></a>[64] [Palantir｜The Ontology system，含官方分层图与读写流程](https://www.palantir.com/docs/foundry/architecture-center/ontology-system)
 
-<a id="ref-65"></a>〔65〕[xAI｜Grok Bot：运行在持久云电脑上的常驻AI队友](https://x.ai/bot)
+<a id="ref-65"></a>[65] [xAI｜Grok Bot：运行在持久云电脑上的常驻AI队友](https://x.ai/bot)
 
-<a id="ref-66"></a>〔66〕[xAI Docs｜Grok Bot入门文档与云电脑工作方式](https://docs.x.ai/grok-bot/get-started)
+<a id="ref-66"></a>[66] [xAI Docs｜Grok Bot入门文档与云电脑工作方式](https://docs.x.ai/grok-bot/get-started)
 
-<a id="ref-67"></a>〔67〕[OpenAI｜Bringing dots to more people in ChatGPT，2026年12月1日](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
+<a id="ref-67"></a>[67] [OpenAI｜Bringing dots to more people in ChatGPT，2026年12月1日](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
 
-<a id="ref-68"></a>〔68〕[WindowsForum｜OpenAI Codex Cloud浏览器与桌面控制及2027云端布局报道，2026年12月2日](https://windowsforum.com/news/openai-codex-cloud-adds-browser-and-desktop-control-for-ui-testing-raises-hipaa-questions.454936/)
+<a id="ref-68"></a>[68] [WindowsForum｜OpenAI Codex Cloud浏览器与桌面控制及2027云端布局报道，2026年12月2日](https://windowsforum.com/news/openai-codex-cloud-adds-browser-and-desktop-control-for-ui-testing-raises-hipaa-questions.454936/)
 
-<a id="ref-69"></a>〔69〕[Meta AI｜Muse个人AI Agent官方介绍](https://ai.meta.com/muse/)
+<a id="ref-69"></a>[69] [Meta AI｜Muse个人AI Agent官方介绍](https://ai.meta.com/muse/)
 
-<a id="ref-70"></a>〔70〕[Anthropic｜Introducing Claude Duet，2026年10月21日](https://claude.com/resources/articles/claude-duet)
+<a id="ref-70"></a>[70] [Anthropic｜Introducing Claude Duet，2026年10月21日](https://claude.com/resources/articles/claude-duet)
 
-<a id="ref-71"></a>〔71〕[Anthropic｜Building always-on agents与Claude Managed Agents，2026年11月13日](https://claude.com/resources/articles/building-always-on-agents)
+<a id="ref-71"></a>[71] [Anthropic｜Building always-on agents与Claude Managed Agents，2026年11月13日](https://claude.com/resources/articles/building-always-on-agents)
