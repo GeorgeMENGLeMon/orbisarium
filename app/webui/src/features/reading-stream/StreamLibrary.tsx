@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, Building2, Check, FileText, Plus, Radio, RotateCw, Rss, Search, UserRound, X } from "lucide-react";
+import { ArrowUpRight, Building2, Check, FileText, Network, Plus, Radio, RotateCw, Rss, Search, UserRound, X } from "lucide-react";
 import { publicationDay } from "../reader/sourceMarkupPolicy";
 import { addLibraryProfile, getLibrary, type LibraryCatalog, type LibraryProfile, type StreamData, type StreamItem } from "./client";
+import EntityGraphCanvas from "./EntityGraphCanvas";
 import StreamLibraryProfile from "./StreamLibraryProfile";
 import lilianWengAvatar from "./lilian-weng-speaker.png";
 import "./StreamLibrary.css";
@@ -11,7 +12,9 @@ const reviewedPortraits = new Map([["person_lilian_weng", lilianWengAvatar]]);
 export type StreamLibraryProps = {
   data: StreamData;
   initialProfileId?: string;
-  onOpen: (itemId: string, section?: string, version?: string) => unknown;
+  initialViewMode?: "directory" | "graph";
+  initialGraphCenterId?: string;
+  onOpen: (itemId: string, section?: string, version?: string, quote?: string) => unknown;
   onClose: () => void;
 };
 
@@ -45,8 +48,10 @@ function EntityAvatar({kind, url}: {kind: EntityKind; url: string | null}) {
   </span>;
 }
 
-export default function StreamLibrary({data, initialProfileId, onOpen, onClose}: StreamLibraryProps) {
+export default function StreamLibrary({data, initialProfileId, initialViewMode = "directory", initialGraphCenterId, onOpen, onClose}: StreamLibraryProps) {
   const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"directory" | "graph">(initialViewMode);
+  const [graphCenterId, setGraphCenterId] = useState<string | undefined>(initialGraphCenterId);
   const [selectedId, setSelectedId] = useState<string | null>(initialProfileId ? `profile:${initialProfileId}` : null);
   const [catalog, setCatalog] = useState<LibraryCatalog | "loading" | "failed">("loading");
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -169,8 +174,19 @@ export default function StreamLibrary({data, initialProfileId, onOpen, onClose}:
       <span className="rs-library-count" role="status">
         {terms.length ? `${visible.length} of ${entities.length} entities` : `${entities.length} ${entities.length === 1 ? "entity" : "entities"}`}
       </span>
+      <div className="rs-library-view-switch" role="group" aria-label="Library 视图切换">
+        <button type="button" aria-pressed={viewMode === "directory"} onClick={() => setViewMode("directory")}>档案列表</button>
+        <button type="button" data-testid="library-graph-tab" aria-pressed={viewMode === "graph"} onClick={() => {
+          const derived = activeEntity?.type === "stream" ? activeEntity.node.id
+            : activeEntity?.type === "profile" ? activeEntity.profile.id : undefined;
+          if (!graphCenterId && derived) setGraphCenterId(derived);
+          setAddMode(null);
+          setViewMode("graph");
+        }}><Network size={14} aria-hidden="true" />关系图谱</button>
+      </div>
       <button ref={addButton} type="button" className="rs-library-action rs-library-header-add"
         aria-expanded={Boolean(addMode)} disabled={savingProfile} onClick={() => {
+          setViewMode("directory");
           if (addMode) cancelAdd();
           else {if (activeEntity) setSelectedId(activeEntity.id); setAddError(""); setAddMode("choose");}
         }}><Plus size={16} aria-hidden="true"/>Add</button>
@@ -179,7 +195,12 @@ export default function StreamLibrary({data, initialProfileId, onOpen, onClose}:
     {replay && <div className="rs-library-replay"><Rss size={15} aria-hidden="true"/>
       <strong>RSS replay</strong><span>Historical posts · simulated failure</span>
     </div>}
-    <div className="rs-library-body" data-adding={Boolean(addMode)} data-profile={activeEntity?.type === "profile"}>
+    {viewMode === "graph" ? <div className="rs-library-graph-stage">
+      <EntityGraphCanvas
+        initialCenterId={graphCenterId}
+        onOpenArticle={(itemId, sectionId, versionId, quote) => { onOpen(itemId, sectionId, versionId, quote); }}
+      />
+    </div> : <div className="rs-library-body" data-adding={Boolean(addMode)} data-profile={activeEntity?.type === "profile"}>
       <div className="rs-library-directory">
         <label className="rs-library-search">
           <Search size={17} aria-hidden="true"/>
@@ -331,6 +352,6 @@ export default function StreamLibrary({data, initialProfileId, onOpen, onClose}:
           </ul> : <p className="rs-library-empty">No recorded relationships.</p>}
         </section>
       </section>}
-    </div>
+    </div>}
   </section>;
 }

@@ -19,9 +19,18 @@ export type ArticleOutline = {
   status: "outline"; active: ReadingStreamPageRef; title: string;
   sections: {sectionId: string; heading: string}[];
 };
+export type ToolReceipt = {
+  tool: string;
+  label: string;
+  status: "ok" | "denied" | "error";
+  summary: string;
+  elapsedMs: number;
+};
 export type ArticleAnswer = {
   status: "answered" | "insufficient_evidence"; active: ReadingStreamPageRef;
   answer: string; citation: ReadingExample | null;
+  modelLabel?: string | null;
+  toolTrace?: ToolReceipt[];
 };
 export type ConversationMessage = {question: string; answer: string};
 export type ConversationReply = {
@@ -30,6 +39,9 @@ export type ConversationReply = {
   documentKind: "original" | "paper" | "report" | "idea" | null;
   answer: string;
   citation: ReadingExample | null;
+  modelLabel?: string | null;
+  toolTrace?: ToolReceipt[];
+  prefixKey?: string | null;
 };
 export type SynthesisCitation = ReadingStreamPageRef & ReadingExample & {source: "report" | "paper"};
 export type SynthesisClaim = {
@@ -39,6 +51,8 @@ export type SynthesisClaim = {
 export type SynthesisResult = {
   status: "synthesized" | "no_link" | "insufficient_evidence";
   active: ReadingStreamPageRef; message: string; claims: SynthesisClaim[];
+  modelLabel?: string | null;
+  toolTrace?: ToolReceipt[];
 };
 type AgentResult = {search: ReadingSearchResult; intent: ReadingOpenIntent | null};
 
@@ -52,8 +66,9 @@ function matchesIntent(intent: ReadingOpenIntent, ref: ReadingStreamPageRef) {
     && intent.itemId === ref.itemId && intent.versionId === ref.versionId;
 }
 
-export async function runReadingAgent(query: string, referenceDate: string, signal?: AbortSignal) {
-  const reply = await workbenchCommand<AgentResult>("/reading-stream/tools/agent", "POST", {query, referenceDate}, signal);
+export async function runReadingAgent(query: string, referenceDate: string, signal?: AbortSignal, model?: string) {
+  const body = model ? {query, referenceDate, model} : {query, referenceDate};
+  const reply = await workbenchCommand<AgentResult>("/reading-stream/tools/agent", "POST", body, signal);
   const search = reply?.search, intent = reply?.intent;
   const hits = search?.candidates;
   if (!Array.isArray(hits) || !hits.every(hit => hasVersion(hit) && typeof hit.title === "string"
@@ -89,9 +104,10 @@ export async function askReadingArticle(query: string, {itemId,versionId}: Readi
   return reply;
 }
 
-export async function answerReadingArticle(query: string, {itemId,versionId}: ReadingStreamPageRef, signal?: AbortSignal) {
+export async function answerReadingArticle(query: string, {itemId,versionId}: ReadingStreamPageRef, signal?: AbortSignal, model?: string) {
+  const body = model ? {query,active:{itemId,versionId},model} : {query,active:{itemId,versionId}};
   const reply = await workbenchCommand<ArticleAnswer>("/reading-stream/tools/answer",
-    "POST", {query,active:{itemId,versionId}}, signal);
+    "POST", body, signal);
   if (reply?.active?.itemId !== itemId || reply.active.versionId !== versionId || typeof reply.answer !== "string"
       || !reply.answer.trim() || (reply.status === "answered"
         ? typeof reply.citation?.sectionId !== "string" || !reply.citation.sectionId
@@ -101,10 +117,11 @@ export async function answerReadingArticle(query: string, {itemId,versionId}: Re
   return reply;
 }
 
-export async function converseWithIon(query: string, active: ReadingStreamPageRef | undefined, history: ConversationMessage[], signal?: AbortSignal) {
+export async function converseWithIon(query: string, active: ReadingStreamPageRef | undefined, history: ConversationMessage[], signal?: AbortSignal, model?: string) {
   const ref = active && {itemId:active.itemId,versionId:active.versionId};
+  const body = model ? {query,active:ref,history,model} : {query,active:ref,history};
   const reply = await workbenchCommand<ConversationReply>("/reading-stream/tools/converse", "POST",
-    {query,active:ref,history}, signal, false);
+    body, signal, false);
   if (!reply || (ref ? reply.active?.itemId !== ref.itemId || reply.active.versionId !== ref.versionId : reply.active !== null)
       || typeof reply.answer !== "string" || !reply.answer.trim()) throw new Error("对话结果与当前版本不符。");
   if (reply.kind === "grounded" && ref && ["original","paper","report","idea"].some(kind => kind === reply.documentKind)
@@ -114,10 +131,11 @@ export async function converseWithIon(query: string, active: ReadingStreamPageRe
   throw new Error("对话结果缺少可核对的原文引用。");
 }
 
-export async function synthesizeReadingSources(query: string, active: ReadingStreamPageRef, signal?: AbortSignal) {
+export async function synthesizeReadingSources(query: string, active: ReadingStreamPageRef, signal?: AbortSignal, model?: string) {
   const refKey = (ref: ReadingStreamPageRef) => JSON.stringify([ref.itemId,ref.versionId]);
+  const body = model ? {query,active:{itemId:active.itemId,versionId:active.versionId},model} : {query,active:{itemId:active.itemId,versionId:active.versionId}};
   const reply = await workbenchCommand<SynthesisResult>("/reading-stream/tools/synthesize",
-    "POST", {query,active:{itemId:active.itemId,versionId:active.versionId}}, signal);
+    "POST", body, signal);
   const invalid = () => new Error("综合结果与原文版本不符。");
   if (!hasVersion(reply?.active) || refKey(reply.active) !== refKey(active)
     || !Array.isArray(reply.claims) || typeof reply.message !== "string") throw invalid();

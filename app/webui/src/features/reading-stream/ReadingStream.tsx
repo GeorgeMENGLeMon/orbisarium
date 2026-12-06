@@ -127,6 +127,8 @@ export default function ReadingStream() {
   const [listMotion,setListMotion] = useState(false);
   const [libraryOpen,setLibraryOpen] = useState(() => new URLSearchParams(location.search).get("view") === "library");
   const [libraryProfileId,setLibraryProfileId] = useState<string>();
+  const [libraryViewMode,setLibraryViewMode] = useState<"directory" | "graph">("directory");
+  const [libraryGraphCenterId,setLibraryGraphCenterId] = useState<string>();
   const changeScale = useCallback((value:number) => {
     setFontSize(value); localStorage.setItem(fontKey,String(value));
   }, []);
@@ -158,6 +160,7 @@ export default function ReadingStream() {
   const [pinnedVersions, setPinnedVersions] = useState(readPins);
   const recallInput = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const [cloudSelected,setCloudSelected] = useState(false);
+  const [selectedModel,setSelectedModel] = useState<string>();
   const [synthesis,setSynthesis] = useState<ReadingSynthesis>();
   const [conversation,setConversation] = useState<IonConversationTurn[]>([]);
   const noteDrafts = useRef(new Map<string,string>());
@@ -206,8 +209,15 @@ export default function ReadingStream() {
         const next = await getStream();
         if (alive && seq === request && revision.current === rev) {
           setData(next);
-          setTarget(prev => prev.id ? prev :
-            { id: next.items.find(i => next.state.revealedIds.includes(i.id))?.id || "" });
+          setSelectedModel(prev => prev ?? next.defaultAgentModel);
+          setTarget(prev => {
+            if (!prev.id) return { id: next.items.find(i => next.state.revealedIds.includes(i.id))?.id || "" };
+            if (prev.version && !next.items.some(i => i.id === prev.id && i.versionId === prev.version)) {
+              const updated = next.items.find(i => i.id === prev.id);
+              if (updated) return { id: updated.id, version: updated.versionId };
+            }
+            return prev;
+          });
           setError("");
         }
       } catch { if (alive && seq === request) setError("无法载入动态，请重试。"); }
@@ -417,11 +427,18 @@ export default function ReadingStream() {
   const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {setLibraryOpen(false);setListCollapsed(false);openList("all");}}><House /></Tool>;
   const dockColleague = <Tool label="Ion · 研究同事" pressed={tab==="agent"} testid="stream-agent" disabled={!item}
     shortcut="Meta+k Control+k" onClick={()=>togglePanel("agent")}><ColleagueMark/></Tool>;
-  const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen} onClick={()=>{setLibraryProfileId(undefined);setLibraryOpen(v=>!v);setTab(null);}}><Library/></Tool>;
+  const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen} onClick={()=>{setLibraryProfileId(undefined);setLibraryViewMode("directory");setLibraryGraphCenterId(undefined);setLibraryOpen(v=>!v);setTab(null);}}><Library/></Tool>;
   const settingsButton = <button key="settings" ref={settingsTrigger} type="button" className="rs-tool" aria-label="设置" title="设置"
     aria-haspopup="dialog" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings /></button>;
   const panel = tab && item && data ? <StreamInspector tab={tab} item={item} data={data} otherOpen={otherOpen} libraryOnly={listOnly}
     onAction={onAction} onJump={navigate} onClose={closePanel} noteDrafts={noteDrafts.current}
+    onOpenEntityGraph={centerId => {
+      setLibraryProfileId(undefined);
+      setLibraryGraphCenterId(centerId);
+      setLibraryViewMode("graph");
+      setLibraryOpen(true);
+      setTab(null);
+    }}
     onTabChange={setTab} onTop={() => {
       if (navigate(item.id, undefined, item.versionId)) {
         positions.current.set(activeKey,0);
@@ -430,12 +447,13 @@ export default function ReadingStream() {
     }}
     recall={tab === "agent" && <ReadingRecall key={queryScope} activeRef={listOnly || !item ? undefined : {itemId:item.id,versionId:item.versionId}} draft={queries[queryScope] ?? ""} input={recallInput} allowAssistedSearch={data.assistedSearchAvailable === true}
       assistedSearchProvider={data.assistedSearchProvider} cloudSelected={cloudSelected} onCloudSelected={setCloudSelected}
+      agentModels={data.agentModels} selectedModel={selectedModel} onSelectedModel={setSelectedModel}
       library={data.items} onDraft={text => setQueries(prev => ({...prev,[queryScope]:text}))}
       profile={profile} onProfile={setProfile} opened={listOnly ? undefined : activeReply} onJump={navigate}
       synthesis={synthesis} onSynthesis={setSynthesis}
       conversation={conversation} onConversation={turn => setConversation(previous => [...previous.slice(-19),turn])}
       hasSynthesisLink={data.graph.edges.some(e => e.kind === "source_link" && (e.source === item.id || e.target === item.id))}
-      onOpenProfile={id => {setLibraryProfileId(id);setLibraryOpen(true);setTab(null);}}
+      onOpenProfile={id => {setLibraryProfileId(id);setLibraryViewMode("directory");setLibraryGraphCenterId(undefined);setLibraryOpen(true);setTab(null);}}
       onClear={() => setReplies(prev => ({...prev,[queryScope]:undefined}))} choices={choices[queryScope]}
       onChoices={value => setChoices(prev => ({...prev,[queryScope]:value}))}
       onOpen={(ref,response) => {
@@ -562,11 +580,20 @@ export default function ReadingStream() {
         </div>
       </footer>
     </div>
-    {libraryOpen && data && <div className="rs-library-host"><StreamLibrary key={libraryProfileId} data={data} initialProfileId={libraryProfileId} onOpen={navigate} onClose={()=>{
-      setLibraryOpen(false);
-      setLibraryProfileId(undefined);
-      requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-testid="nav-library"]')?.focus({preventScroll:true}));
-    }}/></div>}
+    {libraryOpen && data && <div className="rs-library-host"><StreamLibrary
+      key={`${libraryProfileId ?? ""}:${libraryViewMode}:${libraryGraphCenterId ?? ""}`}
+      data={data}
+      initialProfileId={libraryProfileId}
+      initialViewMode={libraryViewMode}
+      initialGraphCenterId={libraryGraphCenterId}
+      onOpen={navigate}
+      onClose={()=>{
+        setLibraryOpen(false);
+        setLibraryProfileId(undefined);
+        setLibraryViewMode("directory");
+        setLibraryGraphCenterId(undefined);
+        requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-testid="nav-library"]')?.focus({preventScroll:true}));
+      }}/></div>}
     {error && <div className="rs-alert" role="alert">{error}{!data && <button onClick={() => { setError(""); setAttempt(n => n+1); }}>重试</button>}
       <Tool label="关闭提示" onClick={() => setError("")}><X /></Tool></div>}
     {colleaguePanel}
@@ -574,6 +601,8 @@ export default function ReadingStream() {
       <aside className="rs-inspector" id="rs-reading-inspector" aria-label="阅读面板" data-testid="stream-inspector">{rightHandle}{panel}</aside>)}
     {settingsOpen && <StreamSettings opener={settingsTrigger} theme={theme} hand={data?.state.hand} disabled={!data}
       fontSize={fontSize} onFontSize={changeScale}
+      kernelScores={data?.kernelScores}
+      onStreamRefreshed={() => setAttempt(n => n + 1)}
       onTheme={value => {setTheme(value); localStorage.setItem(themeKey,value);}}
       onHand={value => send({type:"hand",value})} onClose={() => setSettingsOpen(false)} />}
   </main>;

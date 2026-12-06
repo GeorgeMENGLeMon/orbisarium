@@ -498,3 +498,146 @@ def test_portable_reading_stream_offline_mode_without_key(tmp_path: Path, monkey
             json={"query": "你好", "active": None, "history": []},
         )
         assert conv.status_code == 503 and conv.json()["detail"] == "reading_agent_disabled"
+
+
+def test_prefix_kv_cache_composer_is_order_invariant():
+    from getinfo.workbench.agent_runtime import compose_prefixed_prompt
+
+    src_a = {"itemId": "item_b", "versionId": "ver_002", "body": "Beta text"}
+    src_b = {"itemId": "item_a", "versionId": "ver_001", "body": "Alpha text"}
+    p1, k1 = compose_prefixed_prompt(l0_protocol="SYS", l1_sources=[src_a, src_b], l2_dynamic={"q": "Q1"})
+    p2, k2 = compose_prefixed_prompt(l0_protocol="SYS", l1_sources=[src_b, src_a], l2_dynamic={"q": "Q2"})
+    assert k1 == k2
+    # Byte-identical [L0 + L1] prefix across different turns and input orderings
+    prefix1 = p1.split("[L2:TURN_INPUT]")[0]
+    prefix2 = p2.split("[L2:TURN_INPUT]")[0]
+    assert prefix1 == prefix2
+
+
+def test_agent_tools_kernel_scoring_entity_graph_multimodel_and_revision_demo(tmp_path: Path):
+    """Verify AgentToolHarness, FailClosedBudgetGuard, Kernel 5-dim scoring, Entity Graph, multi-model & UC-07 demo."""
+    from fastapi.testclient import TestClient
+    from getinfo.workbench.agent_tools import BudgetBlockedError, FailClosedBudgetGuard
+    from getinfo.workbench.demo_launcher import create_demo_app
+
+    seen_payloads: list[dict] = []
+    replies = iter([
+        json.dumps({"kind": "grounded", "answer": "关键生产变更前必须由人类审批把关。", "citation": "1"}, ensure_ascii=False),
+        (
+            "## 核心判断\n高影响变更须经人类审批授权。\n\n## 各原文依据\n见摘录 1。\n\n"
+            '[{"source_type":"local","sectionId":"1","quote":"In high-impact production changes, a human approver should be the gatekeeper and authorize the solution before any write command or rollback executes.","claim_kind":"fact"}]'
+        ),
+    ])
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST" and request.url.path == "/v1/agents/sessions":
+            seen_payloads.append(json.loads(request.content.decode("utf-8")))
+            return httpx.Response(201, json={"id": f"sess_mm_{len(seen_payloads)}", "status": "idle", "agent": {"model": "gpt-6-luna"}})
+        if request.method == "GET" and request.url.path.endswith("/items"):
+            return httpx.Response(200, json={
+                "data": [{"type": "message", "role": "assistant", "phase": "final_answer", "content": [{"type": "output_text", "text": next(replies)}]}]
+            })
+        if request.method == "DELETE":
+            return httpx.Response(200, json={"deleted": True})
+        return httpx.Response(404)
+
+    runtime = OpenAIAgentsApiRuntime(
+        api_key="sk-proj-fake-key",
+        agent_id="agent_6b155abf9a3c81919034802ebefa502f",
+        transport=httpx.MockTransport(handler),
+        poll_interval_seconds=0.0,
+    )
+    app = create_demo_app(tmp_path / "full-suite", external_runtime=runtime)
+
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        rs = client.get("/api/v1/workbench/reading-stream").json()
+        # 1. Multi-model catalog & Kernel 5-dim scores returned cleanly
+        model_ids = [m["id"] for m in rs["agentModels"]]
+        assert model_ids == ["local", "ion-fast", "ion-sol", "ion-astra", "verifier-agent"]
+        assert rs["defaultAgentModel"] == "ion-sol"
+        assert len(rs["kernelScores"]["items"]) == 7
+        assert sum(rs["kernelScores"]["counts"].values()) == 7
+
+        # 2. Entity & Watched-Object Graph merges publishers, articles, and watched profiles (Lilian Weng / Steph Ango)
+        eg = client.get("/api/v1/workbench/reading-stream/entity-graph").json()
+        assert eg["contractVersion"] == "orbisarium-entity-graph.v1"
+        node_ids = {n["id"] for n in eg["nodes"]}
+        assert {"person_lilian_weng", "person_steph_ango"} <= node_ids
+        edge_epistemics = {e["epistemic"] for e in eg["edges"]}
+        assert {"supported", "semantic", "candidate", "hypothesis"} <= edge_epistemics
+
+        # 3. Controlled Agent ToolHarness catalog & direct invocation
+        cat = client.get("/api/v1/workbench/reading-stream/tools/catalog").json()
+        assert len(cat["tools"]) == 6
+        assert cat["budget"]["failClosedLocked"] is False
+
+        token = client.get("/api/v1/workbench/session").json()["token"]
+        headers = {"Origin": "http://127.0.0.1", "X-Workbench-Token": token}
+        openai_item = next(i for i in rs["items"] if i["publisher"] == "OpenAI Developers")
+
+        scored_call = client.post(
+            "/api/v1/workbench/reading-stream/tools/invoke",
+            headers=headers,
+            json={"tool": "score_signal_value", "args": {"itemId": openai_item["id"]}},
+        )
+        assert scored_call.status_code == 200
+        assert scored_call.json()["receipt"]["status"] == "ok"
+
+        denied_call = client.post(
+            "/api/v1/workbench/reading-stream/tools/invoke",
+            headers=headers,
+            json={"tool": "drop_database", "args": {}},
+        )
+        assert denied_call.status_code == 403
+
+        # 4. Multi-model routing: ion-fast -> gpt-6-luna inline; verifier-agent -> saved agent_id + markdown verifier parser
+        fast_resp = client.post(
+            "/api/v1/workbench/reading-stream/tools/converse",
+            headers=headers,
+            json={"query": "人工审批要求？", "active": {"itemId": openai_item["id"], "versionId": openai_item["versionId"]}, "history": [], "model": "ion-fast"},
+        )
+        assert fast_resp.status_code == 200
+        fast_body = fast_resp.json()
+        assert fast_body["kind"] == "grounded"
+        assert "Ion · Fast" in fast_body["modelLabel"]
+        assert len(fast_body["toolTrace"]) == 2
+        assert seen_payloads[0]["agent"]["model"] == "gpt-6-luna"
+
+        ver_resp = client.post(
+            "/api/v1/workbench/reading-stream/tools/converse",
+            headers=headers,
+            json={"query": "人工审批要求？", "active": {"itemId": openai_item["id"], "versionId": openai_item["versionId"]}, "history": [], "model": "verifier-agent"},
+        )
+        assert ver_resp.status_code == 200
+        ver_body = ver_resp.json()
+        assert ver_body["kind"] == "grounded"
+        assert "source_type" not in ver_body["answer"]
+        assert seen_payloads[1]["agent_id"] == "agent_6b155abf9a3c81919034802ebefa502f"
+
+        # 5. UC-07 V1 -> V2 revision demo + reset
+        sim = client.post(
+            "/api/v1/workbench/reading-stream/demo/revision",
+            headers=headers,
+            json={"action": "simulate"},
+        )
+        assert sim.status_code == 200
+        sim_data = sim.json()
+        assert sim_data["revised"] is True
+        assert sim_data["staleGuardStatus"] == 409
+        assert sim_data["previousVersionId"] != sim_data["currentVersionId"]
+
+        rst = client.post(
+            "/api/v1/workbench/reading-stream/demo/revision",
+            headers=headers,
+            json={"action": "reset"},
+        )
+        assert rst.status_code == 200 and rst.json()["revised"] is False
+
+    # 6. Fail-closed budget guard blocks concurrent/unconfirmed call until confirmed
+    guard = FailClosedBudgetGuard(tmp_path / "budget.sqlite", limit_micro_usd=50_000, call_estimate_micro_usd=30_000)
+    guard.reserve()
+    with pytest.raises(BudgetBlockedError):
+        guard.reserve()  # pending=1 blocks fail-closed
+    guard.confirm()
+    with pytest.raises(BudgetBlockedError):
+        guard.reserve()  # 30k + 30k > 50k limit blocks fail-closed

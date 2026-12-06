@@ -25,9 +25,98 @@ export type StreamState = {
   bookmarks: {itemId:string; versionId:string; sectionId:string}[];
   notes: {itemId:string; versionId:string; text:string}[];
 };
+export type AgentModelOption = {
+  id: string;
+  label: string;
+  badge: string;
+  mode: "local" | "openai";
+  model: string | null;
+  available: boolean;
+  description: string;
+};
+export type KernelScoreItem = {
+  itemId: string;
+  versionId: string;
+  title: string;
+  publisher: string;
+  kind: string;
+  probability: number;
+  tier: "hot" | "warm" | "cold";
+  reheatCandidate: boolean;
+  dimensions: {
+    independence: number;
+    relevance: number;
+    discrepancy: number;
+    bridge: number;
+    decayCost: number;
+  };
+  summary: string;
+};
+export type KernelScoreReport = {
+  referenceDay: string;
+  thresholds: { hot: number; cold: number };
+  counts: { hot: number; warm: number; cold: number };
+  items: KernelScoreItem[];
+};
+export type EntityGraphNode = {
+  id: string;
+  label: string;
+  kind: string;
+  subtitle?: string;
+  versionId?: string;
+  url?: string | null;
+  avatarUrl?: string | null;
+  watched?: boolean;
+  origin?: string | null;
+  checkedOn?: string | null;
+  channels?: { id?: string; kind: string; url: string; evidenceUrl?: string | null }[];
+  activity?: { title: string; url: string; publishedAt: string }[];
+  missingChannels?: string[];
+  kernelScore?: number | null;
+  tier?: "hot" | "warm" | "cold" | null;
+  kernelSummary?: string | null;
+};
+export type EntityGraphEdge = {
+  id: string;
+  source: string;
+  target: string;
+  kind: string;
+  epistemic: "supported" | "semantic" | "candidate" | "hypothesis";
+  perspectives: string[];
+  label: string;
+  note?: string;
+  citation: StreamCitation | null;
+};
+export type EntityGraphPayload = {
+  contractVersion: string;
+  defaultCenterId: string;
+  perspectives: { id: string; label: string }[];
+  nodes: EntityGraphNode[];
+  edges: EntityGraphEdge[];
+  kernelScores: KernelScoreReport;
+};
+export type ToolCatalogPayload = {
+  tools: { name: string; label: string; description: string; mutates_facts: boolean; requires_version_lock: boolean }[];
+  budget: { spentUsd: number; limitUsd: number; remainingUsd: number; pending: boolean; calls: number; failClosedLocked: boolean };
+};
+export type RevisionDemoResult = {
+  action: "simulate" | "reset";
+  itemId: string;
+  title: string;
+  previousVersionId: string;
+  currentVersionId: string;
+  revised: boolean;
+  activeAnnotations: number;
+  staleAnnotations: number;
+  staleGuardStatus: number;
+  message: string;
+};
 export type StreamData = {
   assistedSearchAvailable?: boolean;
   assistedSearchProvider?: "openai" | "ollama" | null;
+  agentModels?: AgentModelOption[];
+  defaultAgentModel?: string;
+  kernelScores?: KernelScoreReport;
   items: StreamItem[]; state: StreamState;
   graph: {nodes:{id:string; label:string; kind:string; entityType?:"organization"; url?:string; avatarUrl?:string|null}[]; edges:{source:string; target:string; kind:string; label:string; citation:StreamCitation | null}[]};
 };
@@ -36,6 +125,15 @@ export type StreamAction = {
 };
 export async function getStream():Promise<StreamData> {
   return await workbenchApi.detail("workbench/reading-stream") as unknown as StreamData;
+}
+export async function getEntityGraph(): Promise<EntityGraphPayload> {
+  return await workbenchApi.detail("workbench/reading-stream/entity-graph") as unknown as EntityGraphPayload;
+}
+export async function getToolCatalog(): Promise<ToolCatalogPayload> {
+  return await workbenchApi.detail("workbench/reading-stream/tools/catalog") as unknown as ToolCatalogPayload;
+}
+export function runRevisionDemo(action: "simulate" | "reset", itemId?: string): Promise<RevisionDemoResult> {
+  return workbenchCommand("/reading-stream/demo/revision", "POST", itemId ? { action, itemId } : { action });
 }
 export function act(action:StreamAction):Promise<{state:StreamState}> {
   return workbenchCommand("/reading-stream/actions", "POST", action);

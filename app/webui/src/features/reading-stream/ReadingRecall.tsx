@@ -1,9 +1,9 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { ArrowRight, ArrowUp, ChevronDown, GitCompareArrows, Library, ListTree, MessageCircle, Mic, Plus, Square, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Check, ChevronDown, GitCompareArrows, Library, ListTree, MessageCircle, Mic, Plus, Sparkles, Square, Wrench, X } from "lucide-react";
 import { publicationDay } from "../reader/sourceMarkupPolicy";
-import { getLibrary, type LibraryProfile, type ReadingStreamPageRef, type StreamItem } from "./client";
+import { getLibrary, type AgentModelOption, type LibraryProfile, type ReadingStreamPageRef, type StreamItem } from "./client";
 import { describeReadingHit, readingProfiles, type ReadingProfileId } from "./readingInstructions";
-import { answerReadingArticle, askReadingArticle, converseWithIon, openReadingVersion, runReadingAgent, searchReadingLibrary, synthesizeReadingSources, type ArticleAnswer, type ArticleOutline, type ConversationReply, type ReadingOpenIntent, type ReadingSearchHit, type SynthesisResult } from "./readingToolHarness";
+import { answerReadingArticle, askReadingArticle, converseWithIon, openReadingVersion, runReadingAgent, searchReadingLibrary, synthesizeReadingSources, type ArticleAnswer, type ArticleOutline, type ConversationReply, type ReadingOpenIntent, type ReadingSearchHit, type SynthesisResult, type ToolReceipt } from "./readingToolHarness";
 import { useBrowserDictation } from "./useBrowserDictation";
 import "./ReadingRecall.css";
 
@@ -26,6 +26,9 @@ export type ReadingRecallProps = {
   assistedSearchProvider?: "openai" | "ollama" | null;
   cloudSelected?: boolean;
   onCloudSelected?: (enabled: boolean) => void;
+  agentModels?: readonly AgentModelOption[];
+  selectedModel?: string;
+  onSelectedModel?: (modelId: string) => void;
   library?: readonly StreamItem[];
   activeRef?: ReadingStreamPageRef;
   profile: ReadingProfileId; onProfile: (id: ReadingProfileId) => void;
@@ -98,27 +101,45 @@ const synthesisLabels = {report_fact:"报道所述",paper_fact:"论文所述",in
 const lookupQuestion = /^(?:请\s*)?(?:(?:你能|可以|能不能)\s*)?(?:帮我\s*)?(?:找|搜索|查找|检索|打开|(?:find|open|search|show me)\b)/iu;
 const limitHistory = (text: string) => Array.from(text).slice(0,320).join("");
 
-export default function ReadingRecall({draft, onDraft, input, opened, onClear, choices, onChoices, profile, onProfile, onOpen, onJump, onOpenProfile, activeRef, library, allowAssistedSearch = false, assistedSearchProvider, cloudSelected, onCloudSelected, synthesis, onSynthesis, hasSynthesisLink, conversation, onConversation}: ReadingRecallProps) {
+function ToolTraceDisclosure({ trace }: { trace?: ToolReceipt[] }) {
+  if (!trace || !trace.length) return null;
+  return <details className="ion-tool-trace">
+    <summary><Wrench size={12} aria-hidden="true" />Harness 工具回执（{trace.length} 步 · {trace.map(t => t.label).join(" → ")}）</summary>
+    <ul>{trace.map((step, i) => <li key={i}>
+      <strong>{step.label}</strong> <code>{step.tool}</code> · {step.summary} <span>({step.elapsedMs}ms)</span>
+    </li>)}</ul>
+  </details>;
+}
+
+export default function ReadingRecall({draft, onDraft, input, opened, onClear, choices, onChoices, profile, onProfile, onOpen, onJump, onOpenProfile, activeRef, library, allowAssistedSearch = false, assistedSearchProvider, cloudSelected, onCloudSelected, agentModels, selectedModel, onSelectedModel, synthesis, onSynthesis, hasSynthesisLink, conversation, onConversation}: ReadingRecallProps) {
   const [result, setResult] = useState<Result>();
   const [selectedMode, setMode] = useState<Mode>("local");
+  const hasModelCatalog = Boolean(agentModels && agentModels.length > 0);
+  const activeModel = agentModels?.find(m => m.id === selectedModel)
+    ?? agentModels?.find(m => m.mode === "local")
+    ?? agentModels?.[0];
   const provider = allowAssistedSearch ? assistedSearchProvider ?? "openai" : null;
-  const mode = provider === "openai" && cloudSelected !== undefined
-    ? cloudSelected ? "openai" : "local"
-    : selectedMode === provider ? selectedMode : "local";
+  const mode: Mode = hasModelCatalog
+    ? (activeModel?.mode === "openai" && activeModel.available ? "openai" : "local")
+    : provider === "openai" && cloudSelected !== undefined
+      ? cloudSelected ? "openai" : "local"
+      : selectedMode === provider ? selectedMode : "local";
   const linkedDocument = library?.find(item => item.id === activeRef?.itemId && item.versionId === activeRef?.versionId);
-  const canConverse = provider === "openai" && !!onConversation;
+  const canConverse = (hasModelCatalog ? Boolean(agentModels?.some(m => m.mode === "openai" && m.available)) : provider === "openai") && !!onConversation;
+  const activeModelId = hasModelCatalog && activeModel?.mode === "openai" ? activeModel.id : undefined;
   const [agentDisabled, setAgentDisabled] = useState(false);
   const unavailable = mode === "openai" && agentDisabled;
   const query = draft.trim();
   const tooLong = Array.from(query).length > queryLimit;
   const [phase, setPhase] = useState<Phase | null>(null);
-  const [popover, setPopover] = useState<"options" | "catalog" | "voice" | null>(null);
+  const [popover, setPopover] = useState<"options" | "catalog" | "voice" | "models" | null>(null);
   const [catalogQuery, setCatalogQuery] = useState("");
   const popoverId = useId();
   const popoverPanel = useRef<HTMLDivElement>(null);
   const catalogInput = useRef<HTMLInputElement>(null);
   const consentButton = useRef<HTMLButtonElement>(null);
   const plusButton = useRef<HTMLButtonElement>(null);
+  const modelButton = useRef<HTMLButtonElement>(null);
   const latestDraft = useRef(draft);
   useLayoutEffect(() => { latestDraft.current = draft; }, [draft]);
   const voice = useBrowserDictation(text => {
@@ -141,7 +162,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
     first?.focus({preventScroll:true});
     const dismiss = (event: PointerEvent) => {
       if (event.target instanceof Node && !popoverPanel.current?.contains(event.target) &&
-        !plusButton.current?.contains(event.target)) setPopover(null);
+        !plusButton.current?.contains(event.target) && !modelButton.current?.contains(event.target)) setPopover(null);
     };
     document.addEventListener("pointerdown",dismiss);
     return () => document.removeEventListener("pointerdown",dismiss);
@@ -236,7 +257,9 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
         if (!activeRef || mode !== "openai" || !onSynthesis) {
           setResult({kind:"message",text:"请先打开一篇已关联论文的报道，然后选用 OpenAI 辅助检索。"}); return;
         }
-        const summary = await synthesizeReadingSources(query,activeRef,token.signal);
+        const summary = activeModelId
+          ? await synthesizeReadingSources(query,activeRef,token.signal,activeModelId)
+          : await synthesizeReadingSources(query,activeRef,token.signal);
         if (token.signal.aborted) return;
         if (summary.status !== "synthesized") {
           setResult({kind:"message",text:summary.message}); return;
@@ -267,7 +290,9 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
           onDraft(""); return;
         }
         if (fromSource && !chat) {
-          const grounded = await answerReadingArticle(query,activeRef,token.signal);
+          const grounded = activeModelId
+            ? await answerReadingArticle(query,activeRef,token.signal,activeModelId)
+            : await answerReadingArticle(query,activeRef,token.signal);
           if (token.signal.aborted) return;
           onChoices({turns:[...turns,{question:query,answer:grounded.answer,grounded}]});
           onDraft(""); return;
@@ -280,17 +305,19 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
           (reply.active?.itemId ?? null) === (activeRef?.itemId ?? null) &&
           (reply.active?.versionId ?? null) === (activeRef?.versionId ?? null))
           .slice(-2).map(turn => ({question:limitHistory(turn.question),answer:limitHistory(turn.reply.answer)}));
-        const reply = await converseWithIon(query,activeRef,history,token.signal);
+        const reply = activeModelId
+          ? await converseWithIon(query,activeRef,history,token.signal,activeModelId)
+          : await converseWithIon(query,activeRef,history,token.signal);
         if (token.signal.aborted) return;
         onConversation({question:query,reply,title:linkedDocument?.title});
         onDraft(""); return;
       }
       if (wantsChat && /[?？]$|^(?:你好|嗨|hi\b|hello\b|你怎么看|你觉得|为什么|那么|那)/iu.test(query)) {
-        setResult({kind:"message",text:"当前是本地检索。开启 OpenAI 对话后，Ion 可以接着当前内容与你聊。"}); return;
+        setResult({kind:"message",text: hasModelCatalog ? "当前选为 Local 本地模式。点击左下角模型按钮切换 Ion Agent 即可开始对话。" : "当前是本地检索。开启 OpenAI 对话后，Ion 可以接着当前内容与你聊。"}); return;
       }
       const date = localDay(new Date());
       const {search:response, intent} = mode !== "local"
-        ? await runReadingAgent(query,date,token.signal)
+        ? (activeModelId ? await runReadingAgent(query,date,token.signal,activeModelId) : await runReadingAgent(query,date,token.signal))
         : {search:await searchReadingLibrary(query,date,token.signal),intent:null};
       if (token.signal.aborted) return;
       if (response.status === "not_found" || !response.candidates.length) {
@@ -375,21 +402,23 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
                 {citation.source === "report" ? "报道原文" : "论文原文"}<ArrowRight size={15} aria-hidden="true"/>
               </button>)}
             </section>)}
-            <p className="rs-reply-meta">报道引用论文，不能算作独立复现。</p>
+            <p className="rs-reply-meta">报道引用论文，不能算作独立复现。{synthesis.result.modelLabel ? ` · ${synthesis.result.modelLabel}` : ""}</p>
+            <ToolTraceDisclosure trace={synthesis.result.toolTrace} />
           </div>
         </div>}
         {conversation?.map(({question,reply,title},index) => <div className="ion-turn" key={index}
           ref={index === conversation.length - 1 ? conversationTurn : undefined}>
           <p className="recall-question">{question}</p>
           <div className="recall-answer" role={index === conversation.length - 1 ? "status" : undefined}>
-            <div className="rs-reply-meta">{reply.kind === "grounded"
+            <div className="rs-reply-meta">{reply.modelLabel ?? (reply.kind === "grounded"
               ? reply.documentKind === "idea" ? "OpenAI · 编辑假设" : "OpenAI · 当前资料"
-              : "OpenAI · 对话"}{title && reply.kind !== "reply" ? " · " + title : ""}</div>
+              : "OpenAI · 对话")}{title && reply.kind !== "reply" ? " · " + title : ""}</div>
             <p>{reply.answer}</p>
             {reply.citation && reply.active && <button type="button" className="rs-example" onClick={() => {
               const {active,citation} = reply;
               if (active && citation) onJump(active.itemId,citation.sectionId,active.versionId,citation.quote);
             }}>查看依据<ArrowRight size={15} aria-hidden="true"/></button>}
+            <ToolTraceDisclosure trace={reply.toolTrace} />
           </div>
         </div>)}
         {phase && <div className="ion-turn" ref={newestTurn}>
@@ -434,7 +463,38 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
           <button type="button" ref={consentButton} onClick={() => {setPopover(null); voice.start(); field.current?.focus({preventScroll:true});}}>Agree and start</button>
         </div>
       </div>}
-      {canConverse && <button type="button" className="ion-conversation-toggle" aria-pressed={mode === "openai"}
+      {popover === "models" && hasModelCatalog && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-model-menu" role="dialog" aria-label="选择 Agent 模型">
+        <div className="ion-choice-head"><strong>Agent / 模型</strong>
+          <button type="button" title="关闭" aria-label="关闭" onClick={closePopover}><X size={15} aria-hidden="true"/></button>
+        </div>
+        <ul className="ion-model-list">{agentModels!.map(opt => {
+          const isActive = opt.id === activeModel?.id;
+          return <li key={opt.id}>
+            <button
+              type="button"
+              className="ion-model-option"
+              data-testid={`ion-model-${opt.id}`}
+              aria-pressed={isActive}
+              disabled={!opt.available || !!phase || dictating}
+              onClick={() => {
+                clearRequest();
+                onSelectedModel?.(opt.id);
+                onCloudSelected?.(opt.mode === "openai");
+                setPopover(null);
+                field.current?.focus({preventScroll:true});
+              }}
+            >
+              <span className="ion-model-option-head">
+                <strong>{opt.label}</strong>
+                <code>{opt.available ? opt.badge : "需配置 Key"}</code>
+                {isActive && <Check size={14} aria-hidden="true" className="ion-model-check" />}
+              </span>
+              <span className="ion-model-option-desc">{opt.description}</span>
+            </button>
+          </li>;
+        })}</ul>
+      </div>}
+      {!hasModelCatalog && canConverse && <button type="button" className="ion-conversation-toggle" aria-pressed={mode === "openai"}
         onClick={() => {clearRequest(); onCloudSelected?.(mode !== "openai"); field.current?.focus();}}>
         <MessageCircle size={15} aria-hidden="true"/>{mode === "openai" ? "OpenAI 对话已开启" : "开启 OpenAI 对话"}
       </button>}
@@ -451,9 +511,28 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
             e.preventDefault();
             if (!e.repeat) void submit();
           }}/>
-        <button type="button" ref={plusButton} className="ion-compose-tool" title="Composer options" aria-label="Composer options"
-          aria-haspopup="dialog" aria-expanded={!!popover} aria-controls={popover ? popoverId : undefined}
-          onClick={() => setPopover(popover ? null : "options")}><Plus size={19} aria-hidden="true"/></button>
+        <div className="ion-compose-left">
+          {hasModelCatalog && activeModel && <button
+            type="button"
+            ref={modelButton}
+            className="ion-model-trigger"
+            data-testid="ion-model-trigger"
+            data-cloud={activeModel.mode === "openai"}
+            title={`当前 Agent：${activeModel.label}（${activeModel.badge}）`}
+            aria-label={`选择 Agent 模型：当前 ${activeModel.label}`}
+            aria-haspopup="dialog"
+            aria-expanded={popover === "models"}
+            aria-controls={popover === "models" ? popoverId : undefined}
+            onClick={() => setPopover(popover === "models" ? null : "models")}
+          >
+            <Sparkles size={13} aria-hidden="true" />
+            <span>{activeModel.label}</span>
+            <ChevronDown size={12} aria-hidden="true" />
+          </button>}
+          <button type="button" ref={plusButton} className="ion-compose-tool" title="Composer options" aria-label="Composer options"
+            aria-haspopup="dialog" aria-expanded={popover === "options"} aria-controls={popover === "options" ? popoverId : undefined}
+            onClick={() => setPopover(popover === "options" ? null : "options")}><Plus size={19} aria-hidden="true"/></button>
+        </div>
         <div className="ion-compose-actions">
           {dictating && <button type="button" className="ion-compose-tool" title="Stop dictation" aria-label="Stop dictation"
             disabled={voice.state === "stopping"} onClick={() => {voice.stop(); field.current?.focus({preventScroll:true});}}>
@@ -493,7 +572,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
             </select><ChevronDown size={12} aria-hidden="true"/>
           </span>
         </label>
-        {provider && <label className="ion-select">检索模式
+        {!hasModelCatalog && provider && <label className="ion-select">检索模式
           <span>
             <select aria-label="检索模式" value={mode} aria-describedby={mode === "openai" ? "rs-transfer-notice" : undefined}
               onChange={e => {clearRequest(); setMode(e.target.value as Mode); onCloudSelected?.(e.target.value === "openai"); closePopover();}}>

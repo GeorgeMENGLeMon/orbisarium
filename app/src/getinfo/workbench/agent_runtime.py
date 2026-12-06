@@ -15,6 +15,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -273,6 +274,122 @@ class LocalExcerptRuntime(AgentRuntime):
         )
 
 
+def compose_prefixed_prompt(
+    *,
+    l0_protocol: str,
+    l1_sources: list[dict[str, Any]],
+    l2_dynamic: dict[str, Any],
+    scope: str = "public_demo",
+) -> tuple[str, str]:
+    """Compose a stable [L0 + L1 + L2] prompt for Prefix KV-Cache reuse (Report §3.3.3).
+
+    - L0: fixed protocol/schema header (never contains timestamps or random ids).
+    - L1: version-locked immutable source snapshots sorted lexicographically by
+          `(versionId, itemId)` so multi-turn follow-ups and parallel checks share
+          an identical byte prefix.
+    - L2: dynamic user question and recent conversation history at the tail.
+    Returns `(prompt_text, prefix_fingerprint)`.
+    """
+    ordered_l1 = sorted(
+        l1_sources,
+        key=lambda row: (str(row.get("versionId") or ""), str(row.get("itemId") or "")),
+    )
+    prefix_key_payload = json.dumps(
+        {"scope": scope, "versions": [(r.get("versionId"), r.get("itemId")) for r in ordered_l1]},
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    fingerprint = hashlib.sha256(prefix_key_payload.encode("utf-8")).hexdigest()[:16]
+    l0_block = l0_protocol.strip()
+    l1_block = json.dumps({"authorized_sources": ordered_l1}, ensure_ascii=False, sort_keys=True)
+    l2_block = json.dumps(l2_dynamic, ensure_ascii=False)
+    prompt = f"[L0:PROTOCOL]\n{l0_block}\n\n[L1:VERSION_LOCKED_EVIDENCE]\n{l1_block}\n\n[L2:TURN_INPUT]\n{l2_block}"
+    return prompt, fingerprint
+
+
+AGENT_MODEL_PROFILES: tuple[dict[str, Any], ...] = (
+    {
+        "id": "local",
+        "label": "Local",
+        "badge": "离线零密钥",
+        "mode": "local",
+        "model": None,
+        "useSavedAgent": False,
+        "description": "本机确定性检索、目录、资料笺与一跳图谱，不产生外部费用。",
+    },
+    {
+        "id": "ion-fast",
+        "label": "Ion · Fast",
+        "badge": "gpt-6-luna",
+        "mode": "openai",
+        "model": "gpt-6-luna",
+        "useSavedAgent": False,
+        "description": "轻量高速 Agents API 内联会话，适合高频核对与低成本试用。",
+    },
+    {
+        "id": "ion-sol",
+        "label": "Ion · Sol",
+        "badge": "gpt-6.2-sol",
+        "mode": "openai",
+        "model": "gpt-6.2-sol",
+        "useSavedAgent": False,
+        "description": "主力均衡 Agents API 内联会话，兼顾单文核验与跨文章综合。",
+    },
+    {
+        "id": "ion-astra",
+        "label": "Ion · Astra",
+        "badge": "gpt-6.2-astra",
+        "mode": "openai",
+        "model": "gpt-6.2-astra",
+        "useSavedAgent": False,
+        "description": "深度推理 Agents API 内联会话，适合复杂反例排查与口径拆解。",
+    },
+    {
+        "id": "verifier-agent",
+        "label": "Verifier Agent",
+        "badge": "Saved Agent",
+        "mode": "openai",
+        "model": "gpt-6.2-sol",
+        "useSavedAgent": True,
+        "description": "调用 OpenAI Platform 已保存的 Research Evidence Verifier 进行四段式证据核查。",
+    },
+)
+
+
+def build_agent_model_catalog(runtime: OpenAIAgentsApiRuntime | None) -> list[dict[str, Any]]:
+    has_ext = runtime is not None
+    has_saved = runtime is not None and bool(runtime.agent_id)
+    rows: list[dict[str, Any]] = []
+    for entry in AGENT_MODEL_PROFILES:
+        if entry["mode"] == "local":
+            available = True
+        elif entry["useSavedAgent"]:
+            available = has_saved
+        else:
+            available = has_ext
+        row = {
+            "id": entry["id"],
+            "label": entry["label"],
+            "badge": (runtime.agent_id[:14] + "…" if entry["useSavedAgent"] and has_saved and runtime.agent_id else entry["badge"]),
+            "mode": entry["mode"],
+            "model": entry["model"],
+            "available": available,
+            "description": entry["description"],
+        }
+        rows.append(row)
+    return rows
+
+
+def resolve_agent_profile(profile_id: str | None, runtime: OpenAIAgentsApiRuntime | None) -> dict[str, Any]:
+    by_id = {entry["id"]: entry for entry in AGENT_MODEL_PROFILES}
+    chosen = by_id.get((profile_id or "").strip())
+    if chosen is None or chosen["mode"] != "openai":
+        return by_id["ion-sol"]
+    if chosen["useSavedAgent"] and (runtime is None or not runtime.agent_id):
+        return by_id["ion-sol"]
+    return chosen
+
+
 class OpenAIAgentsApiRuntime(AgentRuntime):
     """Adapter for OpenAI Agents API (OpenAI-Beta: agents=v1, environment=none).
 
@@ -326,18 +443,19 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
                 "url": src.url,
                 "sections": sec_payload,
             })
-        envelope = {
-            "user_question": question,
-            "authorized_local_sources": source_blocks,
-            "required_output_contract": (
-                "请用中文分四部分回答：1) 核心判断（明确边界）；2) 各原文依据；"
-                "3) 联合推断与反例/缺失条件；4) 最小可证伪下一步。"
-                "最后必须附一个 ```json 代码块，格式为 "
-                '{"citations":[{"source_type":"local"|"web","claim_kind":"fact"|"inference"|"gap",'
-                '"itemId":"...","versionId":"...","sectionId":"...","quote":"必须逐字摘自原文的连续片段","url":null|"https://..."}]}。'
-            ),
-        }
-        return json.dumps(envelope, ensure_ascii=False, indent=2)
+        protocol = (
+            "请用中文分四部分回答：1) 核心判断（明确边界）；2) 各原文依据；"
+            "3) 联合推断与反例/缺失条件；4) 最小可证伪下一步。"
+            "最后必须附一个 ```json 代码块，格式为 "
+            '{"citations":[{"source_type":"local"|"web","claim_kind":"fact"|"inference"|"gap",'
+            '"itemId":"...","versionId":"...","sectionId":"...","quote":"必须逐字摘自原文的连续片段","url":null|"https://..."}]}。'
+        )
+        prompt, _ = compose_prefixed_prompt(
+            l0_protocol=protocol,
+            l1_sources=source_blocks,
+            l2_dynamic={"user_question": question},
+        )
+        return prompt
 
     def _client(self) -> httpx.Client:
         kwargs: dict[str, Any] = {"timeout": self.timeout_seconds}
@@ -373,6 +491,7 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
         *,
         fallback_instructions: str | None = None,
         use_saved_agent: bool = True,
+        model_override: str | None = None,
     ) -> dict[str, Any]:
         """Run one bounded OpenAI Agents API session with environment=none and auto-cleanup."""
         payload: dict[str, Any] = {
@@ -385,11 +504,12 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
             ],
             "stream": False,
         }
+        selected_model = model_override or self.fallback_model
         if use_saved_agent and self.agent_id:
             payload["agent_id"] = self.agent_id
         else:
             payload["agent"] = {
-                "model": self.fallback_model,
+                "model": selected_model,
                 "instructions": fallback_instructions or (
                     "你是 Orbisarium 的受控研究调查助手。区分原文事实、推断与缺口，不把同源转述当独立复现。"
                     "引文必须逐字摘自输入原文并附 itemId、versionId、sectionId。"

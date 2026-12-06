@@ -14,6 +14,7 @@ type Props = {
   otherOpen: (ReadingStreamPageRef & {title: string})[];
   onAction: (action: StreamAction) => Promise<void>;
   onJump: (id: string, sectionId?: string, versionId?: string, quote?: string) => void;
+  onOpenEntityGraph?: (centerId: string) => void;
   onClose: () => void;
   libraryOnly?: boolean;
   recall?: ReactNode; note?: ReactNode;
@@ -222,12 +223,15 @@ function Neighborhood({ item, data, edges, onJump, group }: Pick<Props, "item" |
   </div>;
 }
 
-function Graph({ item, data, onJump }: Props) {
+function Graph({ item, data, onJump, onOpenEntityGraph }: Props) {
   const group = useId();
   const nodes = new Map(data.graph.nodes.map(n => [n.id, n]));
   const edges = data.graph.edges.filter(e => e.source === item.id || e.target === item.id);
   return <section>
-    <div className="si-heading"><h3>直接关系</h3><small>{edges.length} 条</small></div>
+    <div className="si-heading"><h3>直接关系</h3><small>{edges.length} 条</small>
+      {onOpenEntityGraph && <button type="button" className="rs-example" data-testid="inspector-open-entity-graph"
+        onClick={() => onOpenEntityGraph(item.id)}>交互图谱<ArrowUpRight size={13} aria-hidden="true"/></button>}
+    </div>
     {!edges.length && <p className="si-muted">未记录与本文直接相连的关系。</p>}
     {!!edges.length && <Neighborhood item={item} data={data} edges={edges} onJump={onJump} group={group} />}
     <ul className="si-graph" aria-label="本文的一跳关系">{edges.map((edge, i) => {

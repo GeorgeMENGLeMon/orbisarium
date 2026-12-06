@@ -300,9 +300,9 @@ def main(argv: list[str] | None = None) -> int:
     port = _find_available_port(args.port)
     url = f"http://127.0.0.1:{port}/"
     mode_label = (
-        f"OpenAI Agents API 已就绪（agent_id={st['agentId'] or 'inline'}，在右侧 Ion 面板点「开启 OpenAI 对话」触发）"
+        f"OpenAI Agents API 已就绪（agent_id={st['agentId'] or 'inline'}，在 Ion 输入栏左下角切换模型/Agent）"
         if st["externalAvailable"]
-        else "离线本地模式（未配置 API Key，可直接阅读、标星、批注、看关系图、整理资料笺与本地检索）"
+        else "离线本地模式（未配置 API Key，可直接阅读、批注、看实体关系图、整理资料笺与本地检索）"
     )
     print("=" * 68)
     print("  Orbisarium 阅读台（Reading Stream）已启动")
