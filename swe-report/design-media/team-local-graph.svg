@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1418" height="830" viewBox="12 54 1418 830" role="img" aria-labelledby="figure-title figure-description">
-  <rect x="12" y="54" width="1418" height="830" fill="white"/>
-  <title id="figure-title">Library局部关系图（Local Graph）架构、四类证据边与回跳设计</title>
-  <desc id="figure-description">展示以中心实体展开的1跳局部关系图、四类证据边分层与侧栏依据回跳机制</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="428" viewBox="0 16 1336 428" role="img" aria-labelledby="figure-title figure-description">
+  <rect x="0" y="16" width="1336" height="428" fill="white"/>
+  <title id="figure-title">Library局部关系图（Local Graph）、四类证据边与依据回跳</title>
+  <desc id="figure-description">以NVIDIA为中心的一跳局部关系图，四类证据边按颜色与线型区分；选中Nebius新泽西机房到NVIDIA的假设边后，RelationInspector显示状态、绑定版本、原句与回跳入口。</desc>
   <defs>
     <marker id="open-v" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
       <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -24,60 +24,41 @@
     
   </defs>
   <g fill="#111111" font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
-    <g id="canvas-frame"><rect x="32" y="74" width="860" height="790" rx="14" fill="#FAFCFF" stroke="#94A3B8" stroke-width="2.4"/><path d="M 46 74 H 878 Q 892 74 892 88 V 130 H 32 V 88 Q 32 74 46 74 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/><text x="54" y="109" font-size="18.5" font-weight="700" fill="#111111">Local Graph 局部画布（按需展开 · maxHops=1）</text>
-<g><rect x="592" y="87" width="134" height="30" rx="15.0" fill="#CBF4E4" stroke="#25876C" stroke-width="1.8"/><text x="659.0" y="106.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">✓ 仅已核实</text></g>
-<g><rect x="736" y="87" width="140" height="30" rx="15.0" fill="#FFE4C4" stroke="#C07428" stroke-width="1.8"/><text x="806.0" y="106.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">+ 展开候选边</text></g>
-</g>
-<circle cx="462" cy="465" r="185" fill="none" stroke="#E2E8F0" stroke-width="1.4" stroke-dasharray="5 5"/>
-<circle cx="462" cy="465" r="315" fill="none" stroke="#E2E8F0" stroke-width="1.4" stroke-dasharray="5 5"/>
-<g id="e-jensen" data-edge="true"><path d="M 264 294 L 386 404" stroke="#25876C" stroke-width="3.6" fill="none" marker-end="url(#open-v-green)"/><rect data-label-backdrop="true" x="242" y="330" width="144" height="32" rx="6" fill="#FAFCFF" stroke="#25876C" stroke-width="1.3"/><text x="314" y="352" font-size="15" font-weight="600" text-anchor="middle" fill="#25876C">CEO任免公告</text></g>
-<g id="e-qqq" data-edge="true"><path d="M 538 404 L 660 294" stroke="#387FC1" stroke-width="3.6" fill="none" marker-end="url(#open-v-blue)"/><rect data-label-backdrop="true" x="546" y="336" width="116" height="32" rx="6" fill="#FAFCFF" stroke="#387FC1" stroke-width="1.3"/><text x="604" y="358" font-size="15" font-weight="600" text-anchor="middle" fill="#387FC1">权重传导</text></g>
-<g id="e-cw" data-edge="true"><path d="M 264 626 L 386 524" stroke="#8361BC" stroke-width="3.2" stroke-dasharray="9 6" fill="none" marker-end="url(#open-v-purple)"/><rect data-label-backdrop="true" x="236" y="564" width="150" height="32" rx="6" fill="#FAFCFF" stroke="#8361BC" stroke-width="1.3"/><text x="311" y="586" font-size="15" font-weight="600" text-anchor="middle" fill="#8361BC">客户利息压力</text></g>
-<g id="e-nebius" data-edge="true"><path d="M 660 626 L 538 524" stroke="#FFE4C4" stroke-width="12" opacity="0.7" fill="none"/><path d="M 660 626 L 538 524" stroke="#C07428" stroke-width="3.6" stroke-dasharray="9 6" fill="none" marker-end="url(#open-v-amber)"/><rect data-label-backdrop="true" x="524" y="564" width="194" height="34" rx="6" fill="#FFF6EB" stroke="#C07428" stroke-width="2"/><text x="621" y="587" font-size="15" font-weight="700" text-anchor="middle" fill="#C07428">交付延后→回报顾虑</text></g>
-<g id="n-center" data-node="true" data-shape="box">
-  <rect x="348" y="411" width="228" height="108" rx="16" fill="none" stroke="#8361BC" stroke-width="2" stroke-dasharray="5 4"/>
-  <rect data-node-frame="true" x="354" y="417" width="216" height="96" rx="12" fill="#EBE1FF" stroke="#8361BC" stroke-width="3.2"/>
-  <text x="462.0" y="456" font-size="21" font-weight="700" text-anchor="middle" fill="#111111" data-node-label="true">NVIDIA</text>
-  <text x="462.0" y="486" font-size="15" font-weight="400" text-anchor="middle" fill="#334155">中心实体 · 固定(0,0)</text>
-</g>
-<g id="n-jensen" data-node="true" data-shape="box">
-  <rect data-node-frame="true" x="86" y="198" width="224" height="92" rx="12" fill="#CBF4E4" stroke="#25876C" stroke-width="3.2"/>
-  <text x="198.0" y="237" font-size="21" font-weight="700" text-anchor="middle" fill="#111111" data-node-label="true">黄仁勋</text>
-  <text x="198.0" y="267" font-size="15" font-weight="400" text-anchor="middle" fill="#334155">person · 已核实人物</text>
-</g>
-<g id="n-qqq" data-node="true" data-shape="box">
-  <rect data-node-frame="true" x="614" y="198" width="224" height="92" rx="12" fill="#D8EEFF" stroke="#387FC1" stroke-width="3.2"/>
-  <text x="726.0" y="237" font-size="21" font-weight="700" text-anchor="middle" fill="#111111" data-node-label="true">纳指100 / QQQ</text>
-  <text x="726.0" y="267" font-size="15" font-weight="400" text-anchor="middle" fill="#334155">concept · 权重指数</text>
-</g>
-<g id="n-cw" data-node="true" data-shape="box">
-  <rect data-node-frame="true" x="78" y="628" width="240" height="92" rx="12" fill="#EBE1FF" stroke="#8361BC" stroke-width="3.2"/>
-  <text x="198.0" y="667" font-size="21" font-weight="700" text-anchor="middle" fill="#111111" data-node-label="true">CoreWeave Q3财报</text>
-  <text x="198.0" y="697" font-size="15" font-weight="400" text-anchor="middle" fill="#334155">document · 公开财报</text>
-</g>
-<g id="n-nebius" data-node="true" data-shape="box">
-  <rect data-node-frame="true" x="602" y="628" width="246" height="92" rx="12" fill="#FFE4C4" stroke="#C07428" stroke-width="3.2"/>
-  <text x="725.0" y="667" font-size="21" font-weight="700" text-anchor="middle" fill="#111111" data-node-label="true">Nebius 新泽西机房</text>
-  <text x="725.0" y="697" font-size="15" font-weight="400" text-anchor="middle" fill="#334155">work · 算力交付项目</text>
-</g>
-<rect x="48" y="796" width="828" height="52" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1.5"/><text x="66" y="828" font-size="15" fill="#334155">排布算法：黄金角确定性布局 place() + 包围盒碰撞检测 overlaps()　|　单图≤20节点 · 已过滤未审阅项 excluded=3</text>
-<g id="e-inspect" data-edge="true"><path d="M 718 581 L 908 581 L 908 265 L 920 265" stroke="#C07428" stroke-width="2.4" fill="none" marker-end="url(#open-v-amber)"/></g>
-<g id="panel-inspector" data-node="true"><rect x="924" y="74" width="486" height="412" rx="14" fill="#FFFDF9" stroke="#C07428" stroke-width="2.8"/><path d="M 938 74 H 1396 Q 1410 74 1410 88 V 126 H 924 V 88 Q 924 74 938 74 Z" fill="#FFE4C4" stroke="#C07428" stroke-width="2.0"/><text x="944" y="107" font-size="18.5" font-weight="700" fill="#111111">RelationInspector · 选中边依据详情</text><text x="946" y="162" font-size="19" font-weight="700" fill="#111111">Nebius 新泽西机房 → NVIDIA</text>
-<g><rect x="946" y="178" width="308" height="30" rx="15.0" fill="#FFF6EB" stroke="#C07428" stroke-width="1.8"/><text x="1100.0" y="197.9" font-size="14" font-weight="600" text-anchor="middle" fill="#C07428">状态：Hypothesis（未晋级正式事实）</text></g>
-<text x="946" y="242" font-size="15.5" font-weight="700" fill="#334155">绑定版本出处：</text><text x="1070" y="242" font-size="15" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' fill="#111111">doc_nebius_q3 @ ver_v1</text><text x="946" y="272" font-size="15.5" font-weight="700" fill="#334155">定位段落坐标：</text><text x="1070" y="272" font-size="15" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' fill="#111111">line:12 · 2026 Q3 股东信</text><rect x="946" y="294" width="442" height="104" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1.5"/><text x="960" y="324" font-size="15" font-weight="600" fill="#475569">原句摘录：</text><text x="960" y="352" font-size="15.5" fill="#111111">“新泽西机房给微软的剩余容量预计</text><text x="960" y="378" font-size="15.5" fill="#111111">要到2027年第二季度才能交付。”</text><rect x="946" y="418" width="442" height="46" rx="10" fill="#CBF4E4" stroke="#25876C" stroke-width="2.2"/><text x="1167.0" y="447" font-size="16.5" font-weight="700" text-anchor="middle" fill="#111111">↗ 回跳原版正文并高亮引文（ResearchSource）</text></g>
-<g id="panel-legend" data-node="true"><rect x="924" y="512" width="486" height="352" rx="14" fill="white" stroke="#64748B" stroke-width="2.4"/><path d="M 938 512 H 1396 Q 1410 512 1410 526 V 560 H 924 V 526 Q 924 512 938 512 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/><text x="944" y="543" font-size="18" font-weight="700" fill="#111111">四类证据边分层与防“毛球”护栏</text>
-<line x1="946" y1="591" x2="998" y2="591" stroke="#25876C" stroke-width="3.6"/>
-<text x="1010" y="596" font-size="15.5" font-weight="700" fill="#25876C" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>Evidence-backed</text>
-<text x="1170" y="596" font-size="14.5" fill="#334155">已核实出处与版本，默认显示</text>
-<line x1="946" y1="637" x2="998" y2="637" stroke="#387FC1" stroke-width="3.6"/>
-<text x="1010" y="642" font-size="15.5" font-weight="700" fill="#387FC1" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>Semantic link</text>
-<text x="1170" y="642" font-size="14.5" fill="#334155">结构或语义关联（如权重传导）</text>
-<line x1="946" y1="683" x2="998" y2="683" stroke="#8361BC" stroke-width="3.6" stroke-dasharray="8 5"/>
-<text x="1010" y="688" font-size="15.5" font-weight="700" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>Candidate</text>
-<text x="1170" y="688" font-size="14.5" fill="#334155">候选线索，默认隐藏防干扰</text>
-<line x1="946" y1="729" x2="998" y2="729" stroke="#C07428" stroke-width="3.6" stroke-dasharray="8 5"/>
-<text x="1010" y="734" font-size="15.5" font-weight="700" fill="#C07428" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>Hypothesis</text>
-<text x="1170" y="734" font-size="14.5" fill="#334155">研究假设，须经人工审阅晋级</text>
-<rect x="944" y="762" width="446" height="82" rx="8" fill="#F0F8FF" stroke="#387FC1" stroke-width="1.5"/><text x="958" y="792" font-size="15" font-weight="700" fill="#111111">有界扩展与记忆护栏（GraphModal.tsx）：</text><text x="958" y="818" font-size="14.5" fill="#1E293B">单枝扩展 ≤ +5节点/+12边；超限显式标记 truncated，</text><text x="958" y="838" font-size="14.5" fill="#1E293B">通过 GraphMemory 保留缩放视口与选中态，绝不渲染全库毛球</text></g>
+    <path d="M202 82.0 H359" stroke="#25876C" stroke-width="3.4" fill="none" marker-end="url(#open-v-green)"/>
+<text x="281" y="70.0" font-size="16" font-weight="700" text-anchor="middle" fill="#25876C">CEO任免公告</text>
+<path d="M579 82.0 H716" stroke="#387FC1" stroke-width="3.4" fill="none" marker-end="url(#open-v-blue)"/>
+<text x="647" y="70.0" font-size="16" font-weight="700" text-anchor="middle" fill="#387FC1">权重传导</text>
+<path d="M262 272.0 H415 Q425 272.0 425 262.0 V135" stroke="#8361BC" stroke-width="3" stroke-dasharray="9 6" fill="none" marker-end="url(#open-v-purple)"/>
+<text x="338" y="260.0" font-size="16" font-weight="700" text-anchor="middle" fill="#8361BC">客户利息压力</text>
+<path d="M698 272.0 H525 Q515 272.0 515 262.0 V135" stroke="#FFE4C4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M698 272.0 H525 Q515 272.0 515 262.0 V135" stroke="#C07428" stroke-width="3.4" stroke-dasharray="9 6" fill="none" marker-end="url(#open-v-amber)"/>
+<text x="611" y="258.0" font-size="15" font-weight="700" text-anchor="middle" fill="#C07428">交付延后→回报顾虑</text>
+<rect x="363" y="33" width="214" height="98" rx="17" fill="none" stroke="#8361BC" stroke-width="2" stroke-dasharray="6 4"/><rect x="370" y="40" width="200" height="84" rx="12" fill="#EBE1FF" stroke="#8361BC" stroke-width="3"/><text x="470.0" y="78" font-size="22" font-weight="700" text-anchor="middle">NVIDIA</text><text x="470.0" y="106" font-size="16" text-anchor="middle" fill="#334155">中心实体 · (0,0)</text>
+<rect x="20" y="40" width="180" height="84" rx="12" fill="#CBF4E4" stroke="#25876C" stroke-width="3"/><text x="110.0" y="78" font-size="22" font-weight="700" text-anchor="middle">黄仁勋</text><text x="110.0" y="106" font-size="16" text-anchor="middle" fill="#334155">person · 已核实</text>
+<rect x="720" y="40" width="200" height="84" rx="12" fill="#D8EEFF" stroke="#387FC1" stroke-width="3"/><text x="820.0" y="78" font-size="22" font-weight="700" text-anchor="middle">纳指100 / QQQ</text><text x="820.0" y="106" font-size="16" text-anchor="middle" fill="#334155">concept · 指数</text>
+<rect x="20" y="230" width="240" height="84" rx="12" fill="#EBE1FF" stroke="#8361BC" stroke-width="3"/><text x="140.0" y="268" font-size="22" font-weight="700" text-anchor="middle">CoreWeave Q3财报</text><text x="140.0" y="296" font-size="16" text-anchor="middle" fill="#334155">document · 财报</text>
+<rect x="700" y="230" width="220" height="84" rx="12" fill="#FFE4C4" stroke="#C07428" stroke-width="3"/><text x="810.0" y="268" font-size="22" font-weight="700" text-anchor="middle">Nebius 新泽西机房</text><text x="810.0" y="296" font-size="16" text-anchor="middle" fill="#334155">work · 算力交付</text>
+<circle cx="611" cy="281.0" r="4" fill="#C07428"/>
+<path d="M611 285.0 V328 Q611 338 621 338 H956" stroke="#C07428" stroke-width="2.2" stroke-dasharray="5 4" fill="none" marker-end="url(#open-v-amber)"/>
+<rect x="960" y="40" width="356" height="336" rx="14" fill="#FFF6EB" stroke="#C07428" stroke-width="2.6"/>
+<text x="982" y="76" font-size="17" font-weight="700" fill="#C07428" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>RelationInspector</text>
+<text x="982" y="112" font-size="20" font-weight="700">Nebius 新泽西机房 → NVIDIA</text>
+<g><rect x="982" y="128" width="250" height="30" rx="15.0" fill="white" stroke="#C07428" stroke-width="1.8"/><text x="1107.0" y="148.2" font-size="15" font-weight="600" text-anchor="middle" fill="#C07428">Hypothesis · 未晋级事实</text></g>
+<text x="982" y="194" font-size="16" font-weight="700" fill="#475569">出处</text>
+<text x="1032" y="194" font-size="15" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>doc_nebius_q3 @ ver_v1</text>
+<text x="982" y="222" font-size="16" font-weight="700" fill="#475569">定位</text>
+<text x="1032" y="222" font-size="15" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>line:12 · 2026 Q3 股东信</text>
+<line x1="982" y1="242" x2="982" y2="298" stroke="#C07428" stroke-width="3"/>
+<text x="996" y="264" font-size="16">“新泽西机房给微软的剩余容量</text>
+<text x="996" y="290" font-size="16">预计要到2027年第二季度才能交付。”</text>
+<g><rect x="982" y="320" width="312" height="36" rx="18.0" fill="#CBF4E4" stroke="#25876C" stroke-width="1.8"/><text x="1138.0" y="343.6" font-size="16" font-weight="600" text-anchor="middle" fill="#111111">↗ 回跳原版正文并高亮原句</text></g>
+<line x1="20" y1="419" x2="60" y2="419" stroke="#25876C" stroke-width="3.4"/>
+<text x="72" y="424" font-size="16" fill="#1E293B">Evidence-backed 已核实</text>
+<line x1="350" y1="419" x2="390" y2="419" stroke="#387FC1" stroke-width="3.4"/>
+<text x="402" y="424" font-size="16" fill="#1E293B">Semantic 语义关联</text>
+<line x1="680" y1="419" x2="720" y2="419" stroke="#8361BC" stroke-width="3.4" stroke-dasharray="8 5"/>
+<text x="732" y="424" font-size="16" fill="#1E293B">Candidate 候选线索</text>
+<line x1="1010" y1="419" x2="1050" y2="419" stroke="#C07428" stroke-width="3.4" stroke-dasharray="8 5"/>
+<text x="1062" y="424" font-size="16" fill="#1E293B">Hypothesis 待审阅假设</text>
   </g>
 </svg>
