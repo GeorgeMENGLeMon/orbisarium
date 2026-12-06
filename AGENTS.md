@@ -13,6 +13,7 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 | 课程离线 Demo | [demo/](demo/) | 零密钥可离线运行的课程演示版（3 篇合成文章、独立隔离状态）。 |
 | 软件工程团队报告 | [swe-report/Orbisarium团队项目报告.md](swe-report/Orbisarium%E5%9B%A2%E9%98%9F%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A.md) | 唯一报告编辑源；图片同级放在 `swe-report/requirements-media/` 与 `design-media/`。 |
 | 评分与提交要求 | [swe-report/delivery-and-grading.md](swe-report/delivery-and-grading.md) | 评分细目与 2026-12-07 交付约束。 |
+| 课程模板、大纲与范文参考 | [swe-report/references/](swe-report/references/) | 官方模板、实践大纲、规范样本与已脱敏往届范文（仅供对照结构、信息密度与评分项，严禁照抄内容）。 |
 | 绘图规范 | [docs/visual-authoring/SKILL.md](docs/visual-authoring/SKILL.md) | 画新图或改图前必须先读。 |
 
 ## 2. 报告写作与证据硬约束
