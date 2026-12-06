@@ -289,11 +289,11 @@ Table: 表2-2　三层研究需求与实现边界
 
 面板中部的回执清晰显示为「已核对 2 个版本」，且复选框在核对完成后会自动复位为未勾选状态，确保下一次操作仍须重新确认资料范围。这条回执的含义被严格限定为两份材料的身份与版本已核对一致，绝不代表助手已经读完正文或替读者验证了结论。
 
+若工程师眼下只需把两处关键出处固定下来以便日后回查，可在下方的「整理成资料笺」区选定OpenAI案例并点击「新建资料笺」；按钮右侧醒目标注着「本地原文摘录 · 未调用模型」，将确定性原文摘录（`modelUsed=false`）与语言模型分析彻底区隔开来。
+
 ![图2-10　分屏Ion核对版本与双文摘录实屏](requirements-media/team-latest-reader-context.png)
 
 图2-10　分屏Ion核对版本与双文摘录实屏
-
-若工程师眼下只需把两处关键出处固定下来以便日后回查，可在下方的「整理成资料笺」区选定OpenAI案例并点击「新建资料笺」；按钮右侧醒目标注着「本地原文摘录 · 未调用模型」，将确定性原文摘录（`modelUsed=false`）与语言模型分析彻底区隔开来。
 
 便携版将模型选择、提问和上下文入口收进分屏Ion输入区，保留可展开的研究工具。读者可在本地完成版本核对，也可显式指定材料范围发起受限调查，再打开返回的引文核验原句。
 
@@ -327,11 +327,11 @@ Table: 表2-2　三层研究需求与实现边界
 
 将上述从单点纵深研究、多源核验与时代机遇发现，到系统原生总控Agent、极简交互与云端可选演进的完整需求抽象为可追踪的软件工程规格，系统在UML用例建模层面涉及三类核心外部参与者：位于交互起点的本机读者，负责日常浏览、核对出处、做版本绑定批注，并作为最终裁决者审批助手授权与研究修订；提供原始输入的外部公开信息源，涵盖官方网站博客、学术论文页、开源代码仓说明与RSS订阅，仅在许可清单与站点访问规范内读取；以及可选的模型提供方（本机Ollama或用户自备商业API），只经由受控接口接收当次获准的片段，绝不直接持有研究库写权限。面向中长期规划的可选云端托管环境（云端Agent、云电脑与云数据库）则作为独立的虚线扩展边界单列，不侵入本机免费闭环。
 
-在系统边界内部，八项核心用例并非彼此孤立，而是通过严格的包含（`«include»`）与扩展（`«extend»`）关系织成可审计的能力网络：高频本地操作`UC-02`（批注与同版续读）与`UC-04`（双文摘录与回跳）均强制包含基础子用例“版本与出处锁定”，确保每条批注和引文都绑定精确的文档版本与正文指纹；一旦外部来源发布修订导致版本切换，异常保护用例`UC-07`（换版复核与拦截）即以扩展关系切入`UC-02`，拒绝旧版滚动位置覆盖新版并将旧批注安全划入待核对集合；涉及助手介入的目标用例`UC-03`（跨源调查与机会候选）和`UC-08`（原生总控Agent与受控执行）则统一包含“分层授权与预算校验”，在读取本机片段、调用工具或外发模型前完成白名单与额度闸门检查。
-
 ![图2-13　Orbisarium研究工作台UML用例图](design-media/team-uml-usecase.png)
 
 图2-13　Orbisarium研究工作台UML用例图
+
+在系统边界内部，八项核心用例并非彼此孤立，而是通过严格的包含（`«include»`）与扩展（`«extend»`）关系织成可审计的能力网络：高频本地操作`UC-02`（批注与同版续读）与`UC-04`（双文摘录与回跳）均强制包含基础子用例“版本与出处锁定”，确保每条批注和引文都绑定精确的文档版本与正文指纹；一旦外部来源发布修订导致版本切换，异常保护用例`UC-07`（换版复核与拦截）即以扩展关系切入`UC-02`，拒绝旧版滚动位置覆盖新版并将旧批注安全划入待核对集合；涉及助手介入的目标用例`UC-03`（跨源调查与机会候选）和`UC-08`（原生总控Agent与受控执行）则统一包含“分层授权与预算校验”，在读取本机片段、调用工具或外发模型前完成白名单与额度闸门检查。
 
 八项用例各有自己的触发条件。打开已保存原文、核对来源与恢复同版位置都能直接复验；切换来源版本时，则应检查旧批注去了哪里以及过期写入怎样被拒绝。对受控调查还要多问一步：材料由谁选定，引用能否回到正确版本，返回结果有没有越过草稿边界。下表据此将每个用例的可观察结果与当前交付范围对应起来。
 
@@ -430,11 +430,13 @@ Table: 表2-4　核心功能与非功能需求追踪矩阵
 
 为了让外部抓取结果不至于直接污染研究结论，采集器与正式研究判断之间立了四道台阶：抓取与清洗成功只生成一条带出处的观察（Observation）；观察与历史记录出现实质差异，才形成候选变化（CandidateChange）；核对对象身份、时间戳与原始出处后，发布为已验证信号（Signal）；至于是否据此修改既有的正式判断，则永远是另一项独立决定。拿MIT News的AI订阅源<sup>[29](#ref-29)</sup>来说，抓取到条目链接只能证明来源可达，清洗得到完整正文才算这一版可读，正文确实给出原始论文链接才建立“报道指向论文”的关联边——即便如此，这条边也绝不证明媒体独立复现了论文实验。同样地，某位学者个人主页上删去了一家机构的名称，能够核实的只是“网页这一行文字变了”，并不足以把任职档案自动改成“已经离职”；唯有日后拿到本人或机构公告，才应另存公告版本与出处、修订任职判断，同时保留旧记录的有效时间区间。在当前本机实现中，主工程已支持从许可清单里的公开来源手动拉取并生成观察与候选信号，并遵循“材料与观察落盘成功才推进游标、网络失败可重试且不删除上次可读版本”的恢复纪律。
 
-把上述采集、阅读与调查串成一条完整的数据流，就能更直观地看到客观原文与主观研究草稿如何分道扬镳。上层主干从公开来源（Sources）出发，经受控采集（Capture）生成不可变版本进入来源版本库（D1·Source Store），再直接供给阅读界面（Reader）面向用户呈现；下层研究支路则从D1按授权抽取特定来源材料送往调查模块（Research），仅在需要模型推理时把受限上下文发往外部模型服务（Model API）并取回响应，最终把附带引文的草稿落入独立的研究记录库（D2·Research Log）。
+把上述采集、阅读与调查串成一条完整的数据流，就能更直观地看到客观原文与主观研究草稿如何分道扬镳。
 
 ![图3-5　数据流：原文、版本与研究草稿](design-media/team-showcase-03-data-flow.png)
 
 图3-5　数据流：原文、版本与研究草稿
+
+上层主干从公开来源（Sources）出发，经受控采集（Capture）生成不可变版本进入来源版本库（D1·Source Store），再直接供给阅读界面（Reader）面向用户呈现；下层研究支路则从D1按授权抽取特定来源材料送往调查模块（Research），仅在需要模型推理时把受限上下文发往外部模型服务（Model API）并取回响应，最终把附带引文的草稿落入独立的研究记录库（D2·Research Log）。
 
 刻意设置D1与D2两个彼此独立的数据存储，是整个系统防止状态串味的关键设计。一旦外部出版方修订了论文或博客，系统只需在D1中追加新版本，D2里先前写下的笔记与判断仍然稳稳指向当初读过的初版；反过来，当读者推翻自己上个月的看法、修订研究笺时，变化只作为新记录追加进D2，绝不会修改D1里的任何原始文件。
 
@@ -459,13 +461,14 @@ Table: 表3-1　系统核心模块职责、代码位置与实现状态
 
 D1原文版本库由`source_documents/repository.py`和`versioning.py`实现。`SourceDocumentRepository`（持有`object_root: Path`）对外提供`store_capture()`与`get_original()`持久化接口，创建并检索只增不改的快照对象`DocumentVersion`（包含派生属性`version_id`、`document_id`、`content_sha256`与`version_number`）；每份`DocumentVersion`以强组合（`1`对`0..*`）拥有对应的清洗表示`CleanRepresentation`（绑定`id`、`cleaner_version`与`representation_sha256`）及段落坐标`PassageAnchor`（绑定`version_id`、`block_index`与`start_offset`/`end_offset`），构成只增不改的原文对象树。
 
+从原文版本对象出发，可沿阅读状态与调查运行时两条路径阅读。
+
+- 阅读与状态内核类组（`workbench/store.py`、`reading_note_tool.py`、`application/research.py`）：`WorkbenchStore`（持有`root: Path`）封装`set_state()`、`create_annotation()`与`timeline()`等核心方法，并以`«create»`依赖驱动`SourceDocumentRepository`归档与核验原文版本；双文摘录入口通过开启`extra="forbid"`的Pydantic模型`NoteRequest`严格约束`requestId: UUID4`与成对选材`active`/`other: PageRef`；研究应用`ResearchApplication`（持有`dataset: Dataset`）对外提供`get_local_neighborhood()`、`get_relation()`与`list_research_questions()`，这些查询返回读模型，应用还提供研究提案写入入口。
+
 ![图3-6　系统核心领域与服务UML类图](design-media/team-uml-class.png)
 
 图3-6　系统核心领域与服务UML类图
 
-从原文版本对象出发，可沿阅读状态与调查运行时两条路径阅读。
-
-- 阅读与状态内核类组（`workbench/store.py`、`reading_note_tool.py`、`application/research.py`）：`WorkbenchStore`（持有`root: Path`）封装`set_state()`、`create_annotation()`与`timeline()`等核心方法，并以`«create»`依赖驱动`SourceDocumentRepository`归档与核验原文版本；双文摘录入口通过开启`extra="forbid"`的Pydantic模型`NoteRequest`严格约束`requestId: UUID4`与成对选材`active`/`other: PageRef`；研究应用`ResearchApplication`（持有`dataset: Dataset`）对外提供`get_local_neighborhood()`、`get_relation()`与`list_research_questions()`，这些查询返回读模型，应用还提供研究提案写入入口。
 - 可插拔Agent与受控执行类组（`workbench/agent_runtime.py`、`reading_agent_budget.py`）：为了贯彻第1.5节“底层模型可随时替换而不重构应用”的架构原则，调查层抽象出基类`AgentRuntime`（声明`run_investigation(question, sources) : InvestigationOutput`），向下派生零密钥确定性摘录实现`LocalExcerptRuntime`（`name = "local_excerpt"`、`modelUsed=false`）与外部模型接入实现`OpenAIAgentsApiRuntime`（`agent_id: str | None`）；编排服务`InvestigationService`（持有`db_path: Path`；付费路径与便携Ion共用`FailClosedBudgetGuard`）通过`run(question, sources, allow_external=False)`接收至少一份`AuthorizedSource`（`item_id`、`version_id`），并在返回前调用模块级`verify_citations()`核验产出带核查标记的`VerifiedCitation`（`quote`、`verification`、`to_dict()`）；严格公开阅读模式另用`reading_agent_budget`模块（`LIMIT_MICRO_USD`、`reserve(amount)`、`confirm_usage()`），持久化至SQLite单行表`budget`（`committed`微美元累计与`pending ∈ {0, 1}`失败关闭锁位）。
 
 这些类把取材与写入分开。运行时接收当次授权的`AuthorizedSource`，返回待核验的引文；编排服务再用原句和版本生成带核验状态的`VerifiedCitation`。更换运行时可沿用相同的阅读状态、批注坐标和原文存储接口。
@@ -663,11 +666,13 @@ Table: 表3-5　Kernel热冷分层策略（目标）
 
 - 回环主机与同源会话：共享工作台只接受指定的本机主机名，核验来源与受保护写操作的会话令牌。不同模式使用各自的Cookie名称；浏览器Cookie的作用域不按端口隔离。403表示当前请求已被拒绝，不能由响应头推断某个写事务曾经执行。
 - 工作区目录隔离与模式互斥：`create_workbench_app`在启动阶段强制检查运行模式互斥（例如隔离阅读流禁止开启后台Worker或混用正式工作区）；离线演示版入口`create_course_app`在启动前即显式拒绝任何位于私有主应用目录下的状态路径，并核验`.orbisarium-course.json`标记以防误覆盖普通非空目录；运行期则通过边界中间件把除批注创建外的全部`POST /api/*`请求一律拦截为403。
-- 失败关闭的预算账本：隔离实验路径的`reading_agent_budget.py`使用单行`budget`表，`reserve()`与`confirm_usage()`分别负责预占和解除未决标志。便携版`FailClosedBudgetGuard`使用`wb_demo_agent_budget`，默认上限5,000,000微美元，单次预占25,000微美元。`BEGIN IMMEDIATE`串行化同一账本上的预占；调用结果存疑时保留`pending=1`，后续付费预占会被拒绝。本地阅读仍可使用。预占金额用于本地限额控制，不能代替供应商的实际账单；当前也尚未面向读者开放人工对账复位接口。
+- 失败关闭的预算账本：隔离实验路径的`reading_agent_budget.py`使用单行`budget`表，`reserve()`与`confirm_usage()`分别负责预占和解除未决标志。
 
 ![图3-16　外发调用的授权边界与单行预算预占](design-media/team-budget-fail-closed.png)
 
 图3-16　外发调用的授权边界与单行预算预占
+
+便携版`FailClosedBudgetGuard`使用`wb_demo_agent_budget`，默认上限5,000,000微美元，单次预占25,000微美元。`BEGIN IMMEDIATE`串行化同一账本上的预占；调用结果存疑时保留`pending=1`，后续付费预占会被拒绝。本地阅读仍可使用。预占金额用于本地限额控制，不能代替供应商的实际账单；当前也尚未面向读者开放人工对账复位接口。
 
 预算闸门关注的是一次外部调用是否已经产生费用。若供应商可能已收到请求，而本机未取得可核对的结果，贸然重试可能再次扣费；账本因此保留未决占位，离线阅读和本机摘录仍然可用。另一类故障发生在写入之前，例如站点拒绝访问或用户提交了旧版本。这时应保留已有资料、指出失败环节，让读者知道哪些操作可以重试。
 
@@ -736,11 +741,13 @@ Table: 表3-8　已实现核心HTTP接口契约
 
 多终端协同的远期设计用有向图组织跨年积累的资料。节点代表人物、机构、概念、绑定`version_id`的原文片段和研究问题；边记录引用、支持、反驳、前置依赖和时间演化。检索先沿边做有界多跳遍历，再在候选子图内执行检索增强生成（RAG），保留证据方向、版本及出处权重。
 
+部署时按主题簇（Topic Partition）与第3.3.2节的活跃度分区。高频子图和热存片段驻留个人电脑、局域网设备或就近的轻量云节点，核心私有资料保存在本机，断网后仍可召回。
+
 ![图3-18　跨会话记忆边界与目标边缘检索路径](design-media/team-edge-memory-graph.png)
 
 图3-18　跨会话记忆边界与目标边缘检索路径
 
-部署时按主题簇（Topic Partition）与第3.3.2节的活跃度分区。高频子图和热存片段驻留个人电脑、局域网设备或就近的轻量云节点，核心私有资料保存在本机，断网后仍可召回。节点间仅同步跨簇有向指针、版本哈希与主题路由表；跨主题或访问冷档时，再按授权拉取所需片段并验证原版。课程版和单机主工程均可独立运行；现有的版本标识、有向关系和热冷评分为远期分区提供了可复用的数据结构。
+节点间仅同步跨簇有向指针、版本哈希与主题路由表；跨主题或访问冷档时，再按授权拉取所需片段并验证原版。课程版和单机主工程均可独立运行；现有的版本标识、有向关系和热冷评分为远期分区提供了可复用的数据结构。
 
 # 4　核心实现与验证
 
@@ -1063,7 +1070,7 @@ async def course_boundary(request, call_next):
 
 《图1-1　英伟达股价异动与多方归因链（2026年11月）》、《图3-9　抽象数据流与英伟达案例落库对照》取材于第1章注明日期与出处的行情、人事公告和公司材料。两图所用黄仁勋肖像摄于2024年，摄影Peter Dasilva，© European Union，取自Wikimedia Commons<sup>[40](#ref-40)</sup>。按CC BY 4.0许可裁切、缩放<sup>[41](#ref-41)</sup>。数据呈现与案例落库路径由团队绘制。
 
-《图1-4　双层信息飞轮：随访如何改写旧判断》中的乳腺影像裁自Salim等论文原图2a，按CC BY 4.0许可裁切、缩放<sup>[41](#ref-41)</sup>。统计示意依据论文公开结果重绘。《图1-5　Palantir官方架构：对象连接数据与行动》采用Palantir官方Ontology分层原图，保留图内标记，版权归原权利人<sup>[64](#ref-64)</sup>。《图2-12　注意力机制计算吞吐率基准对比》裁自Dao-AILab发布的FlashAttention作者基准图面板a；实验代码与BSD三条款许可见原仓库<sup>[42](#ref-42)</sup><sup>[43](#ref-43)</sup>。
+《图1-4　双层信息飞轮：随访如何改写旧判断》中的乳腺影像裁自Salim等论文原图2a，按CC BY 4.0许可裁切、缩放<sup>[41](#ref-41)</sup>。统计示意依据论文公开结果重绘。《图1-5　Palantir官方架构：对象连接数据与行动》采用Palantir官方Ontology分层原图，保留图内标记，版权归原权利人<sup>[64](#ref-64)</sup>。《图2-12　注意力机制计算吞吐率基准对比》取自Dao论文图4(a)的矢量原图<sup>[26](#ref-26)</sup>。五项图例排成两行，露出1k序列的柱顶数值。实验代码与BSD三条款许可见原仓库<sup>[42](#ref-42)</sup><sup>[43](#ref-43)</sup>。
 
 《图1-7　整体宏观架构：读者与助手共用研究资料》、《图2-1　用户交互：从线索到持续关注的问题》、《图3-1　系统设计：界面、服务与存储》、《图3-5　数据流：原文、版本与研究草稿》、《图3-15　Agent与云端协作的授权边界》均改绘自课程仓库设计图集<sup>[44](#ref-44)</sup>。
 
@@ -1135,7 +1142,7 @@ async def course_boundary(request, call_next):
 
 <a id="ref-25"></a>[25] [Microsoft Azure｜Azure Cobalt 200虚拟机与工作负载](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/)
 
-<a id="ref-26"></a>[26] [Dao-AILab｜FlashAttention基准图：A100前向与反向吞吐](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/assets/flash2_a100_fwd_bwd_benchmark.png)
+<a id="ref-26"></a>[26] [Dao｜FlashAttention-2论文图4(a)：A100前向与反向吞吐](https://arxiv.org/pdf/2307.08691#page=10)
 
 <a id="ref-27"></a>[27] [Dao-AILab｜同一修订README中的图像说明](https://github.com/Dao-AILab/flash-attention/blob/cee706055392ec091d41f43a03000dfd965e1709/README.md#speedup)
 

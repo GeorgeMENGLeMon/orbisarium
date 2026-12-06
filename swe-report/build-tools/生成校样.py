@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import subprocess
 import shutil
 import argparse
+import json
 import re
 import os
 import sys
@@ -391,15 +392,16 @@ FIGURE_HEIGHT_CM = {
     "team-write-sequence": 7.85,
     "team-latest-reader-source": 8.9,
     "team-latest-reader-context": 8.9,
-    "team-flash-panel": 8.0,
-    "team-uml-usecase": 8.9,
+    "team-flash-panel": 9.95,
+    "team-uml-usecase": 10.7,
+    "team-budget-fail-closed": 7.2,
     "team-uml-class": 11.0,
     "team-version-passage": 9.1,
     "team-uml-state": 9.2,
     "team-local-cloud-tracks": 8.3,
     "team-cloud-collaboration": 8.3,
     "team-product-flywheel": 8.0,
-    "team-edge-memory-graph": 7.0,
+    "team-edge-memory-graph": 8.05,
     "team-launch-topology": 8.6,
     "team-blind-evidence-audit": 6.45,
 }
@@ -557,6 +559,14 @@ def render_with_contents(document, content, output):
     office=shutil.which("soffice") or shutil.which("libreoffice")
     if not office:
         raise RuntimeError("--preview-pdf 需要LibreOffice (soffice)")
+    pdf_options = {
+        "UseTaggedPDF": {"type": "boolean", "value": "true"},
+        "ExportBookmarks": {"type": "boolean", "value": "true"},
+        "Quality": {"type": "long", "value": "95"},
+        "ReduceImageResolution": {"type": "boolean", "value": "true"},
+        "MaxImageResolution": {"type": "long", "value": "300"},
+    }
+    pdf_filter = "pdf:writer_pdf_Export:" + json.dumps(pdf_options)
     headings=[p for p in document.paragraphs if p.style.name in {"Heading 1","Heading 2"}]
     ids=[int(n.get(qn("w:id"))) for n in document._element.xpath('//w:bookmarkStart') if (n.get(qn("w:id")) or "").isdigit()]
     for n,p in enumerate(headings,max(ids,default=0)+1):
@@ -604,7 +614,7 @@ def render_with_contents(document, content, output):
                 files.mkdir(exist_ok=True)
                 preview_input=files/staged.name
                 linux_print_copy(staged,preview_input)
-            subprocess.run([office,f"-env:UserInstallation={(root/'profile').as_uri()}","--headless","--convert-to","pdf:writer_pdf_Export","--outdir",str(root),str(preview_input)],check=True,stdout=subprocess.PIPE)
+            subprocess.run([office,f"-env:UserInstallation={(root/'profile').as_uri()}","--headless","--convert-to",pdf_filter,"--outdir",str(root),str(preview_input)],check=True,stdout=subprocess.PIPE)
             with pymupdf.open(pdf) as preview:
                 names={title.strip():page for lvl,title,page in preview.get_toc() if lvl<=2}
                 missing=[p.text for p in headings if p.text not in names]
@@ -670,6 +680,11 @@ with TemporaryDirectory() as tmp:
             return
         card=build_code_card(list(pending_code),tok_styles)
         pending_code.clear()
+        introduction = end.getprevious()
+        if introduction is not None and introduction.tag == qn("w:p"):
+            intro_format = Paragraph(introduction, doc._body).paragraph_format
+            intro_format.keep_together = True
+            intro_format.keep_with_next = True
         end.addprevious(card)
         code_tables.add(card)
 
@@ -797,7 +812,10 @@ with TemporaryDirectory() as tmp:
                         set_prop(rpr,"sz",val=21)
                         set_prop(rpr,"szCs",val=21)
                         set_prop(rpr,"u",val="none")
-                if not in_refs and any(len(tok)>=24 for tok in re.findall(r"[A-Za-z0-9_./:{}-]+",p.text)):
+                # An unbroken identifier or a series of type names can stretch a
+                # justified Chinese line into widely separated characters.
+                long_latin = r"[A-Za-z0-9_./:{}-]{24,}|(?:[A-Za-z_][A-Za-z0-9_]*、){3}"
+                if not in_refs and re.search(long_latin, p.text):
                     p.alignment=WD_ALIGN_PARAGRAPH.LEFT
         else:
             flush_code()
@@ -833,6 +851,10 @@ for t in doc.tables:
     # data row with its header, and the last two data rows to avoid isolated continuations.
     for i,col in enumerate(t.columns):
         col.width=widths[i]
+    header = t.cell(0, 0).text
+    row_padding = Pt(1) if header == "异常场景" else Pt(2)
+    # Keep the final requirement rows with the chapter's closing paragraph.
+    closes_requirements = header == "需求编号与类别"
     for ix,row in enumerate(t.rows):
         pr=row._tr.get_or_add_trPr()
         pr.append(elem("cantSplit"))
@@ -847,11 +869,12 @@ for t in doc.tables:
                 tcPr.append(elem("shd",val="clear",color="auto",fill="F5F7FA"))
             for p in c.paragraphs:
                 p.style=get_style("Course Table")
-                p.paragraph_format.keep_with_next=ix==0 or (
-                    ix==len(t.rows)-2 and
-                    (sum(len(c.text) for c in t.rows[-1].cells)<85 or "关键数据项" in t.rows[0].cells[1].text))
-                p.paragraph_format.space_before=Pt(2)
-                p.paragraph_format.space_after=Pt(2)
+                p.paragraph_format.keep_with_next = (
+                    ix in (0, len(t.rows) - 2)
+                    or (closes_requirements and ix >= len(t.rows) - 3)
+                )
+                p.paragraph_format.space_before=row_padding
+                p.paragraph_format.space_after=row_padding
                 p.paragraph_format.line_spacing=1.18
                 p.alignment=WD_ALIGN_PARAGRAPH.LEFT
                 for r in p.runs: face(r,SONG,10.5,ix==0)

@@ -36,7 +36,7 @@ python swe-report/build-tools/检查图表编排.py --source swe-report/Orbisari
 python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报告.pdf
 ```
 
-1. **[云端 · 6 Pro 最终纯视觉版面核验]** 直接基于最新 `origin/main` 逐页复核最终 `.docx` 与 `.pdf` 视觉效果（不再大动正文）；
+1. **[云端 · 终审完成]** 已基于 `main@cb0f6a5` 逐页核对 92 页。参考[全 92 页逐页视觉终审结论表](swe-report/全92页逐页视觉终审结论表.md)查看补图、续表、净空、目录及回归结果。终审分支为 `cloud/20261207-final-print-audit`。
 2. **[本机 Mac · WPS 最终核版与双面打印]** 拉取最新 `origin/main`，用 WPS 打开 `swe-report/Orbisarium团队项目报告.docx` → 核对封面日期 **`2026年12月6日`**、组名与四位学号 → 右键目录 **「更新整个目录」** → 导出最终双面打印 PDF；
 3. **[本机 Mac · 组装交付包与同步 Gitee]** 整理 `submission/Orbisarium：主动研究伙伴+蒙志侨/`（最新 `.docx` + `.pdf` + 干净源码 `app/`、`demo/`、`orbi-run`、`启动 Orbisarium.command/.bat` + `README.md`，剔除 `.venv`/`node_modules`/`.runtime`/`.env.local`），核实老师原通知邮箱后发送；同步推至 Gitee `main`。
 4. **[交课后]** 把公开仓 `swe-report/` 里的 DOCX/PDF 替换为脱敏封面并推送。
