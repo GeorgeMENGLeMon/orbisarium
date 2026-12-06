@@ -90,12 +90,9 @@ def load_local_agent_config(env_path: Path | None = None) -> dict[str, str | Non
     values: dict[str, str] = {}
     if env_path is not None and env_path.exists():
         info = env_path.lstat()
-        if (
-            not stat.S_ISREG(info.st_mode)
-            or info.st_nlink != 1
-            or info.st_uid != os.getuid()
-            or (info.st_mode & 0o077)
-        ):
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError(".env.local must be a regular, non-symlink file")
+        if os.name == "posix" and (info.st_uid != os.getuid() or (info.st_mode & 0o077)):
             raise ValueError(".env.local must be a private (chmod 600), non-symlink file owned by current user")
         for line in env_path.read_text(encoding="utf-8").splitlines():
             s = line.strip()

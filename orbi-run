@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Orbisarium 一键命令行启动入口（macOS / Linux）
+# 用法：./orbi-run [--port 5260] [--proxy http://127.0.0.1:7892] [--no-browser] [--check]
+set -euo pipefail
+
+# 解析符号链接，定位仓库根目录（无论从哪个目录执行 orbi-run 都能找到 app/）
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+APP_DIR="$ROOT/app"
+VENV_PY="$APP_DIR/.venv/bin/python"
+
+has_deps() {
+  local py="$1"
+  PYTHONPATH="$APP_DIR/src" "$py" -c "import fastapi, uvicorn, httpx, pydantic, markdown_it, yaml, filelock, bs4, protego" >/dev/null 2>&1
+}
+
+is_supported_python() {
+  local py="$1"
+  "$py" -c "import sys; raise SystemExit(0 if (3, 11) <= sys.version_info < (3, 15) else 1)" >/dev/null 2>&1
+}
+
+export PYTHONDONTWRITEBYTECODE=1
+
+# 1. 优先复用本地 app/.venv
+if [ -x "$VENV_PY" ] && has_deps "$VENV_PY"; then
+  exec env PYTHONPATH="$APP_DIR/src" "$VENV_PY" -m getinfo.workbench.demo_launcher "$@"
+fi
+
+# 2. 其次复用本机已装齐依赖的 Python 3.11–3.14（秒启，无需重复下载）
+CANDIDATES=(
+  "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
+  "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+  "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
+  "$(command -v python3.12 2>/dev/null || true)"
+  "$(command -v python3.13 2>/dev/null || true)"
+  "$(command -v python3.11 2>/dev/null || true)"
+  "$(command -v python3 2>/dev/null || true)"
+)
+
+FALLBACK_PY=""
+for py in "${CANDIDATES[@]}"; do
+  [ -n "$py" ] && [ -x "$py" ] || continue
+  if is_supported_python "$py"; then
+    [ -z "$FALLBACK_PY" ] && FALLBACK_PY="$py"
+    if has_deps "$py"; then
+      exec env PYTHONPATH="$APP_DIR/src" "$py" -m getinfo.workbench.demo_launcher "$@"
+    fi
+  fi
+done
+
+# 若仅存在较新 Python（如 3.15），兜底尝试 python3
+if [ -z "$FALLBACK_PY" ] && command -v python3 >/dev/null 2>&1; then
+  FALLBACK_PY="$(command -v python3)"
+fi
+
+if [ -z "$FALLBACK_PY" ]; then
+  echo "[Orbisarium] 未检测到 Python 3.11+。请先安装 Python 3.12 后重试。" >&2
+  exit 1
+fi
+
+# 3. 首次运行：在 app/.venv 自动初始化依赖（仅需联网一次）
+echo "[Orbisarium] 首次启动，正在创建本地虚拟环境并安装轻量依赖（约 10–30 秒）..."
+"$FALLBACK_PY" -m venv "$APP_DIR/.venv"
+"$VENV_PY" -m pip install --upgrade pip >/dev/null 2>&1 || true
+"$VENV_PY" -m pip install -e "$APP_DIR"
+exec env PYTHONPATH="$APP_DIR/src" "$VENV_PY" -m getinfo.workbench.demo_launcher "$@"
