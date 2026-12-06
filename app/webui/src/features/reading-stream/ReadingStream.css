@@ -343,8 +343,6 @@
   .rs-paper { padding-inline:max(20px, calc((100% - var(--rs-text-width,704px)) / 2)); }
   .rs-sticky-publisher::before,.rs-sticky-link::before { inset-inline:-22px; }
   .rs-pane-resize { display:none; }
-  .ion-context { left:12px; }
-  .ion-context > div { left:0; }
   .rs-app[data-agent=true] .rs-source-static { visibility:hidden; }
   .rs-paper h1 { font-size:calc(var(--rs-reading-size,16px) * 1.6); }
 }

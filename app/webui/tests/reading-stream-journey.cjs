@@ -343,6 +343,7 @@ async function check() {
     assert.equal(new URL(page.url()).searchParams.get("version"),mit.versionId);
     const composerOptions = page.getByRole("button",{name:"Composer options",exact:true});
     await composerOptions.click();
+    await page.getByRole("button",{name:/操作/}).click();
     await id("recall-profile").selectOption("evidence");
     await expect(id("recall-response")).toContainText("不是独立核验");
     await expect(page.getByRole("tab",{selected:true})).toHaveText(mit.title);
@@ -351,6 +352,7 @@ async function check() {
     await expect(page.getByRole("tab",{name:mit.title,exact:false})).toHaveCount(1);
     await snap("recall-desktop");
     await composerOptions.click();
+    await page.getByRole("button",{name:/操作/}).click();
     await id("recall-profile").selectOption("explain");
     await expect(id("recall-response")).toContainText("先看原文里的例子");
     await expect(id("recall-response")).toContainText(/for (example|instance)/i);

@@ -67,6 +67,7 @@ export type EntityGraphNode = {
   url?: string | null;
   avatarUrl?: string | null;
   watched?: boolean;
+  citations?: StreamCitation[];
   origin?: string | null;
   checkedOn?: string | null;
   channels?: { id?: string; kind: string; url: string; evidenceUrl?: string | null }[];

@@ -123,7 +123,8 @@ export default function ReadingStream() {
     return Number.isInteger(size) && size>=12 && size<=24 ? size : 16;
   });
   const scale = fontSize / 16;
-  const [listCollapsed,setListCollapsed] = useState(false);
+  const [feedCollapsed,setFeedCollapsed] = useState(false);
+  const [ionFeedCollapsed,setIonFeedCollapsed] = useState(true);
   const [listMotion,setListMotion] = useState(false);
   const [libraryOpen,setLibraryOpen] = useState(() => new URLSearchParams(location.search).get("view") === "library");
   const [libraryProfileId,setLibraryProfileId] = useState<string>();
@@ -186,10 +187,15 @@ export default function ReadingStream() {
   const positions = useRef(new Map<string,number>());
   const sheet = useNarrow("(max-width: 1199px)");
   const rightKind = tab === "agent" ? "agent" : "inspector";
+  const listCollapsed = tab === "agent" ? ionFeedCollapsed : feedCollapsed;
+  const setListCollapsed = tab === "agent" ? setIonFeedCollapsed : setFeedCollapsed;
   const listVisible = !listCollapsed && viewport>900 && !(tab==="agent" && viewport<1240);
+  const available = viewport/scale - (tab === "agent" && viewport < 1240 ? 52 : 56)
+    - (listVisible ? sizes.list : 0);
   const rightMax = Math.max(paneBounds[rightKind][0],Math.min(paneBounds[rightKind][1],
-    viewport/scale-56-(listVisible ? sizes.list : 0)-420));
-  const rightSize = Math.min(sizes[rightKind],rightMax);
+    available-420));
+  const preferredRight = rightKind === "agent" ? sizes.agent ?? Math.round(available / 2) : sizes.inspector;
+  const rightSize = Math.max(paneBounds[rightKind][0], Math.min(preferredRight,rightMax));
   const listMax = Math.max(220,Math.min(360,viewport/scale-56-(tab && (tab==="agent" || !sheet) ? rightSize : 0)-420));
   const listSize = Math.min(sizes.list,listMax);
   const paneStyle = {"--rs-list-width":(listCollapsed ? 0 : listSize)+"px","--rs-list-expanded":listSize+"px","--rs-right-width":rightSize+"px",
@@ -394,7 +400,7 @@ export default function ReadingStream() {
       return at === bt ? 0 : bt > at ? 1 : -1;
     });
   function openList(next: StreamScope, kind:StreamKind = "all") {
-    setLibraryOpen(false); setListCollapsed(false);
+    setLibraryOpen(false); setFeedCollapsed(false);
     setFilter(next); setKindFilter(kind); setView("list"); setTab(null);
     if (narrow && view==="reader") requestAnimationFrame(() => {
       const el = selectedRow.current ?? document.querySelector<HTMLElement>(".rs-arrival-list");
@@ -424,7 +430,7 @@ export default function ReadingStream() {
       <div className="rs-source-static-tools">{saveArticle("stream-source-save")}{layoutToggle}</div></div>
   </div>;
   const mobileReader = narrow && view === "reader";
-  const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {setLibraryOpen(false);setListCollapsed(false);openList("all");}}><House /></Tool>;
+  const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {openList("all");}}><House /></Tool>;
   const dockColleague = <Tool label="Ion · 研究同事" pressed={tab==="agent"} testid="stream-agent" disabled={!item}
     shortcut="Meta+k Control+k" onClick={()=>togglePanel("agent")}><ColleagueMark/></Tool>;
   const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen} onClick={()=>{setLibraryProfileId(undefined);setLibraryViewMode("directory");setLibraryGraphCenterId(undefined);setLibraryOpen(v=>!v);setTab(null);}}><Library/></Tool>;
@@ -510,7 +516,7 @@ export default function ReadingStream() {
     </section>
     <div className="rs-workspace">
       <header className="rs-head rs-reader-head">
-        {listCollapsed && !narrow && <Tool label="展开动态" onClick={()=>{setListMotion(true);setListCollapsed(false);}}><PanelLeftOpen/></Tool>}
+        {listCollapsed && !narrow && (tab !== "agent" || viewport >= 1240) && <Tool label="展开动态" onClick={()=>{setListMotion(true);setListCollapsed(false);}}><PanelLeftOpen/></Tool>}
         <button className="rs-back" onClick={() => openList(filter,kindFilter)}><ChevronLeft size={17} />列表</button>
         {pages.length ? <ReadingTabs pages={pages} active={active} onPin={togglePin}
           onSelect={doc => {if (versionKey(doc) !== activeKey) navigate(doc.itemId,undefined,doc.versionId);}}

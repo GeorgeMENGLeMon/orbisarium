@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useRef, useState } from "react";
 import ReadingStream from "./ReadingStream";
 import ReadingRecall, { type RecallChoices, type OpenedRecall } from "./ReadingRecall";
-import { act, getLibrary, getStream, requestReadingStreamContext, type StreamData, type StreamItem } from "./client";
+import { act, getLibrary, getStream, getToolCatalog, requestReadingStreamContext, type StreamData, type StreamItem } from "./client";
 import { askReadingArticle, converseWithIon, openReadingVersion, runReadingAgent, searchReadingLibrary, type ReadingOpenIntent, type ReadingSearchHit, type ReadingSearchResult } from "./readingToolHarness";
 import { describeReadingHit } from "./readingInstructions";
 
-vi.mock("./client", () => ({act:vi.fn(),getLibrary:vi.fn(),getStream:vi.fn(),requestReadingStreamContext:vi.fn()}));
+vi.mock("./client", () => ({act:vi.fn(),getLibrary:vi.fn(),getStream:vi.fn(),getToolCatalog:vi.fn(),requestReadingStreamContext:vi.fn()}));
 vi.mock("./readingToolHarness", () => ({askReadingArticle:vi.fn(),converseWithIon:vi.fn(),searchReadingLibrary:vi.fn(),openReadingVersion:vi.fn(),runReadingAgent:vi.fn()}));
 
 // Synthetic reader with two local editions; opening an item ID alone is deliberately insufficient.
@@ -24,8 +24,15 @@ function openOptions() {
   fireEvent.click(plus());
   return screen.getByRole("dialog",{name:"Composer options"});
 }
+function openActions() {
+  const actions = screen.queryByRole("dialog",{name:"操作"});
+  if (actions) return actions;
+  const options = screen.queryByRole("dialog",{name:"Composer options"}) ?? openOptions();
+  fireEvent.click(within(options).getByRole("button",{name:/操作/}));
+  return screen.getByRole("dialog",{name:"操作"});
+}
 function selectProfile(value: "evidence" | "explain") {
-  fireEvent.change(within(openOptions()).getByTestId("stream-recall-profile"),{target:{value}});
+  fireEvent.change(within(openActions()).getByTestId("stream-recall-profile"),{target:{value}});
 }
 const submit = (query:string) => {
   fireEvent.change(screen.getByRole("searchbox"),{target:{value:query}});
@@ -312,7 +319,7 @@ describe("local recall in the reader", () => {
 
 const mode = () => screen.getByRole("combobox",{name:"检索模式"});
 const selectMode = (value: "local" | "openai") => {
-  if (plus().getAttribute("aria-expanded") === "false") openOptions();
+  openActions();
   fireEvent.change(mode(),{target:{value}});
 };
 // A separate, explicitly enabled host exercises the adapter contract; the reader preview never enables it.
@@ -329,7 +336,7 @@ function OptionalHost({activeRef, onJump = vi.fn(), fieldRef, library, acceptOpe
 it("focuses the editor on mount without taking focus back from tools on rerender", () => {
   const {rerender} = render(<OptionalHost fieldRef={{current:null}}/>);
   expect(screen.getByRole("searchbox")).toHaveFocus();
-  const options = within(openOptions()).getByTestId("stream-recall-profile");
+  const options = within(openActions()).getByTestId("stream-recall-profile");
   options.focus();
   rerender(<OptionalHost fieldRef={{current:null}}/>);
   expect(options).toHaveFocus();
@@ -339,13 +346,15 @@ it("keeps secondary commands off the composer until the plus is opened", () => {
   render(<OptionalHost activeRef={{itemId:old.id,versionId:old.versionId}}/>);
   const form = within(screen.getByRole("search"));
   expect(form.queryByRole("combobox")).toBeNull();
-  for (const name of ["本文目录","Browse local catalog","Dictate"]) expect(form.queryByRole("button",{name})).toBeNull();
+  for (const name of ["本文目录","Browse local catalog","操作"]) expect(form.queryByRole("button",{name})).toBeNull();
   const options = within(openOptions());
-  expect(options.getByRole("button",{name:"Browse local catalog"})).toHaveFocus();
-  expect(options.getByRole("button",{name:"本文目录"})).toBeVisible();
-  expect(options.getByTestId("stream-recall-profile")).toBeVisible();
-  expect(options.getByRole("combobox",{name:"检索模式"})).toHaveValue("local");
-  fireEvent.keyDown(options.getByRole("button",{name:"Browse local catalog"}),{key:"Escape"});
+  expect(options.getByRole("button",{name:"文件"})).toHaveFocus();
+  expect(form.getByRole("button",{name:"Dictate"})).toBeVisible();
+  const actions = within(openActions());
+  expect(actions.getByRole("button",{name:"本文目录"})).toBeVisible();
+  expect(actions.getByTestId("stream-recall-profile")).toBeVisible();
+  expect(actions.getByRole("combobox",{name:"检索模式"})).toHaveValue("local");
+  fireEvent.keyDown(actions.getByRole("button",{name:"本文目录"}),{key:"Escape"});
   expect(form.queryByRole("dialog")).toBeNull();
   expect(plus()).toHaveFocus();
 });
@@ -355,7 +364,7 @@ describe("composer catalog", () => {
   it("keeps Ask anything fixed and searches every supplied edition's title, publisher, and body without a tool call", () => {
     const hidden = {...paper("hidden","h1","Hidden article"),publisher:"Independent Press"};
     render(<OptionalHost activeRef={{itemId:old.id,versionId:old.versionId}} library={[initial,latest,old,hidden]}/>);
-    expect(screen.getByRole("searchbox")).toHaveAttribute("placeholder","Ask anything");
+    expect(screen.getByRole("searchbox")).toHaveAttribute("placeholder","Ask anything, @ to mention, / for actions");
     fireEvent.change(screen.getByRole("searchbox"),{target:{value:"keep this draft"}});
     browse();
     const picker = screen.getByRole("dialog",{name:"Local catalog"});
@@ -394,7 +403,7 @@ describe("composer catalog", () => {
     expect(screen.getByTestId("stream-recall-response")).toHaveTextContent("已打开此版本");
     expect(screen.getByTestId("stream-recall-response")).not.toHaveTextContent(old.sections[0].body);
     expect(screen.getByRole("searchbox")).toHaveValue("unsent question");
-    expect(screen.getByRole("searchbox")).toHaveAttribute("placeholder","Ask anything");
+    expect(screen.getByRole("searchbox")).toHaveAttribute("placeholder","Ask anything, @ to mention, / for actions");
     expect(onJump).not.toHaveBeenCalled();
     expect(requestReadingStreamContext).not.toHaveBeenCalled();
     expect(runReadingAgent).not.toHaveBeenCalled();
@@ -440,7 +449,7 @@ class MockRecognition {
   start = vi.fn(); stop = vi.fn(); abort = vi.fn();
   constructor() { MockRecognition.instances.push(this); }
 }
-const mic = () => within(openOptions()).getByRole("button",{name:"Dictate"});
+const mic = () => screen.getByRole("button",{name:"Dictate"});
 function consentToDictation() {
   fireEvent.click(mic());
   fireEvent.click(screen.getByRole("button",{name:"Agree and start"}));
@@ -541,7 +550,7 @@ describe("current article follow-up", () => {
     vi.mocked(askReadingArticle).mockResolvedValue({status:"outline",active:activeRef,title:old.title,
       sections:[{sectionId:"summary",heading:"摘要"}]});
     render(<OptionalHost activeRef={activeRef} onJump={onJump}/>);
-    if (entry === "shortcut") fireEvent.click(within(openOptions()).getByRole("button",{name:"本文目录"}));
+    if (entry === "shortcut") fireEvent.click(within(openActions()).getByRole("button",{name:"本文目录"}));
     else submit("这篇文章有哪些章节？");
     expect(await screen.findByTestId("recall-article-outline")).toHaveTextContent(old.title);
     expect(askReadingArticle).toHaveBeenCalledWith("这篇文章有哪些章节？",activeRef,expect.any(AbortSignal));
@@ -597,10 +606,10 @@ describe("opt-in OpenAI recall in the same assistant", () => {
   it("discloses the transfer before submit and opens only the returned version without another tool call", async () => {
     vi.mocked(runReadingAgent).mockResolvedValue({search:{status:"found",candidates:[hit(old)]},intent:receipt(old)});
     render(<OptionalHost activeRef={{itemId:old.id,versionId:old.versionId}}/>);
-    openOptions();
+    openActions();
     expect(mode()).toHaveValue("local");
     selectMode("openai");
-    expect(screen.getByText(/你的查询.*公开.*摘录.*OpenAI/)).toBeVisible();
+    expect(screen.getByRole("button",{name:/OpenAI.*公开资料可能外发并计费/})).toBeVisible();
     expect(runReadingAgent).not.toHaveBeenCalled();
     submit(" 材料 ");
     await screen.findByRole("heading",{name:old.title});
@@ -616,7 +625,7 @@ describe("opt-in OpenAI recall in the same assistant", () => {
     vi.mocked(searchReadingLibrary).mockResolvedValue({status:"not_found",candidates:[],message:"本地无匹配"});
     render(<OptionalHost/>); selectMode("openai"); submit("材料");
     expect(await screen.findByRole("alert")).toHaveTextContent(/未启用|未配置/);
-    openOptions();
+    openActions();
     expect(mode()).toHaveValue("openai");
     expect(screen.getByTestId("stream-recall-submit")).toBeDisabled();
     expect(searchReadingLibrary).not.toHaveBeenCalled();
@@ -669,4 +678,95 @@ describe("opt-in OpenAI recall in the same assistant", () => {
     expect(screen.getByRole("heading",{name:initial.title})).toBeVisible();
     expect(openReadingVersion).not.toHaveBeenCalled();
   });
+});
+
+it("resolves an @ mention to the exact selected version without opening a reader tab", async () => {
+  render(<OptionalHost activeRef={{itemId:initial.id,versionId:initial.versionId}} library={[old,latest]}/>);
+  const field = screen.getByRole("searchbox");
+  fireEvent.change(field,{target:{value:"@"}});
+  const picker = screen.getByRole("dialog",{name:"提及资料"});
+  fireEvent.click(within(picker).getByRole("button",{name:/材料旧版/}));
+  expect(screen.getByRole("button",{name:"移除提及 材料旧版"})).toBeVisible();
+  expect(openReadingVersion).not.toHaveBeenCalled();
+  submit("此段文字");
+  await screen.findByText(/匹配段落/);
+  expect(askReadingArticle).toHaveBeenCalledWith("此段文字",{itemId:old.id,versionId:old.versionId},expect.any(AbortSignal));
+  expect(searchReadingLibrary).not.toHaveBeenCalled();
+});
+
+it("opens actions with a standalone slash and returns focus to the editor on Escape", () => {
+  render(<OptionalHost/>);
+  const field = screen.getByRole("searchbox");
+  fireEvent.change(field,{target:{value:"/"}});
+  const actions = screen.getByRole("dialog",{name:"操作"});
+  fireEvent.keyDown(actions,{key:"Escape"});
+  expect(field).toHaveFocus();
+  expect(field).toHaveValue("");
+  fireEvent.change(field,{target:{value:"https://example.org/a/b"}});
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("reads attached text and folders only in memory, including when a remote model had been selected", async () => {
+  render(<OptionalHost/>); selectMode("openai");
+  const file = new File(["First paragraph.\nTarget sentence about attention."],"example.md",{type:"text/markdown"});
+  Object.defineProperty(file,"webkitRelativePath",{value:"papers/example.md"});
+  fireEvent.change(screen.getByLabelText("选择本机文件夹"),{target:{files:[file]}});
+  await screen.findByRole("button",{name:"移除附件 papers/example.md"});
+  submit("attention");
+  expect(await screen.findByText(/Target sentence about attention/)).toBeVisible();
+  expect(searchReadingLibrary).not.toHaveBeenCalled();
+  expect(askReadingArticle).not.toHaveBeenCalled();
+  expect(converseWithIon).not.toHaveBeenCalled();
+  expect(runReadingAgent).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button",{name:"移除附件 papers/example.md"}));
+  expect(screen.queryByRole("button",{name:/移除附件/})).toBeNull();
+});
+
+it("accepts a pasted webpage and its passage as local context without a fetch or a model call", async () => {
+  render(<OptionalHost/>);
+  fireEvent.click(within(openOptions()).getByRole("button",{name:/Browser/}));
+  fireEvent.change(screen.getByLabelText("网址"),{target:{value:"javascript:alert(1)"}});
+  fireEvent.click(screen.getByRole("button",{name:"添加到上下文"}));
+  expect(screen.getByRole("alert")).toHaveTextContent("HTTP(S)");
+  fireEvent.change(screen.getByLabelText("网址"),{target:{value:"https://example.org/paper"}});
+  fireEvent.change(screen.getByLabelText("所选原文（可选）"),{target:{value:"A passage about verification."}});
+  fireEvent.click(screen.getByRole("button",{name:"添加到上下文"}));
+  expect(screen.getByRole("link",{name:/打开网页/})).toHaveAttribute("href","https://example.org/paper");
+  submit("verification");
+  expect(await screen.findByText(/A passage about verification/)).toBeVisible();
+  expect(searchReadingLibrary).not.toHaveBeenCalled();
+  expect(runReadingAgent).not.toHaveBeenCalled();
+});
+
+it("opens the local picker for a synced Drive file after showing where it is read", () => {
+  render(<OptionalHost/>);
+  const input = screen.getByLabelText("选择本机文本文件");
+  const click=vi.spyOn(input,"click");
+  fireEvent.click(within(openOptions()).getByRole("button",{name:/Drive/}));
+  expect(screen.getByRole("dialog",{name:"Drive 同步文件"})).toHaveTextContent("系统文件选择器");
+  fireEvent.click(screen.getByRole("button",{name:"选择同步文件"}));
+  expect(click).toHaveBeenCalledOnce();
+  expect(runReadingAgent).not.toHaveBeenCalled();
+});
+
+it("uses the configured model list and reads the real demo budget only when asked", async () => {
+  const select = vi.fn();
+  vi.mocked(getToolCatalog).mockResolvedValue({tools:[],budget:{spentUsd:.25,limitUsd:5,remainingUsd:4.75,calls:4,pending:true,failClosedLocked:true}});
+  render(<ReadingRecall draft="" input={{current:null}} onDraft={vi.fn()} profile="brief" onProfile={vi.fn()}
+    onClear={vi.fn()} onChoices={vi.fn()} onOpen={vi.fn()} onJump={vi.fn()} selectedModel="offline" onSelectedModel={select}
+    agentModels={[{id:"offline",label:"Local",badge:"本机",mode:"local",model:null,available:true,description:"离线"},
+      {id:"remote",label:"Ion · Sol",badge:"示例",mode:"openai",model:"example",available:true,description:"公开摘录"}]}/>);
+  const model = screen.getByTestId("ion-model-trigger");
+  fireEvent.click(model);
+  fireEvent.keyDown(screen.getByRole("dialog",{name:"选择 Agent 模型"}),{key:"Escape"});
+  expect(model).toHaveFocus();
+  fireEvent.click(model);
+  fireEvent.click(screen.getByTestId("ion-model-remote"));
+  expect(select).toHaveBeenCalledWith("remote");
+  expect(getToolCatalog).not.toHaveBeenCalled();
+  fireEvent.click(model);
+  fireEvent.click(screen.getByRole("button",{name:"查看项目用量"}));
+  expect(await screen.findByText("$4.75")).toBeVisible();
+  expect(screen.getByText("待对账，已锁定")).toBeVisible();
+  expect(getToolCatalog).toHaveBeenCalledOnce();
 });

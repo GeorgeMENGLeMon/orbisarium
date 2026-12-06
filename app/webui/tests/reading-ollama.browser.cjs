@@ -19,6 +19,7 @@ async function run() {
     const id = name => page.getByTestId("stream-" + name);
     const enabled = async () => {
       await page.getByRole("button",{name:"Composer options"}).click();
+      await page.getByRole("button",{name:/操作/}).click();
       const picker = page.getByRole("combobox",{name:"检索模式"});
       await expect(picker).toHaveValue("local");
     await picker.selectOption(paid ? "openai" : "ollama");

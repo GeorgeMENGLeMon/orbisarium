@@ -1,17 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 
-export const paneBounds = {list:[220,360], agent:[300,520], inspector:[240,420]} as const;
+export const paneBounds = {list:[220,360], agent:[300,880], inspector:[240,420]} as const;
 export type PaneKind = keyof typeof paneBounds;
-const defaults = {list:280,agent:340,inspector:280};
+type PaneSizes = {list:number; agent?:number; inspector:number};
+
+function readPaneSize(kind: PaneKind) {
+  const stored = Number(localStorage.getItem("orbisarium.pane." + kind));
+  const [min, max] = paneBounds[kind];
+  return Number.isFinite(stored) && stored >= min && stored <= max ? stored : undefined;
+}
 const clamp = (value:number,min:number,max:number) => Math.max(min,Math.min(max,value));
 
 export function usePaneSizes() {
   const [viewport,setViewport] = useState(window.innerWidth);
-  const [sizes,setSizes] = useState(() => Object.fromEntries(Object.entries(defaults).map(([key,value]) => {
-    const stored = Number(localStorage.getItem("orbisarium.pane."+key));
-    const [min,max] = paneBounds[key as PaneKind];
-    return [key, Number.isFinite(stored) && stored >= min && stored <= max ? stored : value];
-  })) as Record<PaneKind,number>);
+  const [sizes,setSizes] = useState<PaneSizes>(() => ({
+    list: readPaneSize("list") ?? 280,
+    agent: readPaneSize("agent"),
+    inspector: readPaneSize("inspector") ?? 280,
+  }));
   useEffect(() => {
     const resize = () => setViewport(window.innerWidth);
     window.addEventListener("resize",resize);
