@@ -233,3 +233,76 @@ def test_demo_app_end_to_end_session_version_and_offline_guard(tmp_path, monkeyp
         assert run["citationSummary"]["verifiedLocal"] == 2
         reopened = client.get(f"/api/v1/workbench/agent-investigations/{run['id']}").json()
         assert reopened["id"] == run["id"]
+
+
+def test_closed_loop_blocks_revision_stale_409_and_live_local_graph(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("ORBISARIUM_AGENT_ID", raising=False)
+    app = create_demo_app(tmp_path / "state", env_path=tmp_path / "missing.env")
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        tok = client.get("/api/v1/workbench/session").json()["token"]
+        headers = {"Origin": "http://127.0.0.1", "x-workbench-token": tok}
+        items = client.get("/api/v1/workbench/timeline").json()["items"]
+        azure = next(i for i in items if "Cobalt 200" in i["title"])
+        openai = next(i for i in items if "生产值班" in i["title"])
+
+        # 1. Exact Markdown block anchor matches WorkbenchStore.create_annotation UTF-16 check
+        blocks = client.get(f"/api/v1/workbench/demo/events/{azure['id']}/blocks").json()
+        assert blocks["revised"] is False
+        para = next(b for b in blocks["blocks"] if b["kind"] == "paragraph")
+        quote = para["text"][2:14]
+        annot_resp = client.post(
+            f"/api/v1/workbench/events/{azure['id']}/annotations",
+            headers=headers,
+            json={
+                "versionId": blocks["versionId"],
+                "bodyHash": blocks["bodyHash"],
+                "blockId": para["blockId"],
+                "startOffset": 2,
+                "endOffset": 14,
+                "quoteText": quote,
+                "note": "核对最高 1.5 倍口径",
+            },
+        )
+        assert annot_resp.status_code == 201
+
+        # 2. Simulate real V1 -> V2 revision: old annotation moves to stale; old versionId position gets 409
+        rev_resp = client.post(
+            f"/api/v1/workbench/demo/events/{azure['id']}/simulate-revision",
+            headers=headers,
+        )
+        assert rev_resp.status_code == 200
+        rev = rev_resp.json()
+        assert rev["previousVersionId"] != rev["currentVersionId"]
+        assert rev["activeAnnotations"] == 0
+        assert rev["staleAnnotations"] == 1
+
+        stale_pos = client.patch(
+            f"/api/v1/workbench/events/{azure['id']}/state",
+            headers=headers,
+            json={"position": 420, "versionId": rev["previousVersionId"]},
+        )
+        assert stale_pos.status_code == 409
+        assert "reading position version mismatch" in stale_pos.text
+
+        # 3. Local Graph reflects publishers, sources, cross_check, gap, and live-grows with new verified draft edges
+        graph_before = client.get("/api/v1/workbench/demo/graph").json()
+        edge_kinds_before = {e["kind"] for e in graph_before["edges"]}
+        assert {"published", "cross_check", "benchmark_ref", "evidence_gap"} <= edge_kinds_before
+
+        draft = client.post(
+            "/api/v1/workbench/agent-investigations",
+            headers=headers,
+            json={
+                "question": "对比工具提速与值班审批流程",
+                "sources": [
+                    {"itemId": azure["id"], "versionId": rev["currentVersionId"]},
+                    {"itemId": openai["id"], "versionId": openai["versionId"]},
+                ],
+                "allowExternal": False,
+            },
+        ).json()
+        graph_after = client.get("/api/v1/workbench/demo/graph").json()
+        assert any(n["id"] == draft["id"] and n["kind"] == "draft" for n in graph_after["nodes"])
+        verified_edges = [e for e in graph_after["edges"] if e["kind"] == "verified_citation" and e["source"] == draft["id"]]
+        assert len(verified_edges) == 2

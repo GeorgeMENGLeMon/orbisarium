@@ -2,7 +2,8 @@
 
 Works out-of-the-box with zero API key (offline LocalExcerptRuntime) and
 automatically unlocks OpenAI Agents API when `.env.local` or `OPENAI_API_KEY`
-is configured. Supports automatic free-port selection and browser auto-open.
+is configured. Supports automatic free-port selection, browser auto-open,
+Local Graph projection, real V1->V2 revision simulation, and UTF-16 block mapping.
 """
 from __future__ import annotations
 
@@ -14,7 +15,9 @@ import time
 import urllib.request
 import webbrowser
 
+from fastapi import HTTPException
 from fastapi.responses import FileResponse, Response
+from markdown_it import MarkdownIt
 
 from getinfo.workbench.agent_runtime import (
     AuthorizedSource,
@@ -75,6 +78,33 @@ SEED_ARTICLES = (
 同一仓库修订中，基准图题将硬件标注为 A100 SXM4，而 README 说明文字写作 SXM5。阅读基准时应保留原始修订出处并把板型差异记为待核对条件，不能在笔记中任选一种写成已确认事实。""",
     ),
 )
+
+REVISION_PREFIX = (
+    "【来源修订说明 V2】出版方在原文顶部补充了测试口径备注，导致下方段落行号发生顺移。"
+    "旧版本 V1 的批注与阅读位置不会静默漂移到本版正文。\n\n"
+)
+
+
+def parse_reader_blocks(markdown: str) -> list[dict[str, str]]:
+    """Parse Markdown blocks using the exact same line-id convention as WorkbenchStore.annotation_blocks."""
+    blocks: list[dict[str, str]] = []
+    tokens = MarkdownIt().parse(markdown or "")
+    for index, token in enumerate(tokens[:-1]):
+        if token.type not in {"paragraph_open", "heading_open"} or not token.map:
+            continue
+        inline = tokens[index + 1]
+        if inline.type != "inline":
+            continue
+        text = "".join(
+            child.content for child in inline.children or []
+            if child.type in {"text", "code_inline"}
+        )
+        blocks.append({
+            "blockId": f"line:{token.map[0] + 1}",
+            "kind": "heading" if token.type == "heading_open" else "paragraph",
+            "text": text,
+        })
+    return blocks
 
 
 def _resolve_env_file(explicit: Path | None) -> Path | None:
@@ -169,6 +199,149 @@ def create_demo_app(
 
     install_investigation_routes(app, service, resolve_source)
 
+    @app.get("/api/v1/workbench/demo/events/{event_id}/blocks")
+    def event_blocks(event_id: str):
+        reader = store.reader(event_id)
+        body = reader["body"] or ""
+        return {
+            "eventId": reader["id"],
+            "versionId": reader["versionId"],
+            "bodyHash": reader["bodyHash"],
+            "revised": body.startswith("【来源修订说明 V2】"),
+            "blocks": parse_reader_blocks(body),
+        }
+
+    @app.post("/api/v1/workbench/demo/events/{event_id}/simulate-revision")
+    def simulate_revision(event_id: str):
+        """Create a genuine V2 revision via WorkbenchStore to demonstrate stale annotations & 409 guard."""
+        current = store.reader(event_id)
+        prev_version = current["versionId"]
+        body = current["body"] or ""
+        if body.startswith("【来源修订说明 V2】"):
+            raise HTTPException(409, "当前演示条目已处于修订版 V2，可直接测试旧版位置写入拦截（409）。")
+        new_body = REVISION_PREFIX + body
+        store.save_article(
+            Article(
+                url=current["sourceUrl"],
+                title=current["title"],
+                body=new_body,
+                payload=new_body.encode("utf-8"),
+                content_type="text/markdown",
+                author=current.get("author"),
+                published_at=current.get("publishedAt"),
+                source_label=current.get("sourceLabel"),
+            ),
+            origin="demo_revision_v2",
+        )
+        updated = store.reader(event_id)
+        annots = store.annotations(event_id)
+        return {
+            "eventId": event_id,
+            "previousVersionId": prev_version,
+            "currentVersionId": updated["versionId"],
+            "bodyHash": updated["bodyHash"],
+            "activeAnnotations": len(annots["active"]),
+            "staleAnnotations": annots["staleCount"],
+        }
+
+    @app.get("/api/v1/workbench/demo/graph")
+    def demo_local_graph():
+        """Build Local Graph projection (Publishers, Versioned Sources, Saved Drafts, and Evidence Gaps)."""
+        items = store.timeline(view="all")["items"]
+        runs = service.list_runs(limit=6)
+        nodes: list[dict] = []
+        edges: list[dict] = []
+        pub_ids: dict[str, str] = {}
+        item_by_keyword: dict[str, str] = {}
+
+        for it in items:
+            pub_name = it.get("sourceLabel") or it.get("author") or "Source"
+            pub_id = pub_ids.setdefault(pub_name, f"pub_{len(pub_ids) + 1}")
+            annots = store.annotations(it["id"])
+            nodes.append({
+                "id": it["id"],
+                "kind": "source",
+                "label": it["title"].split("（")[0],
+                "sublabel": f"{pub_name} · {it['versionId'][:18]}…",
+                "versionId": it["versionId"],
+                "saved": bool(it.get("state", {}).get("saved")),
+                "activeAnnotations": len(annots["active"]),
+                "staleAnnotations": annots["staleCount"],
+            })
+            edges.append({
+                "source": pub_id,
+                "target": it["id"],
+                "kind": "published",
+                "label": "发布原文",
+            })
+            if "Cobalt 200" in it["title"]:
+                item_by_keyword["azure"] = it["id"]
+            elif "生产值班" in it["title"]:
+                item_by_keyword["openai"] = it["id"]
+            elif "FlashAttention" in it["title"]:
+                item_by_keyword["flash"] = it["id"]
+
+        for pub_name, pub_id in pub_ids.items():
+            nodes.insert(0, {
+                "id": pub_id,
+                "kind": "publisher",
+                "label": pub_name,
+                "sublabel": "一手发布方",
+            })
+
+        if "azure" in item_by_keyword and "openai" in item_by_keyword:
+            edges.append({
+                "source": item_by_keyword["azure"],
+                "target": item_by_keyword["openai"],
+                "kind": "cross_check",
+                "label": "局部提速 vs 整次处置对照",
+            })
+            gap_id = "gap_e2e_timing"
+            nodes.append({
+                "id": gap_id,
+                "kind": "gap",
+                "label": "缺失证据：同类事故分段耗时",
+                "sublabel": "需补测告警→审批→恢复时间线",
+            })
+            edges.append({
+                "source": item_by_keyword["openai"],
+                "target": gap_id,
+                "kind": "evidence_gap",
+                "label": "未覆盖条件",
+            })
+        if "flash" in item_by_keyword and "azure" in item_by_keyword:
+            edges.append({
+                "source": item_by_keyword["flash"],
+                "target": item_by_keyword["azure"],
+                "kind": "benchmark_ref",
+                "label": "基准口径读图对照",
+            })
+
+        # Add live saved investigation drafts & their Kernel-verified local citations
+        for run in runs[:4]:
+            run_id = run["id"]
+            short_q = run["question"][:22] + ("…" if len(run["question"]) > 22 else "")
+            nodes.append({
+                "id": run_id,
+                "kind": "draft",
+                "label": f"研究笺草稿：{short_q}",
+                "sublabel": f"{'Agents API' if run['modelUsed'] else '本地摘录'} · 验真 {run['citationSummary']['verifiedLocal']} 条",
+                "modelUsed": run["modelUsed"],
+            })
+            linked: set[str] = set()
+            for cite in run.get("citations", []):
+                target = cite.get("itemId")
+                if cite.get("verification") == "verified_local" and target and target not in linked:
+                    linked.add(target)
+                    edges.append({
+                        "source": run_id,
+                        "target": target,
+                        "kind": "verified_citation",
+                        "label": "已核验引文回跳",
+                    })
+
+        return {"nodes": nodes, "edges": edges}
+
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(DEMO_UI)
@@ -209,8 +382,12 @@ def main(argv: list[str] | None = None) -> int:
         with TestClient(app, base_url="http://127.0.0.1") as client:
             assert client.get("/").status_code == 200
             items = client.get("/api/v1/workbench/timeline").json()["items"]
+            graph = client.get("/api/v1/workbench/demo/graph").json()
             status = client.get("/api/v1/workbench/agent-investigations/status").json()
-        print(f"OK | items={len(items)} | externalAvailable={status['externalAvailable']} | agentId={status['agentId']}")
+        print(
+            f"OK | items={len(items)} | graphNodes={len(graph['nodes'])} | "
+            f"externalAvailable={status['externalAvailable']} | agentId={status['agentId']}"
+        )
         return 0
 
     port = _find_available_port(args.port)
