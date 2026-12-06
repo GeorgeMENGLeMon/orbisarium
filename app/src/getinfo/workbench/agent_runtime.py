@@ -367,27 +367,30 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
                 raise RuntimeError(f"OpenAI Agents API HTTP error: {exc}") from exc
         raise RuntimeError(f"OpenAI Agents API transport failed: {last_exc}")
 
-    def run_investigation(
+    def run_prompt(
         self,
-        question: str,
-        sources: list[AuthorizedSource],
-    ) -> InvestigationOutput:
+        prompt_text: str,
+        *,
+        fallback_instructions: str | None = None,
+        use_saved_agent: bool = True,
+    ) -> dict[str, Any]:
+        """Run one bounded OpenAI Agents API session with environment=none and auto-cleanup."""
         payload: dict[str, Any] = {
             "environment": {"type": "none"},
             "input": [
                 {
                     "role": "user",
-                    "content": [{"type": "input_text", "text": self._build_prompt(question, sources)}],
+                    "content": [{"type": "input_text", "text": prompt_text}],
                 }
             ],
             "stream": False,
         }
-        if self.agent_id:
+        if use_saved_agent and self.agent_id:
             payload["agent_id"] = self.agent_id
         else:
             payload["agent"] = {
                 "model": self.fallback_model,
-                "instructions": (
+                "instructions": fallback_instructions or (
                     "你是 Orbisarium 的受控研究调查助手。区分原文事实、推断与缺口，不把同源转述当独立复现。"
                     "引文必须逐字摘自输入原文并附 itemId、versionId、sectionId。"
                 ),
@@ -435,7 +438,6 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
                         if joined and not answer_text:
                             answer_text = joined
 
-                cleaned_md, raw_citations = extract_json_citations(answer_text)
                 model_name = (session.get("agent") or {}).get("model") or self.fallback_model
                 usage = session.get("usage")
             finally:
@@ -446,16 +448,32 @@ class OpenAIAgentsApiRuntime(AgentRuntime):
                     except Exception:
                         deleted = False
 
+        return {
+            "text": answer_text,
+            "agent_id": self.agent_id,
+            "model_name": model_name,
+            "remote_session_id": session_id,
+            "remote_session_deleted": deleted,
+            "usage": usage,
+        }
+
+    def run_investigation(
+        self,
+        question: str,
+        sources: list[AuthorizedSource],
+    ) -> InvestigationOutput:
+        result = self.run_prompt(self._build_prompt(question, sources))
+        cleaned_md, raw_citations = extract_json_citations(result["text"])
         return InvestigationOutput(
             runtime_name=self.name,
             model_used=True,
             answer_markdown=cleaned_md,
             raw_citations=raw_citations,
-            agent_id=self.agent_id,
-            model_name=model_name,
-            remote_session_id=session_id,
-            remote_session_deleted=deleted,
-            usage=usage,
+            agent_id=result["agent_id"],
+            model_name=result["model_name"],
+            remote_session_id=result["remote_session_id"],
+            remote_session_deleted=result["remote_session_deleted"],
+            usage=result["usage"],
         )
 
 

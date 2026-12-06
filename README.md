@@ -41,7 +41,7 @@ orbi-run
 
 常用参数：`orbi-run --port 5260`（端口被占用时会自动递增寻找空闲端口）、`orbi-run --proxy http://127.0.0.1:7892`（如需代理访问 OpenAI Agents API）、`orbi-run --no-browser`、`orbi-run --check`（无阻塞自检）。
 
-> **启用可选的 OpenAI Agents API**：参考 [app/.env.example](app/.env.example) 在 `app/.env.local` 填入限额 `OPENAI_API_KEY` 与 `ORBISARIUM_AGENT_ID`（macOS/Linux 执行 `chmod 600 app/.env.local`），重启 `orbi-run` 后在右侧 Ion 面板勾选「允许外发」即可体验真实多源调查与引文逐字核验；不配置密钥时全程离线可用。
+> **启用可选的 OpenAI Agents API**：参考 [app/.env.example](app/.env.example) 在 `app/.env.local` 填入限额 `OPENAI_API_KEY` 与 `ORBISARIUM_AGENT_ID`（macOS/Linux 执行 `chmod 600 app/.env.local`），重启 `orbi-run` 后点击底栏 Ion 图标并开启「开启 OpenAI 对话」，即可体验单文核验问答、MIT News ↔ 论文「跨文章综合」与逐字高亮回跳；不配置密钥时全程离线可用。
 
 ### 方式三：运行独立 React 课程合成版（`demo/`，离线零密钥）
 
