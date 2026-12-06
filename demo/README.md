@@ -13,7 +13,7 @@
 在仓库根目录进入本代码目录。推荐 Python 3.12；源代码要求 Python 3.11 以上。前端沿用 Node `^22.12.0 || >=24.0.0`，本次验证环境为 macOS、Python 3.12 和 Node 26。
 
 ```bash
-cd implementation/orbisarium-reader
+cd demo
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
 .venv/bin/python -m pip install --no-deps -e .
@@ -66,6 +66,6 @@ npm --prefix webui run test:browser
 | `src/course_preview.py` | 本批课程装配、合成材料及启用范围 |
 | `tests/test_course_preview.py` | 独立启动、保存恢复、权限与隔离验收 |
 
-[需求分析报告](../../requirements-analysis/mzq-requirements-analysis/trace-reader/submission/requirements.md)说明目标行为；[系统设计报告](../../system-design/mzq-system-design/trace-reader/submission/design.md)解释目标架构。本切片只完成其中一部分，逐项对应及实际验证见[本阶段进度](docs/progress.md)。
+完整需求分析与系统设计见[Orbisarium 团队项目报告](../swe-report/Orbisarium团队项目报告.md)与[产品总规格](../Orbisarium.md)。本切片只完成其中一部分，逐项对应及实际验证见[本阶段进度](docs/progress.md)。
 
 核心代码来源和课程适配清单见 `source-manifest.json`。课程仓库承接协作和阶段交付，产品主仓库继续独立维护；不通过修改远端地址替换主仓库。
