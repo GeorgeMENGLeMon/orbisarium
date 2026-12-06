@@ -1,0 +1,69 @@
+.rs-arrival-bar {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 8px 10px 6px;
+}
+
+.rs-app .rs-arrival-trigger {
+  --arrival-tint: color-mix(in srgb, var(--rs-blue) 9%, var(--rs-page));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-block-size: 42px;
+  padding: 4px 12px 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--rs-blue) 29%, var(--rs-line));
+  border-radius: 99px;
+  background: var(--arrival-tint);
+  color: var(--rs-ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.rs-arrival-trigger > svg { flex: none; color: var(--rs-blue); }
+.rs-arrival-trigger:hover:not([aria-disabled=true]) { --arrival-tint: color-mix(in srgb, var(--rs-blue) 15%, var(--rs-page)); }
+.rs-arrival-trigger[aria-disabled=true] { opacity: .65; cursor: default; }
+.rs-arrival-trigger[aria-busy=true] { cursor: progress; }
+.rs-arrival-circles { display: inline-flex; flex: none; isolation: isolate; align-items: center; }
+.rs-arrival-circle {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border: 2px solid var(--arrival-tint);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--rs-active);
+  color: var(--rs-ink);
+  font-size: 12px;
+  line-height: 1;
+}
+.rs-arrival-circle + .rs-arrival-circle { margin-inline-start: -8px; }
+.rs-arrival-circle img { width: 100%; height: 100%; object-fit: contain; background: white; }
+.rs-arrival-extra { font-size: 10px; color: var(--rs-sub); }
+.rs-arrival-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.rs-arrival-list { overflow-anchor: none; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .rs-app .rs-arrival-trigger { min-block-size: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-arrival-list > [data-arrival-motion="enter"] { animation: rs-arrival-drop 265ms cubic-bezier(.2,.72,.22,1) var(--rs-arrival-delay, 0ms) backwards; }
+  .rs-arrival-list > [data-arrival-motion="move"] { animation: rs-arrival-shift 265ms cubic-bezier(.2,.72,.22,1); }
+}
+@keyframes rs-arrival-drop {
+  from { opacity: 0; clip-path: inset(0 0 75%); transform: translateY(var(--rs-arrival-offset)); }
+  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+}
+@keyframes rs-arrival-shift {
+  from { transform: translateY(var(--rs-arrival-offset)); }
+  to { transform: translateY(0); }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-labelledby="title desc" data-typography="conceptual">
+<title id="title">Research Continues Beyond a Run</title><desc id="desc">新材料或旧问题触发有界调查，形成版本化证据、分析草稿和机会候选。用户审阅与权限规则控制正式变更；保留条件、失败和未决问题，新证据可触发重新调查而非无限自动循环。</desc>
+<metadata>{&quot;modelSha256&quot;:&quot;b366e96d336f7da464d8353d86738c1e165fd3e06763750d5b76d620a97e46bc&quot;,&quot;style&quot;:{&quot;family&quot;:&quot;mechanism-overview&quot;,&quot;scope&quot;:&quot;reference-book figures only; not a product UI or global style&quot;,&quot;palette&quot;:{&quot;id&quot;:&quot;classic-paper-c&quot;,&quot;colors&quot;:{&quot;blue&quot;:&quot;#BED8EF&quot;,&quot;orange&quot;:&quot;#F0C7A6&quot;,&quot;green&quot;:&quot;#CFE3CF&quot;,&quot;purple&quot;:&quot;#DDD0EC&quot;},&quot;origin&quot;:{&quot;sourceLabel&quot;:&quot;StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map&quot;,&quot;sha256&quot;:&quot;175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911&quot;,&quot;classification&quot;:&quot;local diagram palette; preserved snapshot&quot;},&quot;snapshotSha256&quot;:&quot;994cef467617ab0efff5fabfba0219660c581eed1b6cc6e67dd9caa5d3f16ba1&quot;},&quot;nodeFill&quot;:&quot;#FFFFFF&quot;,&quot;text&quot;:&quot;#111111&quot;,&quot;edge&quot;:&quot;#111111&quot;,&quot;outline&quot;:&quot;original palette colors, no untracked per-node overrides&quot;,&quot;font&quot;:&quot;User-approved Chalkboard SE throughout diagram titles, copy, field descriptions, arrow labels and notes; Chinese: PingFang SC fallback; no fonts embedded&quot;,&quot;typography&quot;:{&quot;conceptualHeading&quot;:&quot;\&quot;Chalkboard SE\&quot;, \&quot;Comic Neue\&quot;, \&quot;PingFang SC\&quot;, sans-serif&quot;,&quot;technicalHeading&quot;:&quot;\&quot;Chalkboard SE\&quot;, \&quot;Comic Neue\&quot;, \&quot;PingFang SC\&quot;, sans-serif&quot;,&quot;body&quot;:&quot;\&quot;Chalkboard SE\&quot;, \&quot;Comic Neue\&quot;, \&quot;PingFang SC\&quot;, \&quot;Noto Sans CJK SC\&quot;, sans-serif&quot;},&quot;sizes&quot;:{&quot;title&quot;:29,&quot;module&quot;:19,&quot;body&quot;:17,&quot;edge&quot;:17,&quot;auxiliary&quot;:13},&quot;route&quot;:&quot;orthogonal centerline with radius-12 quadratic bends, clamped for short segments; open-V marker in drawing units&quot;,&quot;rolePolicy&quot;:&quot;Named hues are assigned explicitly per figure, not a global status, trust or quality scale; labels carry meaning.&quot;},&quot;question&quot;:&quot;调查结束后什么继续存在，又在什么条件下可以再次调查？&quot;,&quot;answer&quot;:&quot;主线在授权和预算内调查，产出候选并经用户审阅；底层持续保存问题、版本依据、修订、否决、失败与反馈。旧依据可供下一次读取，条件变化仅提出新的调查候选，仍需重新核查范围和预算。&quot;,&quot;source&quot;:&quot;../../getinformation-chat-handoff.md&quot;,&quot;chapter&quot;:&quot;11.6&quot;}</metadata>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M2 2 L12 7 L2 12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{fill:#111;font-family:"Chalkboard SE", "Comic Neue", "PingFang SC", "Noto Sans CJK SC", sans-serif;font-weight:400}.title,.node-title{font-family:"Chalkboard SE", "Comic Neue", "PingFang SC", sans-serif}.title{font-size:29px;font-weight:600}.subtitle{font-size:18px}.node-title{font-size:19px;font-weight:600}.foundation-title{font-size:24px}.copy,.edge-label text{font-size:17px}.group-title{font-size:19px;font-weight:600}.footer{font-size:13px}</style>
+<rect width="1120" height="660" fill="#fff"/>
+<text class="title" x="32" y="44">Research Continues Beyond a Run</text>
+<path id="trigger-run" data-edge="true" data-from="trigger" data-to="run" data-meaning="获准范围内开始有界调查" d="M278 130 L412 130" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="run-outputs" data-edge="true" data-from="run" data-to="outputs" data-meaning="执行产生材料与草稿，允许没有有价值的发现" d="M706 130 L838 130" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="outputs-review" data-edge="true" data-from="outputs" data-to="review" data-meaning="候选进入审阅而非直接改事实" d="M968 178 L968 288" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="review-state" data-edge="true" data-from="review" data-to="state" data-meaning="按权限保存审阅结果；正式事实变更仍依批准规则" d="M968 386 L968 504" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="state-revisit" data-edge="true" data-from="state" data-to="revisit" data-meaning="积累可重新调查的问题与条件" d="M153 506 L153 388" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path id="revisit-trigger" data-edge="true" data-from="revisit" data-to="trigger" data-meaning="新证据满足条件时提出重启候选，重新核查范围与预算" d="M153 290 L153 180" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path id="state-run" data-edge="true" data-from="state" data-to="run" data-meaning="读取保留的版本依据、问题和反馈，不把旧摘要当独立证据" d="M560 506 L560 180" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<g id="trigger" data-node="true" data-role="blue" data-kind="card"><title>Question / Change</title>
+<rect data-frame="true" x="32" y="86" width="242" height="88" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="Lightbulb" x="48" y="114" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+<text class="node-title" x="92" y="123">Question / Change</text>
+<text class="copy" x="92" y="149">新材料 · 旧问题</text>
+</g>
+<g id="run" data-node="true" data-role="orange" data-kind="card"><title>Bounded Investigation</title>
+<rect data-frame="true" x="418" y="86" width="284" height="88" rx="13" fill="#fff" stroke="#F0C7A6" stroke-width="5"/>
+<svg data-icon="Bot" x="434" y="114" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+<text class="node-title" x="478" y="123">Bounded Investigation</text>
+<text class="copy" x="478" y="149">范围 · 预算 · 终点</text>
+</g>
+<g id="outputs" data-node="true" data-role="blue" data-kind="card"><title>Evidence &amp; Proposals</title>
+<rect data-frame="true" x="844" y="86" width="248" height="88" rx="13" fill="#fff" stroke="#BED8EF" stroke-width="4"/>
+<svg data-icon="FileText" x="860" y="114" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+<text class="node-title" x="904" y="123">Evidence / Drafts</text>
+<text class="copy" x="904" y="149">版本与出处</text>
+</g>
+<g id="revisit" data-node="true" data-role="purple" data-kind="plain"><title>Revisit Conditions</title>
+<rect data-frame="true" x="32" y="294" width="340" height="88" rx="13" fill="#fff" stroke="none" stroke-width="4"/>
+<svg data-icon="GitBranch" x="48" y="322" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>
+<text class="node-title" x="92" y="331">Revisit Conditions</text>
+<text class="copy" x="92" y="357">提出复查候选</text>
+</g>
+<g id="review" data-node="true" data-role="purple" data-kind="card"><title>Review &amp; Approval</title>
+<rect data-frame="true" x="844" y="294" width="248" height="88" rx="13" fill="#fff" stroke="#DDD0EC" stroke-width="4"/>
+<svg data-icon="ShieldCheck" x="860" y="322" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<text class="node-title" x="904" y="331">Review &amp; Approval</text>
+<text class="copy" x="904" y="357">审阅 · 审批</text>
+</g>
+<g id="state" data-node="true" data-role="green" data-kind="foundation"><title>Persistent Research</title>
+<rect data-frame="true" x="28" y="510" width="1064" height="130" rx="14" fill="#fff" stroke="#CFE3CF" stroke-width="5"/>
+<svg data-icon="Database" x="544" y="524" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<text class="node-title foundation-title" x="560" y="594" text-anchor="middle">Persistent Research</text>
+<text class="copy" x="560" y="620" text-anchor="middle">问题 · 版本依据 · 修订 · 反馈</text>
+</g>
+<g data-for="trigger-run" data-edge-label="trigger-run" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="304" y="90" width="84" height="30" fill="#fff"/><text x="346" y="112" text-anchor="middle">启动调查</text></g>
+<g data-for="run-outputs" data-edge-label="run-outputs" data-segment="0" data-placement="above" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="731" y="90" width="84" height="30" fill="#fff"/><text x="773" y="112" text-anchor="middle">产出草稿</text></g>
+<g data-for="outputs-review" data-edge-label="outputs-review" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="926" y="212" width="84" height="30" fill="#fff"/><text x="968" y="234" text-anchor="middle">候选待审</text></g>
+<g data-for="review-state" data-edge-label="review-state" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="916.5" y="424" width="103" height="30" fill="#fff"/><text x="968" y="446" text-anchor="middle">按权限保存</text></g>
+<g data-for="state-revisit" data-edge-label="state-revisit" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="111" y="424" width="84" height="30" fill="#fff"/><text x="153" y="446" text-anchor="middle">复查条件</text></g>
+<g data-for="revisit-trigger" data-edge-label="revisit-trigger" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="92" y="212" width="122" height="30" fill="#fff"/><text x="153" y="234" text-anchor="middle">新证据支持时</text></g>
+<g data-for="state-run" data-edge-label="state-run" data-segment="0" data-placement="inline" class="edge-label"><rect data-backing="true" data-label-backdrop="true" x="499" y="320" width="122" height="30" fill="#fff"/><text x="560" y="342" text-anchor="middle">读取既有依据</text></g>
+</svg>

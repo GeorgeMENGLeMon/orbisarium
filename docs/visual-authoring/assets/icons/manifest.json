@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "scope": "Selected local assets; no private sources or system fonts",
+  "icons": [
+    {
+      "file": "user-round.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "84870f26f3faf8da45da84174517519e81b9e8f00319c78954fcbb74f50038a1",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "terminal.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "1ec2382658b6fe0642253ba75d3bbd8f48d03c9aa79c9cdb0dbbc269e112b8a1",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "brain-circuit.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "a338cb589935721dc00da71ea7d7457ab7fbb85cff90a62cc3ac6b2ebc68cd82",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "workflow.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "ae99ea8f56a2835a2cca35b2fbb57643ab73443610970dba23e24bd9df75cfec",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "shield-check.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "8d4fcdbde5bba4abb1a2f6fe53e37ceb6343a1d5449a9d88f6f97c1971d26c4e",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "box.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "511862693d914d2bf1947c9ccc513595f2a256541f5dd4f6f9ac8383cd41ac4f",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "files.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "5bb407dcae94a429672af886b11abcba16ccdffc2ddd6106b1c33c5745c2b1b1",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "database.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "471eb14bc8d144896a82dfc4aa9daf350f769f0896f4bef33e50aabdbb51130d",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "list-checks.svg",
+      "library": "Lucide",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "sha256": "01516400eab1492cf7abe94a0a58d3809f8d3c59f24116a74658f49bbaf740e4",
+      "usage": "Role cue with visible name; not source evidence."
+    },
+    {
+      "file": "hammer-wrench.svg",
+      "library": "Material Design Icons / Pictogrammers",
+      "license": "Apache-2.0",
+      "licenseFile": "../licenses/mdi-Apache-2.0.txt",
+      "source": "https://pictogrammers.com/library/mdi/icon/hammer-wrench/",
+      "modifications": "uniform 24-to-64 grid scaling; original path unchanged",
+      "sha256": "47fe0705754e67b11cf28e4dfe781f879843e2ba4bf3ee1984cc47b13969697a",
+      "usage": "Tools, hammer plus wrench; retained editable geometry."
+    },
+    {
+      "file": "shield-policy.svg",
+      "library": "Lucide derived",
+      "version": "0.468.0",
+      "license": "ISC",
+      "licenseFile": "../licenses/lucide-ISC.txt",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.468.0",
+      "modifications": "Removed check mark from shield-check to distinguish permission responsibility from an allowed result; outline retained.",
+      "sourceSha256": "8d4fcdbde5bba4abb1a2f6fe53e37ceb6343a1d5449a9d88f6f97c1971d26c4e",
+      "sha256": "efefe9799a33f8df4d1454d420eaf812c67dbf88e7a65e9cd725b23e8c1125ae",
+      "usage": "Permission/policy responsibility, not approval outcome."
+    }
+  ]
+}

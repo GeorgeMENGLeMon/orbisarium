@@ -1,152 +1,66 @@
-# GetInformation Codex Runtime
+# Orbisarium
 
-## Local Workbench Dogfood
+**Orbisarium** 是一个独立的个人研究工作台：持续观察世界的变化，把分散在不同领域、新旧资料里的线索放在一起核查，发现值得深究的问题或机会，并长期保留原文版本、依据链与判断修订。Agent 协助找材料、查反例、推进调查；研究状态归应用而非某个模型会话，未经审阅的推断不会自动变成正式事实。
 
-[Workbench：启动、使用与代码导览](webui/README.md)。本机运行的三栏阅读工作台，
-支持真实公开资料、搜索与人物筛选、收藏、继续阅读、手动添加 HTML 文章和刷新三个官方来源。
-从仓库根目录运行 `python3 scripts/workbench.py start`；首次安装见指南。
-仅使用本地 SQLite，不依赖 VPS、模型密钥或定时任务。
-网络失败与未分析状态明确显示；这不是完整自动研究系统的验收结论。
+> 完整产品愿景、研究方法、系统设计与演进路线见 [Orbisarium.md](Orbisarium.md)。
 
-[Figma 与 Workbench 实现对照](docs/architecture/figma-workbench-alignment.md)：
-设计节点、已实现与待实现状态，以及设计 chat 与工程协作的固定入口。
+## 仓库结构
 
-## Research Reading Library
+| 目录 / 文件 | 说明 |
+| --- | --- |
+| [Orbisarium.md](Orbisarium.md) | 产品主文档（完整愿景、多信息融合案例、需求边界、系统架构与实施路线）。 |
+| [app/](app/) | 主工程源码：统一阅读工作台（React + TypeScript + FastAPI + SQLite）、公开阅读模式、版本绑定批注、局部关系图与最新阅读流 / Ion Demo。进度见 [app/docs/context/current-progress.md](app/docs/context/current-progress.md)。 |
+| [demo/](demo/) | 独立离线可运行的课程演示版（零密钥、合成示例数据，可验证时间线阅读、人物目录、收藏、版本批注与重启持久化）。 |
+| [swe-report/](swe-report/) | 软件工程最终团队项目报告唯一目录：包含最新 [Markdown](swe-report/Orbisarium%E5%9B%A2%E9%98%9F%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A.md)、可编辑 [Word](swe-report/Orbisarium%E5%9B%A2%E9%98%9F%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A.docx)、[PDF](swe-report/Orbisarium%E5%9B%A2%E9%98%9F%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A.pdf)、全部正文配图与可编辑 SVG、排版脚本及 [作业评分与提交要求](swe-report/delivery-and-grading.md)。 |
+| [docs/visual-authoring/](docs/visual-authoring/) | 报告与架构图共用的 `visual-authoring` 绘图规范、色板与图标资源。 |
+| [submission/](submission/) | 最终交课目录出口与核对清单（[submission/README.md](submission/README.md)）。 |
 
-[研究参考库：从这里开始](docs/research/README.md) ·
-[完整来源索引](docs/research/sources.md) ·
-[信息源 Library：人物与 Lab](docs/research/source-atlas/README.md)
+## 快速启动
 
-面向个人阅读的六组专题导读，整理项目背后的文章、论文、实践与设计参考。
-这些是研究与设计依据，不代表相关能力已经接入或通过生产验收。
+### 1. 运行离线课程 Demo（`demo/`，零配置、无需模型密钥）
 
-## Migration Snapshot (2026-09-09)
-
-This repository preserves the current source code and uncommitted project work
-from `goal/shunyu-agent-systems-golden` (base commit `22849db75`). It is a recovery
-snapshot, not a claim that production acceptance is complete. Do not enable the
-included cloud timers or deployment templates without a new budget review.
-
-Databases, collected source material, reports, run history, and authentication
-files are deliberately not stored in Git. The Azure exit backup is kept locally
-in a restricted directory. See [migration notes](docs/operations/azure-exit-20260909.md).
-
-The recovered main branch now has portable migration tests and a verified fix for
-Expert Lens result finalization. See [validation and integration status](docs/operations/recovery-validation-20260909.md)
-for test coverage, skipped external checks, and the reader-branch merge boundary.
-
-Codex-only VPS harness for the GetInformation system.
-
-The runtime design is deterministic Python plus systemd timers; deployment and
-schedules are currently paused. Codex is used for judgment,
-writing, repair, and review through `codex exec --json` or the Codex SDK. OpenClaw is not required.
-
-## Runtime Layers
-
-```text
-systemd timers
-  -> Python contracts
-    -> collectors / normalizers / routers / quality gates
-    -> Postgres + JSONL + SQLite run capsules
-    -> Codex exec / SDK for judgment, writing, repair, review
-```
-
-## Quick Start
+要求 Python `>=3.11`（推荐 3.12）与 Node `^22.12.0 || >=24.0.0`：
 
 ```bash
+cd demo
 python3 -m venv .venv
-. .venv/bin/activate
-pip install -e ".[dev]"
-python scripts/preflight.py --contract contracts/daily.yaml
-python scripts/run_contract.py --contract contracts/daily.yaml --dry-run
-pytest
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install --no-deps -e .
+npm --prefix webui ci --ignore-scripts
+npm --prefix webui run build:course
+.venv/bin/python -m course_preview --port 5193
 ```
 
-Production HotpotQA checks need a separately retained, frozen data export. They
-are explicitly skipped in a source-only checkout. To run them without adding
-private artifacts to Git:
+打开 `http://127.0.0.1:5193`，详细使用与测试说明见 [demo/README.md](demo/README.md)。
+
+### 2. 运行主工程（`app/`）
+
+主工程支持公开来源阅读模式与最新隔离阅读流 Demo，详见 [app/README.md](app/README.md)：
 
 ```bash
-GETINFO_TEST_HOTPOTQA_AUTHORITY_ROOT=/path/to/frozen-validation \
-  pytest tests/test_hotpotqa_benchmark.py tests/test_hotpotqa_experiment_request.py
+cd app
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+npm --prefix webui ci --ignore-scripts
+npm --prefix webui run build
+# 方式一：公开来源阅读工作台
+.venv/bin/python -m getinfo.core serve --collection --root "$HOME/Orbisarium-Public-Reading" --assets webui/dist --port 5196
+# 方式二：最新隔离阅读流 Demo（需 Pandoc）
+# .venv/bin/python scripts/prepare_stream_demo.py
+# .venv/bin/python scripts/serve_reading_stream.py --build --public-copy --port 5258
 ```
 
-The directory must contain the original source JSON and the `hotpotqa/benchmark`
-and `hotpotqa/experiment` exports. A configured but incomplete export fails the
-tests; it is never treated as a successful or skipped production check.
-
-## Local Environment Variables
-
-Store local secrets in `.env`. This file is ignored by git.
+### 3. 重建课程报告 Word（`swe-report/`）
 
 ```bash
-cp .env.example .env
-chmod 600 .env
+PY=python3
+OUT_VEC=$(mktemp -d)
+OUT_DOC=$(mktemp -d)
+$PY swe-report/build-tools/生成印刷插图.py swe-report "$OUT_VEC"
+$PY swe-report/build-tools/生成校样.py --team-wps --date 2026年12月7日 --office-vectors "$OUT_VEC" --outdir "$OUT_DOC"
 ```
 
-Then edit `.env` and set:
+## 历史分支说明
 
-```bash
-ZHIHU_ACCESS_SECRET=your_zhihu_access_secret_here
-ZHIHU_API_KEY=your_zhihu_access_secret_here
-```
-
-The official Zhihu search skill reads `ZHIHU_ACCESS_SECRET`. `ZHIHU_API_KEY` is kept as a
-project-level alias for future collectors.
-
-Configured repo-local Zhihu skills:
-
-```text
-.codex/skills/zhihu-search/  # Zhihu public content search, daily quota observed: 1 / 1000
-.codex/skills/global-search/ # Web-wide search, daily quota observed: 0 / 1000
-.codex/skills/hot-list/      # Zhihu hot list, daily quota observed: 0 / 10
-.codex/skills/zhida/         # Zhihu direct answer, daily quota observed: 0 / 10
-```
-
-Logged-in Safari collection snapshots use a temporary Safari tab and close it by default:
-
-```bash
-python3 scripts/zhihu_safari_collection_snapshot.py \
-  --collection-url https://www.zhihu.com/collection/747285069 \
-  --pages 42 \
-  --output-dir artifacts/personal-feeds/zhihu-collection-747285069/dom-snapshot-$(date +%F)
-```
-
-Prerequisite: Safari -> Develop -> Allow JavaScript from Apple Events.
-
-The Safari path is "foreground friendly" but not fully headless: it avoids explicitly activating
-Safari and restores the previously frontmost app after page changes. For completely non-disruptive
-collection, use a dedicated browser profile with a headless collector instead of Safari GUI.
-
-Load the file for one shell session:
-
-```bash
-set -a
-. ./.env
-set +a
-```
-
-Verify only that the variable exists, without printing the secret:
-
-```bash
-python3 - <<'PY'
-import os
-print("ZHIHU_API_KEY loaded:", bool(os.environ.get("ZHIHU_API_KEY")))
-PY
-```
-
-On VPS/systemd, put the same variable in `/opt/getinformation/secrets/env/getinformation.env`
-with `chmod 600`. The systemd service files already read that environment file.
-
-## Storage
-
-- Postgres is the long-term runtime truth.
-- SQLite capsules make each run portable and replayable.
-- JSONL logs preserve raw audit evidence.
-- Markdown/HTML outputs remain human and agent readable.
-- `rclone` syncs archives to any S3-compatible remote.
-
-## Codex Auth
-
-The default VPS path uses ChatGPT account auth. Treat `~/.codex/auth.json` as a server secret.
-Do not commit it, copy it into artifacts, or sync it through regular backups.
+- 本仓库 `main` 仅保留当前清晰结构与在用文件。
+- 此前的所有历史开发分支与旧版 `main` 均已完整归档在 `legacy/archive-20261206`（GitHub 另保留原 `main` 指针 `legacy/main-before-20261206`），未丢失任何提交记录。

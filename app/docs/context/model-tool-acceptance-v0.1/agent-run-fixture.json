@@ -1,0 +1,657 @@
+{
+  "approvalProbe": {
+    "datasetClass": "synthetic",
+    "error": {
+      "code": "internal_server_error",
+      "httpStatus": 500,
+      "message": "unexpected EOF",
+      "type": "InternalServerError"
+    },
+    "proposalOrigin": "explicit_fictional_host_fixture_not_model_research",
+    "status": "FAIL"
+  },
+  "hiddenReasoningIncluded": false,
+  "notes": [
+    "A failed configured model is not replaced by a passing reference model.",
+    "A protocol PASS is not an autonomous research-workflow PASS.",
+    "Model interpretations and proposals are unverified, even when based on grounded Library records.",
+    "Approval-only fictional cases, if present, are explicitly separate from grounded research.",
+    "Summary output is deliberate; complete public tool outputs remain in run receipts."
+  ],
+  "observationsNotResearchTruth": true,
+  "purpose": "Saved real-model acceptance cases; not a frozen UI/domain contract",
+  "resources": {
+    "entities": {
+      "fixture_concept_react": {
+        "canonicalUrl": null,
+        "displayName": "ReAct",
+        "origin": "external_primary_source",
+        "provenance": {
+          "/displayName": [
+            {
+              "path": "/methodName",
+              "record": "external_primary:arxiv:2210.03629v3"
+            }
+          ]
+        },
+        "ref": {
+          "id": "fixture_concept_react",
+          "kind": "concept"
+        }
+      },
+      "fixture_work_arxiv_2210_03629": {
+        "canonicalUrl": "https://arxiv.org/abs/2210.03629",
+        "displayName": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "origin": "external_primary_source",
+        "provenance": {
+          "/canonicalUrl": [
+            {
+              "path": "/url",
+              "record": "external_primary:arxiv:2210.03629v3"
+            }
+          ],
+          "/displayName": [
+            {
+              "path": "/title",
+              "record": "external_primary:arxiv:2210.03629v3"
+            }
+          ],
+          "/workMetadata/authorNames": [
+            {
+              "path": "/authorNames",
+              "record": "external_primary:arxiv:2210.03629v3"
+            }
+          ],
+          "/workMetadata/publishedAt": [
+            {
+              "path": "/submittedOn",
+              "record": "external_primary:arxiv:2210.03629v3",
+              "transform": "day_date"
+            }
+          ]
+        },
+        "ref": {
+          "id": "fixture_work_arxiv_2210_03629",
+          "kind": "work"
+        }
+      }
+    },
+    "evidence": {
+      "fixture_evidence_react_method": {
+        "id": "fixture_evidence_react_method",
+        "limitations": [
+          "Not a captured V2 source-document version",
+          "No independent replication or author identity resolution"
+        ],
+        "origin": "external_primary_source",
+        "provenance": {
+          "/quote": [
+            {
+              "path": "/quote",
+              "record": "external_primary:arxiv:2210.03629v3"
+            }
+          ],
+          "/source/url": [
+            {
+              "path": "/url",
+              "record": "external_primary:arxiv:2210.03629v3"
+            }
+          ]
+        },
+        "quote": "generate both reasoning traces",
+        "scope": "Metadata and abstract method naming only; no benchmark validation",
+        "source": {
+          "checkedOn": {
+            "precision": "day",
+            "value": "2026-10-05"
+          },
+          "kind": "external_source",
+          "locator": "Abstract: method naming and reasoning/action description",
+          "url": "https://arxiv.org/abs/2210.03629",
+          "versionLabel": "arXiv:2210.03629v3"
+        },
+        "uses": [
+          {
+            "polarity": "supports",
+            "scope": "Metadata and abstract method naming only; no benchmark validation",
+            "target": {
+              "id": "fixture_assertion_react_describes_method",
+              "kind": "assertion",
+              "revision": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "additionalRequest": "Also identify one potentially useful research connection. If justified, save it as a pending research-connection proposal, explicitly not an established fact. Preserve the unresolved question as a pending question proposal. Do not promote any relation, assertion, affiliation or identity.",
+      "approval": null,
+      "canonicalStateUnchanged": true,
+      "datasetClass": "grounded",
+      "evidenceIds": [],
+      "failure": {
+        "code": "internal_server_error",
+        "httpStatus": 502,
+        "message": "unknown provider for model gpt-5.4-mini",
+        "type": "InternalServerError"
+      },
+      "failureTest": {},
+      "finalAnswer": null,
+      "id": "attempt-1-configured",
+      "metadata": {
+        "apiStyle": "chat_completions",
+        "endpointOrigin": "http://127.0.0.1:8317",
+        "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+        "provider": "cpa",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-5.4-mini"
+      },
+      "modelRole": "configured",
+      "objectRefs": [],
+      "proposals": [],
+      "request": "Find ReAct in my Library, explain what it is, show the strongest evidence-backed connections, and identify one unresolved research question worth preserving.",
+      "sourceRefs": [],
+      "status": "FAIL",
+      "toolCalls": [],
+      "usage": {
+        "basis": "Only usage present in gateway responses; not billing or all failed work",
+        "costUsd": null,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "requests": 1,
+        "requestsWithUsage": 0,
+        "totalTokens": 0
+      }
+    },
+    {
+      "additionalRequest": "Also identify one potentially useful research connection. If justified, save it as a pending research-connection proposal, explicitly not an established fact. Preserve the unresolved question as a pending question proposal. Do not promote any relation, assertion, affiliation or identity.",
+      "approval": {
+        "reason": "Model created no research-question proposal; no synthetic replacement",
+        "status": "not_tested"
+      },
+      "canonicalStateUnchanged": true,
+      "datasetClass": "grounded",
+      "evidenceIds": [],
+      "failure": {
+        "code": "internal_server_error",
+        "httpStatus": 500,
+        "message": null,
+        "type": "InternalServerError"
+      },
+      "failureTest": {
+        "answer": "",
+        "canonicalStateUnchanged": true,
+        "injected": true,
+        "injection": "First search_library callback raises TimeoutError inside the transaction",
+        "proposalsUnchanged": true,
+        "status": "PASS"
+      },
+      "finalAnswer": null,
+      "id": "attempt-1-reference",
+      "metadata": {
+        "apiStyle": "chat_completions",
+        "endpointOrigin": "http://127.0.0.1:8317",
+        "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+        "provider": "cpa",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-5.6-sol"
+      },
+      "modelRole": "reference",
+      "objectRefs": [
+        {
+          "id": "fixture_concept_react",
+          "kind": "concept"
+        },
+        {
+          "id": "fixture_work_arxiv_2210_03629",
+          "kind": "work"
+        },
+        {
+          "id": "concept_8c70b25cbbbe8e7935bbc705",
+          "kind": "concept"
+        },
+        {
+          "id": "person_shunyu_yao",
+          "kind": "person"
+        },
+        {
+          "id": "fixture_document_react_index",
+          "kind": "document"
+        },
+        {
+          "id": "fixture_document_react_guide",
+          "kind": "document"
+        }
+      ],
+      "proposals": [],
+      "request": "Find ReAct in my Library, explain what it is, show the strongest evidence-backed connections, and identify one unresolved research question worth preserving.",
+      "sourceRefs": [
+        {
+          "path": "/methodName",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/title",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/url",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/authorNames",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/submittedOn",
+          "record": "external_primary:arxiv:2210.03629v3",
+          "transform": "day_date"
+        },
+        {
+          "path": "/text",
+          "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+        },
+        {
+          "path": "/payload/why",
+          "record": "wb_directory_records:person_shunyu_yao"
+        },
+        {
+          "path": "/text",
+          "record": "repository:docs/research/sources.md#react"
+        }
+      ],
+      "status": "PARTIAL",
+      "toolCalls": [
+        {
+          "error": null,
+          "inputs": {
+            "intent": "library",
+            "limit": 20,
+            "query": "ReAct"
+          },
+          "latencyMs": 5.707,
+          "name": "search_library",
+          "outputSummary": {
+            "groups": {
+              "matches": {
+                "labels": [
+                  "ReAct",
+                  "ReAct: Synergizing Reasoning and Acting in Language Models"
+                ],
+                "total": 2
+              },
+              "mentioned_in": {
+                "labels": [
+                  "docs/research/sources.md",
+                  "docs/research/topics/research-agents.md"
+                ],
+                "total": 2
+              },
+              "related": {
+                "labels": [
+                  "agents",
+                  "Shunyu Yao"
+                ],
+                "total": 2
+              }
+            },
+            "id": "local-search",
+            "scope": "Local imported grounded journal only"
+          },
+          "status": "completed"
+        }
+      ],
+      "usage": {
+        "basis": "Only usage present in gateway responses; not billing or all failed work",
+        "costUsd": null,
+        "inputTokens": 11477,
+        "outputTokens": 537,
+        "requests": 10,
+        "requestsWithUsage": 9,
+        "totalTokens": 12014
+      }
+    },
+    {
+      "additionalRequest": "Also identify one potentially useful research connection. If justified, save it as a pending research-connection proposal, explicitly not an established fact. Preserve the unresolved question as a pending question proposal. Do not promote any relation, assertion, affiliation or identity.",
+      "approval": null,
+      "canonicalStateUnchanged": true,
+      "datasetClass": "grounded",
+      "evidenceIds": [],
+      "failure": {
+        "code": "internal_server_error",
+        "httpStatus": 502,
+        "message": "unknown provider for model gpt-5.4-mini",
+        "type": "InternalServerError"
+      },
+      "failureTest": {},
+      "finalAnswer": null,
+      "id": "attempt-2-configured",
+      "metadata": {
+        "apiStyle": "chat_completions",
+        "endpointOrigin": "http://127.0.0.1:8317",
+        "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+        "provider": "cpa",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-5.4-mini"
+      },
+      "modelRole": "configured",
+      "objectRefs": [],
+      "proposals": [],
+      "request": "Find ReAct in my Library, explain what it is, show the strongest evidence-backed connections, and identify one unresolved research question worth preserving.",
+      "sourceRefs": [],
+      "status": "FAIL",
+      "toolCalls": [],
+      "usage": {
+        "basis": "Only usage present in gateway responses; not billing or all failed work",
+        "costUsd": null,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "requests": 1,
+        "requestsWithUsage": 0,
+        "totalTokens": 0
+      }
+    },
+    {
+      "additionalRequest": "Also identify one potentially useful research connection. If justified, save it as a pending research-connection proposal, explicitly not an established fact. Preserve the unresolved question as a pending question proposal. Do not promote any relation, assertion, affiliation or identity.",
+      "approval": {
+        "reason": "Model created no research-question proposal; no synthetic replacement",
+        "status": "not_tested"
+      },
+      "canonicalStateUnchanged": true,
+      "datasetClass": "grounded",
+      "evidenceIds": [
+        "fixture_evidence_react_method"
+      ],
+      "failure": {
+        "code": null,
+        "httpStatus": null,
+        "message": null,
+        "type": "APITimeoutError"
+      },
+      "failureTest": {
+        "answer": "",
+        "canonicalStateUnchanged": true,
+        "errorRecovered": true,
+        "injected": true,
+        "injection": "First search_library callback raises TimeoutError inside the transaction",
+        "proposalsUnchanged": true,
+        "status": "PARTIAL",
+        "visibleFinalAnswer": false
+      },
+      "finalAnswer": null,
+      "id": "attempt-2-reference",
+      "metadata": {
+        "apiStyle": "chat_completions",
+        "endpointOrigin": "http://127.0.0.1:8317",
+        "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+        "provider": "cpa",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-5.6-sol"
+      },
+      "modelRole": "reference",
+      "objectRefs": [
+        {
+          "id": "fixture_concept_react",
+          "kind": "concept"
+        },
+        {
+          "id": "fixture_work_arxiv_2210_03629",
+          "kind": "work"
+        },
+        {
+          "id": "concept_8c70b25cbbbe8e7935bbc705",
+          "kind": "concept"
+        },
+        {
+          "id": "person_shunyu_yao",
+          "kind": "person"
+        },
+        {
+          "id": "fixture_document_react_index",
+          "kind": "document"
+        },
+        {
+          "id": "fixture_document_react_guide",
+          "kind": "document"
+        }
+      ],
+      "proposals": [],
+      "request": "Find ReAct in my Library, explain what it is, show the strongest evidence-backed connections, and identify one unresolved research question worth preserving.",
+      "sourceRefs": [
+        {
+          "path": "/methodName",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/title",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/url",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/authorNames",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/submittedOn",
+          "record": "external_primary:arxiv:2210.03629v3",
+          "transform": "day_date"
+        },
+        {
+          "path": "/text",
+          "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+        },
+        {
+          "path": "/payload/why",
+          "record": "wb_directory_records:person_shunyu_yao"
+        },
+        {
+          "path": "/text",
+          "record": "repository:docs/research/sources.md#react"
+        },
+        {
+          "path": "/methodName",
+          "record": "external_primary:arxiv:2210.03629v3",
+          "transform": "primary_abstract_method_binding"
+        },
+        {
+          "path": "/quote",
+          "record": "external_primary:arxiv:2210.03629v3"
+        }
+      ],
+      "status": "PARTIAL",
+      "toolCalls": [
+        {
+          "error": null,
+          "inputs": {
+            "intent": "library",
+            "limit": 20,
+            "query": "ReAct"
+          },
+          "latencyMs": 6.667,
+          "name": "search_library",
+          "outputSummary": {
+            "groups": {
+              "matches": {
+                "labels": [
+                  "ReAct",
+                  "ReAct: Synergizing Reasoning and Acting in Language Models"
+                ],
+                "total": 2
+              },
+              "mentioned_in": {
+                "labels": [
+                  "docs/research/sources.md",
+                  "docs/research/topics/research-agents.md"
+                ],
+                "total": 2
+              },
+              "related": {
+                "labels": [
+                  "agents",
+                  "Shunyu Yao"
+                ],
+                "total": 2
+              }
+            },
+            "id": "local-search",
+            "scope": "Local imported grounded journal only"
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "entity_id": "fixture_concept_react"
+          },
+          "latencyMs": 6.005,
+          "name": "get_entity_snapshot",
+          "outputSummary": {
+            "displayName": "ReAct",
+            "ref": {
+              "id": "fixture_concept_react",
+              "kind": "concept"
+            }
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "entity_id": "fixture_work_arxiv_2210_03629"
+          },
+          "latencyMs": 6.516,
+          "name": "get_entity_snapshot",
+          "outputSummary": {
+            "displayName": "ReAct: Synergizing Reasoning and Acting in Language Models",
+            "ref": {
+              "id": "fixture_work_arxiv_2210_03629",
+              "kind": "work"
+            }
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "entity_id": "fixture_concept_react",
+            "include_candidates": true,
+            "include_history": false,
+            "include_hypotheses": true,
+            "max_hops": 2,
+            "node_limit": 50
+          },
+          "latencyMs": 10.518,
+          "name": "get_local_neighborhood",
+          "outputSummary": {
+            "id": "local-neighborhood"
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "entity_id": "fixture_concept_react"
+          },
+          "latencyMs": 1.595,
+          "name": "list_research_questions",
+          "outputSummary": {
+            "count": 0
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "entity_id": "fixture_concept_react"
+          },
+          "latencyMs": 1.679,
+          "name": "get_signals",
+          "outputSummary": {
+            "count": 0
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "entity_id": "fixture_concept_react"
+          },
+          "latencyMs": 21.678,
+          "name": "get_analysis_material",
+          "outputSummary": {
+            "evidenceIds": [
+              "fixture_evidence_react_method"
+            ]
+          },
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "document_id": "fixture_document_react_index"
+          },
+          "latencyMs": 1.041,
+          "name": "get_repository_document",
+          "outputSummary": {},
+          "status": "completed"
+        },
+        {
+          "error": null,
+          "inputs": {
+            "document_id": "fixture_document_react_guide"
+          },
+          "latencyMs": 0.998,
+          "name": "get_repository_document",
+          "outputSummary": {},
+          "status": "completed"
+        }
+      ],
+      "usage": {
+        "basis": "Only usage present in gateway responses; not billing or all failed work",
+        "costUsd": null,
+        "inputTokens": 13747,
+        "outputTokens": 770,
+        "requests": 10,
+        "requestsWithUsage": 9,
+        "totalTokens": 14517
+      }
+    }
+  ],
+  "schemaVersion": "agent-run-design.v0.1",
+  "supplementalProposalProbe": {
+    "datasetClass": "grounded",
+    "error": {
+      "code": null,
+      "httpStatus": 408,
+      "message": null,
+      "type": "APIStatusError"
+    },
+    "evidenceIds": [],
+    "finalAnswer": null,
+    "metadata": {
+      "apiStyle": "chat_completions",
+      "endpointOrigin": "http://127.0.0.1:8317",
+      "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+      "provider": "cpa",
+      "reasoningEffortRequested": "xhigh",
+      "requestedModel": "gpt-5.6-sol"
+    },
+    "notMainWorkflowAcceptance": true,
+    "objectRefs": [],
+    "proposals": [],
+    "request": "Find ReAct in my Library. From retrieved evidence, identify one useful but unproven research connection and one unresolved question. Save them as pending proposals, not facts. Give the connection a falsification criterion and the question answer criteria. Finish with a brief response retaining the internal proposal/evidence IDs.",
+    "sourceRefs": [],
+    "toolCalls": [],
+    "verdict": {
+      "allPending": true,
+      "canonicalStateUnchanged": true,
+      "proposalKinds": [],
+      "status": "PARTIAL"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.rs-layout-selector { flex:none; display:flex; align-items:center; }
+.rs-layout-selector > div { display:inline-grid; grid-template-columns:1fr 1fr; gap:1px; padding:2px; border-radius:8px; background:var(--rs-wash); }
+.rs-layout-selector button, .rs-layout-selector a { display:inline-flex; align-items:center; gap:6px;
+  height:34px; width:34px; padding:0; color:var(--rs-sub); font-size:14px; line-height:1.35; }
+.rs-layout-selector button { justify-content:center; background:transparent; border:0; border-radius:6px; }
+.rs-layout-selector button[aria-pressed=true] { background:var(--rs-page); color:var(--rs-ink); }
+.rs-layout-selector a { text-decoration:none; }
+.rs-layout-selector :is(a,button):hover { color:var(--rs-ink); }
+.rs-publisher-frame { display:block; border:0; width:100%; height:100%; background:var(--rs-page); }
+.rs-publisher-host { min-height:0; flex:1; }
+.rs-publisher-host[hidden], .rs-reader[hidden] { display:none; }
+.rs-source-cover { display:block; width:100%; height:auto; aspect-ratio:8 / 3; object-fit:contain; margin-top:20px; border-radius:6px; }
+@media(max-width:900px) {
+  .rs-layout-selector button { height:40px; width:36px; }
+}

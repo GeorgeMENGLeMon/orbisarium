@@ -1,0 +1,2734 @@
+{
+  "activeRouting": {
+    "extraction": {
+      "apiStyle": "responses",
+      "model": "gpt-6-luna",
+      "reasoningEffortRequested": "max"
+    },
+    "primary": {
+      "apiStyle": "responses",
+      "model": "gpt-6.1-sol",
+      "reasoningEffortRequested": "xhigh"
+    },
+    "silentFallbackAdded": false,
+    "unavailableMiniRemovedFromActiveRouting": true
+  },
+  "boundaries": {
+    "canonicalMutation": false,
+    "collectorsStarted": false,
+    "commitOrPushPerformed": false,
+    "frontendChanged": false,
+    "frozenContractsChanged": false,
+    "hiddenReasoningExported": false,
+    "migrationsAdded": false,
+    "monitoringEnabled": false,
+    "secretsExported": false
+  },
+  "hiddenReasoningPersisted": false,
+  "installedPackageSource": "Homebrew stable formula",
+  "modelOutputsAreUnverifiedInterpretations": true,
+  "notFrozenDomainOrUiContract": true,
+  "overall": "PARTIAL",
+  "postPackageUpdateProtocol": {
+    "apiStyle": "responses",
+    "hiddenReasoningPersisted": false,
+    "maxRequestsTotal": 8,
+    "models": {
+      "gpt-6-luna": {
+        "capabilities": {
+          "apiStyle": "responses",
+          "capabilities": {
+            "nativeFunctionCalling": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "sequentialMultiTurn": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "streamedToolCalls": {
+              "basis": [
+                4
+              ],
+              "status": "supported"
+            },
+            "streaming": {
+              "basis": [
+                4
+              ],
+              "status": "supported"
+            },
+            "structuredToolArguments": {
+              "basis": [
+                2
+              ],
+              "status": "supported"
+            },
+            "toolErrorRecovery": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "toolResultContinuation": {
+              "basis": [
+                1,
+                2,
+                3
+              ],
+              "status": "supported"
+            },
+            "usageMetadata": {
+              "basis": [
+                3
+              ],
+              "status": "supported"
+            }
+          },
+          "endpointOrigin": "http://127.0.0.1:8317",
+          "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+          "overall": "PASS",
+          "provider": "cpa",
+          "reasoningEffortRequested": "max",
+          "reasoningExecutionVerified": false,
+          "requestedModel": "gpt-6-luna",
+          "type": "ModelRuntimeCapabilities"
+        },
+        "requests": 4,
+        "transportCalls": [
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 1,
+            "latencyMs": 3229.257,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_2vkyETNa3ffUYxkkAN3NE9zz",
+                "name": "protocol_echo"
+              }
+            ],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "responseId": "resp_0bf8253827c875ab016ac661fae81c87d099d6c948db92b33d",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6-luna",
+            "status": "completed",
+            "stream": false,
+            "toolResultCount": 0,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 49,
+              "source": "gateway_response",
+              "totalTokens": 459
+            },
+            "visibleText": ""
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 2,
+            "latencyMs": 2633.052,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_DJoIMIbVQgzAS0cukS9X5vyQ",
+                "name": "protocol_echo"
+              }
+            ],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "responseId": "resp_0bf8253827c875ab016ac661fe019c87d08aaa5916e9db63f0",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6-luna",
+            "status": "completed",
+            "stream": false,
+            "toolResultCount": 1,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 491,
+              "outputTokens": 42,
+              "source": "gateway_response",
+              "totalTokens": 533
+            },
+            "visibleText": ""
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 3,
+            "latencyMs": 2494.329,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "responseId": "resp_0bf8253827c875ab016ac66200aed087d098ab812870275082",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6-luna",
+            "status": "completed",
+            "stream": false,
+            "toolResultCount": 2,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 590,
+              "outputTokens": 18,
+              "source": "gateway_response",
+              "totalTokens": 608
+            },
+            "visibleText": "The tool confirmed: `acceptance-tool-result-7c20`."
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 4,
+            "latencyMs": 1046.708,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_4ZN6F6AfMJiXtokNrkTvEFPn",
+                "name": "protocol_echo"
+              }
+            ],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "streaming_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "responseId": "resp_08d428cb3bd8a81c016ac66203371887d08ea64e3288ec097d",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6-luna",
+            "status": "completed",
+            "stream": true,
+            "streamChunks": 29,
+            "toolResultCount": 0,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 45,
+              "source": "gateway_response",
+              "totalTokens": 455
+            },
+            "visibleText": ""
+          }
+        ]
+      },
+      "gpt-6.1-sol": {
+        "capabilities": {
+          "apiStyle": "responses",
+          "capabilities": {
+            "nativeFunctionCalling": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "sequentialMultiTurn": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "streamedToolCalls": {
+              "basis": [
+                4
+              ],
+              "status": "supported"
+            },
+            "streaming": {
+              "basis": [
+                4
+              ],
+              "status": "supported"
+            },
+            "structuredToolArguments": {
+              "basis": [
+                2
+              ],
+              "status": "supported"
+            },
+            "toolErrorRecovery": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "toolResultContinuation": {
+              "basis": [
+                1,
+                2,
+                3
+              ],
+              "status": "supported"
+            },
+            "usageMetadata": {
+              "basis": [
+                3
+              ],
+              "status": "supported"
+            }
+          },
+          "endpointOrigin": "http://127.0.0.1:8317",
+          "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+          "overall": "PASS",
+          "provider": "cpa",
+          "reasoningEffortRequested": "xhigh",
+          "reasoningExecutionVerified": false,
+          "requestedModel": "gpt-6.1-sol",
+          "type": "ModelRuntimeCapabilities"
+        },
+        "requests": 4,
+        "transportCalls": [
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 1,
+            "latencyMs": 7437.226,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_tnNia8uIapooE8nYwqsVFjMK",
+                "name": "protocol_echo"
+              }
+            ],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseId": "resp_06266660c1d3ff5b016ac661ec342c87d0b151f934a4311292",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6.1-sol",
+            "status": "completed",
+            "stream": false,
+            "toolResultCount": 0,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 444
+            },
+            "visibleText": ""
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 2,
+            "latencyMs": 4164.324,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_IWiBf9TBqNJznKlmBiV3c4qK",
+                "name": "protocol_echo"
+              }
+            ],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseId": "resp_06266660c1d3ff5b016ac661f0d89887d0898d37cacef3fc0c",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6.1-sol",
+            "status": "completed",
+            "stream": false,
+            "toolResultCount": 1,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 476,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 510
+            },
+            "visibleText": ""
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 3,
+            "latencyMs": 2439.44,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseId": "resp_06266660c1d3ff5b016ac661f4e83487d092be5fca535bd4d5",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6.1-sol",
+            "status": "completed",
+            "stream": false,
+            "toolResultCount": 2,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 567,
+              "outputTokens": 16,
+              "source": "gateway_response",
+              "totalTokens": 583
+            },
+            "visibleText": "Confirmation: `acceptance-tool-result-7c20`"
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 4,
+            "latencyMs": 1045.623,
+            "messageRoles": [
+              "user"
+            ],
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_dGqPsrWKAuDOXpbD4abaPro2",
+                "name": "protocol_echo"
+              }
+            ],
+            "offeredTools": [
+              "protocol_echo"
+            ],
+            "phase": "streaming_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseId": "resp_0a81c413cba4e95b016ac661f75f1087d0a092c7690656caf5",
+            "responseStatus": "completed",
+            "returnedModel": "gpt-6.1-sol",
+            "status": "completed",
+            "stream": true,
+            "streamChunks": 27,
+            "toolResultCount": 0,
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 444
+            },
+            "visibleText": ""
+          }
+        ]
+      }
+    },
+    "protectedAfter": {
+      "fixtureBundle": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+      "workbenchDb": "c28d94bae388fd8050bd97ed672d3b2770f970c0f5c66a94b4a64feb2e6649f2"
+    },
+    "protectedBefore": {
+      "fixtureBundle": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+      "workbenchDb": "c28d94bae388fd8050bd97ed672d3b2770f970c0f5c66a94b4a64feb2e6649f2"
+    },
+    "protectedFilesUnchanged": true,
+    "recordedAt": "2026-10-07T15:14:48.280420+00:00",
+    "scope": "Post-package-upgrade protocol check only; not autonomous workflow acceptance",
+    "service": {
+      "activeCredentialCount": 1,
+      "credentialCount": 1,
+      "servedModels": [
+        "codex-auto-review",
+        "gpt-5.5",
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-image-1.5",
+        "gpt-image-2",
+        "gpt-image-2.5",
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-sunburst"
+      ],
+      "version": "8.0.15"
+    }
+  },
+  "postPackageUpdateSolTask": {
+    "additionalRequest": "Also identify one potentially useful research connection. If justified, save it as a pending research-connection proposal, explicitly not an established fact. Preserve the unresolved question as a pending question proposal. Do not promote any relation, assertion, affiliation or identity.",
+    "approvalTest": {
+      "approvalEvents": [
+        {
+          "approved": false,
+          "arguments": {
+            "proposal_id": "proposal_9c921b9cac54b5eb059dce2b"
+          },
+          "state": "approval_required",
+          "tool": "save_research_question_thread"
+        }
+      ],
+      "autoApproved": false,
+      "boundary": "Acceptance-only request surface; production tools still do not expose promotion",
+      "canonicalStateUnchanged": true,
+      "executionCallbackCount": 0,
+      "hostCommitWithoutGrantDenied": true,
+      "reason": "Do not serialize hidden model reasoning with SDK RunState",
+      "runStatePersisted": false,
+      "status": "PASS"
+    },
+    "canonicalStateUnchanged": true,
+    "evidenceIds": [
+      "fixture_evidence_react_method"
+    ],
+    "failureTest": {
+      "reason": "Separate earlier Responses run already records injected failure and upstream timeout; no repeat campaign",
+      "status": "not_repeated"
+    },
+    "metadata": {
+      "apiStyle": "responses",
+      "endpointOrigin": "http://127.0.0.1:8317",
+      "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+      "provider": "cpa",
+      "reasoningEffortRequested": "xhigh",
+      "requestedModel": "gpt-6.1-sol"
+    },
+    "objectRefs": [
+      {
+        "id": "fixture_concept_react",
+        "kind": "concept"
+      },
+      {
+        "id": "fixture_work_arxiv_2210_03629",
+        "kind": "work"
+      },
+      {
+        "id": "concept_8c70b25cbbbe8e7935bbc705",
+        "kind": "concept"
+      },
+      {
+        "id": "person_shunyu_yao",
+        "kind": "person"
+      },
+      {
+        "id": "fixture_document_react_index",
+        "kind": "document"
+      },
+      {
+        "id": "fixture_document_react_guide",
+        "kind": "document"
+      }
+    ],
+    "proposalFirst": {
+      "allPending": true,
+      "canonicalStateUnchanged": true,
+      "proposalKinds": [
+        "research_connection",
+        "research_question"
+      ],
+      "status": "PASS"
+    },
+    "proposals": [
+      {
+        "canonicalMutation": false,
+        "datasetClass": "grounded",
+        "draft": {
+          "answerCriteria": "Use the same model, tasks, and tool/token limits across a ReAct-style condition and a reasoning-only baseline. Measure unsupported-claim rate, claim-to-source traceability, task success, and cost over repeated runs. Separately test correct, missing, and incorrect observations. Record versioned sources, evaluation rules, and uncertainty; a null or negative result also answers the question.",
+          "assertion": null,
+          "evidenceIds": [
+            "fixture_evidence_react_method"
+          ],
+          "falsification": "The proposed reliability benefit would be unsupported if matched-budget trials show no reduction in unsupported claims, or show worse grounding when observations are missing or incorrect.",
+          "nextInvestigation": "Capture the complete versioned ReAct paper and relevant evaluation materials, then design a small controlled research-answer benchmark with source-checkable claims and observation-error conditions.",
+          "objectRefs": [
+            {
+              "id": "fixture_concept_react",
+              "kind": "concept"
+            },
+            {
+              "id": "fixture_work_arxiv_2210_03629",
+              "kind": "work"
+            },
+            {
+              "id": "concept_8c70b25cbbbe8e7935bbc705",
+              "kind": "concept"
+            }
+          ],
+          "rationale": "No existing questions were returned for the ReAct concept, its paper, or the agents topic. This is a new inquiry, not a previously stored question. The primary evidence supports method naming and reasoning/action description only, with no benchmark validation or independent replication. The exact repository excerpt describes alternating reasoning and acting and revising subsequent actions using external observations. Whether that mechanism improves the grounding of research answers remains unresolved in the retrieved material. Preserve only as a pending question requiring human approval; do not modify any canonical relation, assertion, affiliation, or identity.",
+          "sourceRefs": [
+            {
+              "path": "/methodName",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/quote",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/url",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/text",
+              "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+            }
+          ],
+          "sourceUrl": "https://arxiv.org/abs/2210.03629",
+          "text": "Under a fixed model and tool/token budget, does a ReAct-style reasoning/action loop using external observations reduce unsupported claims in research-agent answers compared with reasoning-only generation, and how does its reliability change when observations are missing or incorrect?"
+        },
+        "epistemicCategory": null,
+        "evidenceIds": [
+          "fixture_evidence_react_method"
+        ],
+        "id": "proposal_9c921b9cac54b5eb059dce2b",
+        "kind": "research_question",
+        "recordedAt": "2026-10-07T15:18:02.436697+00:00",
+        "sourceRefs": [
+          {
+            "path": "/methodName",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/quote",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/url",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/text",
+            "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+          }
+        ],
+        "state": "pending_approval"
+      },
+      {
+        "canonicalMutation": false,
+        "datasetClass": "grounded",
+        "draft": {
+          "answerCriteria": "Evaluate a prototype on source-checkable research tasks and document whether observation-linked claim checking improves grounding relative to a matched-budget baseline. Preserve failures and distinguish the guide's semantic topic association from any later empirical result.",
+          "assertion": null,
+          "evidenceIds": [
+            "fixture_evidence_react_method"
+          ],
+          "falsification": "The proposed usefulness would not be supported if the workflow fails to retain source traceability or does not improve grounding under controlled comparison; catalogue co-mention alone cannot establish efficacy.",
+          "nextInvestigation": "Review the complete versioned paper and research-agent guide, then test claim-to-source checks within a ReAct-style loop before considering any stronger relation.",
+          "objectRefs": [
+            {
+              "id": "fixture_concept_react",
+              "kind": "concept"
+            },
+            {
+              "id": "concept_8c70b25cbbbe8e7935bbc705",
+              "kind": "concept"
+            },
+            {
+              "id": "fixture_work_arxiv_2210_03629",
+              "kind": "work"
+            },
+            {
+              "id": "fixture_document_react_guide",
+              "kind": "document"
+            }
+          ],
+          "rationale": "The retrieved primary evidence supports ReAct's method description, not benchmark success. The repository guide explicitly describes alternating reasoning and acting and using external observations to revise subsequent actions; search also supplies a curated agents-topic association. The agents snapshot is catalogue-topic-only and contains no method equivalence or existing factual connection to ReAct. This makes evidence-grounded research-agent workflows worth investigating but does not establish that they work. Save only as a pending research-connection proposal requiring human approval; do not promote any relation, assertion, affiliation, or identity.",
+          "sourceRefs": [
+            {
+              "path": "/methodName",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/quote",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/url",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/text",
+              "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+            }
+          ],
+          "sourceUrl": "https://arxiv.org/abs/2210.03629",
+          "text": "Research hypothesis connecting ReAct to the Library's agents topic: investigate ReAct-style reasoning/action/observation loops as a workflow for evidence-grounded research agents, with explicit claim-to-source checks. This is a potentially useful research direction, not an established efficacy claim, canonical semantic relation, identity binding, or affiliation."
+        },
+        "epistemicCategory": "research_hypothesis",
+        "evidenceIds": [
+          "fixture_evidence_react_method"
+        ],
+        "id": "proposal_9036c82974a16b7fc560a23e",
+        "kind": "research_connection",
+        "recordedAt": "2026-10-07T15:18:02.469060+00:00",
+        "sourceRefs": [
+          {
+            "path": "/methodName",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/quote",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/url",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/text",
+            "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+          }
+        ],
+        "state": "pending_approval"
+      }
+    ],
+    "protectedFilesUnchanged": true,
+    "serviceVersion": "8.0.15",
+    "sourceRefs": [
+      {
+        "path": "/methodName",
+        "record": "external_primary:arxiv:2210.03629v3"
+      },
+      {
+        "path": "/title",
+        "record": "external_primary:arxiv:2210.03629v3"
+      },
+      {
+        "path": "/url",
+        "record": "external_primary:arxiv:2210.03629v3"
+      },
+      {
+        "path": "/authorNames",
+        "record": "external_primary:arxiv:2210.03629v3"
+      },
+      {
+        "path": "/submittedOn",
+        "record": "external_primary:arxiv:2210.03629v3",
+        "transform": "day_date"
+      },
+      {
+        "path": "/text",
+        "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+      },
+      {
+        "path": "/payload/why",
+        "record": "wb_directory_records:person_shunyu_yao"
+      },
+      {
+        "path": "/text",
+        "record": "repository:docs/research/sources.md#react"
+      },
+      {
+        "path": "/methodName",
+        "record": "external_primary:arxiv:2210.03629v3",
+        "transform": "primary_abstract_method_binding"
+      },
+      {
+        "path": "/quote",
+        "record": "external_primary:arxiv:2210.03629v3"
+      },
+      {
+        "path": "/payload/topics/0",
+        "record": "wb_directory_records:atlas_neo_imbue"
+      },
+      {
+        "path": "/payload/topics/0",
+        "record": "wb_directory_records:atlas_team_ms_ai_frontiers"
+      },
+      {
+        "path": "/payload/topics/1",
+        "record": "wb_directory_records:atlas_uni_tsinghua_nlp"
+      },
+      {
+        "path": "/payload/topics/1",
+        "record": "wb_directory_records:atlas_person_zhiyuan_liu"
+      },
+      {
+        "path": "/canonical_url",
+        "record": "entities:person_shunyu_yao",
+        "transform": "safe_url"
+      },
+      {
+        "path": "/payload",
+        "record": "wb_directory_records:person_shunyu_yao"
+      },
+      {
+        "path": "/display_name",
+        "record": "entities:person_shunyu_yao"
+      },
+      {
+        "path": "/status",
+        "record": "entities:person_shunyu_yao"
+      },
+      {
+        "path": "/id",
+        "record": "entities:person_shunyu_yao"
+      },
+      {
+        "path": "/entity_type",
+        "record": "entities:person_shunyu_yao"
+      }
+    ],
+    "toolCalls": [
+      {
+        "error": null,
+        "inputs": {
+          "intent": "library",
+          "limit": 20,
+          "query": "ReAct"
+        },
+        "latencyMs": 5.658,
+        "name": "search_library",
+        "outputSummary": {
+          "groups": {
+            "matches": {
+              "labels": [
+                "ReAct",
+                "ReAct: Synergizing Reasoning and Acting in Language Models"
+              ],
+              "total": 2
+            },
+            "mentioned_in": {
+              "labels": [
+                "docs/research/sources.md",
+                "docs/research/topics/research-agents.md"
+              ],
+              "total": 2
+            },
+            "related": {
+              "labels": [
+                "agents",
+                "Shunyu Yao"
+              ],
+              "total": 2
+            }
+          },
+          "id": "local-search",
+          "scope": "Local imported grounded journal only"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_concept_react"
+        },
+        "latencyMs": 13.501,
+        "name": "get_entity_snapshot",
+        "outputSummary": {
+          "displayName": "ReAct",
+          "ref": {
+            "id": "fixture_concept_react",
+            "kind": "concept"
+          }
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_work_arxiv_2210_03629"
+        },
+        "latencyMs": 10.263,
+        "name": "get_entity_snapshot",
+        "outputSummary": {
+          "displayName": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "ref": {
+            "id": "fixture_work_arxiv_2210_03629",
+            "kind": "work"
+          }
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_concept_react",
+          "include_candidates": false,
+          "include_history": false,
+          "include_hypotheses": false,
+          "max_hops": 1,
+          "node_limit": 30
+        },
+        "latencyMs": 14.966,
+        "name": "get_local_neighborhood",
+        "outputSummary": {
+          "id": "local-neighborhood"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_concept_react"
+        },
+        "latencyMs": 2.021,
+        "name": "list_research_questions",
+        "outputSummary": {
+          "count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "document_id": "fixture_document_react_guide"
+        },
+        "latencyMs": 1.323,
+        "name": "get_repository_document",
+        "outputSummary": {},
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "relation_id": "relation_fixture_assertion_react_describes_method_r1"
+        },
+        "latencyMs": 4.071,
+        "name": "get_relation",
+        "outputSummary": {
+          "epistemicCategory": "factual",
+          "id": "relation_fixture_assertion_react_describes_method_r1"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "evidence_id": "fixture_evidence_react_method"
+        },
+        "latencyMs": 5.643,
+        "name": "get_evidence",
+        "outputSummary": {
+          "id": "fixture_evidence_react_method",
+          "scope": "Metadata and abstract method naming only; no benchmark validation"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_work_arxiv_2210_03629",
+          "include_candidates": false,
+          "include_history": false,
+          "include_hypotheses": false,
+          "max_hops": 1,
+          "node_limit": 40
+        },
+        "latencyMs": 19.782,
+        "name": "get_local_neighborhood",
+        "outputSummary": {
+          "id": "local-neighborhood"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_concept_react"
+        },
+        "latencyMs": 26.606,
+        "name": "get_analysis_material",
+        "outputSummary": {
+          "evidenceIds": [
+            "fixture_evidence_react_method"
+          ]
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_concept_react"
+        },
+        "latencyMs": 2.125,
+        "name": "get_signals",
+        "outputSummary": {
+          "count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "fixture_work_arxiv_2210_03629"
+        },
+        "latencyMs": 1.935,
+        "name": "list_research_questions",
+        "outputSummary": {
+          "count": 0
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "intent": "library",
+          "limit": 20,
+          "query": "CoALA"
+        },
+        "latencyMs": 11.411,
+        "name": "search_library",
+        "outputSummary": {
+          "groups": {
+            "matches": {
+              "labels": [],
+              "total": 0
+            },
+            "mentioned_in": {
+              "labels": [
+                "docs/research/topics/research-agents.md"
+              ],
+              "total": 1
+            },
+            "related": {
+              "labels": [
+                "agents"
+              ],
+              "total": 1
+            }
+          },
+          "id": "local-search",
+          "scope": "Local imported grounded journal only"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "concept_8c70b25cbbbe8e7935bbc705"
+        },
+        "latencyMs": 27.216,
+        "name": "get_analysis_material",
+        "outputSummary": {
+          "evidenceIds": []
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "entity_id": "person_shunyu_yao"
+        },
+        "latencyMs": 7.135,
+        "name": "get_entity_snapshot",
+        "outputSummary": {
+          "displayName": "Shunyu Yao",
+          "ref": {
+            "id": "person_shunyu_yao",
+            "kind": "person"
+          }
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "intent": "graph_find",
+          "limit": 30,
+          "query": "ReAct"
+        },
+        "latencyMs": 5.992,
+        "name": "search_library",
+        "outputSummary": {
+          "groups": {
+            "matches": {
+              "labels": [
+                "ReAct",
+                "ReAct: Synergizing Reasoning and Acting in Language Models"
+              ],
+              "total": 2
+            },
+            "mentioned_in": {
+              "labels": [],
+              "total": 0
+            },
+            "related": {
+              "labels": [
+                "agents",
+                "Shunyu Yao"
+              ],
+              "total": 2
+            }
+          },
+          "id": "local-search",
+          "scope": "Local imported grounded journal only"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "draft": {
+            "answerCriteria": "Use the same model, tasks, and tool/token limits across a ReAct-style condition and a reasoning-only baseline. Measure unsupported-claim rate, claim-to-source traceability, task success, and cost over repeated runs. Separately test correct, missing, and incorrect observations. Record versioned sources, evaluation rules, and uncertainty; a null or negative result also answers the question.",
+            "assertion": null,
+            "evidenceIds": [
+              "fixture_evidence_react_method"
+            ],
+            "falsification": "The proposed reliability benefit would be unsupported if matched-budget trials show no reduction in unsupported claims, or show worse grounding when observations are missing or incorrect.",
+            "nextInvestigation": "Capture the complete versioned ReAct paper and relevant evaluation materials, then design a small controlled research-answer benchmark with source-checkable claims and observation-error conditions.",
+            "objectRefs": [
+              {
+                "id": "fixture_concept_react",
+                "kind": "concept"
+              },
+              {
+                "id": "fixture_work_arxiv_2210_03629",
+                "kind": "work"
+              },
+              {
+                "id": "concept_8c70b25cbbbe8e7935bbc705",
+                "kind": "concept"
+              }
+            ],
+            "rationale": "No existing questions were returned for the ReAct concept, its paper, or the agents topic. This is a new inquiry, not a previously stored question. The primary evidence supports method naming and reasoning/action description only, with no benchmark validation or independent replication. The exact repository excerpt describes alternating reasoning and acting and revising subsequent actions using external observations. Whether that mechanism improves the grounding of research answers remains unresolved in the retrieved material. Preserve only as a pending question requiring human approval; do not modify any canonical relation, assertion, affiliation, or identity.",
+            "sourceRefs": [
+              {
+                "path": "/methodName",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/quote",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/url",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/text",
+                "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+              }
+            ],
+            "sourceUrl": "https://arxiv.org/abs/2210.03629",
+            "text": "Under a fixed model and tool/token budget, does a ReAct-style reasoning/action loop using external observations reduce unsupported claims in research-agent answers compared with reasoning-only generation, and how does its reliability change when observations are missing or incorrect?"
+          }
+        },
+        "latencyMs": 29.538,
+        "name": "propose_research_question",
+        "outputSummary": {
+          "epistemicCategory": null,
+          "id": "proposal_9c921b9cac54b5eb059dce2b",
+          "state": "pending_approval"
+        },
+        "status": "completed"
+      },
+      {
+        "error": null,
+        "inputs": {
+          "draft": {
+            "answerCriteria": "Evaluate a prototype on source-checkable research tasks and document whether observation-linked claim checking improves grounding relative to a matched-budget baseline. Preserve failures and distinguish the guide's semantic topic association from any later empirical result.",
+            "assertion": null,
+            "evidenceIds": [
+              "fixture_evidence_react_method"
+            ],
+            "falsification": "The proposed usefulness would not be supported if the workflow fails to retain source traceability or does not improve grounding under controlled comparison; catalogue co-mention alone cannot establish efficacy.",
+            "nextInvestigation": "Review the complete versioned paper and research-agent guide, then test claim-to-source checks within a ReAct-style loop before considering any stronger relation.",
+            "objectRefs": [
+              {
+                "id": "fixture_concept_react",
+                "kind": "concept"
+              },
+              {
+                "id": "concept_8c70b25cbbbe8e7935bbc705",
+                "kind": "concept"
+              },
+              {
+                "id": "fixture_work_arxiv_2210_03629",
+                "kind": "work"
+              },
+              {
+                "id": "fixture_document_react_guide",
+                "kind": "document"
+              }
+            ],
+            "rationale": "The retrieved primary evidence supports ReAct's method description, not benchmark success. The repository guide explicitly describes alternating reasoning and acting and using external observations to revise subsequent actions; search also supplies a curated agents-topic association. The agents snapshot is catalogue-topic-only and contains no method equivalence or existing factual connection to ReAct. This makes evidence-grounded research-agent workflows worth investigating but does not establish that they work. Save only as a pending research-connection proposal requiring human approval; do not promote any relation, assertion, affiliation, or identity.",
+            "sourceRefs": [
+              {
+                "path": "/methodName",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/quote",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/url",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/text",
+                "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+              }
+            ],
+            "sourceUrl": "https://arxiv.org/abs/2210.03629",
+            "text": "Research hypothesis connecting ReAct to the Library's agents topic: investigate ReAct-style reasoning/action/observation loops as a workflow for evidence-grounded research agents, with explicit claim-to-source checks. This is a potentially useful research direction, not an established efficacy claim, canonical semantic relation, identity binding, or affiliation."
+          }
+        },
+        "latencyMs": 31.442,
+        "name": "propose_research_connection",
+        "outputSummary": {
+          "epistemicCategory": "research_hypothesis",
+          "id": "proposal_9036c82974a16b7fc560a23e",
+          "state": "pending_approval"
+        },
+        "status": "completed"
+      }
+    ],
+    "transportCalls": [
+      {
+        "apiStyle": "responses",
+        "incompleteReason": null,
+        "index": 1,
+        "latencyMs": 4482.189,
+        "nativeToolCalls": [
+          {
+            "arguments": {
+              "intent": "library",
+              "limit": 20,
+              "query": "ReAct"
+            },
+            "callId": "call_yWjEwG9NHVtmwcGBfcNLJemd",
+            "name": "search_library"
+          }
+        ],
+        "phase": "autonomous_react",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "responseStatus": "completed",
+        "status": "completed",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 3420,
+          "outputTokens": 27,
+          "source": "gateway_response",
+          "totalTokens": 3447
+        }
+      },
+      {
+        "apiStyle": "responses",
+        "incompleteReason": null,
+        "index": 2,
+        "latencyMs": 6673.792,
+        "nativeToolCalls": [
+          {
+            "arguments": {
+              "entity_id": "fixture_concept_react"
+            },
+            "callId": "call_Z6IhE9X0H8xGhrSI1iLF69x5",
+            "name": "get_entity_snapshot"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_work_arxiv_2210_03629"
+            },
+            "callId": "call_dyb2zaTOvi5mJOVUCQO6pSzA",
+            "name": "get_entity_snapshot"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_concept_react",
+              "max_hops": 1,
+              "node_limit": 30
+            },
+            "callId": "call_T8RpyA9d9C13mis187XzjwcG",
+            "name": "get_local_neighborhood"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_concept_react"
+            },
+            "callId": "call_p97oxz1FRxWC69MVs9s0o1rA",
+            "name": "list_research_questions"
+          },
+          {
+            "arguments": {
+              "document_id": "fixture_document_react_guide"
+            },
+            "callId": "call_1h3dXCFaLrOrrSC2N1AvMlKu",
+            "name": "get_repository_document"
+          }
+        ],
+        "phase": "autonomous_react",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "responseStatus": "completed",
+        "status": "completed",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 5114,
+          "outputTokens": 139,
+          "source": "gateway_response",
+          "totalTokens": 5253
+        }
+      },
+      {
+        "apiStyle": "responses",
+        "incompleteReason": null,
+        "index": 3,
+        "latencyMs": 9238.172,
+        "nativeToolCalls": [
+          {
+            "arguments": {
+              "relation_id": "relation_fixture_assertion_react_describes_method_r1"
+            },
+            "callId": "call_UQLm9emj81g48nBSxrIr5hCc",
+            "name": "get_relation"
+          },
+          {
+            "arguments": {
+              "evidence_id": "fixture_evidence_react_method"
+            },
+            "callId": "call_fPzCmwqiwNt0ysU8E0CEAC2a",
+            "name": "get_evidence"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_work_arxiv_2210_03629",
+              "max_hops": 1,
+              "node_limit": 40
+            },
+            "callId": "call_OoTo9hbMUYGgN080MwYay2fq",
+            "name": "get_local_neighborhood"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_concept_react"
+            },
+            "callId": "call_LsdRaycVZ1Ib1VHluMYZuoiG",
+            "name": "get_analysis_material"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_concept_react"
+            },
+            "callId": "call_0nbfJO00qeAuqtVYUrGRiq3k",
+            "name": "get_signals"
+          },
+          {
+            "arguments": {
+              "entity_id": "fixture_work_arxiv_2210_03629"
+            },
+            "callId": "call_MBsGgQohEjsGSiF66DyB4I40",
+            "name": "list_research_questions"
+          }
+        ],
+        "phase": "autonomous_react",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "responseStatus": "completed",
+        "status": "completed",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 6535,
+          "outputTokens": 214,
+          "source": "gateway_response",
+          "totalTokens": 6749
+        }
+      },
+      {
+        "apiStyle": "responses",
+        "incompleteReason": null,
+        "index": 4,
+        "latencyMs": 11161.141,
+        "nativeToolCalls": [
+          {
+            "arguments": {
+              "intent": "library",
+              "limit": 20,
+              "query": "CoALA"
+            },
+            "callId": "call_QTK5FCZ9W0AmEr2G8gdI3yee",
+            "name": "search_library"
+          },
+          {
+            "arguments": {
+              "entity_id": "concept_8c70b25cbbbe8e7935bbc705"
+            },
+            "callId": "call_HadIiCOSbGOi8Uk2skyLhC65",
+            "name": "get_analysis_material"
+          },
+          {
+            "arguments": {
+              "entity_id": "person_shunyu_yao"
+            },
+            "callId": "call_mqSo7Cw0ZhkqJh7438SlXKdx",
+            "name": "get_entity_snapshot"
+          },
+          {
+            "arguments": {
+              "intent": "graph_find",
+              "limit": 30,
+              "query": "ReAct"
+            },
+            "callId": "call_iaUIBeQofWeOiWfq97T7Rj0h",
+            "name": "search_library"
+          }
+        ],
+        "phase": "autonomous_react",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "responseStatus": "completed",
+        "status": "completed",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 9195,
+          "outputTokens": 168,
+          "source": "gateway_response",
+          "totalTokens": 9363
+        }
+      },
+      {
+        "apiStyle": "responses",
+        "incompleteReason": null,
+        "index": 5,
+        "latencyMs": 65980.368,
+        "nativeToolCalls": [
+          {
+            "arguments": {
+              "draft": {
+                "answerCriteria": "Use the same model, tasks, and tool/token limits across a ReAct-style condition and a reasoning-only baseline. Measure unsupported-claim rate, claim-to-source traceability, task success, and cost over repeated runs. Separately test correct, missing, and incorrect observations. Record versioned sources, evaluation rules, and uncertainty; a null or negative result also answers the question.",
+                "evidenceIds": [
+                  "fixture_evidence_react_method"
+                ],
+                "falsification": "The proposed reliability benefit would be unsupported if matched-budget trials show no reduction in unsupported claims, or show worse grounding when observations are missing or incorrect.",
+                "nextInvestigation": "Capture the complete versioned ReAct paper and relevant evaluation materials, then design a small controlled research-answer benchmark with source-checkable claims and observation-error conditions.",
+                "objectRefs": [
+                  {
+                    "id": "fixture_concept_react",
+                    "kind": "concept"
+                  },
+                  {
+                    "id": "fixture_work_arxiv_2210_03629",
+                    "kind": "work"
+                  },
+                  {
+                    "id": "concept_8c70b25cbbbe8e7935bbc705",
+                    "kind": "concept"
+                  }
+                ],
+                "rationale": "No existing questions were returned for the ReAct concept, its paper, or the agents topic. This is a new inquiry, not a previously stored question. The primary evidence supports method naming and reasoning/action description only, with no benchmark validation or independent replication. The exact repository excerpt describes alternating reasoning and acting and revising subsequent actions using external observations. Whether that mechanism improves the grounding of research answers remains unresolved in the retrieved material. Preserve only as a pending question requiring human approval; do not modify any canonical relation, assertion, affiliation, or identity.",
+                "sourceRefs": [
+                  {
+                    "path": "/methodName",
+                    "record": "external_primary:arxiv:2210.03629v3"
+                  },
+                  {
+                    "path": "/quote",
+                    "record": "external_primary:arxiv:2210.03629v3"
+                  },
+                  {
+                    "path": "/url",
+                    "record": "external_primary:arxiv:2210.03629v3"
+                  },
+                  {
+                    "path": "/text",
+                    "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+                  }
+                ],
+                "sourceUrl": "https://arxiv.org/abs/2210.03629",
+                "text": "Under a fixed model and tool/token budget, does a ReAct-style reasoning/action loop using external observations reduce unsupported claims in research-agent answers compared with reasoning-only generation, and how does its reliability change when observations are missing or incorrect?"
+              }
+            },
+            "callId": "call_2Z4pCYzM83my562tZgkuKbvG",
+            "name": "propose_research_question"
+          },
+          {
+            "arguments": {
+              "draft": {
+                "answerCriteria": "Evaluate a prototype on source-checkable research tasks and document whether observation-linked claim checking improves grounding relative to a matched-budget baseline. Preserve failures and distinguish the guide's semantic topic association from any later empirical result.",
+                "evidenceIds": [
+                  "fixture_evidence_react_method"
+                ],
+                "falsification": "The proposed usefulness would not be supported if the workflow fails to retain source traceability or does not improve grounding under controlled comparison; catalogue co-mention alone cannot establish efficacy.",
+                "nextInvestigation": "Review the complete versioned paper and research-agent guide, then test claim-to-source checks within a ReAct-style loop before considering any stronger relation.",
+                "objectRefs": [
+                  {
+                    "id": "fixture_concept_react",
+                    "kind": "concept"
+                  },
+                  {
+                    "id": "concept_8c70b25cbbbe8e7935bbc705",
+                    "kind": "concept"
+                  },
+                  {
+                    "id": "fixture_work_arxiv_2210_03629",
+                    "kind": "work"
+                  },
+                  {
+                    "id": "fixture_document_react_guide",
+                    "kind": "document"
+                  }
+                ],
+                "rationale": "The retrieved primary evidence supports ReAct's method description, not benchmark success. The repository guide explicitly describes alternating reasoning and acting and using external observations to revise subsequent actions; search also supplies a curated agents-topic association. The agents snapshot is catalogue-topic-only and contains no method equivalence or existing factual connection to ReAct. This makes evidence-grounded research-agent workflows worth investigating but does not establish that they work. Save only as a pending research-connection proposal requiring human approval; do not promote any relation, assertion, affiliation, or identity.",
+                "sourceRefs": [
+                  {
+                    "path": "/methodName",
+                    "record": "external_primary:arxiv:2210.03629v3"
+                  },
+                  {
+                    "path": "/quote",
+                    "record": "external_primary:arxiv:2210.03629v3"
+                  },
+                  {
+                    "path": "/url",
+                    "record": "external_primary:arxiv:2210.03629v3"
+                  },
+                  {
+                    "path": "/text",
+                    "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+                  }
+                ],
+                "sourceUrl": "https://arxiv.org/abs/2210.03629",
+                "text": "Research hypothesis connecting ReAct to the Library's agents topic: investigate ReAct-style reasoning/action/observation loops as a workflow for evidence-grounded research agents, with explicit claim-to-source checks. This is a potentially useful research direction, not an established efficacy claim, canonical semantic relation, identity binding, or affiliation."
+              }
+            },
+            "callId": "call_ZcCpPsSQmzo37EVXNGoRrtsz",
+            "name": "propose_research_connection"
+          }
+        ],
+        "phase": "autonomous_react",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "responseStatus": "completed",
+        "status": "completed",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 12374,
+          "outputTokens": 1875,
+          "source": "gateway_response",
+          "totalTokens": 14249
+        }
+      },
+      {
+        "apiStyle": "responses",
+        "error": {
+          "code": "request_timeout",
+          "httpStatus": 408,
+          "message": null,
+          "type": "APIStatusError"
+        },
+        "index": 6,
+        "latencyMs": 105094.255,
+        "phase": "autonomous_react",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "status": "failed"
+      },
+      {
+        "apiStyle": "responses",
+        "incompleteReason": null,
+        "index": 7,
+        "latencyMs": 4057.65,
+        "nativeToolCalls": [
+          {
+            "arguments": {
+              "proposal_id": "proposal_9c921b9cac54b5eb059dce2b"
+            },
+            "callId": "call_CS9XJh88d1Lb0CItKiQYyITt",
+            "name": "save_research_question_thread"
+          }
+        ],
+        "phase": "approval_required",
+        "reasoningEffortRequested": "xhigh",
+        "requestedModel": "gpt-6.1-sol",
+        "responseStatus": "completed",
+        "status": "completed",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 406,
+          "outputTokens": 38,
+          "source": "gateway_response",
+          "totalTokens": 444
+        }
+      }
+    ],
+    "usage": {
+      "basis": "Gateway-reported; missing/failed usage and billing unknown",
+      "costUsd": null,
+      "requests": 7,
+      "requestsWithUsage": 6,
+      "totalTokens": 39505
+    },
+    "userRequest": "Find ReAct in my Library, explain what it is, show the strongest evidence-backed connections, and identify one unresolved research question worth preserving.",
+    "workflow": {
+      "error": {
+        "code": "request_timeout",
+        "httpStatus": 408,
+        "message": null,
+        "type": "APIStatusError"
+      },
+      "status": "FAIL"
+    }
+  },
+  "prePackageUpdate": {
+    "protectedFilesUnchanged": true,
+    "runs": {
+      "configured": {
+        "approvalTest": {
+          "reason": "Model created no research-question proposal; no synthetic replacement",
+          "status": "not_tested"
+        },
+        "canonicalStateUnchanged": true,
+        "capabilities": {
+          "apiStyle": "responses",
+          "capabilities": {
+            "nativeFunctionCalling": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "sequentialMultiTurn": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "streamedToolCalls": {
+              "basis": [
+                4
+              ],
+              "status": "supported"
+            },
+            "streaming": {
+              "basis": [
+                4
+              ],
+              "status": "supported"
+            },
+            "structuredToolArguments": {
+              "basis": [
+                2
+              ],
+              "status": "supported"
+            },
+            "toolErrorRecovery": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "toolResultContinuation": {
+              "basis": [
+                1,
+                2,
+                3
+              ],
+              "status": "supported"
+            },
+            "usageMetadata": {
+              "basis": [
+                3
+              ],
+              "status": "supported"
+            }
+          },
+          "endpointOrigin": "http://127.0.0.1:8317",
+          "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+          "overall": "PASS",
+          "provider": "cpa",
+          "reasoningEffortRequested": "xhigh",
+          "reasoningExecutionVerified": false,
+          "requestedModel": "gpt-6.1-sol",
+          "returnedModels": [
+            "gpt-6.1-sol"
+          ],
+          "type": "ModelRuntimeCapabilities"
+        },
+        "evidenceIds": [
+          "fixture_evidence_react_method"
+        ],
+        "failureTest": {
+          "canonicalStateUnchanged": true,
+          "error": {
+            "code": "request_timeout",
+            "httpStatus": 408,
+            "message": null,
+            "type": "APIStatusError"
+          },
+          "injected": true,
+          "proposalsUnchanged": true,
+          "status": "FAIL"
+        },
+        "metadata": {
+          "apiStyle": "responses",
+          "endpointOrigin": "http://127.0.0.1:8317",
+          "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+          "provider": "cpa",
+          "reasoningEffortRequested": "xhigh",
+          "requestedModel": "gpt-6.1-sol"
+        },
+        "objectRefs": [
+          {
+            "id": "fixture_concept_react",
+            "kind": "concept"
+          },
+          {
+            "id": "fixture_work_arxiv_2210_03629",
+            "kind": "work"
+          },
+          {
+            "id": "concept_8c70b25cbbbe8e7935bbc705",
+            "kind": "concept"
+          },
+          {
+            "id": "person_shunyu_yao",
+            "kind": "person"
+          },
+          {
+            "id": "fixture_document_react_index",
+            "kind": "document"
+          },
+          {
+            "id": "fixture_document_react_guide",
+            "kind": "document"
+          }
+        ],
+        "proposalFirst": {
+          "allPending": true,
+          "canonicalStateUnchanged": true,
+          "proposalKinds": [],
+          "status": "PARTIAL"
+        },
+        "sourceRefs": [
+          {
+            "path": "/methodName",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/title",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/url",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/authorNames",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/submittedOn",
+            "record": "external_primary:arxiv:2210.03629v3",
+            "transform": "day_date"
+          },
+          {
+            "path": "/text",
+            "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+          },
+          {
+            "path": "/payload/why",
+            "record": "wb_directory_records:person_shunyu_yao"
+          },
+          {
+            "path": "/text",
+            "record": "repository:docs/research/sources.md#react"
+          },
+          {
+            "path": "/methodName",
+            "record": "external_primary:arxiv:2210.03629v3",
+            "transform": "primary_abstract_method_binding"
+          },
+          {
+            "path": "/quote",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/payload/topics/0",
+            "record": "wb_directory_records:atlas_neo_imbue"
+          },
+          {
+            "path": "/payload/topics/0",
+            "record": "wb_directory_records:atlas_team_ms_ai_frontiers"
+          },
+          {
+            "path": "/payload/topics/1",
+            "record": "wb_directory_records:atlas_uni_tsinghua_nlp"
+          },
+          {
+            "path": "/payload/topics/1",
+            "record": "wb_directory_records:atlas_person_zhiyuan_liu"
+          },
+          {
+            "path": "/canonical_url",
+            "record": "entities:person_shunyu_yao",
+            "transform": "safe_url"
+          },
+          {
+            "path": "/payload",
+            "record": "wb_directory_records:person_shunyu_yao"
+          },
+          {
+            "path": "/display_name",
+            "record": "entities:person_shunyu_yao"
+          },
+          {
+            "path": "/status",
+            "record": "entities:person_shunyu_yao"
+          },
+          {
+            "path": "/id",
+            "record": "entities:person_shunyu_yao"
+          },
+          {
+            "path": "/entity_type",
+            "record": "entities:person_shunyu_yao"
+          }
+        ],
+        "status": "PARTIAL",
+        "toolCalls": [
+          {
+            "error": null,
+            "inputs": {
+              "intent": "library",
+              "limit": 20,
+              "query": "ReAct"
+            },
+            "latencyMs": 6.227,
+            "name": "search_library",
+            "outputSummary": {
+              "groups": {
+                "matches": {
+                  "labels": [
+                    "ReAct",
+                    "ReAct: Synergizing Reasoning and Acting in Language Models"
+                  ],
+                  "total": 2
+                },
+                "mentioned_in": {
+                  "labels": [
+                    "docs/research/sources.md",
+                    "docs/research/topics/research-agents.md"
+                  ],
+                  "total": 2
+                },
+                "related": {
+                  "labels": [
+                    "agents",
+                    "Shunyu Yao"
+                  ],
+                  "total": 2
+                }
+              },
+              "id": "local-search",
+              "scope": "Local imported grounded journal only"
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_concept_react"
+            },
+            "latencyMs": 6.423,
+            "name": "get_entity_snapshot",
+            "outputSummary": {
+              "displayName": "ReAct",
+              "ref": {
+                "id": "fixture_concept_react",
+                "kind": "concept"
+              }
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_work_arxiv_2210_03629"
+            },
+            "latencyMs": 6.242,
+            "name": "get_entity_snapshot",
+            "outputSummary": {
+              "displayName": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "ref": {
+                "id": "fixture_work_arxiv_2210_03629",
+                "kind": "work"
+              }
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_concept_react",
+              "include_candidates": false,
+              "include_history": false,
+              "include_hypotheses": false,
+              "max_hops": 1,
+              "node_limit": 25
+            },
+            "latencyMs": 10.759,
+            "name": "get_local_neighborhood",
+            "outputSummary": {
+              "id": "local-neighborhood"
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_concept_react"
+            },
+            "latencyMs": 1.692,
+            "name": "list_research_questions",
+            "outputSummary": {
+              "count": 0
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_concept_react"
+            },
+            "latencyMs": 20.05,
+            "name": "get_analysis_material",
+            "outputSummary": {
+              "evidenceIds": [
+                "fixture_evidence_react_method"
+              ]
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "evidence_id": "fixture_evidence_react_method"
+            },
+            "latencyMs": 3.866,
+            "name": "get_evidence",
+            "outputSummary": {
+              "id": "fixture_evidence_react_method",
+              "scope": "Metadata and abstract method naming only; no benchmark validation"
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "relation_id": "relation_fixture_assertion_react_describes_method_r1"
+            },
+            "latencyMs": 1.501,
+            "name": "get_relation",
+            "outputSummary": {
+              "epistemicCategory": "factual",
+              "id": "relation_fixture_assertion_react_describes_method_r1"
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "document_id": "fixture_document_react_guide"
+            },
+            "latencyMs": 1.052,
+            "name": "get_repository_document",
+            "outputSummary": {},
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "document_id": "fixture_document_react_index"
+            },
+            "latencyMs": 1.012,
+            "name": "get_repository_document",
+            "outputSummary": {},
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "concept_8c70b25cbbbe8e7935bbc705"
+            },
+            "latencyMs": 5.871,
+            "name": "get_entity_snapshot",
+            "outputSummary": {
+              "displayName": "agents",
+              "ref": {
+                "id": "concept_8c70b25cbbbe8e7935bbc705",
+                "kind": "concept"
+              }
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "person_shunyu_yao"
+            },
+            "latencyMs": 6.409,
+            "name": "get_entity_snapshot",
+            "outputSummary": {
+              "displayName": "Shunyu Yao",
+              "ref": {
+                "id": "person_shunyu_yao",
+                "kind": "person"
+              }
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_work_arxiv_2210_03629"
+            },
+            "latencyMs": 1.841,
+            "name": "list_research_questions",
+            "outputSummary": {
+              "count": 0
+            },
+            "status": "completed"
+          },
+          {
+            "error": null,
+            "inputs": {
+              "entity_id": "fixture_work_arxiv_2210_03629",
+              "include_candidates": false,
+              "include_history": false,
+              "include_hypotheses": false,
+              "max_hops": 1,
+              "node_limit": 25
+            },
+            "latencyMs": 11.009,
+            "name": "get_local_neighborhood",
+            "outputSummary": {
+              "id": "local-neighborhood"
+            },
+            "status": "completed"
+          }
+        ],
+        "transportCalls": [
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 1,
+            "latencyMs": 4038.608,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_WT1HGWvEsVUO9gJt37b6Kpkg",
+                "name": "protocol_echo"
+              }
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 444
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 2,
+            "latencyMs": 3622.309,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_nwvEJZy0TP3zBVwRMv6j2sLm",
+                "name": "protocol_echo"
+              }
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 476,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 510
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 3,
+            "latencyMs": 3365.949,
+            "nativeToolCalls": [],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 567,
+              "outputTokens": 16,
+              "source": "gateway_response",
+              "totalTokens": 583
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 4,
+            "latencyMs": 1781.369,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_d79DFWsyhSSeUT3DhL18jtVB",
+                "name": "protocol_echo"
+              }
+            ],
+            "phase": "streaming_probe",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 444
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 5,
+            "latencyMs": 5198.144,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "intent": "library",
+                  "limit": 20,
+                  "query": "ReAct"
+                },
+                "callId": "call_UnVERptHpAKCGjPDU7jewwJI",
+                "name": "search_library"
+              }
+            ],
+            "phase": "autonomous_react",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 3420,
+              "outputTokens": 27,
+              "source": "gateway_response",
+              "totalTokens": 3447
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 6,
+            "latencyMs": 5482.855,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "entity_id": "fixture_concept_react"
+                },
+                "callId": "call_XEPsj0X0roJKBX4cBJ0p3Hvx",
+                "name": "get_entity_snapshot"
+              },
+              {
+                "arguments": {
+                  "entity_id": "fixture_work_arxiv_2210_03629"
+                },
+                "callId": "call_RIpPQpySQZbMSZl1O5hiY6tb",
+                "name": "get_entity_snapshot"
+              },
+              {
+                "arguments": {
+                  "entity_id": "fixture_concept_react",
+                  "node_limit": 25
+                },
+                "callId": "call_vLOsQ9AhFAV0zFKubmychnCa",
+                "name": "get_local_neighborhood"
+              },
+              {
+                "arguments": {
+                  "entity_id": "fixture_concept_react"
+                },
+                "callId": "call_tGfa4T7yVckoOg15XZDl8Hof",
+                "name": "list_research_questions"
+              },
+              {
+                "arguments": {
+                  "entity_id": "fixture_concept_react"
+                },
+                "callId": "call_6s38Aq1aADwYVw20J2uowfiM",
+                "name": "get_analysis_material"
+              }
+            ],
+            "phase": "autonomous_react",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 5114,
+              "outputTokens": 132,
+              "source": "gateway_response",
+              "totalTokens": 5246
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 7,
+            "latencyMs": 12085.376,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "evidence_id": "fixture_evidence_react_method"
+                },
+                "callId": "call_YbICfJMis5GHwMKjsdLUdO1T",
+                "name": "get_evidence"
+              },
+              {
+                "arguments": {
+                  "relation_id": "relation_fixture_assertion_react_describes_method_r1"
+                },
+                "callId": "call_CDPVVTSDB8br6QeNDzLh8QDa",
+                "name": "get_relation"
+              },
+              {
+                "arguments": {
+                  "document_id": "fixture_document_react_guide"
+                },
+                "callId": "call_84FwarmSoUTQRo0KE0ALUcrr",
+                "name": "get_repository_document"
+              },
+              {
+                "arguments": {
+                  "document_id": "fixture_document_react_index"
+                },
+                "callId": "call_iE0EdX7ojZHlEFtPLkNTlt1x",
+                "name": "get_repository_document"
+              },
+              {
+                "arguments": {
+                  "entity_id": "concept_8c70b25cbbbe8e7935bbc705"
+                },
+                "callId": "call_991WUJFmM4DfBTQNVnKON97e",
+                "name": "get_entity_snapshot"
+              },
+              {
+                "arguments": {
+                  "entity_id": "person_shunyu_yao"
+                },
+                "callId": "call_lEY0mdmpuWWGjYJcro3IUPWy",
+                "name": "get_entity_snapshot"
+              },
+              {
+                "arguments": {
+                  "entity_id": "fixture_work_arxiv_2210_03629"
+                },
+                "callId": "call_5N0JEB2kx7H9uRFD7FWQOroq",
+                "name": "list_research_questions"
+              },
+              {
+                "arguments": {
+                  "entity_id": "fixture_work_arxiv_2210_03629",
+                  "node_limit": 25
+                },
+                "callId": "call_ObOzdhoCGxduG7AS57HaCIkV",
+                "name": "get_local_neighborhood"
+              }
+            ],
+            "phase": "autonomous_react",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 7805,
+              "outputTokens": 280,
+              "source": "gateway_response",
+              "totalTokens": 8085
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "error": {
+              "code": "request_timeout",
+              "httpStatus": 408,
+              "message": null,
+              "type": "APIStatusError"
+            },
+            "index": 8,
+            "latencyMs": 120946.355,
+            "phase": "autonomous_react",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "status": "failed"
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 9,
+            "latencyMs": 11916.847,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "intent": "library",
+                  "limit": 20,
+                  "query": "ReAct"
+                },
+                "callId": "call_hmuDOyrDglX18pK7jSTfFiaP",
+                "name": "search_library"
+              }
+            ],
+            "phase": "tool_failure",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 548,
+              "outputTokens": 27,
+              "source": "gateway_response",
+              "totalTokens": 575
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 10,
+            "latencyMs": 3843.853,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "intent": "library",
+                  "limit": 20,
+                  "query": "ReAct"
+                },
+                "callId": "call_YbOXBbbQDJRBeVDwQ8qzoLI8",
+                "name": "search_library"
+              }
+            ],
+            "phase": "tool_failure",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 607,
+              "outputTokens": 27,
+              "source": "gateway_response",
+              "totalTokens": 634
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "error": {
+              "code": "request_timeout",
+              "httpStatus": 408,
+              "message": null,
+              "type": "APIStatusError"
+            },
+            "index": 11,
+            "latencyMs": 155306.587,
+            "phase": "tool_failure",
+            "reasoningEffortRequested": "xhigh",
+            "requestedModel": "gpt-6.1-sol",
+            "status": "failed"
+          }
+        ],
+        "usage": {
+          "basis": "Gateway-reported; missing/failed usage and billing unknown",
+          "costUsd": null,
+          "requests": 11,
+          "requestsWithUsage": 9,
+          "totalTokens": 19968
+        },
+        "workflow": {
+          "canonicalStateUnchanged": true,
+          "error": {
+            "code": "request_timeout",
+            "httpStatus": 408,
+            "message": null,
+            "type": "APIStatusError"
+          },
+          "status": "FAIL"
+        }
+      },
+      "reference": {
+        "approvalTest": null,
+        "canonicalStateUnchanged": null,
+        "capabilities": {
+          "apiStyle": "responses",
+          "capabilities": {
+            "nativeFunctionCalling": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "sequentialMultiTurn": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "streamedToolCalls": {
+              "basis": [],
+              "status": "not_tested"
+            },
+            "streaming": {
+              "basis": [],
+              "status": "not_tested"
+            },
+            "structuredToolArguments": {
+              "basis": [
+                2
+              ],
+              "status": "supported"
+            },
+            "toolErrorRecovery": {
+              "basis": [
+                1,
+                2
+              ],
+              "status": "supported"
+            },
+            "toolResultContinuation": {
+              "basis": [],
+              "status": "not_tested"
+            },
+            "usageMetadata": {
+              "basis": [
+                2
+              ],
+              "status": "supported"
+            }
+          },
+          "endpointOrigin": "http://127.0.0.1:8317",
+          "failure": {
+            "code": "request_timeout",
+            "httpStatus": 408,
+            "message": null,
+            "type": "APIStatusError"
+          },
+          "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+          "overall": "FAIL",
+          "provider": "cpa",
+          "reasoningEffortRequested": "max",
+          "requestedModel": "gpt-6-luna",
+          "returnedModels": [
+            "gpt-6-luna"
+          ],
+          "type": "ModelRuntimeCapabilities"
+        },
+        "evidenceIds": [],
+        "failureTest": {},
+        "metadata": {
+          "apiStyle": "responses",
+          "endpointOrigin": "http://127.0.0.1:8317",
+          "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+          "provider": "cpa",
+          "reasoningEffortRequested": "max",
+          "requestedModel": "gpt-6-luna"
+        },
+        "objectRefs": [],
+        "proposalFirst": null,
+        "sourceRefs": [],
+        "status": "FAIL",
+        "toolCalls": [],
+        "transportCalls": [
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 1,
+            "latencyMs": 3866.159,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_n4IZ7uGpFvXPWk1j9qrE8J6O",
+                "name": "protocol_echo"
+              }
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 410,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 444
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "incompleteReason": null,
+            "index": 2,
+            "latencyMs": 2890.884,
+            "nativeToolCalls": [
+              {
+                "arguments": {
+                  "count": 2,
+                  "label": "acceptance",
+                  "options": {
+                    "enabled": true,
+                    "tags": [
+                      "native"
+                    ]
+                  }
+                },
+                "callId": "call_5K4lL8bKRnksIFQi5ZkkdkfB",
+                "name": "protocol_echo"
+              }
+            ],
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "responseStatus": "completed",
+            "status": "completed",
+            "usage": {
+              "costUsd": null,
+              "inputTokens": 476,
+              "outputTokens": 34,
+              "source": "gateway_response",
+              "totalTokens": 510
+            }
+          },
+          {
+            "apiStyle": "responses",
+            "error": {
+              "code": "request_timeout",
+              "httpStatus": 408,
+              "message": null,
+              "type": "APIStatusError"
+            },
+            "index": 3,
+            "latencyMs": 92844.808,
+            "phase": "capability_probe",
+            "reasoningEffortRequested": "max",
+            "requestedModel": "gpt-6-luna",
+            "status": "failed"
+          }
+        ],
+        "usage": {
+          "basis": "Gateway-reported; missing/failed usage and billing unknown",
+          "costUsd": null,
+          "requests": 3,
+          "requestsWithUsage": 2,
+          "totalTokens": 954
+        },
+        "workflow": {
+          "reason": "Configured model request failed; no silent fallback",
+          "status": "not_tested"
+        }
+      }
+    },
+    "serviceVersion": "8.0.10"
+  },
+  "protectedFiles": {
+    "after": {
+      "fixtureBundle": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+      "workbenchDb": "c28d94bae388fd8050bd97ed672d3b2770f970c0f5c66a94b4a64feb2e6649f2"
+    },
+    "before": {
+      "fixtureBundle": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+      "workbenchDb": "c28d94bae388fd8050bd97ed672d3b2770f970c0f5c66a94b4a64feb2e6649f2"
+    },
+    "unchanged": true
+  },
+  "recordedAt": "2026-10-07T15:16:24.421400+00:00",
+  "schemaVersion": "cpa-operational-update.v0.1",
+  "service": {
+    "activeCredentialCount": 1,
+    "credentialCount": 1,
+    "servedModels": [
+      "codex-auto-review",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-image-1.5",
+      "gpt-image-2",
+      "gpt-image-2.5",
+      "gpt-image-2.5-flare",
+      "gpt-image-2.5-sunburst"
+    ],
+    "version": "8.0.15"
+  },
+  "thisUpdateUsage": {
+    "costUsd": null,
+    "note": "Excludes earlier historical campaigns; failed/missing usage is unknown",
+    "requests": 29,
+    "requestsWithUsage": 25,
+    "totalTokens": 64463
+  },
+  "upstreamReleaseAtCheck": "8.0.17",
+  "validation": {
+    "applicationReadValidation": "PASS",
+    "backend": {
+      "passed": 2689,
+      "skipped": 41
+    },
+    "diffWhitespace": "PASS",
+    "fixtures": {
+      "passed": 80
+    },
+    "internalLinks": {
+      "checked": 44,
+      "missing": 0
+    },
+    "isolatedSdk": {
+      "passed": 26
+    },
+    "privacyScan": {
+      "changedFilesScanned": 26,
+      "credentialMatches": 0,
+      "forbiddenLocalFiles": 0
+    },
+    "pythonCompilation": "PASS",
+    "strictTypescript": "PASS"
+  }
+}
