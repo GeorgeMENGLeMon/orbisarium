@@ -222,14 +222,105 @@ if args.team_wps:
 separator._p.get_or_add_pPr().append(prelim)
 set_prop(end,"pgNumType",fmt="decimal",start=1)
 
+def strip_run_bold(p_el):
+    for rpr in p_el.iter(qn("w:rPr")):
+        for tag in ("w:b", "w:bCs"):
+            el = rpr.find(qn(tag))
+            if el is not None:
+                rpr.remove(el)
+
+
+def build_code_card(code_paras, tok_styles):
+    tbl = elem("tbl")
+    tblPr = elem("tblPr")
+    tblPr.append(elem("tblW", w=8278, type="dxa"))
+    tblPr.append(elem("tblLayout", type="fixed"))
+    borders = elem("tblBorders")
+    for loc, sz, col in (("top", 4, "CBD5E1"), ("bottom", 4, "CBD5E1"),
+                         ("right", 4, "CBD5E1"), ("left", 20, "387FC1"),
+                         ("insideH", 0, "auto"), ("insideV", 0, "auto")):
+        borders.append(elem(loc, val="single" if sz else "nil", sz=sz, color=col))
+    tblPr.append(borders)
+    cellMar = elem("tblCellMar")
+    for side, val in (("top", 100), ("bottom", 100), ("left", 160), ("right", 120)):
+        cellMar.append(elem(side, w=val, type="dxa"))
+    tblPr.append(cellMar)
+    tbl.append(tblPr)
+    grid = elem("tblGrid")
+    grid.append(elem("gridCol", w=8278))
+    tbl.append(grid)
+    tr = elem("tr")
+    trPr = elem("trPr")
+    trPr.append(elem("cantSplit"))
+    tr.append(trPr)
+    tc = elem("tc")
+    tcPr = elem("tcPr")
+    tcPr.append(elem("tcW", w=8278, type="dxa"))
+    tcPr.append(elem("shd", val="clear", color="auto", fill="F8FAFC"))
+    tc.append(tcPr)
+    for cp in code_paras:
+        ppr = cp.find(qn("w:pPr"))
+        if ppr is None:
+            ppr = elem("pPr")
+            cp.insert(0, ppr)
+        for old_tag in ("pStyle", "ind", "spacing"):
+            old = ppr.find(qn("w:" + old_tag))
+            if old is not None:
+                ppr.remove(old)
+        ppr.append(elem("ind", left=0, firstLine=0))
+        ppr.append(elem("spacing", before=0, after=0, line=276, lineRule="auto"))
+        spacing(ppr)
+        for r in cp.iter(qn("w:r")):
+            rpr = r.find(qn("w:rPr"))
+            if rpr is None:
+                rpr = elem("rPr")
+                r.insert(0, rpr)
+            rs = rpr.find(qn("w:rStyle"))
+            sid = rs.get(qn("w:val")) if rs is not None else ""
+            if rs is not None:
+                rpr.remove(rs)
+            col, is_bold, is_italic = tok_styles.get(sid, ("1E293B", False, False))
+            set_prop(rpr, "rFonts", ascii="Consolas", hAnsi="Consolas", cs="Consolas", eastAsia=SONG)
+            set_prop(rpr, "sz", val=18)
+            set_prop(rpr, "szCs", val=18)
+            set_prop(rpr, "color", val=col or "1E293B")
+            for old_bi in ("b", "bCs", "i", "iCs"):
+                old = rpr.find(qn("w:" + old_bi))
+                if old is not None:
+                    rpr.remove(old)
+            if is_bold:
+                rpr.append(elem("b"))
+            if is_italic:
+                rpr.append(elem("i"))
+        tc.append(cp)
+    tr.append(tc)
+    tbl.append(tr)
+    return tbl
+
+
 with TemporaryDirectory() as tmp:
     path=Path(tmp)/"body.docx"
     # Pandoc discards raw HTML tags in DOCX; use native superscripts and bookmark spans.
     source=SRC.read_text(encoding="utf-8")
     source=re.sub(r'<sup>\[(\d+)\]\(#ref-\1\)</sup>',r'^[〔\1〕](#ref-\1)^',source)
     source=re.sub(r'<a id="ref-(\d+)"></a>〔\1〕',r'[〔\1〕]{#ref-\1}',source)
-    subprocess.run(["pandoc","-f","markdown-implicit_figures","-o",str(path)],input=source, text=True,cwd=SRC.parent,check=True)
+    subprocess.run(["pandoc","-f","markdown-implicit_figures","--highlight-style=kate","-o",str(path)],input=source, text=True,cwd=SRC.parent,check=True)
     body=Document(path)
+    tok_styles={}
+    for st_el in body.styles._element.findall(qn("w:style")):
+        if st_el.get(qn("w:type"))!="character":
+            continue
+        sid=st_el.get(qn("w:styleId")) or ""
+        rpr=st_el.find(qn("w:rPr"))
+        if rpr is None:
+            continue
+        col_el=rpr.find(qn("w:color"))
+        col=col_el.get(qn("w:val")) if col_el is not None else None
+        b_el=rpr.find(qn("w:b"))
+        is_b=b_el is not None and b_el.get(qn("w:val"),"1") not in ("0","false")
+        i_el=rpr.find(qn("w:i"))
+        is_i=i_el is not None and i_el.get(qn("w:val"),"1") not in ("0","false")
+        tok_styles[sid]=(col,is_b,is_i)
     vectors={}
     if args.team_wps and args.office_vectors:
         for folder in ("requirements-media","design-media"):
@@ -240,7 +331,19 @@ with TemporaryDirectory() as tmp:
                 if png.is_file() and office.is_file():
                     vectors[sha256(png.read_bytes()).digest()]=office
     relations={}
+    code_tables=set()
+    pending_code=[]
     first=True
+    in_refs=False
+
+    def flush_code():
+        if not pending_code:
+            return
+        card=build_code_card(list(pending_code),tok_styles)
+        pending_code.clear()
+        end.addprevious(card)
+        code_tables.add(card)
+
     for node in body._element.body:
         if node.tag==qn("w:sectPr"):
             continue
@@ -259,9 +362,23 @@ with TemporaryDirectory() as tmp:
                         raise ValueError("未适配的文档关系："+rel.reltype)
                     relations[rel_id]=new
                 e.set(key,relations[rel_id])
+        if copy.tag==qn("w:tbl"):
+            tbl_ps=list(copy.iter(qn("w:p")))
+            def _is_src(p0):
+                ppr=p0.find(qn("w:pPr"))
+                ps=ppr.find(qn("w:pStyle")) if ppr is not None else None
+                return ps is not None and ps.get(qn("w:val"))=="SourceCode"
+            if tbl_ps and all(_is_src(p0) for p0 in tbl_ps):
+                pending_code.extend(tbl_ps)
+                flush_code()
+                continue
         if copy.tag==qn("w:p"):
             st=copy.find("w:pPr/w:pStyle",copy.nsmap)
             name=st.get(qn("w:val")) if st is not None else ""
+            if name=="SourceCode":
+                pending_code.append(copy)
+                continue
+            flush_code()
             if st is not None:
                 st.getparent().remove(st)
             end.addprevious(copy)
@@ -269,6 +386,8 @@ with TemporaryDirectory() as tmp:
             if name.startswith("Heading") and name[7:].isdigit():
                 lvl=int(name[7:])
                 p.style=get_style("Heading "+str(lvl))
+                if p.text.strip()=="参考资料":
+                    in_refs=True
                 if lvl==1:
                     p.paragraph_format.page_break_before=not first and not (args.team_wps and p.text.startswith(("6　","附录")))
                     if args.team_wps and p.text.startswith("附录"):
@@ -295,7 +414,7 @@ with TemporaryDirectory() as tmp:
                         etree.SubElement(extn,"{"+ns+"}svgBlip",nsmap={"asvg":ns}).set(qn("r:embed"),rid)
                 ext=frame.xpath("./wp:extent")[0]
                 w,h=(int(ext.get(k)) for k in ("cx","cy"))
-                scale=min(Cm(14.3)/w,Cm(10.8)/h,1)
+                scale=min(Cm(14.3)/w,Cm(9.6)/h,1)
                 for el in (ext,*frame.xpath(".//a:xfrm/a:ext")):
                     el.set("cx",str(round(w*scale)))
                     el.set("cy",str(round(h*scale)))
@@ -310,22 +429,51 @@ with TemporaryDirectory() as tmp:
             elif name=="TableCaption" or p.text.startswith("表2-1") or (args.team_wps and p.text.startswith("表") and p.text[1:2].isdigit()):
                 figcap(p)
                 p.paragraph_format.keep_with_next=True
+            else:
+                # Enforce formal academic body typography: never bold normal prose.
+                strip_run_bold(copy)
+                if copy.find("w:pPr/w:numPr",copy.nsmap) is not None:
+                    p.paragraph_format.first_line_indent=Pt(0)
+                elif in_refs and p.text.strip().startswith("〔"):
+                    p.paragraph_format.first_line_indent=Pt(0)
+                    p.paragraph_format.line_spacing=1.25
+                    p.paragraph_format.space_after=Pt(2)
+                    for r in p.runs:
+                        face(r,SONG,10.5,False)
         else:
+            flush_code()
             end.addprevious(copy)
+    flush_code()
 # Keep compact course tables together; long tables retain a repeating header.
 for t in doc.tables:
+    if t._tbl in code_tables:
+        following=t._tbl.getnext()
+        if following is not None and following.tag==qn("w:p"):
+            Paragraph(following,doc._body).paragraph_format.space_before=Pt(8)
+        continue
     following=t._tbl.getnext()
     if following is not None and following.tag==qn("w:p"):
         Paragraph(following,doc._body).paragraph_format.space_before=Pt(18)
     t.autofit=False
+    total_chars=sum(len(c.text) for r in t.rows for c in r.cells)
+    dense=len(t.rows)>6 or total_chars>700
     props=t._tbl.tblPr
     edge=elem("tblBorders")
     for loc in ("top","bottom","insideH","left","right","insideV"):
-        edge.append(elem(loc,val="single" if loc in ("top","bottom") else "nil",sz=8,color="404040"))
+        if loc in ("top","bottom"):
+            edge.append(elem(loc,val="single",sz=10,color="333333"))
+        elif loc=="insideH" and dense:
+            edge.append(elem(loc,val="single",sz=2,color="DCDCDC"))
+        else:
+            edge.append(elem(loc,val="nil",sz=0,color="auto"))
     props.append(edge)
     ncols=len(t.columns)
-    widths=[Cm(x) for x in (3.6,6.0,5.0)] if ncols==3 else [Cm(14.6/ncols)]*ncols
-    compact=args.team_wps and len(t.rows)<=6 and sum(len(c.text) for r in t.rows for c in r.cells)<=450
+    if ncols==3:
+        max_c0=max((len(tok) for r in t.rows[1:] for tok in re.findall(r"[A-Za-z0-9_./:{}-]+",r.cells[0].text)),default=0)
+        widths=[Cm(x) for x in ((4.7,5.3,4.6) if max_c0>=20 else (3.6,6.0,5.0))]
+    else:
+        widths=[Cm(14.6/ncols)]*ncols
+    compact=args.team_wps and len(t.rows)<=6 and total_chars<=500
     for i,col in enumerate(t.columns):
         col.width=widths[i]
     for ix,row in enumerate(t.rows):
@@ -335,9 +483,11 @@ for t in doc.tables:
         for j,c in enumerate(row.cells):
             c.width=widths[j]
             if ix==0:
+                tcPr=c._tc.get_or_add_tcPr()
                 b=elem("tcBorders")
-                b.append(elem("bottom",val="single",sz=4,color="606060"))
-                c._tc.get_or_add_tcPr().append(b)
+                b.append(elem("bottom",val="single",sz=6,color="555555"))
+                tcPr.append(b)
+                tcPr.append(elem("shd",val="clear",color="auto",fill="F5F7FA"))
             for p in c.paragraphs:
                 p.style=get_style("Course Table")
                 if compact:

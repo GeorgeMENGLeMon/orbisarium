@@ -15,9 +15,35 @@
 | [docs/visual-authoring/](docs/visual-authoring/) | 报告与架构图共用的 `visual-authoring` 绘图规范、色板与图标资源。 |
 | [submission/](submission/) | 最终交课目录出口与核对清单（[submission/README.md](submission/README.md)）。 |
 
-## 快速启动
+## 快速启动（极简一键运行）
 
-### 1. 运行离线课程 Demo（`demo/`，零配置、无需模型密钥）
+### 方式一：双击图标直接启动（开箱即用）
+
+- **macOS**：直接双击仓库根目录的 **`启动 Orbisarium.command`**
+- **Windows**：直接双击仓库根目录的 **`启动 Orbisarium.bat`**
+
+首次运行会自动创建本地虚拟环境并安装轻量 Python 依赖，服务就绪后**自动打开默认浏览器**（无需 Node.js，无需配置 API Key 即可离线体验阅读、版本绑定批注、过期拦截与本地双文摘录）。
+
+### 方式二：命令行一行启动（`orbi-run`）
+
+在仓库根目录直接执行：
+
+```bash
+# macOS / Linux（首次自动初始化，之后秒启）
+./orbi-run
+
+# Windows PowerShell / CMD
+.\orbi-run.cmd
+
+# 若已执行 pip install -e app，可在任意目录直接运行：
+orbi-run
+```
+
+常用参数：`orbi-run --port 5260`（端口被占用时会自动递增寻找空闲端口）、`orbi-run --proxy http://127.0.0.1:7892`（如需代理访问 OpenAI Agents API）、`orbi-run --no-browser`、`orbi-run --check`（无阻塞自检）。
+
+> **启用可选的 OpenAI Agents API**：参考 [app/.env.example](app/.env.example) 在 `app/.env.local` 填入限额 `OPENAI_API_KEY` 与 `ORBISARIUM_AGENT_ID`（macOS/Linux 执行 `chmod 600 app/.env.local`），重启 `orbi-run` 后点击底栏 Ion 图标并开启「开启 OpenAI 对话」，即可体验单文核验问答、MIT News ↔ 论文「跨文章综合」与逐字高亮回跳；不配置密钥时全程离线可用。
+
+### 方式三：运行独立 React 课程合成版（`demo/`，离线零密钥）
 
 要求 Python `>=3.11`（推荐 3.12）与 Node `^22.12.0 || >=24.0.0`：
 
@@ -31,24 +57,7 @@ npm --prefix webui run build:course
 .venv/bin/python -m course_preview --port 5193
 ```
 
-打开 `http://127.0.0.1:5193`，详细使用与测试说明见 [demo/README.md](demo/README.md)。
-
-### 2. 运行主工程（`app/`）
-
-主工程支持公开来源阅读模式与最新隔离阅读流 Demo，详见 [app/README.md](app/README.md)：
-
-```bash
-cd app
-python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[dev]'
-npm --prefix webui ci --ignore-scripts
-npm --prefix webui run build
-# 方式一：公开来源阅读工作台
-.venv/bin/python -m getinfo.core serve --collection --root "$HOME/Orbisarium-Public-Reading" --assets webui/dist --port 5196
-# 方式二：最新隔离阅读流 Demo（需 Pandoc）
-# .venv/bin/python scripts/prepare_stream_demo.py
-# .venv/bin/python scripts/serve_reading_stream.py --build --public-copy --port 5258
-```
+打开 `http://127.0.0.1:5193`，详细使用与测试说明见 [demo/README.md](demo/README.md)。其他高级主工程入口见 [app/README.md](app/README.md)。
 
 ### 3. 重建课程报告 Word（`swe-report/`）
 
