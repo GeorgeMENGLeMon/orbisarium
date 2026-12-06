@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="834" height="388" viewBox="0 0 834 388" role="img" aria-labelledby="t d">
+<title id="t">从一次阅读到下一次核验的研究飞轮</title><desc id="d">顺时针阅读。阅读流动态、版本批注、Library邻域与Ion授权核验给出可追溯的原文。研究层在人审后追加修订。虚线表示定向唤醒和自动回流仍为目标设计。</desc>
+<defs><marker id="forward" viewBox="0 0 9 10" refX="7.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7.5 5 L1 9" fill="none" stroke="#426B86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="target" viewBox="0 0 9 10" refX="7.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7.5 5 L1 9" fill="none" stroke="#936123" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="transfer" viewBox="0 0 9 10" refX="7.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7.5 5 L1 9" fill="none" stroke="#386D68" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="834" height="388" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<g font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif">
+<path d="M347.70 97.57 A185 104 0 0 1 486.30 97.57" fill="none" stroke="#426B86" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M530.90 112.05 A185 104 0 0 1 597.96 172.38" fill="none" stroke="#426B86" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M597.96 215.62 A185 104 0 0 1 530.90 275.95" fill="none" stroke="#426B86" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M486.30 290.43 A185 104 0 0 1 347.70 290.43" fill="none" stroke="#426B86" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M303.10 275.95 A185 104 0 0 1 236.04 215.62" fill="none" stroke="#936123" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#target)"/>
+<path d="M236.04 172.38 A185 104 0 0 1 303.10 112.05" fill="none" stroke="#936123" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#target)"/>
+<circle cx="324.50000000000006" cy="103.93335800641837" r="21" fill="#E9F2F7" stroke="#426B86" stroke-width="1.7"/>
+<g transform="translate(324.50000000000006 103.93335800641837) scale(1)"><path d="M-10-8 H10 M-10-1 H6 M-10 6 H9" fill="none" stroke="#426B86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="509.5" cy="103.93335800641839" r="21" fill="#E9F2F7" stroke="#426B86" stroke-width="1.7"/>
+<g transform="translate(509.5 103.93335800641839) scale(1)"><path d="M-9 9 L-3 8 L9-4 L4-9 L-8 3 Z M2-7 L7-2 M-9 9 H7" fill="none" stroke="#426B86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="602.0" cy="194.0" r="21" fill="#E9F2F7" stroke="#426B86" stroke-width="1.7"/>
+<g transform="translate(602.0 194.0) scale(1)"><path d="M-5-4 L6-7 M-5-2 L3 7 M-7-7 a3 3 0 1 0 0.1 0 M7-10 a3 3 0 1 0 .1 0 M4 5 a3 3 0 1 0 .1 0" fill="none" stroke="#426B86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="509.5" cy="284.0666419935816" r="21" fill="#E9F2F7" stroke="#426B86" stroke-width="1.7"/>
+<g transform="translate(509.5 284.0666419935816) scale(1)"><path d="M-9-7 H9 Q11-7 11-5 V5 Q11 7 9 7 H-1 L-6 11 V7 H-9 Q-11 7-11 5 V-5 Q-11-7-9-7 Z M-5-2 H5 M-5 2 H2" fill="none" stroke="#426B86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="324.50000000000006" cy="284.06664199358164" r="21" fill="#E9F2F7" stroke="#426B86" stroke-width="1.7"/>
+<g transform="translate(324.50000000000006 284.06664199358164) scale(1)"><path d="M-9-9 H4 V-4 H9 V9 H-9 Z M4-9 L9-4 M-5 2 L-2 5 L4-1" fill="none" stroke="#426B86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="232.0" cy="194.0" r="21" fill="#FAF3E5" stroke="#936123" stroke-width="1.7" stroke-dasharray="4 3"/>
+<g transform="translate(232.0 194.0) scale(1)"><path d="M-9-1 A9 9 0 1 1-5 8 M-9-7 V-1 H-3 M0-5 V1 L4 3" fill="none" stroke="#936123" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="316" y="36" font-size="22" font-weight="700" fill="#395D77" text-anchor="middle">阅读流动态</text>
+<text x="316" y="63" font-size="19" font-weight="400" fill="#526976" text-anchor="middle">打开一条新材料</text>
+<text x="518" y="36" font-size="22" font-weight="700" fill="#395D77" text-anchor="middle">版本绑定批注</text>
+<text x="518" y="63" font-size="19" font-weight="400" fill="#526976" text-anchor="middle">把问题留在原段落</text>
+<text x="639" y="189" font-size="22" font-weight="700" fill="#395D77" text-anchor="start">Library一跳图谱</text>
+<text x="639" y="216" font-size="19" font-weight="400" fill="#526976" text-anchor="start">沿关联实体找依据</text>
+<text x="521" y="341" font-size="22" font-weight="700" fill="#395D77" text-anchor="middle">Ion受控跨文核验</text>
+<text x="521" y="368" font-size="19" font-weight="400" fill="#526976" text-anchor="middle">在授权版本中查引文</text>
+<text x="309" y="341" font-size="22" font-weight="700" fill="#395D77" text-anchor="middle">D2修订研究笺</text>
+<text x="309" y="368" font-size="19" font-weight="400" fill="#526976" text-anchor="middle">人工审阅后追加修订</text>
+<text x="194" y="187" font-size="22" font-weight="700" fill="#936123" text-anchor="end">定向唤醒（目标）</text>
+<text x="194" y="214" font-size="19" font-weight="400" fill="#526976" text-anchor="end">按新线索复核旧判断</text>
+<text x="417" y="173" font-size="21" font-weight="650" fill="#395D77" text-anchor="middle">下次回来可以查什么？</text>
+<path d="M342 186 H492" fill="none" stroke="#B9CDDA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="417" y="211" font-size="19" font-weight="400" fill="#1F3442" text-anchor="middle">当时读的是哪一版</text>
+<text x="417" y="237" font-size="19" font-weight="400" fill="#1F3442" text-anchor="middle">后来为何修订判断</text>
+</g></svg>

@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新于2026年12月7日。本轮审校基于 `main@5650483`，源文件与修复在独立审阅分支。
+> 最后更新于2026年12月7日。第二轮出版审校在PR #19的 `1e06757` 基础上继续，第一轮的软件修复和回归保留。
 
 ## 1. 当前首要目标与硬截止时间
 
@@ -15,12 +15,12 @@
 | 章节 | 当前状态 | 说明与待办 |
 | --- | --- | --- |
 | **第 1 章　项目背景与计划** | **已定稿（§1.1 精修完毕）** | `§1.1` 首段融合「今天刷屏的是Skills，明天焦点变成了Harness，后天又换成Loop」热词轮动，第二段改为「2026年11月英伟达的股价波动」。8 图 + 2 表。 |
-| 第 2 章　需求分析与使用体验 | 11 图、4 表 | 增补单点追问、独立来源、机会候选、权限和本地/云端路径。原阅读与分屏实屏保留，现为图2-8、2-9。 |
+| 第 2 章　需求分析与使用体验 | 13 图、4 表 | 图2-7登记五家厂商的公开节点，图2-8为可选托管设计，图2-9、2-10为真实阅读与分屏实屏，图2-11为产品使用飞轮。 |
 | 第 3 章　系统设计 | 18 图、8 表 | 设置实屏为图3-3。会话校验、前缀结构、预算预占与边缘检索分别配图；区分启发式评分与统计校准、应用文本前缀与推理服务物理缓存。 |
 | 第 4 章　核心实现与验证 | 6 图、5 表 | 两条启动路径、调查验收和原Mac小样本各有独立插图。原一跳图谱与分屏Ion实屏为图4-3、4-4。 |
 | 第 5 章　用户验收与反馈 | 1 图、1 表 | 图5-1为两轮独立试用与撤证流程；等待独立参与者验收。 |
 | **第 6 章　团队分工与体会** | **已完成（无需配图）** | **§6.1 表 6-1** 按王博文、蒙志侨、李思远、李嘉排序；**§6.2 体会**为团队统一体会。 |
-| **附录　关键实现与图像来源** | **已完成（71/71 标准 `[1]` 引用，零蓝链）** | 4 段核心边界代码（修复 Snippet #4 超宽换行）+ 附录 B（去除唯一蓝色外链，改为 `[41]`）+ 71 条参考资料。 |
+| **附录　关键实现与图像来源** | 四段原生代码卡与74条参考资料 | 附录B逐一登记46幅插图，另列品牌路径来源和许可。 |
 
 ## 3. 最近一次云端合流与视觉基线加固记录（`main`）
 
@@ -31,18 +31,21 @@
 
 ## 4. 本轮审阅与交课
 
-本轮在 `cloud/20261207-architecture-print-review` 整理了报告 Markdown、13 组自制 SVG/PNG、两组修订的历史图、构建脚本和软件修复。UTF-16、受控付费调查、最高可用端口与跨平台 CA 路径有相应回归。12月6日历史记录和本轮12月7日复验按样本范围分别记载。Word封面与表6-1各自保留基线顺序。在Linux从仓库根目录重建本轮审版时使用：
+首轮在 `cloud/20261207-architecture-print-review` 整理了报告 Markdown、13 组自制 SVG/PNG、两组修订的历史图、构建脚本和软件修复。UTF-16、受控付费调查、最高可用端口与跨平台 CA 路径有相应回归。12月6日历史记录和本轮12月7日复验按样本范围分别记载。Word封面与表6-1各自保留基线顺序。第二轮保留前述实现，重排46图与21表。Linux从仓库根目录重建并核验本轮报告：
 
 ```bash
 python swe-report/build-tools/生成校样.py --source swe-report/Orbisarium团队项目报告.md --team-wps --date 2026年12月7日 --outdir proof --preview-pdf
+python swe-report/build-tools/检查图表编排.py --source swe-report/Orbisarium团队项目报告.md --pdf proof/Orbisarium团队项目报告.pdf --docx proof/Orbisarium团队项目报告.docx
 python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报告.pdf
 ```
 
-以下步骤用于回到学校WPS环境核版、双面打印与交课。
+第二轮的逐图检查、各处留白和测试记录见[第二轮出版复核清单](swe-report/第二轮出版复核清单.md)。Word与同版PDF均已随审阅分支提供，以下命令适用于本机复核或再导出。
 
-1. **[本机 Mac · 拉取统一 `main`]**
+1. **[本机 Mac · 拉取 PR #19 审阅分支]**
    ```bash
-   git fetch origin && git checkout main && git pull --ff-only origin main
+   git fetch origin
+   git switch cloud/20261207-architecture-print-review
+   git pull --ff-only origin cloud/20261207-architecture-print-review
    ```
 2. **[仅本机 Mac · 生成最新矢量图与 DOCX]**（封面组名 `智能软件研究小组`、四位学号、学术半角上标 `[1]` 与 `kate` 浅色代码卡片均已写入 `生成校样.py`）：
    ```bash
@@ -66,7 +69,9 @@ python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报
 
 ```bash
 # 1. 拉取并合并云端分支（见第 4 节第 1 步）
-git fetch origin && git checkout main && git pull --ff-only origin main
+git fetch origin
+   git switch cloud/20261207-architecture-print-review
+   git pull --ff-only origin cloud/20261207-architecture-print-review
 
 # 2. 推送 GitHub main
 git push origin main

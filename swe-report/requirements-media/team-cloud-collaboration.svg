@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="363" viewBox="0 0 820 363" role="img" aria-labelledby="title desc"><title id="title">可选云端托管的协同与整库导出</title><desc id="desc">桌面或手机发起委托并处理待决审批，授权的云端运行时向隔离沙箱派送任务，接收回执。研究库存放D1版本原文与D2追加修订，用户可整库取回到本机。这些端云能力均为目标设计。</desc><defs><marker id="head" viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1.5 1.2 L7 4.5 L1.5 7.8" fill="none" stroke="#3F6886" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="0" y="0" width="820" height="363" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/><g font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+<rect x="256" y="18" width="543" height="326" rx="13" fill="#F9FBFD" stroke="none" stroke-width="0"/>
+<path d="M256 82 V31 Q256 18 269 18 H786 Q799 18 799 31 V331 Q799 344 786 344 H269 Q256 344 256 331 V168" fill="none" stroke="#537894" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="279" y="50" text-anchor="start" font-size="23" font-weight="700" fill="#3F6886">云端托管</text>
+<text x="777" y="49" text-anchor="end" font-size="18" font-weight="600" fill="#3F6886">目标设计 · 合盖续跑</text>
+<text x="25" y="50" text-anchor="start" font-size="23" font-weight="700" fill="#3F6886">用户端</text>
+<g transform="translate(46 90)"><rect x="0" y="3" width="85" height="54" rx="4" fill="#E8F1F7" stroke="#3F6886" stroke-width="2.8"/><rect x="6" y="9" width="73" height="39" rx="1" fill="#FFF" stroke="#A3BCCB" stroke-width="1.3"/><path d="M31 57 V67 M51 57 V67 M22 69 H60" fill="none" stroke="#3F6886" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><rect x="69" y="27" width="27" height="44" rx="4" fill="#FFF" stroke="#3F6886" stroke-width="2.5"/><path d="M78 32 H86 M80 65 H85" fill="none" stroke="#3F6886" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M16 22 H38 M16 28 H56 M16 35 H46" fill="none" stroke="#A3BCCB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></g>
+<g transform="translate(347 92)"><path d="M16 50 C4 51 0 43 1 35 C1 27 7 22 15 21 C18 7 28 2 39 3 C51 4 59 10 62 21 C74 19 84 27 84 38 C84 45 79 50 71 50 Z" fill="#E5EFF5" stroke="#3F6886" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" /><rect x="29" y="31" width="28" height="25" rx="4" fill="#FFF" stroke="#3F6886" stroke-width="2.4"/><path d="M35 31 V26 A8 8 0 0 1 51 26 V31" fill="none" stroke="#3F6886" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="43" cy="41" r="2.5" fill="#3F6886" stroke="none" stroke-width="1"/><path d="M43 43 V47" fill="none" stroke="#3F6886" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /></g>
+<g transform="translate(643 88)"><rect x="-5" y="-3" width="97" height="68" rx="7" fill="none" stroke="#94AAB8" stroke-width="1.5" stroke-dasharray="7 5"/><rect x="2" y="3" width="83" height="54" rx="5" fill="#FFF" stroke="#3F6886" stroke-width="2.7"/><path d="M3 16 H83" fill="none" stroke="#3F6886" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><circle cx="10" cy="10" r="1.6" fill="#3F6886" stroke="none" stroke-width="1"/><circle cx="17" cy="10" r="1.6" fill="#3F6886" stroke="none" stroke-width="1"/><path d="M28 28 L21 34 L28 40 M59 28 L66 34 L59 40 M47 25 L40 43" fill="none" stroke="#3F6886" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="102" y="192" text-anchor="middle" font-size="21" font-weight="650" fill="#172E40">桌面 / 移动客户端</text>
+<text x="102" y="220" text-anchor="middle" font-size="19" font-weight="400" fill="#39536A">委托任务与审批</text>
+<text x="392" y="192" text-anchor="middle" font-size="21" font-weight="650" fill="#172E40">受控Agent运行时</text>
+<text x="392" y="220" text-anchor="middle" font-size="19" font-weight="400" fill="#39536A">核准权限与预算</text>
+<text x="688" y="192" text-anchor="middle" font-size="21" font-weight="650" fill="#172E40">隔离云电脑沙箱</text>
+<text x="688" y="220" text-anchor="middle" font-size="18.5" font-weight="400" fill="#39536A">抓取、复跑与核查图表</text>
+<text x="242" y="107" text-anchor="middle" font-size="18" font-weight="550" fill="#3F6886">任务与审批</text>
+<path d="M155 119 H330" fill="none" stroke="#3F6886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<path d="M330 133 H155" fill="none" stroke="#3F6886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<text x="242" y="158" text-anchor="middle" font-size="18" font-weight="400" fill="#39536A">进度与待决项</text>
+<text x="537" y="106" text-anchor="middle" font-size="18" font-weight="550" fill="#3F6886">核准派工</text>
+<path d="M447 119 H625" fill="none" stroke="#3F6886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<path d="M625 133 H447" fill="none" stroke="#3F6886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<text x="537" y="158" text-anchor="middle" font-size="18" font-weight="400" fill="#39536A">工具回执</text>
+<path d="M688 232 V252" fill="none" stroke="#3F6886" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<rect x="275" y="259" width="506" height="69" rx="8" fill="#EFF6F2" stroke="#7A9D8D" stroke-width="1.5"/>
+<g transform="translate(292 268)"><path d="M0 8 V40 C0 50 49 50 49 40 V8" fill="#E7F2ED" stroke="#417862" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="24.5" cy="8" rx="24.5" ry="7.5" fill="#F7FCF9" stroke="#417862" stroke-width="2.3"/><path d="M0 24 C0 34 49 34 49 24" fill="none" stroke="#417862" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="352" y="300" text-anchor="start" font-size="21" font-weight="650" fill="#347259">云研究库</text>
+<path d="M447 271 V315" fill="none" stroke="#A7C1B4" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="467" y="284" text-anchor="start" font-size="19" font-weight="550" fill="#347259">D1  不可变原文版本</text>
+<text x="467" y="312" text-anchor="start" font-size="19" font-weight="550" fill="#347259">D2  追加式研究修订</text>
+<path d="M275 294 H102 V240" fill="none" stroke="#3F6886" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<text x="182" y="286" text-anchor="middle" font-size="18" font-weight="550" fill="#3F6886">一键完整导出</text>
+<text x="139" y="318" text-anchor="middle" font-size="16.5" font-weight="400" fill="#39536A">本机取回原文、修订与出处</text>
+</g></svg>

@@ -1,58 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="427" viewBox="0 0 820 427" role="img" aria-labelledby="title desc">
   <title id="title">本地接口中位与95分位延迟及三组已执行测试</title>
-  <desc id="desc">列表中位3.97 ms、P95 4.92 ms；正文中位4.41 ms、P95 5.09 ms。两接口各预热3次实测30次。20毫秒为课程上限。课程两组18例、主工程六组91例和前端所选三组70例是不同测试范围的历史回归记录。</desc>
+  <desc id="desc">列表中位3.97 ms、P95 4.92 ms；正文中位4.41 ms、P95 5.09 ms。原Mac样本各接口预热3次、实测30次。20毫秒为课程上限。12月7日审校复验分别为课程后端两组18例、主工程后端六组93例、阅读流前端三组70例。</desc>
   <defs>
     <marker id="blue" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
-      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#456A86" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#456A86" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <marker id="edge" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
-      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#718CA0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#718CA0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <marker id="gold" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
-      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#965716" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#965716" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <marker id="red" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
-      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#943F33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#943F33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="820" height="427" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" />
+  <rect x="0" y="0" width="820" height="427" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
   <g id="figure-content">
     <text x="24" y="40" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">课程离线HTTP接口延迟</text>
-    <text x="24" y="73" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">Apple M2 · 每个接口预热3次、采样30次</text>
-    <path d="M160.0 111L160.0 273" fill="none" stroke="#B2C5D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="24" y="73" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">原Mac样本（Apple M2） · 各接口预热3次、采样30次</text>
+    <path d="M160.0 111L160.0 273" fill="none" stroke="#B2C5D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="160.0" y="296" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">0</text>
-    <path d="M307.0 111L307.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M307.0 111L307.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="307.0" y="296" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">5</text>
-    <path d="M454.0 111L454.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M454.0 111L454.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="454.0" y="296" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">10</text>
-    <path d="M601.0 111L601.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M601.0 111L601.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="601.0" y="296" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">15</text>
-    <path d="M748.0 111L748.0 273" fill="none" stroke="#965716" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M748.0 111L748.0 273" fill="none" stroke="#965716" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="748.0" y="296" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">20</text>
     <text x="748" y="96" text-anchor="end" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#965716" font-weight="700">上限 20 ms</text>
     <text x="139" y="137" text-anchor="end" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">列表 · 中位</text>
-    <rect x="160" y="120" width="116.718" height="19" rx="0" fill="#BED8EF" stroke="#456A86" stroke-width="1.1" />
-    <text x="286.718" y="137" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">3.97</text>
+    <rect x="160" y="120" width="116.718" height="19" rx="0" fill="#BED8EF" stroke="#456A86" stroke-width="1.1"/>
+    <rect x="282.718" y="120.0" width="49" height="22" fill="#fff" class="value-back"/><text x="286.718" y="137" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">3.97</text>
     <text x="139" y="171" text-anchor="end" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">列表 · P95</text>
-    <rect x="160" y="154" width="144.648" height="19" rx="0" fill="#456A86" stroke="#456A86" stroke-width="1.1" />
-    <text x="314.648" y="171" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">4.92</text>
+    <rect x="160" y="154" width="144.648" height="19" rx="0" fill="#456A86" stroke="#456A86" stroke-width="1.1"/>
+    <rect x="310.648" y="154.0" width="49" height="22" fill="#fff" class="value-back"/><text x="314.648" y="171" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">4.92</text>
     <text x="139" y="222" text-anchor="end" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">正文 · 中位</text>
-    <rect x="160" y="205" width="129.654" height="19" rx="0" fill="#BED8EF" stroke="#456A86" stroke-width="1.1" />
-    <text x="299.654" y="222" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">4.41</text>
+    <rect x="160" y="205" width="129.654" height="19" rx="0" fill="#BED8EF" stroke="#456A86" stroke-width="1.1"/>
+    <rect x="295.654" y="205.0" width="49" height="22" fill="#fff" class="value-back"/><text x="299.654" y="222" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">4.41</text>
     <text x="139" y="256" text-anchor="end" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">正文 · P95</text>
-    <rect x="160" y="239" width="149.646" height="19" rx="0" fill="#456A86" stroke="#456A86" stroke-width="1.1" />
-    <text x="319.64599999999996" y="256" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">5.09</text>
+    <rect x="160" y="239" width="149.646" height="19" rx="0" fill="#456A86" stroke="#456A86" stroke-width="1.1"/>
+    <rect x="315.64599999999996" y="239.0" width="49" height="22" fill="#fff" class="value-back"/><text x="319.64599999999996" y="256" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">5.09</text>
     <text x="795" y="297" text-anchor="end" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">ms</text>
-    <path d="M24 316L795 316" fill="none" stroke="#B2C5D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="24" y="350" text-anchor="start" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">归档自动化实测</text>
-    <rect x="25" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2" />
+    <path d="M24 316L795 316" fill="none" stroke="#B2C5D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="24" y="350" text-anchor="start" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">12月7日审校复验 · 报告选定套件</text>
+    <rect x="25" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2"/>
     <text x="38" y="393" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#27465E" font-weight="700">18</text>
     <text x="83" y="393" text-anchor="start" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">课程后端 · 2组</text>
-    <rect x="288" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2" />
-    <text x="301" y="393" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#27465E" font-weight="700">91</text>
+    <rect x="288" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2"/>
+    <text x="301" y="393" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#27465E" font-weight="700">93</text>
     <text x="346" y="393" text-anchor="start" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">主工程后端 · 6组</text>
-    <rect x="551" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2" />
+    <rect x="551" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2"/>
     <text x="564" y="393" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#27465E" font-weight="700">70</text>
     <text x="609" y="393" text-anchor="start" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">前端Vitest · 3组</text>
   </g>

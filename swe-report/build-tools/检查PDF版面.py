@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import pymupdf
 
@@ -18,11 +19,14 @@ def main() -> None:
     ap.add_argument("pdf", type=Path, help="WPS导出的PDF路径")
     ap.add_argument("--gap-cm", type=float, default=5.5, help="触发大空白告警的页底留白阈值(cm)")
     ap.add_argument("--render-dir", type=Path, default=None, help="可选：把告警页渲染为PNG保存至此目录")
+    ap.add_argument("--json", type=Path, help="输出逐页净空、下一章起页标记及告警，供不同校样比较")
     args = ap.parse_args()
 
     doc = pymupdf.open(args.pdf)
     print(f"PDF: {args.pdf.name} | 总页数: {len(doc)}")
     flagged: list[tuple[int, str]] = []
+    pages = []
+    chapters = {page: title for level, title, page in doc.get_toc() if level == 1}
     if args.render_dir:
         args.render_dir.mkdir(parents=True, exist_ok=True)
 
@@ -31,7 +35,7 @@ def main() -> None:
         h_pt = rect.height
         # Exclude top header (~65pt) and bottom footer (~65pt) when measuring content extent
         blocks = page.get_text("blocks")
-        imgs = page.get_image_info(xrefs=True)
+        imgs = page.get_image_info()
         body_bottom = 0.0
         text_chars = 0
         body_lines = []
@@ -55,6 +59,9 @@ def main() -> None:
             reasons.append(f"近乎空白/未更新目录(仅{text_chars}字)")
         elif idx > 3 and gap_cm >= args.gap_cm:
             reasons.append(f"页底留白约 {gap_cm:.1f} cm")
+        pages.append({"PDF页": idx, "页底净空cm": round(gap_cm, 2),
+                      "下一页章标题": chapters.get(idx + 1), "卷末": idx == len(doc),
+                      "告警": reasons})
         if reasons:
             preview = body_lines[0] if body_lines else "(无正文)"
             msg = f"P{idx:02d} | {'; '.join(reasons)} | 首行: {preview}"
@@ -68,6 +75,8 @@ def main() -> None:
         print("全部页面未发现空白目录或超过阈值的大留白。")
     else:
         print(f"共标记 {len(flagged)} 页供WPS核查（含章末自然留白页，请结合是否章末判断）。")
+    if args.json:
+        args.json.write_text(json.dumps(pages, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

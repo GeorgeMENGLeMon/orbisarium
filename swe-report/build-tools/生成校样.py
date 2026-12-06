@@ -381,11 +381,27 @@ def build_code_card(code_paras, tok_styles):
     return tbl
 
 
-FIGURE_HEIGHT_CM={
-    "图5-1":6.45, "图1-1":5.05, "图3-1":7.7, "图3-5":7.15, "图3-15":7.9, "图4-2":7.85,
-    "图2-8":9.4, "图2-9":9.4, "图2-10":8.5, "图2-11":9.8,
-    "图3-3":9.4, "图3-6":9.6, "图3-7":9.8, "图3-10":9.4, "图3-12":9.4,
-    "图4-1":8.6, "图4-3":9.4, "图4-4":9.4,
+# Associate print dimensions with the artwork, so inserting a figure does not
+# transfer a dense UML figure's height limit to an unrelated screenshot.
+FIGURE_HEIGHT_CM = {
+    "team-event-chain": 5.05,
+    "team-showcase-04-system-design": 7.7,
+    "team-showcase-03-data-flow": 7.15,
+    "team-showcase-05-agent-cloud": 7.9,
+    "team-write-sequence": 7.85,
+    "team-latest-reader-source": 8.9,
+    "team-latest-reader-context": 8.9,
+    "team-flash-panel": 8.0,
+    "team-uml-usecase": 8.9,
+    "team-uml-class": 11.0,
+    "team-version-passage": 9.1,
+    "team-uml-state": 9.2,
+    "team-local-cloud-tracks": 8.3,
+    "team-cloud-collaboration": 8.3,
+    "team-product-flywheel": 8.0,
+    "team-edge-memory-graph": 7.0,
+    "team-launch-topology": 8.6,
+    "team-blind-evidence-audit": 6.45,
 }
 
 
@@ -726,10 +742,8 @@ with TemporaryDirectory() as tmp:
                         etree.SubElement(extn,"{"+ns+"}svgBlip",nsmap={"asvg":ns}).set(qn("r:embed"),rid)
                 ext=frame.xpath("./wp:extent")[0]
                 w,h=(int(ext.get(k)) for k in ("cx","cy"))
-                title=frame.xpath("./wp:docPr")[0].get("descr") or ""
-                number=title.split("　")[0]
-                # Dense UML, square screenshots and wide plots need different constraints.
-                cap_cm=FIGURE_HEIGHT_CM.get(number,9.4)
+                source_path = frame.xpath(".//pic:cNvPr")[0].get("descr", "")
+                cap_cm = FIGURE_HEIGHT_CM.get(Path(source_path).stem, 9.4)
                 scale=min(Cm(14.3)/w,Cm(cap_cm)/h)
                 for el in (ext,*frame.xpath(".//a:xfrm/a:ext")):
                     el.set("cx",str(round(w*scale)))
