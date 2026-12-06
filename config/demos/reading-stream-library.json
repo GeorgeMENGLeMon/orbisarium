@@ -1,0 +1,94 @@
+[
+  {
+    "id": "person_lilian_weng",
+    "name": "Lilian Weng",
+    "kind": "person",
+    "origin": "observatory",
+    "checkedOn": "2026-12-05",
+    "channels": [
+      {
+        "id": "src_lilian_weng_blog",
+        "kind": "blog",
+        "url": "https://lilianweng.github.io/",
+        "evidenceUrl": "https://lilianweng.github.io/"
+      },
+      {
+        "id": "src_x_lilian_weng",
+        "kind": "x",
+        "url": "https://x.com/lilianweng",
+        "evidenceUrl": "https://lilianweng.github.io/"
+      },
+      {
+        "id": "src_lilian_weng_scholar",
+        "kind": "scholar",
+        "url": "https://scholar.google.com/citations?user=dCa-pW8AAAAJ",
+        "evidenceUrl": "https://lilianweng.github.io/"
+      }
+    ],
+    "activity": [
+      {
+        "title": "Harness Engineering for Self-Improvement",
+        "url": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+        "publishedAt": "2026-07-04",
+        "channelId": "src_lilian_weng_blog",
+        "sourceUrl": "https://lilianweng.github.io/index.xml"
+      },
+      {
+        "title": "Scaling Laws, Carefully",
+        "url": "https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+        "publishedAt": "2026-06-24",
+        "channelId": "src_lilian_weng_blog",
+        "sourceUrl": "https://lilianweng.github.io/index.xml"
+      }
+    ]
+  },
+  {
+    "id": "person_steph_ango",
+    "name": "Steph Ango",
+    "kind": "person",
+    "origin": "observatory",
+    "checkedOn": "2026-12-05",
+    "channels": [
+      {
+        "id": "src_steph_ango_homepage",
+        "kind": "blog",
+        "url": "https://stephango.com/",
+        "evidenceUrl": "https://stephango.com/about"
+      },
+      {
+        "id": "src_steph_ango_feed",
+        "kind": "rss",
+        "url": "https://stephango.com/feed.xml",
+        "evidenceUrl": "https://stephango.com/about"
+      },
+      {
+        "id": "src_steph_ango_github",
+        "kind": "github",
+        "url": "https://github.com/kepano",
+        "evidenceUrl": "https://stephango.com/about"
+      },
+      {
+        "id": "src_x_steph_ango",
+        "kind": "x",
+        "url": "https://x.com/kepano",
+        "evidenceUrl": "https://stephango.com/about"
+      }
+    ],
+    "activity": [
+      {
+        "title": "Use the saw, fear the saw",
+        "url": "https://stephango.com/saw",
+        "publishedAt": "2025-10-20",
+        "channelId": "src_steph_ango_feed",
+        "sourceUrl": "https://stephango.com/feed.xml"
+      },
+      {
+        "title": "If you're remote, ramble",
+        "url": "https://stephango.com/ramblings",
+        "publishedAt": "2025-07-31",
+        "channelId": "src_steph_ango_feed",
+        "sourceUrl": "https://stephango.com/feed.xml"
+      }
+    ]
+  }
+]

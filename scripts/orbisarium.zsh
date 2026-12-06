@@ -1,6 +1,7 @@
 # Source this file from ~/.zshrc. It does not start anything until invoked.
+typeset -g _orbi_script_repo="${${(%):-%x}:A:h:h}"
 orbi-proto() {
-  local repo="${ORBISARIUM_REPO:-$HOME/Project/GetInformation/my-information-research-lab}"
+  local repo="${ORBISARIUM_REPO:-$_orbi_script_repo}"
   local script="local_workpad.py" argument
   local -a forwarded=()
   for argument in "$@"; do
@@ -21,7 +22,7 @@ orbi-proto() {
 
 # Real local reading and private research notes. No model or collection worker.
 orbi-workpad() {
-  local repo="${ORBISARIUM_REPO:-$HOME/Project/GetInformation/my-information-research-lab}"
+  local repo="${ORBISARIUM_REPO:-$_orbi_script_repo}"
   if [[ ! -f "$repo/scripts/local_workpad.py" ]]; then
     print -u2 -- "Orbisarium checkout not found: $repo. Set ORBISARIUM_REPO."
     return 1

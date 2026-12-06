@@ -9,6 +9,8 @@ def test_local_workpad_is_explicit_and_does_not_start_collection_or_native_execu
     app = build_app(tmp_path / 'state', assets, local_workpad=True)
     assert app.state.runner.investigator is None
     with TestClient(app, base_url='http://127.0.0.1') as client:
+        redirect = client.get('/?event=test', follow_redirects=False)
+        assert redirect.headers['location'] == '/?event=test&mode=local'
         assert client.get('/api/v1/workbench/workpad/capabilities').json()['modelCalls'] is False
         assert client.get('/api/v1/workbench/timeline').status_code == 200
         session = client.get('/api/v1/workbench/session').json()['token']

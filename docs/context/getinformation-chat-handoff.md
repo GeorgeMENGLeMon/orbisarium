@@ -124,6 +124,20 @@ flowchart LR
 ### 0.4 当前能力、依据与距离愿景的缺口
 
 <!-- book:current-state:start -->
+**2026-12-06 Ion 连续对话（隔离 Demo）：**输入框可直接开启 OpenAI 对话。已用真实付费请求在 Idea 页连续提问两轮，验证同版本上下文、编辑假设标签、引用回跳，以及切换标签后保留本次对话。普通提问不再被默认当成找文章。未接入日常工作库。
+
+**2026-12-06 跨文章综合试用候选（隔离 Demo）：**Ion 沿已保存的报道指向论文的链接，对照 MIT News 与 Workspace Models arXiv v3。真实付费验收区分报道所述、论文所述、联合推断，四个引用入口均跳回各自的确切版本及原句。不把报道当独立复现，不写入日常工作库或正式事实。[试用与证据边界](../architecture/integrated-reading-v0.1.md#ion-linked-source-synthesis)。
+
+**2026-12-06 付费 Agent 试用候选（隔离 Demo）：**已用现有项目 Key 跑通 Ion 检索、打开确切版本、对当前公开原文提问并回跳引用；同一面板也能查本地 Library 档案。以 MIT News 文章和 Lilian Weng 档案做真实浏览器验收。付费调用受项目累计预算闸门限制，未接入日常工作库。见[启动与数据边界](../architecture/integrated-reading-v0.1.md#paid-ion-demo)。
+
+**2026-12-06 本机 Agent 试用候选（隔离 Demo）：**Ion 接入本机 Ollama 辅助检索。已用实际模型验证从请求打开 MIT News 的确切文章版本，保留原标签；无匹配不跳页。还可读取当前文章目录及 Library 已保存的档案和动态索引，例如 Lilian Weng。没有启用付费 API，也没有接入日常工作库或自主调查。见[启动与验收](../architecture/integrated-reading-v0.1.md#local-ion-model)。
+
+**2026-12-06 隔离 Library 试用更新：**Lilian Weng 档案支持单次手动检查已核对的公开 RSS。区分新增、无更新和失败，新增条目保留来源与原文链接，不抓取未批准渠道、启动后台监控或调用模型。另有[可重置的独立演示](../architecture/integrated-reading-v0.1.md#repeatable-lillog-replay)回放真实历史条目及模拟超时；不把回放当作今日动态。见[核查范围、去重和失败流程](../architecture/integrated-reading-v0.1.md#manual-lillog-refresh)。
+
+**2026-12-05 隔离 Library 试用候选（未合入正式 WebUI）：**可以添加人物或机构，关联多个来源入口，在对象档案查看有出处的动态和局部关系。先以既有名录里的 Lilian Weng 和 Observatory 收录的 Steph Ango 验证；手动关联与有公开出处的渠道分开标记。动态限已核对的公开索引快照，不代表跨平台身份自动核验、动态持续采集或论文署名确认。见[试用流程与存储边界](../architecture/integrated-reading-v0.1.md#isolated-library-following)。
+
+**2026-12-02 统一阅读候选（待用户验收）：**单一 `webui/` 构建整合 Mail 式扫读、续读、按需 Graph、手动研究笺和本地新动态提示；普通入口不因界面开关而获得写权限。阅读主流程支持中英文。原型历史已单独归档，当前日常安装和原资料未替换。见[启动、验收与退役门槛](../architecture/integrated-reading-v0.1.md#unified-review)。
+
 **2026-11-16 图内字体明确修订：**按用户选择，现行七张图的英文标题、说明小字、字段、箭头标签及注记统一使用 Chalkboard SE；中文和缺失符号保留系统回退。前次技术／概念分用字体的方案被替代，不将此前测试通过当作阅读接受。图源与 SVG／PNG 同步，具体范围及验收边界见[图内字体约定](../architecture/reading-architecture.md#figure-typography)；不改变产品 UI 或资料。
 
 **2026-11-15 图中文字复验：**修复四张现行架构图的技术字体，并复核共用导出器的三张总书概念图；保留概念图风格，改善内容组留白和字体回退空间。SVG、DPR2 PNG、实际平台字形、窄窗嵌入及语义一致性分别检查；仅为文档图示修订，不改变产品能力。范围与宿主限制见[字体复验记录](../architecture/reading-architecture.md#figure-typography)。

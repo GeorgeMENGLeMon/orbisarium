@@ -75,8 +75,9 @@ TRUSTED_ORIGINS = frozenset(
 class PublicSession:
     """No retries on denial, cached robots per origin, bounded serial requests."""
 
-    def __init__(self, stop, fetcher=fetch):
+    def __init__(self, stop, fetcher=fetch, *, request_timeout=12):
         self.stop, self.fetcher = stop, fetcher
+        self.request_timeout = request_timeout
         self.rules, self.next_at, self.denied = {}, {}, {}
         self.remaining = int(os.getenv("ORBISARIUM_REQUEST_BUDGET", "80"))
         if not 1 <= self.remaining <= 80:
@@ -107,7 +108,7 @@ class PublicSession:
                 return self.fetcher(
                     target,
                     max_bytes=size,
-                    deadline_seconds=min(12, max(1, self.deadline - time.monotonic())),
+                    deadline_seconds=min(self.request_timeout, max(1, self.deadline - time.monotonic())),
                     redirect_policy=check_redirect,
                     trusted_proxy_hosts=TRUSTED_ORIGINS
                     if os.getenv("GETINFO_COLLECTION_PROXY_DNS") == "1"

@@ -30,7 +30,7 @@ def matching_workpad(port, root):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT / 'output/local-workpad/user-workspace')
-    parser.add_argument('--assets', type=Path, default=ROOT / 'output/prototype-bilingual/dist')
+    parser.add_argument('--assets', type=Path, default=ROOT / 'webui/dist')
     parser.add_argument('--port', type=int, default=5186)
     parser.add_argument('--no-browser', action='store_true')
     args = parser.parse_args(argv)
@@ -38,12 +38,14 @@ def main(argv=None):
     if not (root / 'data/runtime.sqlite').is_file():
         parser.error('Existing local workspace required. Pass --root; no automatic import or demo fallback.')
     if not (assets / 'index.html').is_file():
-        parser.error('Build prototypes/make-bilingual first; no automatic download or build.')
+        parser.error('Build webui first (npm ci && npm run build); no automatic download or build.')
     if not 1024 <= args.port <= 65435:
         parser.error('Use an unprivileged port between 1024 and 65435')
     for port in range(args.port, args.port + 100):
         if matching_workpad(port, root):
             url = f'http://127.0.0.1:{port}/?mode=local'
+            if not matching_ui(url, assets):
+                parser.error(f'Workspace is already served on {port} with different UI assets; stop that instance explicitly before switching.')
             print(f'{url} (same local workspace already running)', flush=True)
             if not args.no_browser:
                 webbrowser.open(url)
@@ -77,6 +79,15 @@ def main(argv=None):
     except KeyboardInterrupt:
         print('Local workpad stopped. Saved data remains local.')
     return 0
+
+
+def matching_ui(url, assets):
+    expected = (assets / 'index.html').read_bytes()
+    try:
+        with urlopen(url, timeout=1) as response:
+            return response.read(len(expected) + 1) == expected
+    except OSError:
+        return False
 
 
 if __name__ == '__main__':

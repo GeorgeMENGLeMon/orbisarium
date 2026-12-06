@@ -1,9 +1,9 @@
-import { workbenchCommand, type Job } from "./workbench";
+import { RequestError, workbenchCommand, type Job } from "./workbench";
 import type { ObjectRef, SourceRef } from "./research";
 
 export type InvestigationInput = {question: string; windowDays: number; previousRunId: string | null};
 export type DiscoveryCapabilities = {
-  enabled: boolean; runtime: string; model: string; reasoningEffort: string;
+  enabled: boolean; readerHandoff?: boolean; runtime: string; model: string; reasoningEffort: string;
   automaticScheduling: boolean; maxBusinessCalls: number; maxPublicCaptures: number; timeoutSeconds: number;
 };
 export type ResearchDraft = {
@@ -43,7 +43,7 @@ const base = "/api/v1/workbench";
 async function get<T>(path: string): Promise<T> {
   const response = await fetch(base + path);
   const payload = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(payload?.error?.message || payload?.detail || `Research unavailable (${response.status})`);
+  if (!response.ok) throw new RequestError(response.status, payload?.error?.message || payload?.detail || `Research unavailable (${response.status})`);
   return payload;
 }
 export const discoveryApi: DiscoveryClient = {
@@ -56,4 +56,28 @@ export const discoveryApi: DiscoveryClient = {
 };
 export function handoffUrl(id: string) {
   return `${base}/investigations/${encodeURIComponent(id)}/handoff`;
+}
+
+export type ReaderCitation = {eventId: string; documentId: string; versionId: string; title: string; quote: string};
+export type ReaderHandoff = {id: string; status: "ready_no_model"; documentVersionId: string; citations: ReaderCitation[]};
+const nonblank = (value: unknown): value is string => typeof value === "string" && !!value.trim();
+function isCitation(value: unknown): value is ReaderCitation {
+  return value !== null && typeof value === "object" && ["eventId", "documentId", "versionId", "title", "quote"]
+    .every(key => nonblank((value as Record<string, unknown>)[key]));
+}
+function receipt(value: unknown): ReaderHandoff {
+  const record = value as Partial<ReaderHandoff> | null;
+  if (!record || !nonblank(record.id) || record.status !== "ready_no_model" || !nonblank(record.documentVersionId) ||
+      !Array.isArray(record.citations) || !record.citations.every(isCitation)) throw new Error("交接记录格式无效");
+  return {id: record.id, status: record.status, documentVersionId: record.documentVersionId, citations: record.citations};
+}
+export async function createReaderHandoff(documentVersionId: string) {
+  const run = receipt(await workbenchCommand("/investigations", "POST", {documentVersionId}));
+  if (run.documentVersionId !== documentVersionId) throw new Error("交接记录与当前文章版本不符");
+  return run;
+}
+export async function getReaderHandoff(id: string) {
+  const run = receipt(await get("/investigations/" + encodeURIComponent(id)));
+  if (run.id !== id) throw new Error("服务返回的交接记录 ID 不符");
+  return run;
 }

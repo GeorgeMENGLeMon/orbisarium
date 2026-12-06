@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "source": "Synthetic instructional fixtures created for this portable package; no measured performance or private paper assets.",
+  "cases": [
+    {
+      "id": "dense",
+      "title": "密集对象：分组承担图标",
+      "question": "验证之后，哪一步才能发布？",
+      "answer": "Source → Parse → Validate → Publish；辅助格式与输出类型不是执行步骤。",
+      "kind": "svg",
+      "file": "01-dense.svg"
+    },
+    {
+      "id": "sparse",
+      "title": "少量实体：图标辅助辨认",
+      "question": "谁发出任务，工具返回给谁？",
+      "answer": "User发给Client；Client请求Tools；结果返回Client。",
+      "kind": "svg",
+      "file": "02-sparse.svg"
+    },
+    {
+      "id": "decision",
+      "title": "条件与返回：标签归属",
+      "question": "Ask的答案返回哪里，Deny会执行吗？",
+      "answer": "Ask answer回到Decision；Deny不执行。三项Policy输入并列，不是三个先后步骤。",
+      "kind": "svg",
+      "file": "03-decision.svg"
+    },
+    {
+      "id": "quantitative",
+      "title": "数量图：请求耗时与阶段分解",
+      "question": "哪次请求总耗时最长？其中哪一阶段耗时最多？",
+      "kind": "svg",
+      "file": "04-quantitative.svg",
+      "data": {
+        "unit": "ms",
+        "stages": [
+          "Read",
+          "Compute",
+          "Write"
+        ],
+        "requests": [
+          {
+            "id": "A",
+            "times": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "id": "B",
+            "times": [
+              3,
+              12,
+              3
+            ]
+          },
+          {
+            "id": "C",
+            "times": [
+              8,
+              4,
+              3
+            ]
+          }
+        ],
+        "nature": "Synthetic, serial, non-overlapping stages of three individual requests."
+      }
+    },
+    {
+      "id": "rich",
+      "title": "富文本：原生正文与两种表格",
+      "question": "换成三线表会改变数据吗？",
+      "answer": "不会；正文、公式、代码和表格内容保留，只有呈现样式变化。",
+      "kind": "html",
+      "file": "05-rich-text.html",
+      "markdown": "05-rich-text.md"
+    },
+    {
+      "id": "interactive",
+      "title": "交互：同一Attention逐步查看",
+      "question": "因果遮罩下Query 1能读取哪些Key？",
+      "answer": "只读取 Key 1，权重为 1，输出等于 V 的第一行。第 i 行可以读取位置不超过 i 的 Key。",
+      "kind": "html",
+      "file": "06-interactive.html",
+      "data": {
+        "Q": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "K": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "V": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "dk": 2
+      }
+    },
+    {
+      "id": "components",
+      "title": "教学组件：聚焦、步骤与参数联动",
+      "question": "数据量加倍，发送时延怎样变化？哪些操作只是查看对象？",
+      "answer": "固定速率时，t=S/R随数据量成比例增长；部件选择只改变查看对象，不改变步骤或参数。这里仅计算单链路串行发送时延。",
+      "kind": "html",
+      "file": "07-components.html"
+    },
+    {
+      "id": "type-roles",
+      "title": "字体角色：全角色继承与显式例外",
+      "question": "换字体是否包含小字和箭头标签？哪些文字可以使用例外字体？",
+      "answer": "统一字体覆盖标题、说明、字段、边标签、图例和注记；未声明例外的图内文字继承基准。真正代码、数学记号和缺字回退可以明确声明例外，字段名并非天然代码。仍须检查实际字形和阅读尺寸。",
+      "kind": "svg",
+      "file": "08-type-roles.svg"
+    }
+  ]
+}

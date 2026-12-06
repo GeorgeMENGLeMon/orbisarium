@@ -1,5 +1,4 @@
 """Installed local Workbench entry point; no repository, Node or native session required."""
-from __future__ import annotations
 
 import argparse
 import json
@@ -38,12 +37,13 @@ def build_app(root: Path, assets: Path, *, collection=False, local_workpad=False
     app = create_workbench_app(root, discovery_read_only=True, public_collection=collection,
                               local_workpad=local_workpad)
     if local_workpad:
+        from fastapi import Request
         from fastapi.responses import FileResponse, RedirectResponse
 
         @app.get('/')
-        def workpad_index(mode: str = ''):
+        def workpad_index(request: Request, mode: str = ''):
             if mode != 'local':
-                return RedirectResponse('/?mode=local')
+                return RedirectResponse('/?' + request.url.include_query_params(mode='local').query)
             return FileResponse(assets / 'index.html')
     app.mount("/", StaticFiles(directory=assets, html=True), name="workbench-ui")
     return app

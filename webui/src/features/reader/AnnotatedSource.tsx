@@ -55,12 +55,14 @@ export function AnnotatedSource({
   onError,
   onOpenEvent,
   onReady,
+  readOnly = false,
 }: {
   entry: ReaderEntry;
   client: WorkbenchClient;
   onError: (reason: unknown) => void;
   onOpenEvent?: (id: string) => void;
   onReady?: (entry: ReaderEntry) => void;
+  readOnly?: boolean;
 }) {
   const surface = useRef<HTMLDivElement>(null);
   const [list, setList] = useState<AnnotationList>({
@@ -271,7 +273,9 @@ export function AnnotatedSource({
         ))}
       </div>
       <div className="prose">
-        <SourceMarkup body={entry.body} title={entry.title} sourceUrl={entry.sourceUrl} onOpenEvent={onOpenEvent} />
+        <SourceMarkup body={entry.body} title={entry.title} sourceUrl={entry.sourceUrl} onOpenEvent={onOpenEvent}
+          metadata={{ publishedAt: entry.publishedAt, author: entry.author,
+            protectedBlocks: new Set(list.active.map(annotation => annotation.blockId)) }} />
       </div>
       {pending && (
         <div
@@ -283,7 +287,7 @@ export function AnnotatedSource({
           {!noteOpen ? (
             <>
               <button
-                disabled={saving}
+                disabled={saving || readOnly}
                 aria-label="Highlight selection"
                 title="Highlight selection"
                 onMouseDown={(e) => e.preventDefault()}
@@ -292,7 +296,7 @@ export function AnnotatedSource({
                 <Highlighter size={15} /> Highlight
               </button>
               <button
-                disabled={saving}
+                disabled={saving || readOnly}
                 aria-label="Add note to selection"
                 title="Add note"
                 onMouseDown={(e) => e.preventDefault()}
@@ -344,6 +348,7 @@ export function AnnotatedSource({
                 <small>{annotation.quoteText}</small>
                 <p>{annotation.note}</p>
                 <button
+                  disabled={readOnly}
                   onClick={() =>
                     client
                       .deleteAnnotation(annotation.id)

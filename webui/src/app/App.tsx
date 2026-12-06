@@ -14,6 +14,8 @@ import {
   Inbox,
   Link2,
   Library,
+  BookOpen,
+  Languages,
   ListChecks,
   PanelRight,
   Plus,
@@ -26,6 +28,7 @@ import Markdown from "react-markdown";
 import {
   dateLabel,
   countLabel,
+  RequestError,
   workbenchApi,
   type Job,
   type ReaderEntry,
@@ -36,13 +39,19 @@ import {
   type ConceptRef,
 } from "../api/workbench";
 import { TimelineItem } from "../features/timeline/TimelineItem";
+import { joinHead } from "../features/timeline/incoming";
+import { ResearchDesk } from "../features/research-desk/ResearchDesk";
+import { notesEnabled } from "../features/research-desk/service";
 import { CollectionHealth, CollectionMetadata, CollectionStream, articleKey } from "../features/collection/CollectionPanels";
 import { useCollection, type CollectionState } from "../features/collection/useCollection";
 import type { CollectionArticle } from "../api/collectionTypes";
 import { ContextPanel } from "../features/reader/ContextPanel";
 import { EvidencePanel } from "../features/reader/EvidencePanel";
 import { AnnotatedSource } from "../features/reader/AnnotatedSource";
+import { ReaderHandoffView, StartReaderHandoff } from "../features/reader/ReaderHandoff";
+import { SourceMarkup } from "../features/reader/SourceMarkup";
 import { Appearance } from "../features/reader/Appearance";
+import { publicationDay } from "../features/reader/sourceMarkupPolicy";
 import { captureAnchor, restoreAnchor, readerKey, useStreamAnchor, type ReadingAnchor } from "../features/reader/readingContinuity";
 import { GraphEntries, GraphButton, type GraphEntry } from "../features/graph/entry-context";
 import { GraphModal, type GraphMemory } from "../features/graph/GraphModal";
@@ -52,7 +61,7 @@ import { LibraryWorkspace } from "../features/library/LibraryWorkspace";
 import type { Entity } from "../api/workbench";
 import { researchApi, localResearchApi, resolveLocalArticle, type ResearchClient } from "../api/research";
 import { ResearchLibraryWorkspace } from "../features/library/ResearchLibraryWorkspace";
-import { discoveryApi, type DiscoveryClient, type Investigation, type ResearchMaterial } from "../api/discovery";
+import { discoveryApi, type DiscoveryClient, type Investigation, type ReaderHandoff, type ResearchMaterial } from "../api/discovery";
 import { InvestigationActivity, InvestigationContext, InvestigationReader, useInvestigation } from "../features/discovery/InvestigationPanels";
 
 const empty: Timeline = {
@@ -72,15 +81,49 @@ const statuses: Record<string, string> = {
   never: "Not fetched",
 };
 type AppClients = { client?: WorkbenchClient; researchClient?: ResearchClient; discoveryClient?: DiscoveryClient };
-export function App({client = workbenchApi, ...props}: AppClients) {
+export function App({client = workbenchApi, discoveryClient = discoveryApi, ...props}: AppClients) {
   const collection = useCollection(client.collection);
-  if (collection.snapshot === undefined) return <main className="empty-state">
+  const [probe] = useState(() => new URLSearchParams(location.search).get("workspace") === "unified");
+  const [readerHandoff, setReaderHandoff] = useState<boolean | null>(probe ? null : false);
+  const [profileError, setProfileError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!probe) return;
+    let live = true;
+    discoveryClient.capabilities().then(c => {
+      if (live) setReaderHandoff(c?.readerHandoff === true && c.enabled === false);
+    }, e => {
+      if (!live) return;
+      if (e instanceof RequestError && e.status === 404) setReaderHandoff(false);
+      else setProfileError(e instanceof Error ? e.message : String(e));
+    });
+    return () => {live = false;};
+  }, [probe, discoveryClient, attempt]);
+  if (profileError) return <main className="empty-state" role="alert">{profileError}
+    <button onClick={() => {setProfileError(""); setAttempt(n => n + 1);}}>Retry</button></main>;
+  if (collection.snapshot === undefined || readerHandoff === null) return <main className="empty-state">
     {collection.error ? <div role="alert">{collection.error} <button onClick={() => void collection.reload()}>Retry</button></div> : "Opening Workbench…"}
   </main>;
-  return <Workbench client={client} collection={collection} {...props}/>;
+  return <Workbench client={client} collection={collection} discoveryClient={discoveryClient} readerHandoff={readerHandoff} {...props}/>;
 }
-function Workbench({ client = workbenchApi, researchClient = researchApi, discoveryClient = discoveryApi, collection }: AppClients & {collection: CollectionState}) {
-  const [legacyStream, setLegacyStream] = useState(false);
+function Workbench({ client = workbenchApi, researchClient = researchApi, discoveryClient = discoveryApi, collection, readerHandoff }: AppClients & {collection: CollectionState; readerHandoff: boolean}) {
+  const [unified] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get("workspace") === "unified" || params.get("mode") === "local";
+  });
+  const [legacyStream, setLegacyStream] = useState(unified);
+  const [linkedDesk] = useState(() => !readerHandoff && unified && ["note","source"].some(key => new URLSearchParams(location.search).has(key)));
+  const [desk, setDesk] = useState(linkedDesk);
+  const [canNote, setCanNote] = useState(false);
+  const manualProfile = readerHandoff || canNote || new URLSearchParams(location.search).get("mode") === "local";
+  const [zh, setZh] = useState(() => {try {return localStorage.getItem("orbi:reading-language")==="zh";} catch {return false;}});
+  const tr = (en:string, cn:string) => unified && zh ? cn : en;
+  useEffect(() => {
+    if (!unified || readerHandoff) return;
+    let live = true;
+    notesEnabled().then(ok => {if (live) setCanNote(ok);}).catch(() => {});
+    return () => {live = false;};
+  }, [unified, readerHandoff]);
   const mvp = !!collection.snapshot && !legacyStream;
   const reloadCollection = collection.snapshot ? collection.reload : null;
   const [picked, setPicked] = useState<CollectionArticle | null>(null);
@@ -93,6 +136,9 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   })());
   const [selected, setSelected] = useState<string | null>(mvp ? requestedEvent.current ?? collection.snapshot?.selectedId ?? null : null);
   const [reader, setReader] = useState<ReaderEntry | null>(null);
+  const [pinnedVersion, setPinnedVersion] = useState(() => readerHandoff ? new URLSearchParams(location.search).get("readerVersion") : null);
+  const [pinnedError, setPinnedError] = useState("");
+  const [createdHandoff, setCreatedHandoff] = useState<ReaderHandoff | null>(null);
   const [annotationReady, setAnnotationReady] = useState<string | null>(null);
   const sourceReady = useCallback((entry: ReaderEntry) => setAnnotationReady(readerKey(entry)), []);
   const positions = useRef(new Map<string, ReadingAnchor>());
@@ -113,6 +159,8 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const [libraryScope, setLibraryScope] = useState<"research" | "directory">("research");
   const streamPosition = useRef(0);
   const [view, setView] = useState("all");
+  const [incoming, setIncoming] = useState<Timeline | null>(null);
+  const appliedHead = useRef<{scope:string;id:string | undefined} | null>(null);
   const [entities, setEntities] = useState<string[]>([]);
   const [target, setTarget] = useState<Entity | null>(null);
   const [revision, setRevision] = useState(0);
@@ -125,11 +173,11 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const [panel, setPanel] = useState<
     "context" | "evidence" | "sources" | "jobs" | null
   >(() =>
-    window.matchMedia?.("(min-width: 1151px)").matches ? "context" : null,
+    !unified && window.matchMedia?.("(min-width: 1151px)").matches ? "context" : null,
   );
   const [sources, setSources] = useState<Source[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
-  const pollJobs = !mvp || panel === "jobs";
+  const pollJobs = (!unified && !mvp) || panel === "jobs";
   const [investigationId, setInvestigationId] = useState<string | null>(() => {
     const id = new URLSearchParams(window.location.search).get("investigation");
     return id && /^[a-zA-Z0-9_-]{1,128}$/.test(id) ? id : null;
@@ -137,7 +185,8 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const [libraryObject, setLibraryObject] = useState<{id: string; sequence: number} | null>(null);
   const [researchSource, setResearchSource] = useState<ResearchMaterial | null>(null);
   const [continueFrom, setContinueFrom] = useState<Investigation | null>(null);
-  const investigation = useInvestigation(discoveryClient, investigationId);
+  const demoRun = readerHandoff ? investigationId : null;
+  const investigation = useInvestigation(discoveryClient, demoRun ? null : investigationId);
   useEffect(() => {
     const url = new URL(window.location.href);
     if (investigationId) url.searchParams.set("investigation", investigationId);
@@ -193,6 +242,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
     const item = current.current;
     if (item && scroll.current && scroll.current.clientHeight > 0) {
       positions.current.set(readerKey(item), captureAnchor(scroll.current));
+      if (readerHandoff) return;
       void client
         .state(item.id, {
           position: scroll.current.scrollTop,
@@ -200,7 +250,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         })
         .catch(reportError);
     }
-  }, [client, reportError]);
+  }, [client, reportError, readerHandoff]);
 
   useEffect(() => {
     if (mvp) return;
@@ -214,13 +264,22 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         .timeline(params)
         .then((result) => {
           if (cancelled) return;
-          setTimeline(result);
+          const scope = JSON.stringify([query, view, entities]);
+          const head = appliedHead.current;
+          const previousIndex = result.items.findIndex(i => i.id === head?.id);
+          if (unified && view === "all" && head?.scope === scope && result.items.length && result.items[0].id !== head.id) {
+            setIncoming(result);
+          } else {
+            setIncoming(null);
+            appliedHead.current = {scope,id:result.items[0]?.id};
+            setTimeline(old => unified && view === "all" && head?.scope === scope && previousIndex === 0 ? joinHead(old,result) : result);
+          }
           setError("");
           if (!initialized.current) {
             initialized.current = true;
-            setSelected(requestedEvent.current || result.selectedId || result.items[0]?.id || null);
+            setSelected(linkedDesk ? null : requestedEvent.current || result.selectedId || result.items[0]?.id || null);
             if (!navigationChosen.current)
-              setMobileReader(Boolean(requestedEvent.current || result.selectedId));
+              setMobileReader(Boolean(requestedEvent.current || demoRun || (!unified && result.selectedId)));
           }
         })
         .catch((e) => {
@@ -234,24 +293,27 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [client, query, view, entities, revision, reportError, mvp]);
+  }, [client, query, view, entities, revision, reportError, mvp, unified]);
   useEffect(() => {
     let cancelled = false;
-    if (!selected) {
+    if (!selected || demoRun) {
       setReader(null);
       setReading(false);
       return;
     }
     setReading(true);
+    setPinnedError("");
     current.current = null;
     pendingRestore.current = null;
     client
       .reader(selected)
       .then((item) => {
         if (cancelled) return;
+        if (readerHandoff && (item.id !== selected || (pinnedVersion && item.versionId !== pinnedVersion)))
+          throw new Error("原文章版本已变化，未打开其他版本。");
         pendingRestore.current = item;
         setReader(item);
-        void updateState(item.id, { selected: true, read: true }).catch(
+        if (!readerHandoff) void updateState(item.id, { selected: true, read: true }).catch(
           reportError,
         );
       })
@@ -259,7 +321,8 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         if (!cancelled) {
           setReader(null);
           current.current = null;
-          reportError(e);
+          if (readerHandoff) setPinnedError(e instanceof RequestError && e.status === 404 ? "原文章不存在（404）" : String(e instanceof Error ? e.message : e));
+          else reportError(e);
         }
       })
       .finally(() => {
@@ -272,6 +335,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
     client,
     selected,
     selectedVersion,
+    demoRun, readerHandoff, pinnedVersion,
     readerRetry,
     updateState,
     reportError,
@@ -283,7 +347,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
       item &&
       item.id === reader?.id &&
       item.versionId === reader?.versionId &&
-      (item.bodyStatus !== "available" || annotationReady === readerKey(item)) &&
+      (readerHandoff || item.bodyStatus !== "available" || annotationReady === readerKey(item)) &&
       scroll.current &&
       scroll.current.clientHeight > 0
     ) {
@@ -369,12 +433,18 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         .catch(reportError);
   }, [panel, client, revision, reportError, mvp]);
 
-  function select(id: string) {
+  function select(id: string, version?: string) {
     readerFocus.current = true;
     setMetadata(false);
     setPicked(null);
     const url = new URL(window.location.href);
     url.searchParams.set("event", id);
+    if (readerHandoff) {
+      requestedEvent.current = id;
+      setPinnedVersion(version ?? null);
+      if (version) url.searchParams.set("readerVersion", version);
+      else url.searchParams.delete("readerVersion");
+    }
     window.history.replaceState(null, "", url);
     setInvestigationId(null);
     setWorkspace("stream");
@@ -517,7 +587,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
   const busy = jobs.some((job) => ["queued", "running"].includes(job.status));
   return (
     <GraphEntries open={openGraph} resume={pausedGraph ? () => {openGraph(pausedGraph); setPausedGraph(null);} : undefined}><div
-      className={`workbench ${workspace === "library" ? "library-open" : ""} ${mobileReader ? "show-reader" : ""}`}
+      className={`workbench ${unified ? "unified-reading" : ""} ${workspace === "library" ? "library-open" : ""} ${mobileReader ? "show-reader" : ""}`}
     >
       <nav className="nav-rail" aria-label="Workspace">
         <div
@@ -557,8 +627,10 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
           <Library size={20} />
         </button>
         <div className="nav-spacer" />
+        {unified && <button className="icon-button" title={tr("Switch to Chinese","切换为英文")} aria-label={tr("Switch to Chinese","切换为英文")}
+          onClick={() => {setZh(!zh); try {localStorage.setItem("orbi:reading-language", zh ? "en":"zh");} catch { /* optional preference */ }}}><Languages size={18}/></button>}
         <Appearance />
-        <button
+        {!readerHandoff && <button
           className="icon-button"
           title="Sources"
           aria-label="Sources"
@@ -570,8 +642,8 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
           }}
         >
           <Rss size={20} />
-        </button>
-        <button
+        </button>}
+        {!readerHandoff && <button
           className="icon-button"
           title="Activity"
           aria-label="Activity"
@@ -584,7 +656,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         >
           <ListChecks size={20} />
           {busy && <span className="activity-dot" />}
-        </button>
+        </button>}
         <div className="nav-bottom">
           <span className="local-indicator" title="Local only" />
           <span>LOCAL</span>
@@ -627,7 +699,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
             </label>
           ) : (
             <>
-              <h1>Stream</h1>
+              <h1>{tr("Stream","动态")}</h1>
               <button
                 className="icon-button stream-search-trigger"
                 ref={searchTrigger}
@@ -639,7 +711,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
               </button>
             </>
           )}
-          <button
+          {!manualProfile && <button
             className="icon-button"
             title="Add article link"
             aria-label="Add article link"
@@ -649,18 +721,31 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
             }}
           >
             <Plus size={19} />
-          </button>
+          </button>}
         </header>
+        {unified && !readerHandoff && <div className="desk-entry"><button onClick={() => {persistPosition();setDesk(true);}}><BookOpen size={16}/>{tr("Continue my research","继续我的研究")}</button>
+          <button className="icon-button" title={tr("Check stored updates","查看本地更新")} aria-label={tr("Check stored updates","查看本地更新")} onClick={() => setRevision(n=>n+1)}><RefreshCw size={15}/></button></div>}
+        {incoming && !loading && appliedHead.current?.scope === JSON.stringify([query,view,entities]) && <button className="arrival-entry" onClick={() => {
+          appliedHead.current={scope:JSON.stringify([query,view,entities]),id:incoming.items[0]?.id};
+          setTimeline(old => joinHead(old,incoming));setIncoming(null);
+        }}>{(() => {
+          const count = incoming.items.findIndex(i => i.id === appliedHead.current?.id);
+          if (count <= 0) return tr("Show updated list","显示已更新列表");
+          const names = [...new Set(incoming.items.slice(0,count).map(i=>i.sourceLabel))];
+          return <><span className="arrival-sources" aria-hidden="true" title={names.join(", ")}>{names.slice(0,3).map(n=><span key={n}>{n.slice(0,1)}</span>)}</span>
+            {tr(`Show ${count} new`,`显示 ${count} 条新动态`)}</>;
+        })()}</button>}
         <FocusLens
+          instant={unified}
           entities={timeline.entities}
           selected={entities}
           onChange={setEntities}
         />
         <div className="view-tabs" role="group" aria-label="Reading filters">
           {[
-            ["all", "All"],
-            ["unread", "Unread"],
-            ["saved", "Saved"],
+            ["all", tr("All","全部")],
+            ["unread", tr("Unread","未读")],
+            ["saved", tr("Saved","已保存")],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -686,6 +771,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
             <TimelineItem
               key={item.id}
               item={item}
+              compact={unified}
               selected={selected === item.id}
               onSelect={(id) => {
                 setLibraryOrigin(false);
@@ -722,10 +808,10 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
         </div>
         <footer className="timeline-footer">
           <span>
-            GetInformation
+            {unified ? "Orbisarium" : "GetInformation"}
             {isDemo && <> · <span className="demo-label">Demo data</span></>}
           </span>
-          <button
+          {!manualProfile && <button
             className="icon-button"
             title="Refresh sources"
             aria-label="Refresh sources"
@@ -733,7 +819,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
             onClick={() => void command(() => client.refresh())}
           >
             <RefreshCw size={15} className={busy ? "spinning" : ""} />
-          </button>
+          </button>}
         </footer></>}
       </section>
       <main
@@ -745,7 +831,16 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
           className={`reader-workspace ${panel && !target ? "with-panel" : ""}`}
         >
           <div className="reader-main">
-            {investigationId ? (
+            {demoRun ? (
+              <ReaderHandoffView key={demoRun} id={demoRun} initial={createdHandoff?.id === demoRun ? createdHandoff : null}
+                client={client} onReturn={run => {
+                  const origin = run?.citations.find(c => c.versionId === run.documentVersionId);
+                  const event = origin?.eventId ?? requestedEvent.current;
+                  const version = run?.documentVersionId ?? pinnedVersion;
+                  if (event && version) select(event, version);
+                  else {setInvestigationId(null); setSelected(null); backToStream();}
+                }}/>
+            ) : investigationId ? (
               <InvestigationReader
                 run={investigation.run} error={investigation.error} refresh={investigation.refresh}
                 client={discoveryClient} onBack={returnToArticle}
@@ -780,8 +875,8 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                     )}
                     <button
                       className="icon-button back-button"
-                      title="Back to Stream"
-                      aria-label="Back to Stream"
+                      title={tr("Back to Stream","返回动态")}
+                      aria-label={tr("Back to Stream","返回动态")}
                       onClick={backToStream}
                     >
                       <ArrowLeft size={18} />
@@ -791,11 +886,12 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                     <strong>{reader?.entities[0]?.name || "Library"}</strong>
                   </div>
                   <div className="reader-actions">
+                    {unified && !readerHandoff && reader && <button className="icon-button" title={tr("Continue my research","继续我的研究")} aria-label={tr("Open research desk","打开研究列表")} onClick={() => {persistPosition();setDesk(true);}}><BookOpen size={17}/></button>}
                     {reader && (
                       <>
                         <GraphButton label="Local Graph" entry={{center: {id: reader.documentId, kind: "document"}, label: reader.title, client: localResearchApi, scope: "local",
                           onDocument: async id => {const item = await resolveLocalArticle(id); select(item.eventId); return true;}}}/>
-                        <button
+                        {!readerHandoff && <><button
                           className={`icon-button ${reader.state.saved ? "active" : ""}`}
                           aria-label={
                             reader.state.saved
@@ -833,7 +929,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                           }
                         >
                           <Check size={17} />
-                        </button>
+                        </button></>}
                         <button
                           className="icon-button"
                           title="View evidence"
@@ -882,7 +978,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                   tabIndex={0}
                   aria-label="Article body"
                   data-reader-version={reader?.versionId}
-                  data-reading-ready={!reading && reader && (reader.bodyStatus !== "available" || annotationReady === readerKey(reader)) ? "true" : "false"}
+                  data-reading-ready={!reading && reader && (readerHandoff || reader.bodyStatus !== "available" || annotationReady === readerKey(reader)) ? "true" : "false"}
                   onWheel={keepUserPosition}
                   onPointerDown={keepUserPosition}
                   onKeyDown={event => {
@@ -897,21 +993,35 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                   }}
                   aria-busy={reading}
                 >
-                  {reading || (selected && reader?.id !== selected) ? (
+                  {readerHandoff && pinnedError ? (
+                    <p className="status-note" role="alert">{pinnedError}</p>
+                  ) : reading || (selected && reader?.id !== selected) ? (
                     <p className="empty-state">Opening article…</p>
                   ) : reader && reader.id === selected ? (
                     <div className="reader-document">
                       <h1>{reader.title}</h1>
+                      {readerHandoff && reader.dataKind === "real" && reader.bodyStatus === "available" &&
+                        <StartReaderHandoff key={readerKey(reader)} entry={reader} onCreated={run => {
+                          persistPosition();
+                          select(reader.id, reader.versionId);
+                          setPanel(null);
+                          setCreatedHandoff(run);
+                          setInvestigationId(run.id);
+                        }}/>}
                       <div className="document-meta">
                         <span>
-                          <span className="meta-label">Author / source</span>{" "}
-                          {reader.author || reader.sourceLabel}
+                          <span className="meta-label">{tr("Source","来源")}</span>{" "}
+                          {reader.sourceLabel}
                         </span>
+                        {reader.author && <span><span className="meta-label">Author</span>{" "}{reader.author}</span>}
                         <span>
                           <span className="meta-label">
-                            {reader.publishedAt ? "Published" : "Captured"}
+                            {reader.publishedAt ? tr("Published","发布") : tr("Captured","收录")}
                           </span>{" "}
-                          {dateLabel(reader.publishedAt || reader.capturedAt)}
+                          <time dateTime={reader.publishedAt || reader.capturedAt || undefined}
+                            title={reader.publishedAt || reader.capturedAt || undefined}>
+                            {reader.publishedAt ? publicationDay(reader.publishedAt) || "Unknown" : dateLabel(reader.capturedAt)}
+                          </time>
                         </span>
                         <span>
                           {reader.origin === "archive"
@@ -935,13 +1045,15 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Original source <ExternalLink size={13} />
+                          {tr("Original source","查看原文")} <ExternalLink size={13} />
                         </a>
                       )}
                       <div className="document-rule" />
-                      <h2 className="section-label">Source text</h2>
+                      <h2 className="section-label">{tr("Source text","原文")}</h2>
                       {reader.bodyStatus === "available" ? (
-                        <AnnotatedSource
+                        readerHandoff ? <div className="prose"><SourceMarkup body={reader.body} title={reader.title}
+                          sourceUrl={reader.sourceUrl} onOpenEvent={select} metadata={{publishedAt: reader.publishedAt, author: reader.author}}/></div> : <AnnotatedSource
+                          readOnly={manualProfile}
                           entry={reader}
                           client={client}
                           onOpenEvent={select}
@@ -982,7 +1094,7 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
               </>
             )}
           </div>
-          {panel === "context" && investigationId && <InvestigationContext
+          {!demoRun && panel === "context" && investigationId && <InvestigationContext
             run={investigation.run} client={discoveryClient} researchClient={researchClient}
             onRefresh={investigation.refresh} onSource={(source) => {
               setResearchSource(source);
@@ -1203,6 +1315,13 @@ function Workbench({ client = workbenchApi, researchClient = researchApi, discov
           </button>
         </form>
       </dialog>
+      {desk && <ResearchDesk client={client} enabled={canNote} article={reading || reader?.id !== selected ? null : reader}
+        zh={zh} onClose={() => {
+          setDesk(false);
+          const url = new URL(location.href);
+          for (const key of ["note","source","version","representation","representationHash"]) url.searchParams.delete(key);
+          history.replaceState(null,"",url);
+        }} onSelect={select}/>}
     </div>
     {graphEntry && <GraphModal entry={graphEntry} memories={graphMemories.current} onClose={closeGraph} onPaper={snapshot => {
       setPausedGraph(graphEntry);

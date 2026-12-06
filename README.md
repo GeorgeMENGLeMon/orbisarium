@@ -1,5 +1,8 @@
 # Orbisarium
 
+完整愿景与设计见 [Orbisarium 主文档](Orbisarium.md)；当前实现、原型和课程交付见
+[交付入口](deliverables/README.md)。
+
 ## Make Possibility Visible.
 
 **让世界的变化，成为每个人能够发现、理解和探索的可能性。**
@@ -68,6 +71,17 @@ npm --prefix webui run build
 
 浏览器打开 **http://127.0.0.1:5196/**。首次请用空目录，之后用同一路径恢复资料及批注；不要指定私人 Workbench 目录。首次自动执行一次有限的公开来源回填，以后只手动 Refresh；可取消，不会注册定时器。不同端口请重新加载页面获得本地写操作会话。开发时用 editable 安装（`pip install -e .`），后端保持上述启动命令，另开终端运行 `WORKBENCH_API_URL=http://127.0.0.1:5196 npm --prefix webui run dev`；构建版无需运行 Node 服务。
 
+### 最新隔离阅读 Demo
+
+上面的公开阅读版和本地隔离 Demo 是不同入口。后者包含阅读流、Library 和 Ion 的原型；先完成上面的 Python 和 Node 依赖安装，并安装 [Pandoc](https://pandoc.org/installing.html)。在仓库根目录运行：
+
+```bash
+.venv/bin/python scripts/prepare_stream_demo.py
+.venv/bin/python scripts/serve_reading_stream.py --build --public-copy --port 5258
+```
+
+打开 **http://127.0.0.1:5258/**。首次准备会获取指定的公开原文，依赖来源可访问且页面结构未变；保存的原文和独立数据库位于本机用户目录，不随仓库分发。默认不启用付费模型；Ion 的模型运行需要另外配置，不能把 `.env.local` 提交到 Git。预览、数据范围和其他选项见 [WebUI 说明](webui/README.md)。
+
 预设由 [public-presets.json](src/getinfo/workbench/public-presets.json) 定义；修改打包配置后重装，已有工作区的启停选择以 Sources 为准。首次串行请求，每预设最多 25 条发现、3 篇 HTML 正文尝试；仅处理近 14 天或待核日期，不把摘要、受限页和日期不明的旧文充作最近全文。原文 URL、已存版本和当前阅读上下文共用文章入口。Reader 不执行原站脚本；当前打开原站走普通浏览器，不是内置登录浏览器。
 
 **故障定位：**端口被占用可换 `--port`；缺少静态资源请先 build；查看 Sources 的发现状态和条目正文状态。默认网络使用 DNS 固定与已配置的本机代理。只有在明确相信本机回环 HTTPS 代理、且它需要按域名 CONNECT 时，才在启动前设置 `GETINFO_COLLECTION_PROXY_DNS=1`：它允许固定的公开出版方主机由该代理解析，仍验证 HTTPS、robots、域名与跳转；不适用于任意手动 URL，也不应在 HTTP 拒绝后自动切换线路。用 `ORBISARIUM_REQUEST_BUDGET=20` 可调低单次顶层请求预算（默认 80，包括 robots；每次传输另有重定向上限）。取消或中断后，已有正文仍可读；下次重试须手动触发。
@@ -76,17 +90,17 @@ npm --prefix webui run build
 | --- | --- |
 | 现在能做什么、还缺什么、下一步是什么？ | [当前进度](docs/context/current-progress.md#current-state) |
 | 需求、模块、数据流和 Agent 怎样连接？ | [系统地图](docs/context/getinformation-system-map.md#current-map) |
-| 完整规格、实现依据、复现与 Agent 接手？ | [Orbisarium 项目参考书](docs/context/getinformation-chat-handoff.md#master-start) |
+| 完整愿景、需求与系统设计？ | [Orbisarium](Orbisarium.md) · [实现与接手记录](docs/context/getinformation-chat-handoff.md#master-start) |
 | 怎样安装和使用现有工作台？ | [Lean 本地运行说明](docs/context/lean-core-v0.1.md#reproduce) · [阅读与操作指南](webui/README.md) |
 
 **当前定位：本地阅读与查证工作台，加上有限验证的研究能力；尚不是稳定的全自动研究系统。**
 默认安装用于阅读已有材料、批注、查看已保存调查和导出交接，不启用新的原生 Agent 执行。
 新调查、持续追踪、自动日报及部署的状态，以进度页为准；不会因打开文档而启用。
 
-## 一份总书，两个速览
+## 主文档与工程记录
 
-- **[Orbisarium 项目参考书](docs/context/getinformation-chat-handoff.md#master-start)**是唯一完整入口：愿景、需求、研究方法、系统设计、实际运行、验收、演进与接手均在书内。
-- **当前进度与系统速览**从总书生成，不再维护独立状态或另一套产品定义。
+- **[Orbisarium](Orbisarium.md)** 是项目愿景、需求和系统设计的主文档。
+- **当前进度与系统速览**及[实现与接手记录](docs/context/getinformation-chat-handoff.md#master-start)保留工程事实和各项验收的具体依据；原型状态以相应日期的记录为准。
 - **首页**保留介绍和 Quick Start；专题文件是书中对应章节的展开，来源与历史证据继续保留。
 
 2026-11-06：产品叙事与详细规格已连接；真实阅读版的实测范围见上方 Quick Start 和当前进度。

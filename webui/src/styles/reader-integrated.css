@@ -1,5 +1,32 @@
 @import "./reader-preview-tokens.css";
 
+.unified-reading .timeline-list { gap: 0; }
+.unified-reading .timeline-item { border: 0; border-bottom: 1px solid var(--reader-border); border-radius: 0; padding: 10px 8px; gap: 3px; }
+.unified-reading .item-select { padding-left: 24px; gap: 2px; }
+.unified-reading .item-select .item-source, .scan-excerpt { font-size: 11px; color: var(--reader-muted); }
+.scan-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.desk-entry, .research-desk header, .research-desk footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.desk-entry { border-block-end:1px solid var(--reader-border); padding:4px 0; }
+.desk-entry button, .arrival-entry, .research-desk button { display:inline-flex; align-items:center; gap:7px; border:0; color:var(--reader-text); background:transparent; padding:6px 8px; text-align:start; }
+.desk-entry button:hover, .research-desk button:hover { background:var(--reader-hover); }
+.workbench .arrival-entry { color:var(--reader-link); align-self:start; }
+.arrival-sources { display:inline-flex; padding-inline-start:3px; }
+.arrival-sources span { display:grid; place-items:center; width:20px; height:20px; margin-inline-start:-3px; border-radius:50%; font-size:10px; background:var(--reader-selected); border:1px solid var(--reader-surface); color:var(--reader-text); }
+@media (prefers-reduced-motion:no-preference) {
+  .arrival-entry { animation:arrival-reveal 150ms ease-out; }
+  @keyframes arrival-reveal { from {opacity:0;transform:translateY(-2px);} }
+}
+.research-desk { width:min(34rem,92vw); max-height:85dvh; overflow:auto; overflow-wrap:anywhere; color:var(--reader-text); background:var(--reader-overlay); border:1px solid var(--reader-border); padding:18px; border-radius:8px; }
+.research-desk::backdrop { background:rgb(0 0 0 / .35); }
+.research-desk h2 { font-size:18px; margin:0; }
+.research-desk h3 { display:flex; align-items:center; gap:8px; font-size:14px; margin:20px 0 6px; }
+.research-desk .desk-row { display:block; width:100%; border-bottom:1px solid var(--reader-border); }
+.research-desk small, .research-desk label { display:block; margin:10px 0; }
+.research-desk input, .research-desk textarea { display:block; width:100%; margin-top:5px; padding:8px; border:1px solid var(--reader-border); }
+.research-desk textarea { min-height:9rem; resize:vertical; }
+.research-desk footer { flex-wrap:wrap; justify-content:start; }
+.research-desk .desk-text { white-space:pre-wrap; }
+
 /* User-approved Reader integration. The semantic palette is shared with previews. */
 :root[data-reader-theme] {
   --gi-bg: var(--reader-surface);
@@ -58,7 +85,10 @@
 .workbench .reader-scroll:focus-visible { outline-offset: -2px; }
 .appearance-control { display: grid; justify-items: center; gap: 3px; }
 .workbench .annotation-toolbar { background: var(--reader-overlay); color: var(--reader-text); }
-.workbench .annotation-highlight { background: light-dark(#fff2ad, #675527); }
+.workbench .annotation-surface { isolation: isolate; }
+.workbench .annotation-highlight-layer { z-index: 0; }
+.workbench .annotation-surface .prose { position: relative; z-index: 1; }
+.workbench .annotation-highlight { background: light-dark(#fff2ad, #675527); mix-blend-mode: normal; }
 @media (min-width: 761px) and (max-width: 980px) {
   .workbench { grid-template-columns: 64px minmax(0,1fr); }
   .workbench > .timeline { grid-column: 2; }

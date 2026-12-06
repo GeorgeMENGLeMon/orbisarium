@@ -5,6 +5,16 @@
 
 ## 启动与使用
 
+**公开原文阅读 Demo（2026-12-05）**：独立入口 [本地阅读台](http://127.0.0.1:5251/)，不替换默认 WebUI。首次在仓库根目录用已装 Workbench 依赖的 Python 和 Pandoc 运行 `python3 scripts/prepare_stream_demo.py`；`--verify` 用保存的原件离线核验，`--logos` 单独准备来源标志。安装 WebUI 依赖后，运行 `python3 scripts/serve_reading_stream.py --build`；再次开启不需要 `--build`。资料位于 `~/Library/Application Support/Orbisarium/Demos/reading-stream-v1`，静态页面位于 `~/Library/Application Support/Orbisarium/DemoBuilds/reading-stream-v1/webui`，两者均与日常工作库及预测 Demo 分离。
+
+在[本机隔离评阅版](http://127.0.0.1:5254/)中，点来源圆标串一次，待展开的条目全部进入时间线，不切走正文，也不把这些条目标为已读。打开 OpenAI 或 Azure 原文，用书本／页面图标切换同一版本的专注阅读与官网静态排版。整篇收藏与段落书签各自保存；从列表打开研究同事可以找文，从正文打开才能共读当前版本、保存草稿。此预览不调用模型。原始 HTML 与清洗后的阅读版本由 Workbench 存储；编辑的 [Report 与 Idea](../config/demos/reading-stream-editorial.json) 只引用明确的版本和原句。上游更新后需重新核对引用；演示不向正式 Library 写入事实、订阅或人物身份。
+
+**为什么把入口放在底部？** [ChatGPT 手机新版](https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app)用 Home / More 和可固定的快捷入口减少寻找常用功能的步骤；[Apple 的标签栏指南](https://developer.apple.com/design/human-interface-guidelines/tab-bars)区分了切换视图和对内容执行操作。本 Demo 借鉴的是可达性：大纲、研究同事和关系图从固定位置打开，整篇收藏也留在条目旁。左右手设置改变控件位置，不改变正文顺序。顶部同事入口与底部快捷操作共用同一个工作窗；输入、取消和候选选择的设计依据见[共读与文章找回](../docs/architecture/integrated-reading-v0.1.md#article-recall-in-the-isolated-reader)。
+
+**统一阅读候选（供评阅）**：从同一个 `webui/` 构建进入，不启动旧 Make 或独立 Graph。先运行 `npm --prefix webui ci` 和 `npm --prefix webui run build`。需要手写研究笺时，运行 `python3 scripts/local_workpad.py --root /path/to/existing/isolated-workspace`；目录必须已有 Workbench 数据库与正文对象，不初始化或自动导入样例。启动器打印实际回环地址；Ctrl+C 停止。普通 Workbench 用 `?workspace=unified` 试同一视图，不因 URL 参数获得笔记写入权。
+
+Stream 的书本按钮打开「继续我的研究」；窄屏从 Reader 工具栏也能进入。保存的文章、停读位置和有版本的私人草稿分开列出。点击行读原文，Graph 与证据只在需要时展开；“查看本地更新”只重读已入库列表，不抓取外网。语言按钮切换主要阅读控件，不翻译原文，也不改变正式 Library 的语言。此候选尚未替换日常安装。详见[评阅和旧入口退役范围](../docs/architecture/integrated-reading-v0.1.md#unified-review)。
+
 在仓库根目录安装一次依赖，然后启动：
 
 ```bash

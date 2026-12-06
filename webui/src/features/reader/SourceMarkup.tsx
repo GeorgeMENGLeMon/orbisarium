@@ -1,7 +1,8 @@
 import { createElement, useMemo, useRef, type ReactElement, type ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { publicSourceUrl, sourceMarkupPlugins } from "./sourceMarkupPolicy";
+import { publicSourceUrl, sourceMarkupPlugins, type SourceMetadata } from "./sourceMarkupPolicy";
+import { markCitation } from "./citationQuote";
 
 type MathProps = { children?: ReactNode; display?: "block" | "inline"; node?: unknown };
 
@@ -19,11 +20,13 @@ const sourceComponents: Components & { math: (props: MathProps) => ReactElement 
   ),
 };
 
-export function SourceMarkup({ body, title, sourceUrl, onOpenEvent }: {
+export function SourceMarkup({ body, title, sourceUrl, onOpenEvent, metadata, citationQuote }: {
   body: string | null;
   title: string;
   sourceUrl: string | null;
   onOpenEvent?: (id: string) => void;
+  metadata?: SourceMetadata;
+  citationQuote?: string;
 }) {
   const openEvent = useRef(onOpenEvent);
   openEvent.current = onOpenEvent;
@@ -49,6 +52,8 @@ export function SourceMarkup({ body, title, sourceUrl, onOpenEvent }: {
     },
   }), [sourceUrl]);
 
-  return <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={sourceMarkupPlugins(title, sourceUrl)}
+  const plugins = sourceMarkupPlugins(title, sourceUrl, metadata);
+  if (citationQuote && body) plugins.push(markCitation(body, citationQuote));
+  return <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={plugins}
     components={components}>{body}</Markdown>;
 }

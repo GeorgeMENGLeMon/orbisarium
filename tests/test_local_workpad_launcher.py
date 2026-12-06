@@ -32,6 +32,7 @@ def test_reusing_a_matching_manual_workpad_does_not_launch_another_server(tmp_pa
     assets.mkdir()
     (assets / 'index.html').write_text('Local UI')
     monkeypatch.setattr(module, 'matching_workpad', lambda port, requested: port == 5186 and requested == root.resolve())
+    monkeypatch.setattr(module, 'matching_ui', lambda url, directory: directory == assets)
     assert module.main(['--root', str(root), '--assets', str(assets), '--no-browser']) == 0
     assert 'same local workspace already running' in capsys.readouterr().out
 

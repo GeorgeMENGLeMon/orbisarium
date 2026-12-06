@@ -76,7 +76,33 @@ function locator(node: Element) {
 
 const canAnnotate = (node: Element) => ["p", "h2", "h3"].includes(node.tagName);
 
-export function sourceMarkupPlugins(title: string, sourceUrl: string | null): PluggableList {
+export type SourceMetadata = {
+  publishedAt?: string | null;
+  author?: string | null;
+  protectedBlocks?: ReadonlySet<string>;
+};
+
+export function publicationDay(value: string | null | undefined): string | null {
+  const day = value?.match(/^(\d{4})-(\d{2})-(\d{2})(?:T|$)/);
+  if (!day) return null;
+  const iso = day.slice(1).join("-");
+  const date = new Date(Date.UTC(Number(day[1]), Number(day[2]) - 1, Number(day[3])));
+  return date.toISOString().slice(0, 10) === iso ? iso : null;
+}
+
+function exactMetadataValues(metadata: SourceMetadata): Set<string> {
+  const values = new Set<string>();
+  if (metadata.author?.trim()) values.add(metadata.author.trim());
+  const day = publicationDay(metadata.publishedAt);
+  if (day) {
+    values.add(day);
+    values.add(new Date(day + "T00:00:00Z").toLocaleDateString("en-US",
+      { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }));
+  }
+  return values;
+}
+
+export function sourceMarkupPlugins(title: string, sourceUrl: string | null, metadata: SourceMetadata = {}): PluggableList {
   const originals = new Map<string, { line: number; text: string }>();
   const markdownElements = new Set<string>();
   return [
@@ -98,6 +124,17 @@ export function sourceMarkupPlugins(title: string, sourceUrl: string | null): Pl
       const heading = tree.children[first];
       if (heading?.type === "element" && heading.tagName === "h1" && textOf(heading) === title) {
         tree.children.splice(first, 1);
+      }
+      const duplicates = exactMetadataValues(metadata);
+      // Only the opening metadata run may be omitted. Never renumber or rewrite source spans.
+      for (let index = 0; index < tree.children.length;) {
+        const node = tree.children[index];
+        if (isBlank(node) || isLeadingMedia(node)) { index++; continue; }
+        if (node.type !== "element" || node.tagName !== "p" ||
+          node.children.some(child => child.type !== "text") || !duplicates.has(textOf(node).trim())) break;
+        const original = originals.get(locator(node) ?? "");
+        if (original && metadata.protectedBlocks?.has(`line:${original.line}`)) index++;
+        else tree.children.splice(index, 1);
       }
       // Only trusted original Markdown spans can mint anchors after sanitization.
       // Text equality also protects legacy UTF-16 offsets when image labels change.

@@ -216,7 +216,7 @@ export interface WorkbenchClient {
 }
 const base = "/api/v1/workbench";
 let session: Promise<string> | null = null;
-class RequestError extends Error {
+export class RequestError extends Error {
   constructor(readonly status: number, message: string) { super(message); }
 }
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -225,13 +225,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     if (response.status === 403) session = null;
     throw new RequestError(response.status,
-      payload?.error?.message || `Request failed (${response.status})`,
+      payload?.error?.message || (typeof payload?.detail === "string" && payload.detail) || `Request failed (${response.status})`,
     );
   }
   return payload;
 }
 let writes: Promise<unknown> = Promise.resolve();
-function write<T>(path: string, method: string, body?: unknown): Promise<T> {
+function write<T>(path: string, method: string, body?: unknown, signal?: AbortSignal, keepalive = true): Promise<T> {
   const operation = writes
     .catch(() => {})
     .then(async () => {
@@ -244,7 +244,8 @@ function write<T>(path: string, method: string, body?: unknown): Promise<T> {
       const token = await session;
       return request<T>(`${base}${path}`, {
         method,
-        keepalive: true,
+        keepalive,
+        signal,
         headers: {
           "Content-Type": "application/json",
           "X-Workbench-Token": token,
