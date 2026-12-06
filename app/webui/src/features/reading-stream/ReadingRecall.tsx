@@ -1,10 +1,12 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { ArrowRight, ArrowUp, Check, ChevronDown, GitCompareArrows, Library, ListTree, MessageCircle, Mic, Plus, Sparkles, Square, Wrench, X } from "lucide-react";
+import { ArrowRight, ArrowUp, AtSign, Check, ChevronDown, FileText, FolderOpen, Gauge, GitCompareArrows, Globe, HardDrive, Library, ListTree, MessageCircle, Mic, Paperclip, Plus, Slash, Sparkles, Square, Wrench, X } from "lucide-react";
 import { publicationDay } from "../reader/sourceMarkupPolicy";
 import { getLibrary, type AgentModelOption, type LibraryProfile, type ReadingStreamPageRef, type StreamItem } from "./client";
 import { describeReadingHit, readingProfiles, type ReadingProfileId } from "./readingInstructions";
 import { answerReadingArticle, askReadingArticle, converseWithIon, openReadingVersion, runReadingAgent, searchReadingLibrary, synthesizeReadingSources, type ArticleAnswer, type ArticleOutline, type ConversationReply, type ReadingOpenIntent, type ReadingSearchHit, type SynthesisResult, type ToolReceipt } from "./readingToolHarness";
 import { useBrowserDictation } from "./useBrowserDictation";
+import { excerptLocalFiles, fileAccept, fileLimit, readLocalFiles, type ReadingFile } from "./localReadingFiles";
+import { BrowserContextPicker, BudgetUsage, DriveContextPicker } from "./LocalContextPicker";
 import "./ReadingRecall.css";
 
 type Mode = "local" | "openai" | "ollama";
@@ -111,7 +113,14 @@ function ToolTraceDisclosure({ trace }: { trace?: ToolReceipt[] }) {
   </details>;
 }
 
-export default function ReadingRecall({draft, onDraft, input, opened, onClear, choices, onChoices, profile, onProfile, onOpen, onJump, onOpenProfile, activeRef, library, allowAssistedSearch = false, assistedSearchProvider, cloudSelected, onCloudSelected, agentModels, selectedModel, onSelectedModel, synthesis, onSynthesis, hasSynthesisLink, conversation, onConversation}: ReadingRecallProps) {
+export default function ReadingRecall({draft, onDraft, input, opened, onClear, choices, onChoices, profile, onProfile, onOpen, onJump, onOpenProfile, activeRef: readerRef, library, allowAssistedSearch = false, assistedSearchProvider, cloudSelected, onCloudSelected, agentModels, selectedModel, onSelectedModel, synthesis, onSynthesis, hasSynthesisLink, conversation, onConversation}: ReadingRecallProps) {
+  const [mention, setMention] = useState<StreamItem>();
+  const [files, setFiles] = useState<ReadingFile[]>([]);
+  const [loadingFiles, setLoadingFiles] = useState(false);
+  const pickingFiles = useRef(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const folderInput = useRef<HTMLInputElement>(null);
+  const activeRef = mention ? {itemId:mention.id,versionId:mention.versionId} : readerRef;
   const [result, setResult] = useState<Result>();
   const [selectedMode, setMode] = useState<Mode>("local");
   const hasModelCatalog = Boolean(agentModels && agentModels.length > 0);
@@ -119,7 +128,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
     ?? agentModels?.find(m => m.mode === "local")
     ?? agentModels?.[0];
   const provider = allowAssistedSearch ? assistedSearchProvider ?? "openai" : null;
-  const mode: Mode = hasModelCatalog
+  const mode: Mode = files.length ? "local" : hasModelCatalog
     ? (activeModel?.mode === "openai" && activeModel.available ? "openai" : "local")
     : provider === "openai" && cloudSelected !== undefined
       ? cloudSelected ? "openai" : "local"
@@ -132,7 +141,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
   const query = draft.trim();
   const tooLong = Array.from(query).length > queryLimit;
   const [phase, setPhase] = useState<Phase | null>(null);
-  const [popover, setPopover] = useState<"options" | "catalog" | "voice" | "models" | null>(null);
+  const [popover, setPopover] = useState<"options" | "catalog" | "mentions" | "actions" | "browser" | "drive" | "usage" | "voice" | "models" | "transfer" | null>(null);
   const [catalogQuery, setCatalogQuery] = useState("");
   const popoverId = useId();
   const popoverPanel = useRef<HTMLDivElement>(null);
@@ -149,23 +158,49 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
   });
   const dictating = voice.state !== "idle";
   const catalogNeedle = catalogQuery.trim().toLocaleLowerCase();
-  const catalogItems = library?.filter(item => [item.title,item.publisher,...item.sections.flatMap(section => [section.heading,section.body])]
+  const catalogItems = library?.filter(item => [item.title,item.publisher,item.author ?? "",...item.sections.flatMap(section => [section.heading,section.body])]
     .some(text => text.toLocaleLowerCase().includes(catalogNeedle))) ?? [];
+  const toolbarMic = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  function showMenu(name: typeof popover, trigger?: HTMLElement | null) {
+    if (trigger) returnFocus.current = trigger;
+    setPopover(name);
+  }
   function closePopover() {
     setPopover(null);
-    plusButton.current?.focus({preventScroll:true});
+    (returnFocus.current ?? plusButton.current)?.focus({preventScroll:true});
   }
   useLayoutEffect(() => {
     if (!popover) return;
-    const first = popover === "catalog" ? catalogInput.current : popover === "voice" ? consentButton.current :
+    const first = popover === "browser" ? popoverPanel.current?.querySelector("input") : popover === "catalog" || popover === "mentions" ? catalogInput.current : popover === "voice" ? consentButton.current :
       popoverPanel.current?.querySelector<HTMLElement>("button:not(:disabled), select");
     first?.focus({preventScroll:true});
+    const panel = popoverPanel.current, form = panel?.closest("form");
+    const anchor = popover === "models" || popover === "usage" ? modelButton.current : popover === "voice" ? toolbarMic.current :
+      popover === "transfer" && returnFocus.current?.classList.contains("ion-cloud-disclosure") ? returnFocus.current :
+      popover === "transfer" ? modelButton.current : plusButton.current;
+    const place = () => {
+      if (!panel || !form || !anchor) return;
+      const bounds = form.getBoundingClientRect(), button = anchor.getBoundingClientRect();
+      if (!bounds.width) return;
+      const width = Math.min(bounds.width - 16, popover === "options" ? 188 : popover === "actions" ? 242 : 310);
+      panel.style.width = width + "px";
+      panel.style.left = Math.max(8,Math.min(button.left - bounds.left,bounds.width - width - 8)) + "px";
+      panel.style.bottom = (bounds.bottom - button.top + 6) + "px";
+      const top = form.closest(".ion-body")?.getBoundingClientRect().top ?? 0;
+      panel.style.maxHeight = Math.max(60,Math.min(380, button.top - top - 14)) + "px";
+    };
+    place();
+    const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+    if (form) resize?.observe(form);
+    if (form?.closest(".ion-body")) resize?.observe(form.closest(".ion-body")!);
+    window.addEventListener("resize",place);
     const dismiss = (event: PointerEvent) => {
       if (event.target instanceof Node && !popoverPanel.current?.contains(event.target) &&
-        !plusButton.current?.contains(event.target) && !modelButton.current?.contains(event.target)) setPopover(null);
+        !plusButton.current?.contains(event.target) && !modelButton.current?.contains(event.target) && !toolbarMic.current?.contains(event.target) && !returnFocus.current?.contains(event.target)) setPopover(null);
     };
     document.addEventListener("pointerdown",dismiss);
-    return () => document.removeEventListener("pointerdown",dismiss);
+    return () => {document.removeEventListener("pointerdown",dismiss); window.removeEventListener("resize",place); resize?.disconnect();};
   }, [popover]);
   const arrival = opened?.turn;
   const hasArrival = arrival && !choices?.turns.includes(arrival);
@@ -206,6 +241,24 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
     if (scroll && turn) scroll.scrollTop += turn.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 8;
   }, [conversation]);
 
+  async function attachFiles(selection: FileList | null) {
+    if (!selection?.length || pickingFiles.current) return;
+    pickingFiles.current = true;
+    setLoadingFiles(true);
+    setPopover(null);
+    const picked = Array.from(selection);
+    try {
+      const {files: next, skipped} = await readLocalFiles(picked, files);
+      setFiles(next);
+      setResult(skipped ? {kind:"message",text:`已略过 ${skipped} 项。可选择最多 16 个非隐藏文本文件，每个不超过 256 KB。`} : undefined);
+    } finally {
+      pickingFiles.current = false; setLoadingFiles(false);
+      if (fileInput.current) fileInput.current.value = "";
+      if (folderInput.current) folderInput.current.value = "";
+      field.current?.focus({preventScroll:true});
+    }
+  }
+
   function reportError(error: unknown, token: AbortController) {
     if (token.signal.aborted) return;
     const stale = error && typeof error === "object" && "status" in error && (error.status === 409 || error.status === 404);
@@ -240,10 +293,17 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
   }
   async function submit(requested = query) {
     const query = requested;
-    if (!query || Array.from(query).length > queryLimit || phase || unavailable || dictating) return;
+    if (!query || Array.from(query).length > queryLimit || phase || unavailable || dictating || pickingFiles.current) return;
     setPopover(null);
+    if (files.length) {
+      const localSources = mention ? [...files, {name:mention.title,text:mention.sections.map(s => s.body).join("\n")}] : files;
+      onClear(); setResult(undefined);
+      onChoices({turns:[...turns,{question:query,answer:"本机附件摘录\n\n"+excerptLocalFiles(query,localSources)}]});
+      onDraft("");
+      return;
+    }
     const token = begin();
-    const fromSource = mode === "openai" && sourceQuestion.test(query);
+    const fromSource = mode === "openai" && (!!mention || sourceQuestion.test(query));
     const compare = synthesisQuestion.test(query);
     const wantsChat = canConverse && !compare && !lookupQuestion.test(query)
       && !library?.some(item => nameKey(item.title) === nameKey(query))
@@ -295,6 +355,10 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
             : await answerReadingArticle(query,activeRef,token.signal);
           if (token.signal.aborted) return;
           onChoices({turns:[...turns,{question:query,answer:grounded.answer,grounded}]});
+          onDraft(""); return;
+        }
+        if (mention && mode === "local") {
+          onChoices({turns:[...turns,{question:query,answer:excerptLocalFiles(query,[{name:mention.title,text:mention.sections.map(s => s.body).join("\n")}])}]});
           onDraft(""); return;
         }
         setPhase({kind:"search",question:query});
@@ -436,18 +500,33 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
     </section>
     <form role="search" aria-label="查找阅读库文章" className="ion-compose"
       onKeyDown={e => {
+        if (popover && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+          const buttons = Array.from(popoverPanel.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? []);
+          if (buttons.length && !(e.target instanceof HTMLSelectElement)) {
+            e.preventDefault();
+            const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+            const next = index < 0 ? (e.key === "ArrowDown" ? 0 : buttons.length-1) :
+              (index + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+            buttons[next].focus(); return;
+          }
+        }
         if (e.key === "Escape" && popover) {e.preventDefault(); e.stopPropagation(); closePopover();}
       }} onSubmit={e => {e.preventDefault(); void submit();}}>
-      {popover === "catalog" && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover" role="dialog" aria-label="Local catalog">
-        <div className="ion-choice-head"><strong>Local catalog</strong>
+      <input type="file" ref={fileInput} accept={fileAccept} multiple hidden aria-label="选择本机文本文件"
+        onChange={event => void attachFiles(event.currentTarget.files)}/>
+      <input type="file" ref={folderInput} {...{webkitdirectory:""}} multiple hidden aria-label="选择本机文件夹"
+        onChange={event => void attachFiles(event.currentTarget.files)}/>
+      {(popover === "catalog" || popover === "mentions") && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover" role="dialog" aria-label={popover === "mentions" ? "提及资料" : "Local catalog"}>
+        <div className="ion-choice-head"><strong>{popover === "mentions" ? "提及资料" : "本地阅读库"}</strong>
           <button type="button" title="Close catalog" aria-label="Close catalog" onClick={closePopover}><X size={16} aria-hidden="true"/></button>
         </div>
-        <input ref={catalogInput} type="text" aria-label="Search local content" placeholder="Search local content"
+        <input ref={catalogInput} type="text" aria-label="Search local content" placeholder="搜索标题、作者或正文"
           value={catalogQuery} onChange={e => setCatalogQuery(e.target.value)}
           onKeyDown={e => {if (e.key === "Enter") e.preventDefault();}}/>
         <ul className="ion-catalog-items">{catalogItems.map(item => <li key={JSON.stringify([item.id,item.versionId])}>
           <button type="button" data-testid="recall-catalog-item" title={`${item.title} (${item.versionId})`} onClick={() => {
             setPopover(null); field.current?.focus({preventScroll:true});
+            if (popover === "mentions") { setMention(item); return; }
             const hit: ReadingSearchHit = {itemId:item.id,versionId:item.versionId,title:item.title,publisher:item.publisher,
               publishedAt:item.publishedAt,reason:"Selected from the local catalog.",excerpt:""};
             void choose(hit,begin(),"local",`打开《${item.title}》`,undefined,true);
@@ -463,19 +542,34 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
           <button type="button" ref={consentButton} onClick={() => {setPopover(null); voice.start(); field.current?.focus({preventScroll:true});}}>Agree and start</button>
         </div>
       </div>}
+      {(popover === "browser" || popover === "drive") && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-context-picker" role="dialog" aria-label={popover === "browser" ? "添加网页" : "Drive 同步文件"}>
+        {popover === "browser" ? <BrowserContextPicker onClose={closePopover} onAdd={source => {
+          const previous = files.filter(f => f.url !== source.url);
+          if (previous.length >= fileLimit) {
+            setPopover(null); setResult({kind:"error",text:`上下文最多 ${fileLimit} 项，请先移除一项。`}); return;
+          }
+          setFiles([...previous,source]); setResult(undefined); setPopover(null); field.current?.focus({preventScroll:true});
+        }}/> : <DriveContextPicker onClose={closePopover} onPick={() => {setPopover(null);fileInput.current?.click();}}/>}
+      </div>}
+      {popover === "usage" && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-context-picker" role="dialog" aria-label="项目用量"><BudgetUsage onClose={closePopover}/></div>}
+      {popover === "transfer" && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-transfer" role="dialog" aria-label="模型数据范围">
+        <div className="ion-choice-head"><strong>模型数据范围</strong><button type="button" title="关闭" aria-label="关闭" onClick={closePopover}><X size={14}/></button></div>
+        <p id="rs-transfer-notice">使用 OpenAI 时，查询、同一版本的近期对话与公开试用资料摘录可能发送给 OpenAI 并产生费用。所选本机文件仅在浏览器中检索。</p>
+      </div>}
       {popover === "models" && hasModelCatalog && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-model-menu" role="dialog" aria-label="选择 Agent 模型">
-        <div className="ion-choice-head"><strong>Agent / 模型</strong>
+        <div className="ion-choice-head"><strong>模型</strong>
           <button type="button" title="关闭" aria-label="关闭" onClick={closePopover}><X size={15} aria-hidden="true"/></button>
         </div>
         <ul className="ion-model-list">{agentModels!.map(opt => {
-          const isActive = opt.id === activeModel?.id;
+          const isActive = files.length ? opt.mode === "local" : opt.id === activeModel?.id;
           return <li key={opt.id}>
             <button
               type="button"
               className="ion-model-option"
               data-testid={`ion-model-${opt.id}`}
               aria-pressed={isActive}
-              disabled={!opt.available || !!phase || dictating}
+              title={files.length && opt.mode !== "local" ? "本机附件仅在本地处理" : opt.description}
+              disabled={!opt.available || !!phase || dictating || (files.length > 0 && opt.mode !== "local")}
               onClick={() => {
                 clearRequest();
                 onSelectedModel?.(opt.id);
@@ -485,85 +579,114 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
               }}
             >
               <span className="ion-model-option-head">
+                {opt.mode === "local" ? <Library size={16} aria-hidden="true"/> : <Sparkles className="ion-spark" size={16} aria-hidden="true"/>}
                 <strong>{opt.label}</strong>
-                <code>{opt.available ? opt.badge : "需配置 Key"}</code>
+                <code>{opt.badge}</code>
+                {!opt.available && <small>未配置</small>}
                 {isActive && <Check size={14} aria-hidden="true" className="ion-model-check" />}
               </span>
-              <span className="ion-model-option-desc">{opt.description}</span>
+
             </button>
           </li>;
         })}</ul>
+        <button type="button" className="ion-menu-detail" onClick={() => setPopover("usage")}><Gauge size={14}/>查看项目用量<ArrowRight size={13}/></button>
+        {agentModels!.some(opt => opt.mode === "openai") && <button type="button" className="ion-menu-detail" onClick={() => setPopover("transfer")}><Wrench size={14}/>模型数据范围<ArrowRight size={13}/></button>}
       </div>}
-      {!hasModelCatalog && canConverse && <button type="button" className="ion-conversation-toggle" aria-pressed={mode === "openai"}
+      {!hasModelCatalog && canConverse && !files.length && <button type="button" className="ion-conversation-toggle" aria-pressed={mode === "openai"}
         onClick={() => {clearRequest(); onCloudSelected?.(mode !== "openai"); field.current?.focus();}}>
         <MessageCircle size={15} aria-hidden="true"/>{mode === "openai" ? "OpenAI 对话已开启" : "开启 OpenAI 对话"}
       </button>}
       <div className="ion-input-row">
+        {(files.length > 0 || mention) && <div className="ion-attached" aria-label="已选上下文">
+          {mention && <button type="button" title={mention.title + " · " + mention.versionId} aria-label={"移除提及 "+mention.title} onClick={() => setMention(undefined)}><AtSign size={13}/><span>{mention.title}</span><X size={12}/></button>}
+          {files.map(f => <span className="ion-file-chip" key={f.name}>{f.url && <a href={f.url} target="_blank" rel="noreferrer" title={f.url} aria-label={"打开网页 "+f.name}><Globe size={13}/></a>}<button type="button" title={f.name} aria-label={"移除附件 "+f.name} disabled={loadingFiles}
+            onClick={() => setFiles(previous => previous.filter(other => other.name !== f.name))}>{!f.url && <FileText size={13}/>}<span>{f.name}</span><X size={12}/></button></span>)}
+        </div>}
         <label className="ion-input-label" htmlFor="rs-recall-input">Ask anything</label>
         <textarea id="rs-recall-input" role="searchbox" ref={bindField} rows={1} enterKeyHint="send"
           aria-invalid={tooLong || undefined} aria-describedby={tooLong ? "rs-query-limit" : undefined}
-          placeholder="Ask anything" value={draft} onChange={e => {
+          placeholder={files.length ? "在本机附件中查找…" : "Ask anything, @ to mention, / for actions"} value={draft} onChange={e => {
             if (phase) clearRequest();
             else if (result) setResult(undefined);
-            latestDraft.current = e.target.value; onDraft(e.target.value);
+            const value = e.target.value;
+            const previous = latestDraft.current;
+            const caret = e.target.selectionStart;
+            const trigger = value[caret - 1];
+            const native = e.nativeEvent as InputEvent;
+            if (!native.isComposing && !native.inputType?.startsWith("insertFrom") &&
+                value.length === previous.length + 1 && (trigger === "@" || trigger === "/") &&
+                (caret === 1 || /\s/.test(value[caret - 2]))) {
+              const rest = value.slice(0,caret-1) + value.slice(caret);
+              latestDraft.current = rest; onDraft(rest); setCatalogQuery("");
+              showMenu(trigger === "@" ? "mentions" : "actions",field.current);
+              return;
+            }
+            latestDraft.current = value; onDraft(value);
           }} onKeyDown={e => {
             if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
             e.preventDefault();
             if (!e.repeat) void submit();
           }}/>
         <div className="ion-compose-left">
+          <button type="button" ref={plusButton} className="ion-compose-tool" title="Composer options" aria-label="Composer options"
+            aria-haspopup="dialog" aria-expanded={popover === "options"} aria-controls={popover === "options" ? popoverId : undefined}
+            onClick={() => showMenu(popover === "options" ? null : "options",plusButton.current)}><Plus size={19} aria-hidden="true"/></button>
           {hasModelCatalog && activeModel && <button
             type="button"
             ref={modelButton}
             className="ion-model-trigger"
             data-testid="ion-model-trigger"
-            data-cloud={activeModel.mode === "openai"}
-            title={`当前 Agent：${activeModel.label}（${activeModel.badge}）`}
-            aria-label={`选择 Agent 模型：当前 ${activeModel.label}`}
+            data-cloud={mode === "openai"}
+            title={files.length ? "本机附件仅在浏览器中检索" : `当前 Agent：${activeModel.label}（${activeModel.badge}）`}
+            aria-label={`选择 Agent 模型：当前 ${files.length ? "Local" : activeModel.label}`}
             aria-haspopup="dialog"
             aria-expanded={popover === "models"}
             aria-controls={popover === "models" ? popoverId : undefined}
-            onClick={() => setPopover(popover === "models" ? null : "models")}
+            onClick={() => showMenu(popover === "models" ? null : "models",modelButton.current)}
           >
-            <Sparkles size={13} aria-hidden="true" />
-            <span>{activeModel.label}</span>
+            <Sparkles className="ion-spark" size={15} aria-hidden="true" />
+            <span>{files.length ? "Local" : activeModel.label}</span>
             <ChevronDown size={12} aria-hidden="true" />
           </button>}
-          <button type="button" ref={plusButton} className="ion-compose-tool" title="Composer options" aria-label="Composer options"
-            aria-haspopup="dialog" aria-expanded={popover === "options"} aria-controls={popover === "options" ? popoverId : undefined}
-            onClick={() => setPopover(popover === "options" ? null : "options")}><Plus size={19} aria-hidden="true"/></button>
+
         </div>
         <div className="ion-compose-actions">
+          {!dictating && <button type="button" className="ion-compose-tool" ref={toolbarMic} aria-label="Dictate"
+            aria-haspopup="dialog" aria-expanded={popover === "voice"} disabled={!voice.supported || !!phase}
+            title={voice.supported ? "Dictate" : "Browser dictation is not supported in this browser."}
+            onClick={() => showMenu(popover === "voice" ? null : "voice",toolbarMic.current)}><Mic size={17}/></button>}
           {dictating && <button type="button" className="ion-compose-tool" title="Stop dictation" aria-label="Stop dictation"
             disabled={voice.state === "stopping"} onClick={() => {voice.stop(); field.current?.focus({preventScroll:true});}}>
             <Square size={15} aria-hidden="true"/>
           </button>}
           <button type={phase ? "button" : "submit"} className="ion-send"
             title={phase ? "Stop" : "Send"} aria-label={phase ? "Stop" : "Send"}
-            data-testid="stream-recall-submit" disabled={!phase && (!query || tooLong || unavailable || dictating)}
+            data-testid="stream-recall-submit" disabled={!phase && (!query || tooLong || unavailable || dictating || loadingFiles)}
             onClick={e => { if (phase) {e.preventDefault(); cancel();} }}>
             {phase ? <Square size={14} fill="currentColor" aria-hidden="true"/> : <ArrowUp size={20} aria-hidden="true"/>}
           </button>
         </div>
       </div>
       {popover === "options" && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-options" role="dialog" aria-label="Composer options">
-        <button type="button" className="ion-option-button" disabled={!!phase || dictating}
-          onClick={() => {setCatalogQuery(""); setPopover("catalog");}}>
-          <Library size={17} aria-hidden="true"/>Browse local catalog
-        </button>
-        {articleScope && <button type="button" className="ion-outline-shortcut ion-option-button" disabled={!!phase || dictating}
+        <strong className="ion-menu-heading">添加上下文</strong>
+        <button type="button" className="ion-option-button" title="在本机查阅 Markdown、TXT 等文本文件" disabled={!!phase || loadingFiles} onClick={() => {setPopover(null); fileInput.current?.click();}}><Paperclip size={16}/>文件</button>
+        <button type="button" className="ion-option-button" title="选取文件夹中的非隐藏文本文件，最多 16 个" disabled={!!phase || loadingFiles} onClick={() => {setPopover(null); folderInput.current?.click();}}><FolderOpen size={16}/>文件夹</button>
+        <button type="button" className="ion-option-button" disabled={!!phase || dictating} onClick={() => {setCatalogQuery("");setPopover("mentions");}}><AtSign size={16}/>提及资料<kbd>@</kbd></button>
+        <button type="button" className="ion-option-button" disabled={dictating} onClick={() => setPopover("actions")}><Slash size={16}/>操作<kbd>/</kbd></button>
+        <button type="button" className="ion-option-button" disabled={!!phase || loadingFiles} onClick={() => setPopover("browser")}><Globe size={16}/>Browser · 网页</button>
+        <button type="button" className="ion-option-button" disabled={!!phase || loadingFiles} onClick={() => setPopover("drive")}><HardDrive size={16}/>Drive · 同步文件</button>
+        <button type="button" className="ion-option-button ion-browse" disabled={!!phase || dictating} aria-label="Browse local catalog" onClick={() => {setCatalogQuery("");setPopover("catalog");}}><Library size={16}/>浏览阅读库</button>
+      </div>}
+      {popover === "actions" && <div id={popoverId} ref={popoverPanel} className="ion-compose-popover ion-options" role="dialog" aria-label="操作">
+        <strong className="ion-menu-heading">操作</strong>
+        {articleScope && !files.length && <button type="button" className="ion-outline-shortcut ion-option-button" disabled={!!phase || dictating}
           onClick={() => { field.current?.focus({preventScroll:true}); void submit("这篇文章有哪些章节？"); }}>
           <ListTree size={17} aria-hidden="true"/>本文目录
         </button>}
-        {mode === "openai" && articleScope && hasSynthesisLink && <button type="button" className="ion-option-button" disabled={!!phase || dictating}
+        {mode === "openai" && articleScope && (!mention || mention.id === readerRef?.itemId && mention.versionId === readerRef?.versionId) && hasSynthesisLink && <button type="button" className="ion-option-button" disabled={!!phase || dictating}
           onClick={() => {onDraft("综合这篇报道和它引用的论文：各自提供了什么？放在一起能看出什么？"); setPopover(null); field.current?.focus();}}>
           <GitCompareArrows size={17} aria-hidden="true"/>跨文章综合
         </button>}
-        <button type="button" className="ion-option-button"
-          title={voice.supported ? "Dictate" : "Browser dictation is not supported in this browser."}
-          disabled={!voice.supported || !!phase || dictating} onClick={() => setPopover("voice")}>
-          <Mic size={17} aria-hidden="true"/>Dictate
-        </button>
         <label className="ion-select">回复方式
           <span>
             <select aria-label="回复方式" data-testid="stream-recall-profile" value={profile}
@@ -574,7 +697,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
         </label>
         {!hasModelCatalog && provider && <label className="ion-select">检索模式
           <span>
-            <select aria-label="检索模式" value={mode} aria-describedby={mode === "openai" ? "rs-transfer-notice" : undefined}
+            <select aria-label="检索模式" value={mode} disabled={!!files.length} aria-describedby={mode === "openai" ? "rs-cloud-disclosure" : undefined}
               onChange={e => {clearRequest(); setMode(e.target.value as Mode); onCloudSelected?.(e.target.value === "openai"); closePopover();}}>
               <option value="local">本地检索</option>
               <option value={provider}>{provider === "ollama" ? "本机模型 · Ollama" : "OpenAI 辅助检索"}</option>
@@ -582,10 +705,12 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
           </span>
         </label>}
       </div>}
+      {loadingFiles && <p role="status">正在读取本机文本…</p>}
       {dictating && <p role="status">{voice.state === "starting" ? "Starting microphone..." : voice.state === "stopping" ? "Finishing dictation..." : "Listening..."}</p>}
       {voice.error && <p role="alert">{voice.error}</p>}
       {tooLong && <p id="rs-query-limit" role="alert">查找最多 {queryLimit} 字。请缩短要找的片段。</p>}
-      {mode === "openai" && <p id="rs-transfer-notice">你的查询、同一版本的近期对话和公开试用资料摘录可能会发送给 OpenAI，并产生费用。不要填写私人信息。</p>}
+      {mode === "openai" && <button type="button" id="rs-cloud-disclosure" className="ion-cloud-disclosure" aria-controls={popover === "transfer" ? popoverId : undefined}
+        aria-expanded={popover === "transfer"} onClick={event => showMenu(popover === "transfer" ? null : "transfer",event.currentTarget)}>OpenAI · 公开资料可能外发并计费</button>}
     </form>
   </div>;
 }

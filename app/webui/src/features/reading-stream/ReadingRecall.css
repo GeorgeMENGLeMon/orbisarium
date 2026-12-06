@@ -110,14 +110,14 @@
 .ion-choices code { font-size: 12px; }
 
 .ion-compose {
-  --ion-target: 36px;
+  --ion-target: 30px;
   position: relative;
   box-sizing: border-box;
   width: 100%;
   max-width: var(--ion-message-width);
   min-width: 0;
   margin-inline: auto;
-  padding: 8px 16px max(16px,env(safe-area-inset-bottom));
+  padding: 6px 10px max(9px,env(safe-area-inset-bottom));
   background: var(--rs-page);
 }
 
@@ -126,10 +126,11 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 0 4px;
-  padding: 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  padding: 9px 9px 7px;
+  border: 1px solid var(--rs-line);
+  border-radius: 19px;
   background: var(--rs-wash);
+  box-shadow: 0 0 0 4px var(--rs-page), 0 0 0 5px var(--rs-fine), 0 3px 10px #0001;
 }
 .ion-compose .ion-conversation-toggle {
   display: inline-flex;
@@ -160,22 +161,22 @@
   width: 100%;
   grid-column: 1 / -1;
   min-width: 0;
-  min-height: 44px;
+  min-height: 42px;
   max-height: min(8em, max(44px, 24dvh));
-  padding: 5px 6px 8px;
+  padding: 3px 4px 7px;
   border: 0;
   background: transparent;
   color: var(--rs-ink);
   font: inherit;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 21px;
   field-sizing: content;
   overflow-y: auto;
   resize: none;
 }
 .ion-input-row textarea::placeholder { color: var(--rs-sub); }
 .ion-compose .ion-input-row textarea:focus-visible { outline:none; }
-.ion-input-row:has(textarea:focus-visible) { outline:1px solid var(--rs-sub); outline-offset:0; }
+.ion-input-row:has(textarea:focus-visible) { border-color:var(--rs-line); }
 .ion-compose .ion-send {
   display: grid;
   place-items: center;
@@ -219,7 +220,7 @@
 
 .ion-compose-left {
   grid-column: 1;
-  grid-row: 2;
+  grid-row: auto;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -229,12 +230,13 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 30px;
+  min-height: var(--ion-target);
   max-width: 170px;
-  padding: 2px 9px;
-  border: 1px solid var(--rs-line);
-  border-radius: 999px;
-  background: var(--rs-page);
+  min-width: 0;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: var(--rs-ink);
   font: inherit;
   font-size: 12.5px;
@@ -243,8 +245,7 @@
   cursor: pointer;
 }
 .ion-compose .ion-model-trigger[data-cloud="true"] {
-  border-color: color-mix(in srgb, var(--rs-blue) 45%, var(--rs-line));
-  color: var(--rs-blue);
+  color: var(--rs-ink);
 }
 .ion-compose .ion-model-trigger:is(:hover, [aria-expanded="true"]) {
   background: var(--rs-active);
@@ -257,7 +258,7 @@
 
 .ion-model-list {
   display: grid;
-  gap: 4px;
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -277,12 +278,9 @@
 .ion-compose .ion-model-option:not(:disabled):hover {
   background: var(--rs-active);
 }
-.ion-compose .ion-model-option[aria-pressed="true"] {
-  background: var(--rs-wash);
-  border-color: var(--rs-line);
-}
+.ion-compose .ion-model-option[aria-pressed="true"] { background: var(--rs-wash); }
 .ion-compose .ion-model-option:disabled {
-  opacity: 0.48;
+  opacity: 0.70;
   cursor: not-allowed;
 }
 .ion-model-option-head {
@@ -298,8 +296,52 @@
   border-radius: 4px;
   background: var(--rs-wash);
 }
+.ion-model-option-head small { margin-inline-start:auto; color:var(--rs-sub); font-size:10px; white-space:nowrap; }
 .ion-model-check { margin-inline-start: auto; color: var(--rs-blue); }
-.ion-model-option-desc { font-size: 11.5px; color: var(--rs-sub); line-height: 1.4; }
+.ion-model-option-head strong { font-weight: 550; }
+.ion-model-option-head > svg, .ion-option-button > svg { flex:none; }
+.ion-model-list .ion-model-check { margin-inline-start:auto; color:var(--rs-ink); }
+.ion-spark { color:var(--rs-blue); fill:var(--rs-wash); }
+.ion-compose .ion-model-menu .ion-choice-head { padding-inline:7px 2px; color:var(--rs-sub); }
+.ion-compose-popover .ion-choice-head > button { width:24px; height:24px; }
+.ion-compose .ion-model-option-head code { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ion-options .ion-menu-heading { padding:2px 8px; color:var(--rs-sub); font-weight:500; }
+.ion-options .ion-option-button kbd { margin-inline-start:auto; color:var(--rs-sub); font:inherit; }
+.ion-compose .ion-menu-detail,.ion-compose .ion-cloud-disclosure { color:var(--rs-sub); background:transparent; border:0; }
+.ion-compose .ion-menu-detail { width:100%; display:flex; align-items:center; gap:8px; padding:7px 8px; border-top:1px solid var(--rs-fine); text-align:start; }
+.ion-menu-detail svg:last-child { margin-inline-start:auto; }
+.ion-compose .ion-cloud-disclosure { display:block; margin:6px 4px 0 auto; padding:1px 2px; font:inherit; font-size:11px; line-height:1.3; cursor:pointer; }
+.ion-compose .ion-attached { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:4px; max-height:76px; overflow:auto; padding-bottom:4px; }
+.ion-compose .ion-attached button { min-width:0; max-width:min(200px,100%); display:flex; align-items:center; gap:4px; padding:3px 6px; border:1px solid var(--rs-line); background:var(--rs-page); color:var(--rs-ink); border-radius:6px; font-size:12px; }
+.ion-attached button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ion-attached button svg { flex:none; }
+.ion-transfer p { padding:4px 7px; }
+.ion-usage { margin:2px 6px 5px; }
+.ion-usage > div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:5px 0; }
+.ion-usage dt { color:var(--rs-sub); }
+.ion-usage dd { margin:0; font-variant-numeric:tabular-nums; }
+.ion-compose .ion-file-chip { display:inline-flex; align-items:center; max-width:min(200px,100%); }
+.ion-file-chip a { color:var(--rs-blue); padding:5px 3px; }
+.ion-context-picker { padding:10px; }
+.ion-context-picker label { color:var(--rs-sub); }
+.ion-context-picker textarea { width:100%; box-sizing:border-box; padding:6px 8px; border:1px solid var(--rs-line); border-radius:5px; background:var(--rs-wash); color:var(--rs-ink); font:inherit; resize:vertical; }
+.ion-context-picker p { font-size:12px; padding:4px 0; color:var(--rs-sub); }
+.ion-context-picker .ion-picker-primary { align-self:flex-end; display:inline-flex; align-items:center; gap:5px; padding:6px 10px; min-height:30px; color:var(--rs-page); background:var(--rs-ink); border:0; border-radius:6px; font:inherit; cursor:pointer; }
+.ion-context-picker .ion-picker-primary:disabled { opacity:.5; }
+
+.ion-compose-popover .ion-options { width:min(188px,calc(100% - 16px)); }
+.ion-compose-popover .ion-option-button { font-size:13px; }
+.ion-compose-popover input { font:inherit; }
+.ion-compose .ion-options { gap:1px; }
+.ion-compose .ion-input-row > textarea::placeholder { text-overflow:ellipsis; }
+.rs-app[data-theme="dark"] .ion-compose { --ion-menu: #171719; --ion-entry: #1c1c1f; --ion-border: #3e3e44; }
+@media (prefers-color-scheme:dark) {
+  .rs-app[data-theme="system"] .ion-compose { --ion-menu: #171719; --ion-entry: #1c1c1f; --ion-border: #3e3e44; }
+}
+.ion-compose .ion-input-row { background:var(--ion-entry,var(--rs-wash)); border-color:var(--ion-border,var(--rs-line)); }
+.ion-compose .ion-compose-popover { background:var(--ion-menu,var(--rs-page)); border-color:var(--ion-border,var(--rs-line)); }
+
+
 
 .ion-tool-trace {
   margin-top: 8px;
@@ -328,7 +370,7 @@
 .ion-tool-trace li code { font-size: 10.5px; }
 .ion-tool-trace li span { opacity: 0.75; }
 
-.ion-compose-actions { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 2px; }
+.ion-compose-actions { grid-column: 2; grid-row: auto; display: flex; align-items: center; gap: 2px; }
 .ion-compose .ion-compose-tool {
   display: grid; place-items: center; flex: none;
   width: var(--ion-target); height: var(--ion-target);
@@ -339,13 +381,13 @@
 .ion-compose-tool:disabled { opacity: .5; cursor: not-allowed; }
 .ion-compose-popover {
   position: absolute; z-index: 3;
-  inset-inline: 16px; bottom: calc(100% - 4px);
-  display: flex; flex-direction: column; gap: 8px;
+  left: 12px; bottom: 54px;
+  display: flex; flex-direction: column; gap: 5px;
   box-sizing: border-box; min-width: 0;
   max-height: min(360px, 48dvh); overflow-y: auto;
-  padding: 10px; border: 1px solid var(--rs-line); border-radius: 8px;
+  width: min(310px,calc(100% - 16px)); padding: 6px; border: 1px solid var(--rs-line); border-radius: 10px;
   background: var(--rs-page); color: var(--rs-ink);
-  box-shadow: 0 4px 16px #0002;
+  box-shadow: 0 8px 28px #0003, 0 2px 5px #0001;
   font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
 }
 .ion-compose-popover > strong, .ion-compose-popover .ion-choice-head strong { font-size: 13px; font-weight: 600; }
@@ -389,7 +431,7 @@
   .ion-compose { padding-bottom: 2px; }
 }
 @media (pointer: coarse) {
-  .ion-compose { --ion-target: 44px; }
+.ion-compose { --ion-target: 40px; }
   .ion-compose-popover > input { font-size: 16px; }
   .ion-transcript .recall-outline button { min-height: 44px; }
   .ion-choice-head button { width: 44px; height: 44px; }

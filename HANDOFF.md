@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-06 21:10（CST）**
+> 最后更新于 2026-12-06。
 
 ## 1. 当前首要目标与硬截止时间
 
@@ -37,6 +37,8 @@
 5. **[本机收工后 · 交课后]** 把公开仓 `swe-report/` 里的 DOCX/PDF 替换为脱敏封面并推送。
 
 ## 4. 已验证的测试与环境基线（2026-12-06）
+
+阅读台交互更新在 `cloud/20261206-reading-graph-composer`。从仓库根目录运行 `./orbi-run`，在 Library → 关系图谱拖动节点，点击实体后的引文可跳回保存版本。阅读文章时打开 Ion 可以拖动分隔线，输入框支持 `@` 提及资料、`/` 选择操作。详细范围记录在[当前能力](app/docs/context/current-progress.md#current-state)。
 
 - `demo/tests/test_course_preview.py`（11）+ `demo/tests/test_workbench_reading_loop.py`（7）：**18 passed**
 - `app/tests/test_agent_runtime.py`（6）+ `app/tests/test_workbench_reading_loop.py`（7）+ `app/tests/test_reading_note_tool.py`（9）+ `app/tests/test_reading_stream_agent.py`（43）+ `app/tests/test_research_application.py`（19）：**84 passed**

@@ -49,6 +49,7 @@ from getinfo.workbench.agent_tools import (
 from getinfo.workbench.editorial_editor import SaveCopy
 from getinfo.workbench.ingest import Article
 from getinfo.workbench.kernel_scoring import score_stream_items
+from getinfo.workbench.reading_graph_entities import edition_entity_graph
 from getinfo.workbench.reading_library import PRESET_PATH as LIBRARY_PRESET_PATH
 from getinfo.workbench.reading_library import install_routes as install_library_routes
 from getinfo.workbench.reading_navigation import ReadingExample, install_open_tool, resolve_open
@@ -787,6 +788,13 @@ def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]
             ),
             "citation": edge.get("citation"),
         })
+
+    # Cited technologies and concepts are derived from the active local versions.
+    by_url = {item["url"].rstrip("/"): item for item in stream.items if item.get("url")}
+    edition_items = {spec["key"]: by_url.get(spec["url"].rstrip("/")) for spec in PORTABLE_SOURCES}
+    topic_nodes, topic_edges = edition_entity_graph(edition_items, publisher_id_by_name)
+    nodes.update(topic_nodes)
+    edges.extend(topic_edges)
 
     # 3. Watched Library people & organizations (Lilian Weng, Steph Ango, + user-added)
     openai_pub = publisher_id_by_name.get("OpenAI Developers")

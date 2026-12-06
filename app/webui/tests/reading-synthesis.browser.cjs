@@ -29,8 +29,10 @@ async function run() {
     await page.getByTestId("stream-agent").click();
     const options = page.getByRole("button",{name:"Composer options"});
     await options.click();
+    await page.getByRole("button",{name:/操作/}).click();
     await page.getByRole("combobox",{name:"检索模式"}).selectOption("openai");
     await options.click();
+    await page.getByRole("button",{name:/操作/}).click();
     await page.getByRole("button",{name:"跨文章综合",exact:true}).click();
     const prompt = page.getByRole("searchbox");
     await expect(prompt).toHaveValue(/^综合这篇报道和它引用的论文/);

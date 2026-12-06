@@ -259,7 +259,7 @@ function InspectorBody(props: Props) {
   const { tab, item, onClose, libraryOnly } = props;
   const fallbackDrafts = useRef(new Map<string,string>());
   const group = useId();
-  if (tab === "agent") return <IonWorkspace scope={JSON.stringify([item.id,item.versionId,libraryOnly])}
+  if (tab === "agent") return <IonWorkspace title={libraryOnly ? "Library" : item.title} scope={JSON.stringify([item.id,item.versionId,libraryOnly])}
     source={!libraryOnly && <CoReadingSource key={JSON.stringify([item.id,item.versionId])} item={item}/>}
     dialogue={props.recall} onClose={onClose}
     tools={!libraryOnly && <div className="colleague-tools">

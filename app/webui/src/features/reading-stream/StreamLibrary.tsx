@@ -163,7 +163,7 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
   const label = (id: string) => nodes.get(id)?.label ?? items.get(id)?.title ?? id;
   const articleCount = (count: number) => `${count} ${count === 1 ? "article" : "articles"}`;
 
-  return <section className="rs-library" lang="en" aria-labelledby={group + "title"} onKeyDown={event => {
+  return <section className="rs-library" data-view-mode={viewMode} lang="en" aria-labelledby={group + "title"} onKeyDown={event => {
     if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
     event.preventDefault(); event.stopPropagation();
     if (addMode) { if (!savingProfile) cancelAdd(); }
@@ -171,15 +171,15 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
   }}>
     <header className="rs-library-header">
       <h2 id={group + "title"}>Library</h2>
-      <span className="rs-library-count" role="status">
+      {viewMode === "directory" && <span className="rs-library-count" role="status">
         {terms.length ? `${visible.length} of ${entities.length} entities` : `${entities.length} ${entities.length === 1 ? "entity" : "entities"}`}
-      </span>
+      </span>}
       <div className="rs-library-view-switch" role="group" aria-label="Library 视图切换">
         <button type="button" aria-pressed={viewMode === "directory"} onClick={() => setViewMode("directory")}>档案列表</button>
         <button type="button" data-testid="library-graph-tab" aria-pressed={viewMode === "graph"} onClick={() => {
           const derived = activeEntity?.type === "stream" ? activeEntity.node.id
             : activeEntity?.type === "profile" ? activeEntity.profile.id : undefined;
-          if (!graphCenterId && derived) setGraphCenterId(derived);
+          if (derived) setGraphCenterId(derived);
           setAddMode(null);
           setViewMode("graph");
         }}><Network size={14} aria-hidden="true" />关系图谱</button>
@@ -198,6 +198,17 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
     {viewMode === "graph" ? <div className="rs-library-graph-stage">
       <EntityGraphCanvas
         initialCenterId={graphCenterId}
+        items={data.items}
+        profileIds={new Set(entities.map(entity => entity.type === "profile" ? entity.profile.id : entity.node.id))}
+        onOpenProfile={id => {
+          const found = entities.find(entity => (entity.type === "profile" ? entity.profile.id : entity.node.id) === id);
+          if (!found) return;
+          focusSavedProfile.current = found.type === "profile";
+          setEditingChannel(false);
+          setQuery("");
+          setSelectedId(found.id);
+          setViewMode("directory");
+        }}
         onOpenArticle={(itemId, sectionId, versionId, quote) => { onOpen(itemId, sectionId, versionId, quote); }}
       />
     </div> : <div className="rs-library-body" data-adding={Boolean(addMode)} data-profile={activeEntity?.type === "profile"}>
