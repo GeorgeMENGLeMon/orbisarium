@@ -9,6 +9,7 @@ import shutil
 import argparse
 import re
 import os
+import zipfile
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
@@ -75,14 +76,17 @@ def spacing(ppr):
 
 
 def insert_field(p, code):
-    r = p.add_run()
-    r._r.append(elem("fldChar", fldCharType="begin"))
+    r1 = p.add_run()
+    r1._r.append(elem("fldChar", fldCharType="begin"))
+    r2 = p.add_run()
     instr = elem("instrText")
     instr.set("{http://www.w3.org/XML/1998/namespace}space","preserve")
     instr.text = " "+code+" "
-    r._r.append(instr)
-    r._r.append(elem("fldChar", fldCharType="separate"))
-    r._r.append(elem("fldChar", fldCharType="end"))
+    r2._r.append(instr)
+    r3 = p.add_run()
+    r3._r.append(elem("fldChar", fldCharType="separate"))
+    r4 = p.add_run()
+    r4._r.append(elem("fldChar", fldCharType="end"))
 
 
 def get_style(name):
@@ -126,6 +130,32 @@ for p in doc.paragraphs:
     pf.first_line_indent=Pt(0)
 
 if args.team_wps:
+    # Align all cover metadata rows uniformly across WPS, Word, and LibreOffice.
+    meta_rows = [
+        (13, "课程名称：", "软件工程"),
+        (14, "专业班级：", values[14]),
+        (15, "组　　名：", values[15]),
+        (24, "指导教师：", values[24]),
+        (25, "报告日期：", values[25]),
+    ]
+    for idx, lbl, val in meta_rows:
+        p=doc.paragraphs[idx]
+        p.clear()
+        pr=p._p.get_or_add_pPr()
+        for el in pr.xpath("./w:ind|./w:tabs|./w:rPr"):
+            pr.remove(el)
+        f=p.paragraph_format
+        f.left_indent=Cm(3.18)
+        f.first_line_indent=Pt(0)
+        f.space_before=Pt(4 if idx==24 else 2)
+        f.space_after=Pt(2)
+        for stop in (6.15,12.6):
+            f.tab_stops.add_tab_stop(Cm(stop))
+        r_lbl=p.add_run(lbl+"\t")
+        face(r_lbl,SONG,14,True)
+        r_val=p.add_run(" "+val+"\t\u00a0")
+        face(r_val,SONG,14,False)
+        r_val.underline=True
     # Match the course example: one underlined ID row followed by one name row.
     for idx in range(16,24):
         p=doc.paragraphs[idx]
@@ -138,7 +168,7 @@ if args.team_wps:
         f.first_line_indent=Pt(0)
         f.space_before=Pt(3 if idx%2==0 else 0)
         f.space_after=Pt(1)
-        for stop in (6.15,7.9,12.05):
+        for stop in (6.15,7.9,12.6):
             f.tab_stops.add_tab_stop(Cm(stop))
         label=p.add_run(("同组成员：" if idx==16 else "")+"\t")
         face(label,SONG,14,True)
@@ -151,12 +181,13 @@ if args.team_wps:
 normal=get_style("Normal")
 face(normal,SONG,12)
 n=normal.paragraph_format
-n.line_spacing=1.5
 n.space_after=Pt(0)
 n.space_before=Pt(0)
 n.first_line_indent=Pt(24)
 n.widow_control=True
-spacing(normal._element.get_or_add_pPr())
+n_ppr=normal._element.get_or_add_pPr()
+set_prop(n_ppr,"spacing",before=0,after=0,line=440,lineRule="atLeast")
+spacing(n_ppr)
 for lvl,pt in [(1,18),(2,14),(3,12)]:
     s=get_style(f"Heading {lvl}")
     face(s,HEI,pt,True)
@@ -175,9 +206,9 @@ for level in (1,2,3):
     if s is None: s=get_style(toc_name)
     face(s,SONG,12,level==1)
     s.paragraph_format.first_line_indent=Pt(0)
-    s.paragraph_format.space_after=Pt(1 if args.team_wps else 4)
-    s.paragraph_format.left_indent=Pt(12*(level-1))
-    s.paragraph_format.line_spacing=Pt(15) if args.team_wps else 1.5
+    s.paragraph_format.space_after=Pt(2 if args.team_wps else 4)
+    s.paragraph_format.left_indent=Pt(14*(level-1))
+    s.paragraph_format.line_spacing=Pt(18) if args.team_wps else 1.5
     if args.team_wps:
         spacing(s._element.get_or_add_pPr())
 for name,east,pt in [("Course Caption",HEI,12),("Course Table",SONG,10.5)]:
@@ -213,7 +244,19 @@ s.base_style=get_style("Heading 1")
 set_prop(s._element.get_or_add_pPr(),"outlineLvl",val=9)
 p=doc.add_paragraph("目　录",s)
 p.paragraph_format.page_break_before=True
-insert_field(doc.add_paragraph(),r'TOC \o "1-2" \h \z \u' if args.team_wps else r'TOC \o "1-3" \h \z \u')
+toc_sdt=elem("sdt")
+toc_sdt_pr=elem("sdtPr")
+toc_docpart=elem("docPartObj")
+toc_docpart.append(elem("docPartGallery",val="Table of Contents"))
+toc_docpart.append(elem("docPartUnique"))
+toc_sdt_pr.append(toc_docpart)
+toc_sdt.append(toc_sdt_pr)
+toc_content=elem("sdtContent")
+toc_p_el=elem("p")
+toc_sdt.append(toc_content)
+toc_content.append(toc_p_el)
+end.addprevious(toc_sdt)
+insert_field(Paragraph(toc_p_el,doc._body),r'TOC \o "1-2" \h \z \u' if args.team_wps else r'TOC \o "1-3" \h \z \u')
 separator=doc.add_paragraph()
 if args.team_wps:
     separator.paragraph_format.space_before=Pt(0)
@@ -338,6 +381,37 @@ with TemporaryDirectory() as tmp:
     source=re.sub(r'<a id="ref-(\d+)"></a>(?:\[\1\]|〔\1〕)\s*',r'[〔\1〕]{#ref-\1} ',source)
     subprocess.run(["pandoc","-f","markdown-implicit_figures","--highlight-style=kate","-o",str(path)],input=source, text=True,cwd=SRC.parent,check=True)
     body=Document(path)
+    num_fmt={}
+    num_start={}
+    with zipfile.ZipFile(path) as bz:
+        if "word/numbering.xml" in bz.namelist():
+            nroot=etree.fromstring(bz.read("word/numbering.xml"))
+            abs_fmt={}
+            abs_start={}
+            for an in nroot.findall(qn("w:abstractNum")):
+                aid=an.get(qn("w:abstractNumId"))
+                lvl0=an.find(qn("w:lvl"))
+                if aid is not None and lvl0 is not None:
+                    nf=lvl0.find(qn("w:numFmt"))
+                    st_el=lvl0.find(qn("w:start"))
+                    if nf is not None:
+                        abs_fmt[aid]=nf.get(qn("w:val"))
+                    if st_el is not None and (st_el.get(qn("w:val")) or "").isdigit():
+                        abs_start[aid]=int(st_el.get(qn("w:val")))
+            for nm in nroot.findall(qn("w:num")):
+                nid=nm.get(qn("w:numId"))
+                aid_el=nm.find(qn("w:abstractNumId"))
+                if nid is not None and aid_el is not None:
+                    aid=aid_el.get(qn("w:val"))
+                    num_fmt[nid]=abs_fmt.get(aid,"bullet")
+                    start_val=abs_start.get(aid,1)
+                    lov=nm.find(qn("w:lvlOverride"))
+                    if lov is not None:
+                        so=lov.find(qn("w:startOverride"))
+                        if so is not None and (so.get(qn("w:val")) or "").isdigit():
+                            start_val=int(so.get(qn("w:val")))
+                    num_start[nid]=start_val
+    list_counters={}
     tok_styles={}
     for st_el in body.styles._element.findall(qn("w:style")):
         if st_el.get(qn("w:type"))!="character":
@@ -422,9 +496,7 @@ with TemporaryDirectory() as tmp:
                 if p.text.strip()=="参考资料":
                     in_refs=True
                 if lvl==1:
-                    p.paragraph_format.page_break_before=not first and not (args.team_wps and p.text.startswith(("6　","附录")))
-                    if args.team_wps and p.text.startswith("附录"):
-                        p.paragraph_format.space_before=Pt(18)
+                    p.paragraph_format.page_break_before=not first
                     first=False
             elif copy.xpath(".//wp:inline"):
                 pf=p.paragraph_format
@@ -456,22 +528,52 @@ with TemporaryDirectory() as tmp:
                     raise ValueError("请在Markdown图像的方括号中填写图题")
                 next_node=node.getnext()
                 if next_node is None or next_node.tag!=qn("w:p") or Paragraph(next_node,body._body).text!=title:
-                    figcap(doc.add_paragraph(title))
+                    cp_p=doc.add_paragraph(title)
+                    figcap(cp_p)
+                    cp_p.paragraph_format.space_after=Pt(10)
             elif node.getprevious() is not None and node.getprevious().xpath(".//wp:inline/wp:docPr[@descr]") and p.text==node.getprevious().xpath(".//wp:inline/wp:docPr")[0].get("descr"):
                 figcap(p)
+                p.paragraph_format.space_after=Pt(10)
             elif name=="TableCaption" or p.text.startswith("表2-1") or (args.team_wps and p.text.startswith("表") and p.text[1:2].isdigit()):
                 figcap(p)
+                p.paragraph_format.space_before=Pt(10)
+                p.paragraph_format.space_after=Pt(4)
                 p.paragraph_format.keep_with_next=True
             else:
                 # Enforce formal academic body typography: never bold normal prose.
                 strip_run_bold(copy)
-                if copy.find("w:pPr/w:numPr",copy.nsmap) is not None:
-                    p.paragraph_format.first_line_indent=Pt(0)
+                num_pr=copy.find("w:pPr/w:numPr",copy.nsmap)
+                if num_pr is not None:
+                    nid_el=num_pr.find(qn("w:numId"))
+                    nid=nid_el.get(qn("w:val")) if nid_el is not None else ""
+                    num_pr.getparent().remove(num_pr)
+                    if num_fmt.get(nid)=="decimal":
+                        if nid not in list_counters:
+                            list_counters[nid]=num_start.get(nid,1)
+                        else:
+                            list_counters[nid]+=1
+                        marker=f"{list_counters[nid]}. "
+                    else:
+                        marker="•  "
+                    mr=elem("r")
+                    mrpr=elem("rPr")
+                    set_prop(mrpr,"rFonts",ascii=LATIN,hAnsi=LATIN,cs=LATIN,eastAsia=SONG)
+                    set_prop(mrpr,"color",val="111111")
+                    mr.append(mrpr)
+                    mt=elem("t")
+                    mt.set("{http://www.w3.org/XML/1998/namespace}space","preserve")
+                    mt.text=marker
+                    mr.append(mt)
+                    ppr_el=copy.find(qn("w:pPr"))
+                    copy.insert(1 if ppr_el is not None else 0,mr)
+                    p.paragraph_format.left_indent=Pt(24)
+                    p.paragraph_format.first_line_indent=Pt(-18)
                 elif in_refs and p.text.strip().startswith(("[", "〔")):
                     p.paragraph_format.left_indent=Pt(24)
                     p.paragraph_format.first_line_indent=Pt(-24)
                     p.paragraph_format.line_spacing=1.25
                     p.paragraph_format.space_after=Pt(2)
+                    p.alignment=WD_ALIGN_PARAGRAPH.LEFT
                     for r_el in copy.iter(qn("w:r")):
                         rpr=r_el.find(qn("w:rPr"))
                         if rpr is None:
@@ -485,6 +587,8 @@ with TemporaryDirectory() as tmp:
                         set_prop(rpr,"sz",val=21)
                         set_prop(rpr,"szCs",val=21)
                         set_prop(rpr,"u",val="none")
+                if not in_refs and any(len(tok)>=24 for tok in re.findall(r"[A-Za-z0-9_./:{}-]+",p.text)):
+                    p.alignment=WD_ALIGN_PARAGRAPH.LEFT
         else:
             flush_code()
             end.addprevious(copy)
@@ -552,7 +656,7 @@ for i,sec in enumerate(doc.sections):
 doc.core_properties.author="Orbisarium课程项目组"
 doc.core_properties.last_modified_by="Orbisarium课程项目组"
 doc.core_properties.title="Orbisarium课程报告排版校样"
-set_prop(doc.settings._element,"updateFields",val="false")
+set_prop(doc.settings._element,"updateFields",val="true")
 if args.team_wps:
     if OUT.exists():
         raise SystemExit("输出目录已有同名DOCX。请使用空目录，避免覆盖组员填写的学号或审阅。")

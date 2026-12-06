@@ -6,6 +6,7 @@
 import argparse
 from copy import deepcopy
 from hashlib import sha256
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -64,8 +65,11 @@ def main():
                 _,_,w,h=svg.attrib["viewBox"].split()
                 html=d/(f.stem+".html"); pdf=d/(f.stem+".pdf")
                 html.write_text(f'<meta charset="utf-8"><style>@page{{size:{w}px {h}px;margin:0}}html,body{{margin:0}}svg{{display:block}}</style>'+render_svg)
-                subprocess.run([args.browser,"--headless","--no-first-run","--disable-extensions","--disable-background-networking",
-                    "--no-pdf-header-footer","--user-data-dir="+str(d/"chrome"),"--print-to-pdf="+str(pdf),html.as_uri()],
+                chrome_cmd = [args.browser,"--headless","--no-first-run","--disable-extensions","--disable-background-networking",
+                    "--no-pdf-header-footer","--user-data-dir="+str(d/"chrome"),"--print-to-pdf="+str(pdf)]
+                if os.name == "posix" and Path("/proc").is_dir():
+                    chrome_cmd.insert(1, "--no-sandbox")
+                subprocess.run([*chrome_cmd, html.as_uri()],
                     stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,check=True,timeout=45)
                 with pymupdf.open(pdf) as doc:
                     if len(doc)!=1: raise ValueError(f"插图跨页：{f.name}")
