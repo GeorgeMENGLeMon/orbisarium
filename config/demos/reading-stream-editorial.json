@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "report",
+    "title": "Agent 快在哪里？把一次调查的等待拆开看",
+    "publishedAt": "2026-12-05",
+    "sections": [
+      {"heading": "值班工程师等的不是一个答案", "body": "一条告警来了。OpenAI 的工程师写的是一条取证路径：先对照日志、指标和部署记录，提出能够检验的解释，再把改动交给人批准。改完，还得回到观测系统看服务是否真的恢复。这里少等一分钟，可能是因为更早找到了关键记录，不一定是模型生成得更快。"},
+      {"heading": "硬件数据回答的是另一个问题", "body": "Azure 的 Cobalt 200 公告给出一个窄得多、也更容易测量的结果：在微软自己的基准中，AI Agent 工具执行类负载相对 Cobalt 100 的最高性能为 1.5 倍。它说的是一类负载的上限，不是工程师从接警到恢复的时间。两篇文章不是彼此的独立验证。"},
+      {"heading": "放在一起，才知道该测哪一段", "body": "我们的判断：先把「更快」拆成等数据、运行工具、判断证据、等待批准和核对结果。工具如果只占总时间的一小部分，即使提速，整场调查也未必有可感知的改善。反过来，跳过批准或减少取证让计时更好看，并不是调查变好了。"},
+      {"heading": "仍缺一条证据", "body": "两位发布者都没有用同一组事故、同一套证据和同一项恢复标准做这个端到端比较。因此，我们能提出一个要测的问题，但不能说 Cobalt 200 已经加快了 OpenAI 文中那次调查。"}
+    ],
+    "sources": [
+      {"key":"openai","versionId":"source_document_version_3c3e1d5e6616e782da0ecd736b749fde","quote":"a human approver should be the gatekeeper and authorize the solution","label":"OpenAI：改动获批后仍要核对恢复信号"},
+      {"key":"azure","versionId":"source_document_version_e11233a8a73f8fc88e888306257af113","quote":"up to 1.5 times for AI agent tool execution workloads","label":"Azure：上限对应工具执行负载"}
+    ]
+  },
+  {
+    "kind": "idea",
+    "title": "把查过的证据留下，下一次真的可以少读吗？",
+    "publishedAt": "2026-12-05",
+    "sections": [
+      {"heading":"这个念头从哪里来","body":"Workspace Models 的作者把一部分昂贵的视觉语言模型工作前移到训练阶段，让机器人在行动时使用较轻的记忆表示。OpenAI 的值班流程却提醒我们：上次的解释，不能替代这次的恢复证据。这两个场景放在一起，提出了一个属于阅读台的问题：能否复用上次在哪里找到证据，而不把上次相信的结论也一起复用？"},
+      {"heading":"一次能做完的小尝试","body":"选一篇确实有两次发布的公告。第一轮读完只保留三样：来源版本、有关段落和当时尚未解决的问题。第二轮给同一个人新公告，让他分别从空白和这份索引开始，比一比多久能找到修订，同时记录是否还误引旧数字。先在少量材料上做，不需要新模型。"},
+      {"heading":"什么结果会让我放弃它","body":"这是编辑提出的假设，不是机器人论文在研究工作台上的实验结果。如果拿着索引的人更快，却更容易忽略反例或沿用旧数值，这种记忆就不值得默认打开。当前未做这项对照，也没有观察到节省时间。"}
+    ],
+    "sources":[
+      {"key":"paper","versionId":"source_document_version_28d76254f53b1a644e1056d0297cbe94","quote":"computationally intensive VLM queries are made during train-time","label":"论文：把高开销操作移到训练阶段"},
+      {"key":"openai","versionId":"source_document_version_3c3e1d5e6616e782da0ecd736b749fde","quote":"verify recovery signals across the same sources","label":"OpenAI：仍要回到证据源核对结果"}
+    ]
+  }
+]

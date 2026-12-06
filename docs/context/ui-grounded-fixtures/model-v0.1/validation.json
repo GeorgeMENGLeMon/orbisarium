@@ -1,0 +1,38 @@
+{
+  "contractVersion": "ui-read.v0.1",
+  "status": "passed",
+  "preparedOn": "2026-10-05",
+  "checks": [
+    {
+      "datasetClass": "grounded",
+      "sourcePointerChecks": 453,
+      "objects": 39,
+      "assertionRevisions": 32,
+      "factualRevisions": 1,
+      "signals": 22,
+      "evidenceReferences": 1,
+      "questions": 0,
+      "threads": 0,
+      "searchCases": 2,
+      "neighborhoodCases": 3
+    },
+    {
+      "datasetClass": "synthetic",
+      "sourcePointerChecks": 78,
+      "objects": 6,
+      "assertionRevisions": 7,
+      "factualRevisions": 6,
+      "signals": 1,
+      "evidenceReferences": 6,
+      "questions": 2,
+      "threads": 2,
+      "searchCases": 0,
+      "neighborhoodCases": 2
+    }
+  ],
+  "runtimeDatabaseOpened": false,
+  "runtimeImplementationVerified": false,
+  "figmaVisualsChanged": false,
+  "externalPrimaryScope": "Manual metadata/abstract check; not experiment replication",
+  "validatedOn": "2026-10-06"
+}

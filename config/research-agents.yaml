@@ -3,8 +3,8 @@
     "cpa_primary": {
       "adapter": "cpa",
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
-      "api_style": "auto",
+      "model": "gpt-6.1-sol",
+      "api_style": "responses",
       "reasoning_tier": "xhigh",
       "reasoning_effort": "xhigh",
       "context_tokens": 200000,
@@ -76,16 +76,23 @@
     "cpa_chatgpt": {
       "env": "GETINFO_CPA_MODEL",
       "models": {
-        "gpt-5.6-sol": {
+        "gpt-6.1-sol": {
           "reasoning_tier": "xhigh",
           "reasoning_effort": "xhigh",
           "context_tokens": 200000,
           "tools": [],
           "vision_input": false
         },
-        "gpt-5.6": {
-          "reasoning_tier": "high",
-          "reasoning_effort": "high",
+        "gpt-6-luna": {
+          "reasoning_tier": "xhigh",
+          "reasoning_effort": "max",
+          "context_tokens": 200000,
+          "tools": [],
+          "vision_input": false
+        },
+        "gpt-5.6-sol": {
+          "reasoning_tier": "xhigh",
+          "reasoning_effort": "xhigh",
           "context_tokens": 200000,
           "tools": [],
           "vision_input": false
@@ -111,27 +118,6 @@
           "tools": [],
           "vision_input": false
         },
-        "gpt-5.4": {
-          "reasoning_tier": "high",
-          "reasoning_effort": "high",
-          "context_tokens": 200000,
-          "tools": [],
-          "vision_input": false
-        },
-        "gpt-5.4-2026-03-05": {
-          "reasoning_tier": "high",
-          "reasoning_effort": "high",
-          "context_tokens": 200000,
-          "tools": [],
-          "vision_input": false
-        },
-        "gpt-5.4-mini": {
-          "reasoning_tier": "mid",
-          "reasoning_effort": "high",
-          "context_tokens": 200000,
-          "tools": [],
-          "vision_input": false
-        },
         "gpt-5.3-codex-spark": {
           "reasoning_tier": "mid",
           "reasoning_effort": "high",
@@ -150,9 +136,12 @@
     }
   },
   "model_usage_policy": {
-    "research_default_model": "gpt-5.6-sol",
+    "research_default_model": "gpt-6.1-sol",
     "research_reasoning_efforts": ["high", "xhigh", "max"],
     "model_reasoning_ranges": {
+      "gpt-6.1-sol": {"minimum": "medium", "maximum": "xhigh"},
+      "gpt-6-sol": {"minimum": "medium", "maximum": "xhigh"},
+      "gpt-6-luna": {"minimum": "max", "maximum": "max"},
       "gpt-5.6-sol": {"minimum": "medium", "maximum": "xhigh"},
       "gpt-5.6-terra": {"minimum": "high", "maximum": "xhigh"},
       "gpt-5.6-luna": {"minimum": "max", "maximum": "max"},
@@ -170,7 +159,7 @@
       "test_failure_debug_agent",
       "trace_debug_agent"
     ],
-    "mechanical_models": ["gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.4-mini"]
+    "mechanical_models": ["gpt-6-luna", "gpt-5.6-terra", "gpt-5.6-luna"]
   },
   "egress_policy": {
     "public": {
@@ -220,15 +209,15 @@
     "capability_route": "basic_json",
     "provider": "cpa_chatgpt",
     "provider_chain": ["cpa_chatgpt", "deepseek", "gemini_api_key", "vertex_gemini", "codex"],
-    "model": "gpt-5.6-sol",
+    "model": "gpt-6.1-sol",
     "models": {
-      "cpa_chatgpt": "gpt-5.6-sol",
+      "cpa_chatgpt": "gpt-6.1-sol",
       "deepseek": "deepseek-v4-pro",
       "gemini_api_key": "gemini-2.5-pro",
       "vertex_gemini": "gemini-3.5-flash",
       "codex": "gpt-5.6-sol"
     },
-    "api_style": "auto",
+    "api_style": "responses",
     "timeout": 180
   },
   "workflow_policy": {
@@ -427,7 +416,7 @@
   "agents": {
     "source_coverage_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "capabilities": {
         "reasoning_tier": "high",
         "context_tokens": 200000,
@@ -435,26 +424,26 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 180
     },
     "paper_research_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "people_graph_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "platform_product_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "capabilities": {
         "reasoning_tier": "high",
         "context_tokens": 200000,
@@ -462,12 +451,12 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 210
     },
     "community_signal_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "capabilities": {
         "reasoning_tier": "high",
         "context_tokens": 200000,
@@ -475,44 +464,44 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 180
     },
     "market_finance_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "teaching_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "skeptical_qa_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 210
     },
     "synthesis_forecast_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "target_radar_synthesis_agent": {
       "capability_route": "basic_json",
       "provider": "cpa_chatgpt",
       "provider_chain": ["cpa_chatgpt"],
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 900
     },
     "target_radar_public_review_agent": {
@@ -525,226 +514,226 @@
     },
     "record_research_invention_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 600
     },
     "lab_strategy_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "paper_lineage_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "reproduction_planner_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "insight_mining_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "deep_loop_synthesis_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "exploration_planner_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "research_problem_reframer_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "novelty_gap_miner_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "method_transfer_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "experiment_designer_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "implementation_architect_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "scientific_skeptic_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "personal_research_advisor_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "exploration_critic": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 210
     },
     "exploration_synthesizer": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "critic_orchestrator_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "agent_output_quality_critic": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "child_workflow_orchestrator": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "final_synthesis_critic": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "expert_lens_orchestrator": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "neutral_frontier_researcher_baseline": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "expert_lens_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "expert_lens_cross_debate_critic": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 360
     },
     "research_do_orchestrator_agent": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 360
     },
     "research_do_source_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "research_do_paper_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "research_do_graph_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "research_do_invention_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "research_do_build_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "xhigh",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 300
     },
     "research_do_learning_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "research_do_forecast_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6.1-sol",
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 240
     },
     "runtime_debug_agent": {
@@ -758,7 +747,7 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 180
     },
     "collector_debug_agent": {
@@ -772,7 +761,7 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 180
     },
     "test_failure_debug_agent": {
@@ -786,7 +775,7 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 180
     },
     "trace_debug_agent": {
@@ -800,20 +789,20 @@
         "vision_input": false
       },
       "reasoning_effort": "high",
-      "api_style": "auto",
+      "api_style": "responses",
       "timeout": 180
     },
     "mid_extraction_worker": {
       "provider": "cpa_chatgpt",
-      "model": "gpt-5.6-sol",
+      "model": "gpt-6-luna",
       "capabilities": {
         "reasoning_tier": "mid",
         "context_tokens": 200000,
         "tools": [],
         "vision_input": false
       },
-      "reasoning_effort": "high",
-      "api_style": "auto",
+      "reasoning_effort": "max",
+      "api_style": "responses",
       "timeout": 180
     },
     "gemini_external_research_reviewer": {

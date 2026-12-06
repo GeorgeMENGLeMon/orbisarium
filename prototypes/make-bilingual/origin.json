@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "upstreamRepository": "https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype",
+  "upstreamCommit": "3fa2d6a69906bacbe331e616407b04198f38743e",
+  "status": "PROTOTYPE_DERIVATIVE_WITH_OPT_IN_LOCAL_WORKPAD_NOT_NEW_APPROVED_VISUAL_BASELINE",
+  "originalSource": "Retained unchanged; derivative provides bilingual UI, static interaction preview, and explicit model-free local reading/notes mode.",
+  "sharedCanonicalResources": [
+    {
+      "path": "docs/contracts/ui-read-model-v0.1.ts",
+      "sha256": "37cb526eca92ffd3bdb75b4c66f6734c912f77b6cce6bd4a12c7ae81f68dd120"
+    },
+    {
+      "path": "docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json",
+      "sha256": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489"
+    },
+    {
+      "path": "webui/src/api/workbench.ts",
+      "sha256": "508c7a55b368e36442a946e217c5573e4eb8645a9d959075ebd5d516a1fadd03"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/App.tsx",
+      "upstreamSha256": "c40ebbd93fbe0797ba06c4e3609ffce69362294533369f0ec34c2a7740c24ee9",
+      "derivedSha256": "f3ebaa86b0cef7485f18d1ebc1e64f71cc4df4c803e99f261e5537ff6df9d117"
+    },
+    {
+      "path": "src/components/library/LibraryColumn.tsx",
+      "upstreamSha256": "0ed3e5a078ba765c6a62a823dd61e48528157cfbc29d53300edf8392afd01e42",
+      "derivedSha256": "2f5231fa712b840e5ab5f6d7975f4db2e54574d1ba5ef08f731e034dafa5f104"
+    },
+    {
+      "path": "src/components/library/LibraryGraph.tsx",
+      "upstreamSha256": "3b6188feb4eb33610e15c67c25cd0016e54cddaa42b70b9db898e08ec1fbe129",
+      "derivedSha256": "7a30bf061a83fade7b3467a3076ed8dc238f1691eac80dd5eebf7d050d0ada46"
+    },
+    {
+      "path": "src/components/library/LibraryList.tsx",
+      "upstreamSha256": "b92da6a9500d936061fd6f423a4beb0106e5b390150116f55505d1fa0a1adfc2",
+      "derivedSha256": "cdbf92ee0a86cbee01d1a671a83514c687b92e491fd42a9a3953613c5c4ff53d"
+    },
+    {
+      "path": "src/components/library/LibrarySearchResults.tsx",
+      "upstreamSha256": "100fea4881b2d4ddd482b49055be7a2e4d51ad9d86ae073dc2527e3180269031",
+      "derivedSha256": "e4af3f05e8d0db875ca74ee0534025da1e518ce469435d56d4391808b028014b"
+    },
+    {
+      "path": "src/components/library/TargetContext.tsx",
+      "upstreamSha256": "d872a50700ba6700f8611d6652d122a553a72fd4538775d8d81247f0fb5cbeab",
+      "derivedSha256": "30ef91c5d52edfaee1071395c91c35e654abc24ef8d784dba995ef05142ae6c2"
+    },
+    {
+      "path": "src/components/library/TargetProfile.tsx",
+      "upstreamSha256": "52443a662a433a4d0a9090eacf05b83c259c6f38859573ea95d85afb586f1b3c",
+      "derivedSha256": "ac9c981248acfda322939dd000dda7e44004c96de5fdb2e900b9d0ab480136f7"
+    },
+    {
+      "path": "src/components/operations/OperationsDrawer.tsx",
+      "upstreamSha256": "7d15decd217827e630d41f6f10ebb63f6bea068975651ccb719acd0bb871e0e0",
+      "derivedSha256": "441ad1ce6d31ec12ad80c48b22ae1e77c33f591572f4459c706578b5b4ec75d8"
+    },
+    {
+      "path": "src/components/partner/ResearchPartner.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "48b66c2f159ffd0fbce3e59adb5eae1283be8ebd0bd21df427bb43a6638593b5"
+    },
+    {
+      "path": "src/components/partner/currentContext.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "ece1ea592833785a3b27ffed57d7583890289d75cb9767502f8972af21e48b46"
+    },
+    {
+      "path": "src/components/partner/taskModel.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "9121bc340ebbabbb2d5c50f55974743c29dec983e40675e8c53b9eab043e648f"
+    },
+    {
+      "path": "src/components/reader/AnnotationToolbar.tsx",
+      "upstreamSha256": "5b7b09d53ea30ea24083e66460dc3e7bbc1fbdd79b67b444b34bae92436642fc",
+      "derivedSha256": "97ab3b5ff5cafb94f6dacc0eceafedb8b611e4bf4f23db06b501677917ad1538"
+    },
+    {
+      "path": "src/components/reader/EvidenceInspector.tsx",
+      "upstreamSha256": "f4bc62fd71e4926ac232e1c2b89ce38adc9cc2df41ac49ef5f7cf3588432ef20",
+      "derivedSha256": "a4b9802f0be1ab4212ecca9eaa88dfece3b9988b4b23e6ea6e01a4ed634bfecd"
+    },
+    {
+      "path": "src/components/reader/Reader.tsx",
+      "upstreamSha256": "74c0eeefdcef03020820c220390c6cbcdd287d70f175257d31d667960e095960",
+      "derivedSha256": "68a704ec3944d40f6052f184613bad6037193f776ec0a672d43938e73455108e"
+    },
+    {
+      "path": "src/components/reader/ReaderContextRail.tsx",
+      "upstreamSha256": "40dffdbead8061b4da65de2b4f7df33fbabfda70b86cd25fa0e72e533743178b",
+      "derivedSha256": "c616690aa550eb58c7a7fb3807c0dd81818885dc4da42b73e0db3b3280e10b23"
+    },
+    {
+      "path": "src/components/reader/SourceExcerptReader.tsx",
+      "upstreamSha256": "362070ef012281930c36e32e732ad0397c8d26f5a1f19688aec26cfde3600235",
+      "derivedSha256": "55beac755709689d823d4fbe1dd4ce90382997a682063904d6ac8820ae90ce69"
+    },
+    {
+      "path": "src/components/shell/Icons.tsx",
+      "upstreamSha256": "b576b97eb2e7b094ce045acfdcb064c626f3411df39772c751cce7a8e8ca910c",
+      "derivedSha256": "b576b97eb2e7b094ce045acfdcb064c626f3411df39772c751cce7a8e8ca910c"
+    },
+    {
+      "path": "src/components/shell/NavRail.tsx",
+      "upstreamSha256": "71758120340af042efe8d1fde9e49f0b1ce996c406ea627e114136c3f8000a09",
+      "derivedSha256": "6a04e4e94799b01daaedb70c25bb703786c790fb649ad8af043be2c243c8a3f3"
+    },
+    {
+      "path": "src/components/shell/ResizeDivider.tsx",
+      "upstreamSha256": "3e108bdc29deff56c42d7f80041da6d13c2145900d21f4fa5997d3e05bb4f63b",
+      "derivedSha256": "828f7ebc9fbae2ecee25a5a5908a50b5f652345c8c537f4cca7a88bacf5658ff"
+    },
+    {
+      "path": "src/components/shell/ScopedSearch.tsx",
+      "upstreamSha256": "2f8dad5656724ed4c649cbc3446303e7551c8fc46e0605878bb69b3d1b12238c",
+      "derivedSha256": "2c0eb40b0ec205f4535d90448ad90347b58546b4271856fe3b4764389392492c"
+    },
+    {
+      "path": "src/components/stream/FocusSelector.tsx",
+      "upstreamSha256": "a9384eb7c0d4011cd0cbc0cd907f1ad34cfbda0e203460a4cf0d52fc2cc5e310",
+      "derivedSha256": "291dbfaf91e5248c00013ea442dcc0fe8aab021a2240df4fdd8e94622a666e24"
+    },
+    {
+      "path": "src/components/stream/StreamColumn.tsx",
+      "upstreamSha256": "916a2031b11d0cf637ead7175d6b7ab2e6dd834bca5feefe4a67631b424e43e7",
+      "derivedSha256": "118d2c7c1be05eae954979f45119fbed6eb77d25f5b5e0e76fb3e24f8113c76a"
+    },
+    {
+      "path": "src/components/stream/StreamEvent.tsx",
+      "upstreamSha256": "2324f347333859991dd0dcca2edffa1e14f2042a349b0b39850ace8303cc0ef1",
+      "derivedSha256": "c14ae95f7e6716ac8fbcddced3756bd440418ef9ccab332612d4e004b1bf2401"
+    },
+    {
+      "path": "src/components/stream/StreamTimeline.tsx",
+      "upstreamSha256": "9dcd2ee79364c06c377efc2428ea0fdd7f9d6b85f52ce4587713bcda8ca839f7",
+      "derivedSha256": "1683774087041b7a5b085324f52cba4e19f658ecaf25ac7a43b0c7218713b43a"
+    },
+    {
+      "path": "src/contracts/ui-read-model-v0.1.ts",
+      "upstreamSha256": "37cb526eca92ffd3bdb75b4c66f6734c912f77b6cce6bd4a12c7ae81f68dd120",
+      "derivedSha256": "05cbef09007b84787882a032cd982aff6608ff0d6e34e55d4e9b7f48607b4864"
+    },
+    {
+      "path": "src/data/groundedStream.ts",
+      "upstreamSha256": "e7ebf6920510e89959609e7b61ed728f7757526bc406bd0b78775bd75993ebf9",
+      "derivedSha256": "e7ebf6920510e89959609e7b61ed728f7757526bc406bd0b78775bd75993ebf9"
+    },
+    {
+      "path": "src/data/readFixtureAdapter.ts",
+      "upstreamSha256": "b2f560c1ce97337d740caefa6c380c57187d40c73062e111895b77d07e8b48c3",
+      "derivedSha256": "675163f6a47b090f1ec713ac4e8b374bcf830be2c0172316af1f56dc452e1492"
+    },
+    {
+      "path": "src/hooks/usePaneResize.ts",
+      "upstreamSha256": "779bd0a16b6ff7f2306b2f7fe9b2e44a0c78d00440e08566cdf05a517df89cbb",
+      "derivedSha256": "779bd0a16b6ff7f2306b2f7fe9b2e44a0c78d00440e08566cdf05a517df89cbb"
+    },
+    {
+      "path": "src/i18n/I18n.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "65d8098ed9dbff616b48c573360e5402083d435c48447244335648b33c6ccb20"
+    },
+    {
+      "path": "src/i18n/locale.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "ef14932056931005c7ab0a373843b3ea38085275fdfd32441a9fd2db02de3806"
+    },
+    {
+      "path": "src/i18n/messages.json",
+      "upstreamSha256": null,
+      "derivedSha256": "e05b12b9183a38586845bf7b5145ab39d8cc6df9bd960e9357a53c3c9d27ed63"
+    },
+    {
+      "path": "src/index.css",
+      "upstreamSha256": "925f3ee34489ba109def711227f43c09445fb62af6a484e19638233b9cef3739",
+      "derivedSha256": "aa7e0c43b80227770ee1569891615fc8df8d5dbf386a8911342556443f6b20ff"
+    },
+    {
+      "path": "src/local/LocalPartner.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "539ee274f832531f16b0575fbfa4906a5fcd8ee03adbe325e3b1c9c3b58fe2c5"
+    },
+    {
+      "path": "src/local/LocalReader.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "83a0dcacab9e23f101b3c72d4738ba0114e9e8a43e936fd00b3056a08ed709ae"
+    },
+    {
+      "path": "src/local/LocalState.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "42ae122781854ff4b8c5c79f62829ee6df4b7bd24eed57a812dddad568b98177"
+    },
+    {
+      "path": "src/local/LocalWorkspace.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "924776e97cc15c151a8bcbb23ba07010e96013bfdba4faa6e098f280841a8a62"
+    },
+    {
+      "path": "src/local/Markdown.tsx",
+      "upstreamSha256": null,
+      "derivedSha256": "c8ce70d7b9eeb7a46636778e43a53a11f32832ba655b940470d01f6abf0c6e8b"
+    },
+    {
+      "path": "src/local/api.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "015adb02d893e3e6130ab1e3d128492c4f9e8a30e7fc0d2853b7f1a11060fc7a"
+    },
+    {
+      "path": "src/local/model.ts",
+      "upstreamSha256": null,
+      "derivedSha256": "9683577e60be65fac8db39d4e9099620506d84426a3f6ad95087c22e340d607c"
+    },
+    {
+      "path": "src/main.tsx",
+      "upstreamSha256": "5f49dce6e6cc4b5d678cf529ef892af0ab7dfa6afb300b11ad559224019b8b05",
+      "derivedSha256": "5f49dce6e6cc4b5d678cf529ef892af0ab7dfa6afb300b11ad559224019b8b05"
+    },
+    {
+      "path": "src/state/AppState.tsx",
+      "upstreamSha256": "d1bc6443124987edded09dbc78316e78fcec90c4df90a41064a6357f4cfdc0a8",
+      "derivedSha256": "d1bc6443124987edded09dbc78316e78fcec90c4df90a41064a6357f4cfdc0a8"
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "upstreamSha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "derivedSha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    }
+  ]
+}

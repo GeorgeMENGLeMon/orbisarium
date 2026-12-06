@@ -3,14 +3,17 @@ import { Plus, Search, X } from "lucide-react";
 import type { Timeline } from "../../api/workbench";
 
 type Props = {
+  instant?: boolean;
   entities: Timeline["entities"];
   selected: string[];
   onChange: (ids: string[]) => void;
 };
 
-export function FocusLens({ entities, selected, onChange }: Props) {
+export function FocusLens({ entities, selected, onChange, instant = false }: Props) {
   const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState<string[]>([]);
+  const [pending, setPending] = useState<string[]>([]);
+  const draft = instant ? selected : pending;
+  const setDraft = instant ? onChange : setPending;
   const [query, setQuery] = useState("");
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -25,7 +28,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
     trigger.current?.focus();
   }
   function show() {
-    setDraft(selected);
+    setPending(selected);
     setQuery("");
     setOpen(true);
   }
@@ -171,7 +174,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
               {!options.length && <p className="muted">No matching targets</p>}
             </div>
           </section>
-          <footer>
+          {!instant && <footer>
             <button className="command-button" onClick={dismiss}>
               Cancel
             </button>
@@ -184,7 +187,7 @@ export function FocusLens({ entities, selected, onChange }: Props) {
             >
               Apply Focus
             </button>
-          </footer>
+          </footer>}
         </div>
       )}
     </div>

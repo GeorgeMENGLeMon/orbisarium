@@ -45,3 +45,5 @@ _private-backups/
 *.pgdump
 *.bundle
 *.private.*
+# The frontend may be linked to an installed dependency directory in a worktree.
+/webui/node_modules

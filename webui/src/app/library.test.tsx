@@ -57,6 +57,7 @@ test("Library has a distinct loading failure and allows a retry", async () => {
   render(<App client={client} />);
   await screen.findByText("3 items");
   fireEvent.click(screen.getByRole("button", { name: "Library" }));
+  fireEvent.click(screen.getByRole("button", { name: "Directory" }));
   await screen.findByText("Offline library");
   fireEvent.click(screen.getByRole("button", { name: "Retry Library" }));
   await waitFor(() =>

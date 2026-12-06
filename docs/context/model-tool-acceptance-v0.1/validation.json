@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "model-tool-acceptance-validation.v0.1",
+  "validatedOn": "2026-10-07",
+  "timezone": "Asia/Shanghai",
+  "scope": "Real CPA acceptance and bounded runtime repairs; not production readiness",
+  "acceptance": {
+    "configuredCPA": "FAIL",
+    "configuredModel": "gpt-5.4-mini",
+    "configuredFailure": "HTTP 502: unknown provider for model gpt-5.4-mini",
+    "explicitCPAReference": "PARTIAL",
+    "referenceModel": "gpt-5.6-sol",
+    "referenceProtocolCapabilities": "PASS",
+    "completeResearchWorkflow": "FAIL",
+    "libraryFailureRecovery": "PARTIAL",
+    "realModelProposal": "NOT_DEMONSTRATED",
+    "realModelApprovalPause": "NOT_DEMONSTRATED",
+    "noAdditionalModelCallsAfterApprovalFailure": true
+  },
+  "validation": {
+    "status": "PASS",
+    "doesNotOverrideAcceptanceVerdict": true,
+    "tests": {
+      "fullBackend": {
+        "passed": 2684,
+        "skipped": 41,
+        "note": "Includes existing optional skips and two SDK modules skipped in the base environment."
+      },
+      "isolatedSDKAcceptanceAndRegression": {
+        "passed": 21,
+        "agentsSDK": "0.23.1",
+        "openaiSDK": "3.24.0"
+      },
+      "applicationToolsReadAPI": {"passed": 32},
+      "offlineReadSlice": {"passed": 36},
+      "existingFixtures": {"passed": 80},
+      "countsAreIndependentRunsNotAdditive": true
+    },
+    "typeChecks": {
+      "strictExistingDesignExportContract": "PASS",
+      "sevenActualASGIReadResponses": "PASS",
+      "frontendTypecheckWithoutFrontendChanges": "PASS",
+      "pythonCompilation": "PASS"
+    },
+    "deterministicExport": {
+      "status": "PASS",
+      "replayedFromSavedReceiptsWithoutNetwork": true,
+      "agentRunFixtureBytes": 21158,
+      "sha256": {
+        "agent-run-fixture.json": "a97e0f0febe31f74b63b17eb6830129a3390824c091387bc5eea24ab7e95a3a7",
+        "model-runtime-capabilities.json": "d28942d28648458b95c54c2965bfbdeeee99b45165c92e1f452cd2e1c3db0abf"
+      }
+    },
+    "provenance": {
+      "resolvedSourcePointers": 10,
+      "evidenceResourcesCheckedAgainstIsolatedGroundedImport": 1,
+      "danglingEvidenceRefs": 0,
+      "groundedSyntheticSeparation": "PASS"
+    },
+    "sanitization": {
+      "savedRunJSONFilesChecked": 20,
+      "forbiddenPrivateFields": 0,
+      "actualCredentialMatches": 0,
+      "repositoryChangedFilesCredentialMatches": 0,
+      "hiddenChainOfThoughtPersisted": false,
+      "externalSDKTracingEnabled": false
+    },
+    "documentation": {
+      "relativeLinksChecked": 7,
+      "brokenRelativeLinks": 0,
+      "note": "Full run receipts are ignored local artifacts; compact exports are repository files."
+    },
+    "diffWhitespaceCheck": "PASS"
+  },
+  "protectedState": {
+    "workbenchDatabase": {
+      "beforeSHA256": "c28d94bae388fd8050bd97ed672d3b2770f970c0f5c66a94b4a64feb2e6649f2",
+      "afterSHA256": "c28d94bae388fd8050bd97ed672d3b2770f970c0f5c66a94b4a64feb2e6649f2",
+      "unchanged": true
+    },
+    "frozenDesignBundle": {
+      "beforeSHA256": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+      "afterSHA256": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+      "unchanged": true
+    },
+    "canonicalDomainStateUnchanged": true,
+    "noAutoApproval": true,
+    "noDomainContractFrontendFigmaMigrationOrProductionConfigChanges": true,
+    "noMonitoringCollectorsOrTimersStarted": true
+  },
+  "repositoryFiles": {
+    "new": [
+      "src/getinfo/ai_tools/cpa_runtime.py",
+      "scripts/research_model_tool_acceptance.py",
+      "scripts/export_model_tool_acceptance.py",
+      "tests/test_cpa_tool_acceptance.py",
+      "docs/context/model-tool-acceptance-v0.1/README.md",
+      "docs/context/model-tool-acceptance-v0.1/agent-run-fixture.json",
+      "docs/context/model-tool-acceptance-v0.1/model-runtime-capabilities.json",
+      "docs/context/model-tool-acceptance-v0.1/validation.json"
+    ],
+    "modified": [
+      "src/getinfo/ai_tools/sdk_agent.py",
+      "tests/test_research_agent_sdk.py"
+    ],
+    "excluded": [
+      "credentials",
+      "isolated run databases",
+      "ignored full run artifacts",
+      "raw gateway logs",
+      "caches and local SDK environment"
+    ]
+  },
+  "commitOrPushPerformed": false
+}

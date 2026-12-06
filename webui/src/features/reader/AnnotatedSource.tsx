@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, Highlighter, StickyNote, X } from "lucide-react";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { SourceMarkup } from "./SourceMarkup";
+import { unavailableAnnotation } from "./sourceMarkupPolicy";
 import type {
   AnnotationInput,
   AnnotationList,
@@ -53,10 +53,16 @@ export function AnnotatedSource({
   entry,
   client,
   onError,
+  onOpenEvent,
+  onReady,
+  readOnly = false,
 }: {
   entry: ReaderEntry;
   client: WorkbenchClient;
   onError: (reason: unknown) => void;
+  onOpenEvent?: (id: string) => void;
+  onReady?: (entry: ReaderEntry) => void;
+  readOnly?: boolean;
 }) {
   const surface = useRef<HTMLDivElement>(null);
   const [list, setList] = useState<AnnotationList>({
@@ -72,16 +78,17 @@ export function AnnotatedSource({
   const [rects, setRects] = useState<Rect[]>([]);
   const key = `${entry.id}:${entry.versionId}:${entry.bodyHash}`;
   const activeKey = useRef(key);
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     const expected = key;
     client
       .annotations(entry.id)
       .then((result) => {
-        if (activeKey.current === expected) setList(result);
+        if (activeKey.current === expected) { setList(result); setLoadedFor(expected); }
       })
       .catch((reason) => {
-        if (activeKey.current === expected) onError(reason);
+        if (activeKey.current === expected) { onError(reason); setLoadedFor(expected); }
       });
   }, [client, entry.id, key, onError]);
   useLayoutEffect(() => {
@@ -92,6 +99,9 @@ export function AnnotatedSource({
     setSelectionMessage("");
     reload();
   }, [key, reload]);
+  useLayoutEffect(() => {
+    if (loadedFor === key) onReady?.(entry);
+  }, [loadedFor, key, onReady, entry]);
 
   const redraw = useCallback(() => {
     const root = surface.current;
@@ -131,7 +141,7 @@ export function AnnotatedSource({
       window.removeEventListener("resize", redraw);
       scroller?.removeEventListener("scroll", redraw);
     };
-  }, [redraw, entry.body]);
+  }, [redraw, entry.body, selectionMessage]);
 
   function capture() {
     if (!entry.bodyHash) return;
@@ -140,6 +150,15 @@ export function AnnotatedSource({
     const range = selection.getRangeAt(0);
     const root = surface.current;
     if (!root?.contains(range.commonAncestorContainer)) return;
+    const elementFor = (node: Node) => node.nodeType === Node.ELEMENT_NODE
+      ? node as Element : node.parentElement;
+    if ([range.startContainer, range.endContainer].some(node =>
+      elementFor(node)?.closest("[data-annotation-block], [data-annotation-disabled]")
+        ?.hasAttribute("data-annotation-disabled"))) {
+      setPending(null);
+      setSelectionMessage(unavailableAnnotation);
+      return;
+    }
     const start = (
       range.startContainer.nodeType === Node.ELEMENT_NODE
         ? (range.startContainer as Element)
@@ -221,20 +240,6 @@ export function AnnotatedSource({
     }
   }
 
-  function annotatable(tag: "p" | "h2" | "h3") {
-    return ({ node, children, ...props }: any) => {
-      const id = node?.position?.start?.line;
-      const TagName = tag as string;
-      return (
-        <TagName
-          {...props}
-          data-annotation-block={id ? `line:${id}` : undefined}
-        >
-          {children}
-        </TagName>
-      );
-    };
-  }
   return (
     <div
       className="annotation-surface"
@@ -268,31 +273,9 @@ export function AnnotatedSource({
         ))}
       </div>
       <div className="prose">
-        <Markdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            p: annotatable("p"),
-            h2: annotatable("h2"),
-            h3: annotatable("h3"),
-            a: (props) => <a {...props} target="_blank" rel="noreferrer" />,
-            img: ({ alt, src }) => (
-              <span className="image-reference">
-                {alt || "Source illustration"}
-                {src?.startsWith("http") && (
-                  <>
-                    {" "}
-                    ·{" "}
-                    <a href={src} target="_blank" rel="noreferrer">
-                      View image
-                    </a>
-                  </>
-                )}
-              </span>
-            ),
-          }}
-        >
-          {entry.body}
-        </Markdown>
+        <SourceMarkup body={entry.body} title={entry.title} sourceUrl={entry.sourceUrl} onOpenEvent={onOpenEvent}
+          metadata={{ publishedAt: entry.publishedAt, author: entry.author,
+            protectedBlocks: new Set(list.active.map(annotation => annotation.blockId)) }} />
       </div>
       {pending && (
         <div
@@ -304,7 +287,7 @@ export function AnnotatedSource({
           {!noteOpen ? (
             <>
               <button
-                disabled={saving}
+                disabled={saving || readOnly}
                 aria-label="Highlight selection"
                 title="Highlight selection"
                 onMouseDown={(e) => e.preventDefault()}
@@ -313,7 +296,7 @@ export function AnnotatedSource({
                 <Highlighter size={15} /> Highlight
               </button>
               <button
-                disabled={saving}
+                disabled={saving || readOnly}
                 aria-label="Add note to selection"
                 title="Add note"
                 onMouseDown={(e) => e.preventDefault()}
@@ -365,6 +348,7 @@ export function AnnotatedSource({
                 <small>{annotation.quoteText}</small>
                 <p>{annotation.note}</p>
                 <button
+                  disabled={readOnly}
                   onClick={() =>
                     client
                       .deleteAnnotation(annotation.id)

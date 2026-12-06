@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1780" width="2000" height="1780" role="img" aria-label="CacheSmith · Decision rules · Classic Paper refined teaching version"><title>CacheSmith · Decision rules · Classic Paper refined teaching version</title><desc>Original content and proportional typography retained. Colors and arrow geometry are adapted. Architecture follows Figure 6; decision is synthesized from section 5 and Algorithm 1.</desc><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V8" stroke="#111111" stroke-width="1" /></pattern><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#111111" /></pattern></defs><rect width="100%" height="100%" fill="white" />
+<g data-object="scheduler_lane">
+<rect x="20" y="20" width="565" height="1730" rx="12" fill="#ECF3FA" stroke="#7C848C" stroke-width="1.6" />
+</g>
+<g data-object="scheduler_lane_title">
+<text x="302.5" y="65.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="32" fill="#111111" font-weight="600">Scheduler · Algorithm 1</text>
+</g>
+<g data-object="planner_lane">
+<rect x="720" y="20" width="565" height="1730" rx="12" fill="#ECF3FA" stroke="#7C848C" stroke-width="1.6" />
+</g>
+<g data-object="planner_lane_title">
+<text x="1002.5" y="65.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="32" fill="#111111" font-weight="600">Planner · §5.1</text>
+</g>
+<g data-object="runtime_lane">
+<rect x="1420" y="20" width="560" height="1730" rx="12" fill="#ECF3FA" stroke="#7C848C" stroke-width="1.6" />
+</g>
+<g data-object="runtime_lane_title">
+<text x="1700.0" y="65.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="32" fill="#111111" font-weight="600">Runtime · §5.3</text>
+</g>
+<g data-object="queue_input">
+<rect x="65" y="120" width="475" height="96" rx="12" fill="#CFE3CF" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="168.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Queue Q; KV capacity M</text>
+</g>
+<g data-object="buckets">
+<rect x="65" y="270" width="475" height="96" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="302.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">FormBuckets(Q)</text>
+<text x="302.5" y="333.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Deadline + context length</text>
+</g>
+<g data-object="candidates">
+<rect x="65" y="420" width="475" height="125" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="450.78" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">For each candidate C (urgent first):</text>
+<text x="302.5" y="482.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">BestBudget(C) → (b, k)</text>
+<text x="302.5" y="514.22" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">k counts in-band requests</text>
+</g>
+<g data-object="all_in_band">
+<polygon points="302.5,605 540,660.0 302.5,715 65,660.0" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="660.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">k = |Q|?</text>
+</g>
+<g data-object="best_candidate">
+<rect x="65" y="800" width="475" height="112" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="840.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Otherwise, after candidate search:</text>
+<text x="302.5" y="871.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">retain (C, b, k) with largest k</text>
+</g>
+<g data-object="burst">
+<polygon points="302.5,990 540,1050.0 302.5,1110 65,1050.0" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="1034.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Any bucket:</text>
+<text x="302.5" y="1065.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Context(β) &gt; M?</text>
+</g>
+<g data-object="widen">
+<rect x="65" y="1190" width="475" height="130" rx="12" fill="#CFE3CF" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="1223.28" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Try partial KV allocation:</text>
+<text x="302.5" y="1255.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Widen(C) → (C′, ℓ)</text>
+<text x="302.5" y="1286.72" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">BestBudget(C′) → (b′, k′)</text>
+</g>
+<g data-object="improves">
+<polygon points="302.5,1390 540,1440.0 302.5,1490 65,1440.0" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="1440.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">k′ &gt; k?</text>
+</g>
+<g data-object="batch_output">
+<rect x="65" y="1590" width="475" height="105" rx="12" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="302.5" y="1626.64" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Output (C, b, ℓ)</text>
+<text x="302.5" y="1658.36" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Full resident window: ℓ = L</text>
+</g>
+<g data-object="planner_input">
+<rect x="765" y="120" width="475" height="96" rx="12" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="168.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Batch C + granted budget b</text>
+</g>
+<g data-object="band_gate">
+<polygon points="1002.5,270 1240,330.0 1002.5,390 765,330.0" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="314.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Budget b within</text>
+<text x="1002.5" y="345.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">profiled band?</text>
+</g>
+<g data-object="default_config">
+<rect x="765" y="455" width="475" height="110" rx="12" fill="#ffffff" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="494.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Outside band: bypass optimization</text>
+<text x="1002.5" y="525.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Use static default configuration</text>
+</g>
+<g data-object="signal">
+<rect x="765" y="650" width="475" height="130" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="683.28" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Initial WarmUp (w ≥ 1)</text>
+<text x="1002.5" y="715.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">QCI normalized entropy H</text>
+<text x="1002.5" y="746.72" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">H &gt; θ: KV-dev; otherwise QCI</text>
+</g>
+<g data-object="batch_signal">
+<rect x="765" y="840" width="475" height="96" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="872.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Choose batch-majority signal S</text>
+<text x="1002.5" y="903.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Batch runs layers in lockstep</text>
+</g>
+<g data-object="rank_depth">
+<rect x="765" y="1010" width="475" height="120" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="1038.28" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Compare candidate rank depths</text>
+<text x="1002.5" y="1070.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Profiled demand → expected</text>
+<text x="1002.5" y="1101.72" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">quality-gate passing probability</text>
+</g>
+<g data-object="split">
+<rect x="765" y="1200" width="475" height="120" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="1228.28" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Choose (w, p) split + feasible r</text>
+<text x="1002.5" y="1260.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Compute / KV-transfer overlap</text>
+<text x="1002.5" y="1291.72" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">within granted TTFT budget</text>
+</g>
+<g data-object="coverage">
+<rect x="765" y="1380" width="475" height="120" rx="12" fill="#CFE3CF" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="1408.28" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Allocate coverage across requests</text>
+<text x="1002.5" y="1440.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Transfer tokens only while total</text>
+<text x="1002.5" y="1471.72" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">expected passing count improves</text>
+</g>
+<g data-object="config">
+<rect x="765" y="1590" width="475" height="105" rx="12" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="1002.5" y="1626.64" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Output configuration (S, w, p, r)</text>
+<text x="1002.5" y="1658.36" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">r may differ across requests</text>
+</g>
+<g data-object="runtime_profile">
+<rect x="1465" y="120" width="475" height="110" rx="12" fill="#BED8EF" stroke="#454b50" stroke-width="2" />
+<text x="1702.5" y="159.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Offline profiles</text>
+<text x="1702.5" y="190.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Compute cost + KV transfer cost</text>
+</g>
+<g data-object="runtime_config">
+<rect x="1465" y="420" width="475" height="100" rx="12" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="1702.5" y="454.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Receive (S, w, p, r)</text>
+<text x="1702.5" y="485.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">and KV window ℓ</text>
+</g>
+<g data-object="warmup">
+<rect x="1465" y="650" width="475" height="96" rx="12" fill="#BED8EF" stroke="#454b50" stroke-width="2" />
+<rect x="1469" y="655" width="9" height="86" fill="url(#hatch)" data-decoration="phase-pattern" /><text x="1702.5" y="682.14" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">WarmUp: full prefill</text>
+<text x="1702.5" y="713.86" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">No reused-KV transfer</text>
+</g>
+<g data-object="probe">
+<rect x="1465" y="840" width="475" height="105" rx="12" fill="#CFE3CF" stroke="#454b50" stroke-width="2" />
+<text x="1702.5" y="876.64" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Probe: load target-layer cached KV</text>
+<text x="1702.5" y="908.36" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Read selection signals</text>
+</g>
+<g data-object="patch">
+<rect x="1465" y="1030" width="475" height="105" rx="12" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<rect x="1469" y="1035" width="9" height="95" fill="url(#dots)" data-decoration="phase-pattern" /><text x="1702.5" y="1066.64" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Patch: recompute selected tokens</text>
+<text x="1702.5" y="1098.36" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Load only reused tokens</text>
+</g>
+<g data-object="monitor_rule">
+<polygon points="1702.5,1230 1940,1305.0 1702.5,1380 1465,1305.0" fill="#F0C7A6" stroke="#454b50" stroke-width="2" />
+<text x="1702.5" y="1273.28" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111" font-weight="600">Monitor execution</text>
+<text x="1702.5" y="1305.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111" font-weight="600">Latency drift risks</text>
+<text x="1702.5" y="1336.72" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111" font-weight="600">budget violation?</text>
+</g>
+<g data-object="replan">
+<rect x="1465" y="1450" width="475" height="105" rx="12" fill="#DDD0EC" stroke="#454b50" stroke-width="2" />
+<text x="1702.5" y="1486.64" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Re-plan only remaining layers</text>
+<text x="1702.5" y="1518.36" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Preserve completed execution</text>
+</g>
+<g data-object="quality_note">
+<rect x="1465" y="1610" width="475" height="105" rx="12" fill="#ffffff" stroke="#454b50" stroke-width="2" />
+<text x="1702.5" y="1646.64" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Goal: TTFT ≤ SLO AND q ≥ τq</text>
+<text x="1702.5" y="1678.36" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" fill="#111111">Expected success ≠ a guarantee</text>
+</g>
+<g data-edge="queue_input_buckets"><path d="M302,216 L302,267" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,254 L302,267 L308.5,254" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="buckets_candidates"><path d="M302,366 L302,417" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,404 L302,417 L308.5,404" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="candidates_all_in_band"><path d="M302,545 L302,602" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,589 L302,602 L308.5,589" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="best_candidate_burst"><path d="M302,912 L302,987" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,974 L302,987 L308.5,974" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="burst_widen"><path d="M302,1110 L302,1187" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,1174 L302,1187 L308.5,1174" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="335" y="1150.0" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">yes</text>
+</g>
+<g data-edge="widen_improves"><path d="M302,1320 L302,1387" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,1374 L302,1387 L308.5,1374" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="improves_batch_output"><path d="M302,1490 L302,1587" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,1574 L302,1587 L308.5,1574" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="335" y="1540.0" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">yes</text>
+</g>
+<g data-edge="all_yes"><path d="M540,660 L555,660 Q562,660 562,667 L562,1635.6667 Q562,1642 555.6667,1642 L543,1642" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M556,1635.5 L543,1642 L556,1648.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="553" y="755" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111" paint-order="stroke fill" stroke="#ECF3FA" stroke-width="7" stroke-linejoin="round">yes</text>
+</g>
+<g data-edge="all_no"><path d="M302,715 L302,797" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M295.5,784 L302,797 L308.5,784" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="302" y="763" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111" paint-order="stroke fill" stroke="#ECF3FA" stroke-width="7" stroke-linejoin="round">no / continue search</text>
+</g>
+<g data-edge="burst_no"><path d="M65,1050 L47,1050 Q40,1050 40,1057 L40,1635 Q40,1642 47,1642 L62,1642" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M49,1648.5 L62,1642 L49,1635.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="130" y="1530" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">no: keep ℓ=L</text>
+</g>
+<g data-edge="improve_no"><path d="M65,1440 L55,1440 Q50,1440 50,1445 L50,1661 Q50,1665 54,1665 L62,1665" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M49,1671.5 L62,1665 L49,1658.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="180" y="1718" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">no: keep (C,b,L)</text>
+</g>
+<g data-edge="planner_input_band_gate"><path d="M1002,216 L1002,267" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,254 L1002,267 L1008.5,254" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="band_gate_default_config"><path d="M1002,390 L1002,452" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,439 L1002,452 L1008.5,439" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="1035" y="430" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">no</text>
+</g>
+<g data-edge="signal_batch_signal"><path d="M1002,780 L1002,837" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,824 L1002,837 L1008.5,824" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="batch_signal_rank_depth"><path d="M1002,936 L1002,1007" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,994 L1002,1007 L1008.5,994" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="rank_depth_split"><path d="M1002,1130 L1002,1197" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,1184 L1002,1197 L1008.5,1184" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="split_coverage"><path d="M1002,1320 L1002,1377" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,1364 L1002,1377 L1008.5,1364" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="coverage_config"><path d="M1002,1500 L1002,1587" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M995.5,1574 L1002,1587 L1008.5,1574" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="band_yes"><path d="M765,330 L749,330 Q742,330 742,337 L742,708.3333 Q742,715 748.6667,715 L762,715" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M749,721.5 L762,715 L749,708.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="780" y="602" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">yes</text>
+</g>
+<g data-edge="static_to_config"><path d="M1240,510 L1255,510 Q1262,510 1262,517 L1262,1635.6667 Q1262,1642 1255.6667,1642 L1243,1642" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1256,1635.5 L1243,1642 L1256,1648.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="1164" y="1545" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">static fallback</text>
+</g>
+<g data-edge="runtime_config_warmup"><path d="M1702,520 L1702,647" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1695.5,634 L1702,647 L1708.5,634" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="warmup_probe"><path d="M1702,746 L1702,837" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1695.5,824 L1702,837 L1708.5,824" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="probe_patch"><path d="M1702,945 L1702,1027" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1695.5,1014 L1702,1027 L1708.5,1014" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="patch_monitor_rule"><path d="M1702,1135 L1702,1227" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1695.5,1214 L1702,1227 L1708.5,1214" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /></g>
+<g data-edge="monitor_rule_replan"><path d="M1702,1380 L1702,1447" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1695.5,1434 L1702,1447 L1708.5,1434" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="1735" y="1410" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">yes</text>
+</g>
+<g data-edge="budget_band_contract"><path d="M765,162 L642.8571,162 L543,162" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" stroke-dasharray="8 7" /><path d="M556,155.5 L543,162 L556,168.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="650" y="139" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">budget band</text>
+</g>
+<g data-edge="batch_to_planner"><path d="M540,1630 L597.2857,1630 Q604.2857,1630 604.2857,1623 L604.2857,195 Q604.2857,188 611.2857,188 L762,188" fill="none" stroke="#ffffff" stroke-width="8" data-decoration="crossing-bridge" /><path d="M540,1630 L597.2857,1630 Q604.2857,1630 604.2857,1623 L604.2857,195 Q604.2857,188 611.2857,188 L762,188" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M749,194.5 L762,188 L749,181.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="650" y="1175" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111">selected C,b</text>
+</g>
+<g data-edge="planner_to_runtime"><path d="M1240,1640 L1335.8571,1640 Q1342.8571,1640 1342.8571,1633 L1342.8571,477 Q1342.8571,470 1349.8571,470 L1462,470" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" /><path d="M1449,476.5 L1462,470 L1449,463.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="1350" y="1580" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111" paint-order="stroke fill" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">configuration</text>
+</g>
+<g data-edge="runtime_replan"><path d="M1465,1502 L1311.2857,1502 Q1304.2857,1502 1304.2857,1495 L1304.2857,1267 Q1304.2857,1260 1297.2857,1260 L1243,1260" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" stroke-dasharray="8 7" /><path d="M1256,1253.5 L1243,1260 L1256,1266.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="1355" y="1395" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111" paint-order="stroke fill" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">trigger</text>
+</g>
+<g data-edge="profile_cost_model"><path d="M1465,175 L1382,175 Q1375,175 1375,182 L1375,1233 Q1375,1240 1368,1240 L1243,1240" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="shaft" stroke-dasharray="8 7" /><path d="M1256,1233.5 L1243,1240 L1256,1246.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-role="open-arrow" /><text x="1355" y="300" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="21" fill="#111111" paint-order="stroke fill" stroke="#ffffff" stroke-width="7" stroke-linejoin="round">cost profile</text>
+</g>
+</svg>

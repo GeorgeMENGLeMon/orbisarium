@@ -1,0 +1,19 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif","fontSize":"14px","primaryColor":"#181818","primaryTextColor":"#e8e8e8","primaryBorderColor":"#333333","lineColor":"#888888","background":"#181818"}}}%%
+flowchart TD
+    S("Source") --> DV("DocumentVersion")
+    DV --> E("Evidence")
+    DV --> O("Observation")
+    O --> ES("Event / Signal")
+    E --> C("Claim / Interpretation")
+    C --> H("Hypothesis Revision")
+    H --> RQ("ResearchQuestion")
+    RQ --> RT("ResearchThread")
+    H --> OC("Opportunity Candidate")
+    OC --> NA("NextAction / Validation")
+    NA --> IR("InvestigationRun")
+    IR --> E
+    ENTITY("Entity / Work / Concept") --> H
+    ENTITY --> RQ
+    ENTITY --> ES
+    F("Feedback / Evaluation") --> H
+    F --> IR

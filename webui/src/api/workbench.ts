@@ -1,3 +1,5 @@
+import type { CollectionClient, CollectionSnapshot } from "./collectionTypes";
+
 export type Entity = { id: string; name: string; kind: string; role?: string };
 export type ReadingState = { read: boolean; saved: boolean; position: number };
 export type Entry = {
@@ -185,7 +187,7 @@ export type Job = {
   id: string;
   kind: string;
   status: string;
-  payload: { url?: string };
+  payload: { url?: string; question?: string; windowDays?: number; previousRunId?: string | null };
   results: JobResult[];
   updated_at: string;
 };
@@ -194,6 +196,7 @@ export type StatePatch = Partial<ReadingState> & {
   versionId?: string;
 };
 export interface WorkbenchClient {
+  collection?: CollectionClient;
   timeline(params: URLSearchParams): Promise<Timeline>;
   reader(id: string): Promise<ReaderEntry>;
   evidence(id: string): Promise<EvidenceReport>;
@@ -213,19 +216,22 @@ export interface WorkbenchClient {
 }
 const base = "/api/v1/workbench";
 let session: Promise<string> | null = null;
+export class RequestError extends Error {
+  constructor(readonly status: number, message: string) { super(message); }
+}
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init);
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 403) session = null;
-    throw new Error(
-      payload?.error?.message || `Request failed (${response.status})`,
+    throw new RequestError(response.status,
+      payload?.error?.message || (typeof payload?.detail === "string" && payload.detail) || `Request failed (${response.status})`,
     );
   }
   return payload;
 }
 let writes: Promise<unknown> = Promise.resolve();
-function write<T>(path: string, method: string, body?: unknown): Promise<T> {
+function write<T>(path: string, method: string, body?: unknown, signal?: AbortSignal, keepalive = true): Promise<T> {
   const operation = writes
     .catch(() => {})
     .then(async () => {
@@ -238,7 +244,8 @@ function write<T>(path: string, method: string, body?: unknown): Promise<T> {
       const token = await session;
       return request<T>(`${base}${path}`, {
         method,
-        keepalive: true,
+        keepalive,
+        signal,
         headers: {
           "Content-Type": "application/json",
           "X-Workbench-Token": token,
@@ -249,7 +256,24 @@ function write<T>(path: string, method: string, body?: unknown): Promise<T> {
   writes = operation;
   return operation;
 }
+export { write as workbenchCommand };
 export const workbenchApi: WorkbenchClient = {
+  collection: {
+    async get() {
+      try {
+        const snapshot = await request<CollectionSnapshot>(`${base}/collection`);
+        if (!Array.isArray(snapshot?.articles) || !Array.isArray(snapshot.presets))
+          throw new Error("Invalid collection response");
+        return snapshot;
+      } catch (error) {
+        if (error instanceof RequestError && error.status === 404) return null;
+        throw error;
+      }
+    },
+    refresh: () => write("/collection/refresh", "POST", {}),
+    cancel: () => write("/collection/cancel", "POST", {}),
+    toggle: (id, enabled) => write(`/collection/presets/${encodeURIComponent(id)}`, "POST", { enabled }),
+  },
   timeline: (params) => request(`${base}/timeline?${params}`),
   reader: (id) => request(`${base}/events/${encodeURIComponent(id)}`),
   evidence: (id) =>

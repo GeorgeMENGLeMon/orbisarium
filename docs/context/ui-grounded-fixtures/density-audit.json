@@ -1,0 +1,3803 @@
+{
+  "observedOn": "2026-10-04",
+  "counts": {
+    "entities": 140,
+    "people": 0,
+    "labs": 0,
+    "organizations": 0,
+    "publications": 0,
+    "projects": 0,
+    "research_topics": 0,
+    "entity_edges": 0,
+    "event_entities": 10,
+    "evidence_spans": 0,
+    "entity_profiles_v2": 0,
+    "entity_profile_claims_v2": 0,
+    "sources": 70,
+    "wb_items": 110,
+    "wb_directory_records": 140,
+    "wb_annotations": 0,
+    "wb_jobs": 2,
+    "wb_source_health": 3,
+    "source_document_records_v2": 110,
+    "source_document_versions_v2": 111,
+    "source_document_representations_v2": 111,
+    "source_passage_anchors_v2": 7174
+  },
+  "projections": {
+    "targets": 140,
+    "concepts": 111,
+    "works": 113,
+    "associationEdges": 260
+  },
+  "entityKinds": {
+    "organization": 10,
+    "person": 52,
+    "lab": 33,
+    "department": 1,
+    "seminar": 1,
+    "team": 15,
+    "research_group": 24,
+    "institute": 2,
+    "project": 1,
+    "community": 1
+  },
+  "captureDaysShanghai": {
+    "2026-08-12": 99,
+    "2026-09-27": 11
+  },
+  "missing": {
+    "eventAuthor": 96,
+    "eventPublishedAt": 89,
+    "eventEntities": 100,
+    "eventAnalysis": 110,
+    "targetCanonicalUrl": 18,
+    "targetTopics": 40,
+    "targetWorks": 100,
+    "targetLocalActivity": 139
+  },
+  "longestEntityNames": [
+    {
+      "id": "atlas_uni_tsinghua_nlp",
+      "value": "Tsinghua NLP and Social Humanistic Computing Lab",
+      "characters": 48,
+      "longestToken": 10
+    },
+    {
+      "id": "atlas_university_group_hkust_blc",
+      "value": "HKUST Brain Language and Computation Lab",
+      "characters": 40,
+      "longestToken": 11
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_lpr",
+      "value": "NVIDIA Learning and Perception Research",
+      "characters": 39,
+      "longestToken": 10
+    },
+    {
+      "id": "atlas_university_group_tokyo_matsuo",
+      "value": "University of Tokyo Matsuo-Iwasawa Lab",
+      "characters": 38,
+      "longestToken": 14
+    },
+    {
+      "id": "atlas_university_group_imperial_aisp",
+      "value": "Imperial AI Security and Privacy Lab",
+      "characters": 36,
+      "longestToken": 8
+    }
+  ],
+  "longestEventTitles": [
+    {
+      "id": "norm_690351a2fa7c8fc5",
+      "value": "Imagine Cup - Student Developer Tools, Resources and Experiences | Imagine Cup Facebook twitter Instagram Flikr Youtube ic-logo-277x50 Your Privacy Choices Opt-Out Icon Your Privacy Choices Opt-Out Icon",
+      "characters": 202,
+      "longestToken": 14
+    },
+    {
+      "id": "norm_fa1b1d1a0acaee2d",
+      "value": "Introducing TRIBE v2: A Predictive Foundation Model Trained to Understand How the Human Brain Processes Complex Stimuli",
+      "characters": 119,
+      "longestToken": 11
+    },
+    {
+      "id": "norm_ce789a0c03d43d84",
+      "value": "GitHub - google-gemini/gemini-cli: An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "characters": 119,
+      "longestToken": 25
+    },
+    {
+      "id": "norm_a05d69f0d5f9aff9",
+      "value": "Cloudflare DDoS Threat Report H1 2026: 1 Tbps attacks soar as DNS floods and geopolitical tensions drive a new wave",
+      "characters": 115,
+      "longestToken": 12
+    },
+    {
+      "id": "norm_9f6b67e54f883e07",
+      "value": "Carlos Guestrin named as new Director of the Stanford AI Lab! – Stanford Artificial Intelligence Laboratory",
+      "characters": 107,
+      "longestToken": 12
+    }
+  ],
+  "longestEventSourceLabels": [
+    {
+      "id": "norm_5fb755e5da1c52cd",
+      "value": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "characters": 71,
+      "longestToken": 10
+    },
+    {
+      "id": "norm_51a77f04a4bd1336",
+      "value": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+      "characters": 65,
+      "longestToken": 15
+    },
+    {
+      "id": "norm_9020764744012cdf",
+      "value": "Masked Autoencoders Are Scalable Vision Learners",
+      "characters": 48,
+      "longestToken": 12
+    },
+    {
+      "id": "norm_669150e4e8e8afe7",
+      "value": "CMU Human-Computer Interaction Institute",
+      "characters": 40,
+      "longestToken": 14
+    },
+    {
+      "id": "norm_8ec22a32571bf6bb",
+      "value": "CMU Human-Computer Interaction Institute",
+      "characters": 40,
+      "longestToken": 14
+    }
+  ],
+  "longestSourceNames": [
+    {
+      "id": "src_tree_of_thoughts_paper",
+      "value": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "characters": 71,
+      "longestToken": 10
+    },
+    {
+      "id": "src_karpathy_deep_visual_semantic_alignments",
+      "value": "Deep Visual-Semantic Alignments for Generating Image Descriptions",
+      "characters": 65,
+      "longestToken": 15
+    },
+    {
+      "id": "src_kaiming_mae_paper",
+      "value": "Masked Autoencoders Are Scalable Vision Learners",
+      "characters": 48,
+      "longestToken": 12
+    },
+    {
+      "id": "src_cmu_hcii",
+      "value": "CMU Human-Computer Interaction Institute",
+      "characters": 40,
+      "longestToken": 14
+    },
+    {
+      "id": "src_anthropic_context_engineering",
+      "value": "Anthropic Effective Context Engineering",
+      "characters": 39,
+      "longestToken": 11
+    }
+  ],
+  "duplicateNormalizedNames": {},
+  "profiles": [
+    {
+      "id": "atlas_independent_entry_ai_now",
+      "name": "AI Now Institute",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_akhaliq",
+      "name": "AK",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_indie_arc_prize",
+      "name": "ARC Prize Foundation",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_ai2_research",
+      "name": "Ai2 Research",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_andrej_karpathy",
+      "name": "Andrej Karpathy",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "person_andrew_ng",
+      "name": "Andrew Ng",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "org_anthropic",
+      "name": "Anthropic",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 10
+    },
+    {
+      "id": "atlas_team_anthropic_interpretability",
+      "name": "Anthropic Interpretability",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_antoine_bosselut",
+      "name": "Antoine Bosselut",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_indie_apollo",
+      "name": "Apollo Research",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_apple_ml_research",
+      "name": "Apple Machine Learning Research",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_arc_institute_research",
+      "name": "Arc Institute",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_bair_archive",
+      "name": "Berkeley AI Research Blog",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_independent_entry_bigscience",
+      "name": "BigScience Workshop",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_cmu_ml_research",
+      "name": "CMU Machine Learning Department",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_cartesia",
+      "name": "Cartesia",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_chelsea_finn",
+      "name": "Chelsea Finn",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_chip_huyen",
+      "name": "Chip Huyen",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_chris_re",
+      "name": "Chris Re",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_cohere_labs",
+      "name": "Cohere Labs",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_dair_ai",
+      "name": "DAIR.AI",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_dan_yamins",
+      "name": "Dan Yamins",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_danqi_chen",
+      "name": "Danqi Chen",
+      "channels": 2,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_independent_entry_data_provenance",
+      "name": "Data Provenance Initiative",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_davis_rempe",
+      "name": "Davis Rempe",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_deepseek_ai",
+      "name": "DeepSeek AI",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_demis_hassabis",
+      "name": "Demis Hassabis",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_diyi_yang",
+      "name": "Diyi Yang",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_dorsa_sadigh",
+      "name": "Dorsa Sadigh",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_epfl_dola",
+      "name": "EPFL DOLA",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_epfl_mlo",
+      "name": "EPFL MLO",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_epfl_nlp",
+      "name": "EPFL NLP Lab",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_epfl_spoc",
+      "name": "EPFL SPOC",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_epfl_tml",
+      "name": "EPFL Theory of ML Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_epfl_dlab",
+      "name": "EPFL dlab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_eth_spcl",
+      "name": "ETH Zurich SPCL",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_eleutherai",
+      "name": "EleutherAI",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_emma_brunskill",
+      "name": "Emma Brunskill",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_emma_strubell",
+      "name": "Emma Strubell",
+      "channels": 2,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_indie_epoch_ai",
+      "name": "Epoch AI",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_fai_seminar",
+      "name": "FAI Seminar",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_fei_fei_li",
+      "name": "Fei-Fei Li",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "person_francois_chollet",
+      "name": "Francois Chollet",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "lab_futurehouse_research",
+      "name": "FutureHouse",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_goodfire",
+      "name": "Goodfire",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "org_google_deepmind",
+      "name": "Google DeepMind",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_team_deepmind_robotics",
+      "name": "Google DeepMind Robotics Team",
+      "channels": 2,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_gwern",
+      "name": "Gwern Branwen",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_hkust_blc",
+      "name": "HKUST Brain Language and Computation Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_hao_zhang_ucsd",
+      "name": "Hao Zhang (UC San Diego)",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_imbue",
+      "name": "Imbue",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_imperial_aisp",
+      "name": "Imperial AI Security and Privacy Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_inception_labs",
+      "name": "Inception Labs",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_jason_wei",
+      "name": "Jason Wei",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_jeannette_bohg",
+      "name": "Jeannette Bohg",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_jeremy_howard",
+      "name": "Jeremy Howard",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_jiajun_wu",
+      "name": "Jiajun Wu",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_jie_tang",
+      "name": "Jie Tang",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_john_carmack",
+      "name": "John Carmack",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_jure_leskovec",
+      "name": "Jure Leskovec",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_kaist_aipr",
+      "name": "KAIST AIPR Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_kaiming_he",
+      "name": "Kaiming He",
+      "channels": 0,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "lab_kyutai_research",
+      "name": "Kyutai",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_independent_entry_laion",
+      "name": "LAION",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_letta_research",
+      "name": "Letta",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_lilian_weng",
+      "name": "Lilian Weng",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_ludwig_schmidt",
+      "name": "Ludwig Schmidt",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_mit_csail_events_radar",
+      "name": "MIT CSAIL",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_mit_genesis",
+      "name": "MIT CSAIL Genesis Group",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_mit_clinical_ml",
+      "name": "MIT Clinical ML Group",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_mit_everest",
+      "name": "MIT Everest Data Systems Group",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_mit_sli",
+      "name": "MIT Sensing Learning Inference",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_indie_mlcommons",
+      "name": "MLCommons",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_meta_fair_robotics",
+      "name": "Meta FAIR Embodied AI",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_meta_fair_research",
+      "name": "Meta FAIR Research",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_microsoft_research_radar",
+      "name": "Microsoft Research",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_team_ms_ai_frontiers",
+      "name": "Microsoft Research AI Frontiers",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_msr_india",
+      "name": "Microsoft Research India",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_min_yen_kan",
+      "name": "Min-Yen Kan",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_mistral_ai",
+      "name": "Mistral AI",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_moonshot_ai",
+      "name": "Moonshot AI",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_nus_ai_lab",
+      "name": "NUS AI Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_nus_wing",
+      "name": "NUS WING",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_cosmos",
+      "name": "NVIDIA Cosmos Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_dair",
+      "name": "NVIDIA DAIR",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_digital_biology",
+      "name": "NVIDIA Digital Biology Labs",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_team_nvidia_gear",
+      "name": "NVIDIA GEAR",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_genair",
+      "name": "NVIDIA GenAIR",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_lpr",
+      "name": "NVIDIA Learning and Perception Research",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_nemotron",
+      "name": "NVIDIA Nemotron Research",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_nvidia_research_labs",
+      "name": "NVIDIA Research Labs",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_taiwan",
+      "name": "NVIDIA Research Taiwan",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_nathan_lambert",
+      "name": "Nathan Lambert",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_nous_research",
+      "name": "Nous Research",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "org_openai",
+      "name": "OpenAI",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_team_openai_alignment",
+      "name": "OpenAI Alignment Research",
+      "channels": 2,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_oxford_a2i",
+      "name": "Oxford Applied AI Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_percy_liang",
+      "name": "Percy Liang",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_periodic_labs",
+      "name": "Periodic Labs",
+      "channels": 2,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_physical_intelligence_research",
+      "name": "Physical Intelligence",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_pleias",
+      "name": "Pleias",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_prime_intellect_research",
+      "name": "Prime Intellect",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_princeton_ai_research",
+      "name": "Princeton AI",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_princeton_chen",
+      "name": "Princeton Danqi Chen Lab",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_independent_entry_redwood",
+      "name": "Redwood Research",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_reflection_ai",
+      "name": "Reflection AI",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_reka_labs",
+      "name": "Reka Labs",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_richard_sutton",
+      "name": "Richard Sutton",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "person_riley_goodside",
+      "name": "Riley Goodside",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_robert_west",
+      "name": "Robert West",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_ron_dror",
+      "name": "Ron Dror",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_runway_research",
+      "name": "Runway Research",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_sakana_ai_research",
+      "name": "Sakana AI",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_sayash_kapoor",
+      "name": "Sayash Kapoor",
+      "channels": 2,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_sebastian_raschka",
+      "name": "Sebastian Raschka",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "person_shunyu_yao",
+      "name": "Shunyu Yao",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "person_simon_willison",
+      "name": "Simon Willison",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_song_han",
+      "name": "Song Han",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_stanford_crfm",
+      "name": "Stanford CRFM",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_stanford_sail_blog",
+      "name": "Stanford SAIL Blog",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_stefano_ermon",
+      "name": "Stefano Ermon",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_stella_biderman",
+      "name": "Stella Biderman",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_tatsunori_hashimoto",
+      "name": "Tatsunori Hashimoto",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_thinking_machines",
+      "name": "Thinking Machines Lab",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_tim_dettmers",
+      "name": "Tim Dettmers",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_tri_dao",
+      "name": "Tri Dao",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_tsinghua_keg",
+      "name": "Tsinghua Knowledge Engineering Group",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_tsinghua_nlp",
+      "name": "Tsinghua NLP and Social Humanistic Computing Lab",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_berkeley_sky",
+      "name": "UC Berkeley Sky Computing Lab",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_uni_ucsd_hao_ai",
+      "name": "UCSD Hao AI Lab",
+      "channels": 4,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_independent_entry_uk_aisi",
+      "name": "UK AI Security Institute",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_umar_iqbal",
+      "name": "Umar Iqbal",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_university_group_tokyo_matsuo",
+      "name": "University of Tokyo Matsuo-Iwasawa Lab",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "lab_world_labs_research",
+      "name": "World Labs",
+      "channels": 2,
+      "concepts": 0,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_xue_bin_peng",
+      "name": "Xue Bin Peng",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "person_yann_lecun",
+      "name": "Yann LeCun",
+      "channels": 1,
+      "concepts": 0,
+      "works": 0,
+      "questions": 0,
+      "events": 0
+    },
+    {
+      "id": "atlas_researcher_ye_yuan",
+      "name": "Ye Yuan",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_yejin_choi",
+      "name": "Yejin Choi",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_neo_lab_zhipu_ai",
+      "name": "Zhipu AI / Z.ai",
+      "channels": 1,
+      "concepts": 1,
+      "works": 0,
+      "questions": 1,
+      "events": 0
+    },
+    {
+      "id": "atlas_person_zhiyuan_liu",
+      "name": "Zhiyuan Liu",
+      "channels": 3,
+      "concepts": 2,
+      "works": 3,
+      "questions": 1,
+      "events": 0
+    }
+  ],
+  "graphDegrees": [
+    {
+      "id": "atlas_indie_apollo",
+      "name": "Apollo Research",
+      "degree": 5
+    },
+    {
+      "id": "atlas_indie_arc_prize",
+      "name": "ARC Prize Foundation",
+      "degree": 5
+    },
+    {
+      "id": "atlas_indie_epoch_ai",
+      "name": "Epoch AI",
+      "degree": 5
+    },
+    {
+      "id": "atlas_indie_mlcommons",
+      "name": "MLCommons",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_eleutherai",
+      "name": "EleutherAI",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_goodfire",
+      "name": "Goodfire",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_imbue",
+      "name": "Imbue",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_inception_labs",
+      "name": "Inception Labs",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_nous_research",
+      "name": "Nous Research",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_periodic_labs",
+      "name": "Periodic Labs",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_runway_research",
+      "name": "Runway Research",
+      "degree": 5
+    },
+    {
+      "id": "atlas_neo_thinking_machines",
+      "name": "Thinking Machines Lab",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_antoine_bosselut",
+      "name": "Antoine Bosselut",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_chelsea_finn",
+      "name": "Chelsea Finn",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_chip_huyen",
+      "name": "Chip Huyen",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_danqi_chen",
+      "name": "Danqi Chen",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_emma_strubell",
+      "name": "Emma Strubell",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_hao_zhang_ucsd",
+      "name": "Hao Zhang (UC San Diego)",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_jason_wei",
+      "name": "Jason Wei",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_nathan_lambert",
+      "name": "Nathan Lambert",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_sayash_kapoor",
+      "name": "Sayash Kapoor",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_song_han",
+      "name": "Song Han",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_stella_biderman",
+      "name": "Stella Biderman",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_tim_dettmers",
+      "name": "Tim Dettmers",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_tri_dao",
+      "name": "Tri Dao",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_yejin_choi",
+      "name": "Yejin Choi",
+      "degree": 5
+    },
+    {
+      "id": "atlas_person_zhiyuan_liu",
+      "name": "Zhiyuan Liu",
+      "degree": 5
+    },
+    {
+      "id": "atlas_team_anthropic_interpretability",
+      "name": "Anthropic Interpretability",
+      "degree": 5
+    },
+    {
+      "id": "atlas_team_deepmind_robotics",
+      "name": "Google DeepMind Robotics Team",
+      "degree": 5
+    },
+    {
+      "id": "atlas_team_ms_ai_frontiers",
+      "name": "Microsoft Research AI Frontiers",
+      "degree": 5
+    },
+    {
+      "id": "atlas_team_nvidia_gear",
+      "name": "NVIDIA GEAR",
+      "degree": 5
+    },
+    {
+      "id": "atlas_team_openai_alignment",
+      "name": "OpenAI Alignment Research",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_berkeley_sky",
+      "name": "UC Berkeley Sky Computing Lab",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_epfl_nlp",
+      "name": "EPFL NLP Lab",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_eth_spcl",
+      "name": "ETH Zurich SPCL",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_nus_wing",
+      "name": "NUS WING",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_princeton_chen",
+      "name": "Princeton Danqi Chen Lab",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_stanford_crfm",
+      "name": "Stanford CRFM",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_tsinghua_nlp",
+      "name": "Tsinghua NLP and Social Humanistic Computing Lab",
+      "degree": 5
+    },
+    {
+      "id": "atlas_uni_ucsd_hao_ai",
+      "name": "UCSD Hao AI Lab",
+      "degree": 5
+    },
+    {
+      "id": "concept_7793ba1ad02f2d82e91cebd7",
+      "name": "robotics",
+      "degree": 5
+    },
+    {
+      "id": "concept_e859cbb996d2c4e0c9d0ecd9",
+      "name": "open models",
+      "degree": 5
+    },
+    {
+      "id": "concept_8c70b25cbbbe8e7935bbc705",
+      "name": "agents",
+      "degree": 4
+    },
+    {
+      "id": "concept_ebbd5f51fefc7fcabdf4b616",
+      "name": "AI infra",
+      "degree": 4
+    },
+    {
+      "id": "concept_f3686a293ea0c8a219223997",
+      "name": "robot learning",
+      "degree": 4
+    },
+    {
+      "id": "concept_df7e647d968a13a94551d2fd",
+      "name": "post-training",
+      "degree": 3
+    },
+    {
+      "id": "concept_2f5ee3b25cbd45485e7a685a",
+      "name": "training dynamics",
+      "degree": 2
+    },
+    {
+      "id": "concept_442e56863b7e9cf893fd1d13",
+      "name": "language models",
+      "degree": 2
+    },
+    {
+      "id": "concept_501541f4a9e2c6b4f2891007",
+      "name": "world models",
+      "degree": 2
+    },
+    {
+      "id": "concept_58d2803463467c961edc7a7e",
+      "name": "LLM serving",
+      "degree": 2
+    },
+    {
+      "id": "concept_6e51d6a3d90b6a3243d38e6d",
+      "name": "retrieval",
+      "degree": 2
+    },
+    {
+      "id": "concept_880b0f805561dec799848a35",
+      "name": "open science",
+      "degree": 2
+    },
+    {
+      "id": "concept_a61c01dfc4aa1709c0a55568",
+      "name": "Chinese NLP",
+      "degree": 2
+    },
+    {
+      "id": "concept_ca946d05cc8d1985bcb5cb58",
+      "name": "embodied AI",
+      "degree": 2
+    },
+    {
+      "id": "concept_efe77b201dc216c0edf435a2",
+      "name": "evaluation",
+      "degree": 2
+    },
+    {
+      "id": "concept_f99ccb2d94b63d57c94a6f3b",
+      "name": "AI systems",
+      "degree": 2
+    },
+    {
+      "id": "work_43a72f6a8199d0331c5b5a50",
+      "name": "COMET",
+      "degree": 2
+    },
+    {
+      "id": "work_72436255da22c41bdc11b31d",
+      "name": "https://arxiv.org/abs/2304.01373",
+      "degree": 2
+    },
+    {
+      "id": "work_7f62a71089e876202abeb7cc",
+      "name": "DistServe",
+      "degree": 2
+    },
+    {
+      "id": "work_812e7cbda2694c2e2b25cb5f",
+      "name": "Pythia",
+      "degree": 2
+    },
+    {
+      "id": "work_c5274959380d0d5cf2ac533f",
+      "name": "https://www.cs.princeton.edu/~danqic/lab.html",
+      "degree": 2
+    },
+    {
+      "id": "work_cc5e9b250fad1b7c96bf0257",
+      "name": "BRIGHT: reasoning-intensive retrieval",
+      "degree": 2
+    },
+    {
+      "id": "work_fac02a63dca19924ae41c853",
+      "name": "https://haozhang.ai/publication/",
+      "degree": 2
+    },
+    {
+      "id": "atlas_big_lab_team_cohere_labs",
+      "name": "Cohere Labs",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_meta_fair_robotics",
+      "name": "Meta FAIR Embodied AI",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_msr_india",
+      "name": "Microsoft Research India",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_cosmos",
+      "name": "NVIDIA Cosmos Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_dair",
+      "name": "NVIDIA DAIR",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_digital_biology",
+      "name": "NVIDIA Digital Biology Labs",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_genair",
+      "name": "NVIDIA GenAIR",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_lpr",
+      "name": "NVIDIA Learning and Perception Research",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_nemotron",
+      "name": "NVIDIA Nemotron Research",
+      "degree": 1
+    },
+    {
+      "id": "atlas_big_lab_team_nvidia_taiwan",
+      "name": "NVIDIA Research Taiwan",
+      "degree": 1
+    },
+    {
+      "id": "atlas_independent_entry_ai_now",
+      "name": "AI Now Institute",
+      "degree": 1
+    },
+    {
+      "id": "atlas_independent_entry_bigscience",
+      "name": "BigScience Workshop",
+      "degree": 1
+    },
+    {
+      "id": "atlas_independent_entry_data_provenance",
+      "name": "Data Provenance Initiative",
+      "degree": 1
+    },
+    {
+      "id": "atlas_independent_entry_laion",
+      "name": "LAION",
+      "degree": 1
+    },
+    {
+      "id": "atlas_independent_entry_redwood",
+      "name": "Redwood Research",
+      "degree": 1
+    },
+    {
+      "id": "atlas_independent_entry_uk_aisi",
+      "name": "UK AI Security Institute",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_cartesia",
+      "name": "Cartesia",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_deepseek_ai",
+      "name": "DeepSeek AI",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_mistral_ai",
+      "name": "Mistral AI",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_moonshot_ai",
+      "name": "Moonshot AI",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_pleias",
+      "name": "Pleias",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_reflection_ai",
+      "name": "Reflection AI",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_reka_labs",
+      "name": "Reka Labs",
+      "degree": 1
+    },
+    {
+      "id": "atlas_neo_lab_zhipu_ai",
+      "name": "Zhipu AI / Z.ai",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_chris_re",
+      "name": "Chris Re",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_dan_yamins",
+      "name": "Dan Yamins",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_davis_rempe",
+      "name": "Davis Rempe",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_diyi_yang",
+      "name": "Diyi Yang",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_dorsa_sadigh",
+      "name": "Dorsa Sadigh",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_emma_brunskill",
+      "name": "Emma Brunskill",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_jeannette_bohg",
+      "name": "Jeannette Bohg",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_jiajun_wu",
+      "name": "Jiajun Wu",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_jie_tang",
+      "name": "Jie Tang",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_jure_leskovec",
+      "name": "Jure Leskovec",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_ludwig_schmidt",
+      "name": "Ludwig Schmidt",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_min_yen_kan",
+      "name": "Min-Yen Kan",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_percy_liang",
+      "name": "Percy Liang",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_robert_west",
+      "name": "Robert West",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_ron_dror",
+      "name": "Ron Dror",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_stefano_ermon",
+      "name": "Stefano Ermon",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_tatsunori_hashimoto",
+      "name": "Tatsunori Hashimoto",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_umar_iqbal",
+      "name": "Umar Iqbal",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_xue_bin_peng",
+      "name": "Xue Bin Peng",
+      "degree": 1
+    },
+    {
+      "id": "atlas_researcher_ye_yuan",
+      "name": "Ye Yuan",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_epfl_dlab",
+      "name": "EPFL dlab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_epfl_dola",
+      "name": "EPFL DOLA",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_epfl_mlo",
+      "name": "EPFL MLO",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_epfl_spoc",
+      "name": "EPFL SPOC",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_epfl_tml",
+      "name": "EPFL Theory of ML Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_hkust_blc",
+      "name": "HKUST Brain Language and Computation Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_imperial_aisp",
+      "name": "Imperial AI Security and Privacy Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_kaist_aipr",
+      "name": "KAIST AIPR Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_mit_clinical_ml",
+      "name": "MIT Clinical ML Group",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_mit_everest",
+      "name": "MIT Everest Data Systems Group",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_mit_genesis",
+      "name": "MIT CSAIL Genesis Group",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_mit_sli",
+      "name": "MIT Sensing Learning Inference",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_nus_ai_lab",
+      "name": "NUS AI Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_oxford_a2i",
+      "name": "Oxford Applied AI Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_tokyo_matsuo",
+      "name": "University of Tokyo Matsuo-Iwasawa Lab",
+      "degree": 1
+    },
+    {
+      "id": "atlas_university_group_tsinghua_keg",
+      "name": "Tsinghua Knowledge Engineering Group",
+      "degree": 1
+    },
+    {
+      "id": "concept_00337646bb399b2abd588064",
+      "name": "quantization",
+      "degree": 1
+    },
+    {
+      "id": "concept_0071e48609dfd9e6a2f62b99",
+      "name": "knowledge graph",
+      "degree": 1
+    },
+    {
+      "id": "concept_048f6248e0a8ec110ae9d1fc",
+      "name": "robustness",
+      "degree": 1
+    },
+    {
+      "id": "concept_05a8cca184210f0bb20323c1",
+      "name": "embodied agents",
+      "degree": 1
+    },
+    {
+      "id": "concept_0693ba199b2e89d5ffdec38e",
+      "name": "prompting",
+      "degree": 1
+    },
+    {
+      "id": "concept_07a7030d8dd4b998353ca5be",
+      "name": "ML theory",
+      "degree": 1
+    },
+    {
+      "id": "concept_08f9d47585feb9c773598b43",
+      "name": "AI healthcare",
+      "degree": 1
+    },
+    {
+      "id": "concept_0b349cae9bf52a0b28fd4fa3",
+      "name": "AI engineering",
+      "degree": 1
+    },
+    {
+      "id": "concept_0c4d01e81bb3d1fd0dc4a0b4",
+      "name": "reasoning",
+      "degree": 1
+    },
+    {
+      "id": "concept_0c7d337a1546a9a8f5554578",
+      "name": "software engineering",
+      "degree": 1
+    },
+    {
+      "id": "concept_0d372f056cfab63393d01f2d",
+      "name": "agent oversight",
+      "degree": 1
+    },
+    {
+      "id": "concept_0d49fc53fa73f4bb6bf393b5",
+      "name": "multilingual NLP",
+      "degree": 1
+    },
+    {
+      "id": "concept_16cb8a02338a2a2bd7195d59",
+      "name": "reproducibility",
+      "degree": 1
+    },
+    {
+      "id": "concept_1babb9444e44f14582eeb0f6",
+      "name": "AI for science",
+      "degree": 1
+    },
+    {
+      "id": "concept_1fb0d7d432a736f93ad496b1",
+      "name": "multilingual AI",
+      "degree": 1
+    },
+    {
+      "id": "concept_2177228b40fbe5f0142be171",
+      "name": "AI policy",
+      "degree": 1
+    },
+    {
+      "id": "concept_223b65fc8f3d845f2b01f18c",
+      "name": "commonsense",
+      "degree": 1
+    },
+    {
+      "id": "concept_239d2e99895a9e1747fa659c",
+      "name": "AI research",
+      "degree": 1
+    },
+    {
+      "id": "concept_23d5e1e004ec63f2d78179d7",
+      "name": "generalization",
+      "degree": 1
+    },
+    {
+      "id": "concept_250aba8eb866390d76878ab2",
+      "name": "fact checking",
+      "degree": 1
+    },
+    {
+      "id": "concept_28aafeeb04ffd57db83a914b",
+      "name": "interpretability",
+      "degree": 1
+    },
+    {
+      "id": "concept_2a8bdad2e969732694f97724",
+      "name": "reinforcement learning",
+      "degree": 1
+    },
+    {
+      "id": "concept_2ef54caf11d2ffc951480194",
+      "name": "competitions",
+      "degree": 1
+    },
+    {
+      "id": "concept_2f67ea6b185a0f608d074a2d",
+      "name": "learning dynamics",
+      "degree": 1
+    },
+    {
+      "id": "concept_2fb4e0f052e0cb81cc8dd454",
+      "name": "data provenance",
+      "degree": 1
+    },
+    {
+      "id": "concept_32e4bc02a7ccf34d72692db7",
+      "name": "simulation",
+      "degree": 1
+    },
+    {
+      "id": "concept_37289767de8d4efe90dac103",
+      "name": "NLP social computing",
+      "degree": 1
+    },
+    {
+      "id": "concept_38ef0a25bc001bb4f51545d8",
+      "name": "foundation models",
+      "degree": 1
+    },
+    {
+      "id": "concept_398d6ce7b104a36002c68e7a",
+      "name": "efficient AI",
+      "degree": 1
+    },
+    {
+      "id": "concept_3d119f7942924710c39964f3",
+      "name": "benchmarking",
+      "degree": 1
+    },
+    {
+      "id": "concept_3dae237181fbaa60f785620b",
+      "name": "agentic search",
+      "degree": 1
+    },
+    {
+      "id": "concept_3f644e794c30e536f283a6c5",
+      "name": "frontier evaluations",
+      "degree": 1
+    },
+    {
+      "id": "concept_41999abd9c78f912d074f106",
+      "name": "probabilistic ML",
+      "degree": 1
+    },
+    {
+      "id": "concept_428018df72234f3f6b5ca0a5",
+      "name": "reasoning evaluation",
+      "degree": 1
+    },
+    {
+      "id": "concept_46fb078d98c2df164f326518",
+      "name": "NLP",
+      "degree": 1
+    },
+    {
+      "id": "concept_47c213598e79069a5e53b9ab",
+      "name": "developer tools",
+      "degree": 1
+    },
+    {
+      "id": "concept_47ccb97a79f5a2bff2713968",
+      "name": "alignment",
+      "degree": 1
+    },
+    {
+      "id": "concept_4b341c971833729fffc9c5fd",
+      "name": "scholarly retrieval",
+      "degree": 1
+    },
+    {
+      "id": "concept_4c92dd58b82a642a59d748be",
+      "name": "computational biology",
+      "degree": 1
+    },
+    {
+      "id": "concept_4e944aa63b43db94d0cf0777",
+      "name": "sequence models",
+      "degree": 1
+    },
+    {
+      "id": "concept_526ab2a0cc270047d18348d6",
+      "name": "edge inference",
+      "degree": 1
+    },
+    {
+      "id": "concept_55ebc2bfe1e7e976f65bb26d",
+      "name": "AI trends",
+      "degree": 1
+    },
+    {
+      "id": "concept_5a96ac6b01d9272ba22c3b69",
+      "name": "multimodal vision",
+      "degree": 1
+    },
+    {
+      "id": "concept_5ab014f28bda6bc1069ff502",
+      "name": "efficient fine-tuning",
+      "degree": 1
+    },
+    {
+      "id": "concept_5b1086d6d6a5e8b54c97e818",
+      "name": "alignment evaluation",
+      "degree": 1
+    },
+    {
+      "id": "concept_5d7c4a6da4b593d1c9d60f46",
+      "name": "cloud systems",
+      "degree": 1
+    },
+    {
+      "id": "concept_605887c3fdf3f82387c9a7cb",
+      "name": "multilingual models",
+      "degree": 1
+    },
+    {
+      "id": "concept_61b4003ed84c43e46914e5a0",
+      "name": "neuro AI",
+      "degree": 1
+    },
+    {
+      "id": "concept_68d4e5433daa084675b58394",
+      "name": "graph ML",
+      "degree": 1
+    },
+    {
+      "id": "concept_69eb415cfa1975f92dc8eef7",
+      "name": "model evaluation",
+      "degree": 1
+    },
+    {
+      "id": "concept_6a4cb7d784168f38ce0a66db",
+      "name": "agent evaluation",
+      "degree": 1
+    },
+    {
+      "id": "concept_6ff90c90572648eba8f003b0",
+      "name": "AI and systems",
+      "degree": 1
+    },
+    {
+      "id": "concept_729e941c679f10c95069d875",
+      "name": "3D perception",
+      "degree": 1
+    },
+    {
+      "id": "concept_74fdf80af7e341e915cfeb26",
+      "name": "knowledge engineering",
+      "degree": 1
+    },
+    {
+      "id": "concept_7a827d1b84a5e248e6ad656b",
+      "name": "multimodal reasoning",
+      "degree": 1
+    },
+    {
+      "id": "concept_7b04d5e9e62e0196bdc17d9a",
+      "name": "mechanistic interpretability",
+      "degree": 1
+    },
+    {
+      "id": "concept_7c9a52896f4dec2907e64ef9",
+      "name": "environmental cost",
+      "degree": 1
+    },
+    {
+      "id": "concept_7dd9d5f010e8a9a74e0d4076",
+      "name": "generative AI",
+      "degree": 1
+    },
+    {
+      "id": "concept_7e647437370cd16f75a0f93d",
+      "name": "human-AI interaction",
+      "degree": 1
+    },
+    {
+      "id": "concept_80171c06bdd84ce1f3f28cb1",
+      "name": "scheming",
+      "degree": 1
+    },
+    {
+      "id": "concept_815bcc346c7946cdaead011d",
+      "name": "knowledge representation",
+      "degree": 1
+    },
+    {
+      "id": "concept_856e8bd358ece398c72f1003",
+      "name": "safety",
+      "degree": 1
+    },
+    {
+      "id": "concept_86c0151cbacbb4f3145331f3",
+      "name": "social NLP",
+      "degree": 1
+    },
+    {
+      "id": "concept_8846d3fe7d194f790c8811ef",
+      "name": "ML systems",
+      "degree": 1
+    },
+    {
+      "id": "concept_8b463db10e08c90d6ba31345",
+      "name": "video generation",
+      "degree": 1
+    },
+    {
+      "id": "concept_924eb42acefa6a182447ace7",
+      "name": "probabilistic reasoning",
+      "degree": 1
+    },
+    {
+      "id": "concept_925733dafd743699fa174093",
+      "name": "inference",
+      "degree": 1
+    },
+    {
+      "id": "concept_9caff5d2d21a7379826f5ad8",
+      "name": "multimodal",
+      "degree": 1
+    },
+    {
+      "id": "concept_9dd298caef8f8ee938cbcc10",
+      "name": "Chinese models",
+      "degree": 1
+    },
+    {
+      "id": "concept_a01d874d87fa0ce5f74cdf51",
+      "name": "information retrieval",
+      "degree": 1
+    },
+    {
+      "id": "concept_a08bca5666afaee6841ec73e",
+      "name": "probabilistic inference",
+      "degree": 1
+    },
+    {
+      "id": "concept_a46c8b6310b2deb6ef5b3f63",
+      "name": "3D vision",
+      "degree": 1
+    },
+    {
+      "id": "concept_ab9ef64f3d045605385009bd",
+      "name": "training feedback",
+      "degree": 1
+    },
+    {
+      "id": "concept_ac56f3319af1fa63944f7e2c",
+      "name": "social computing",
+      "degree": 1
+    },
+    {
+      "id": "concept_b04a12f6483ea24a706bfd0c",
+      "name": "compute",
+      "degree": 1
+    },
+    {
+      "id": "concept_b146c763b61635c434c3f9d1",
+      "name": "open datasets",
+      "degree": 1
+    },
+    {
+      "id": "concept_b5bd71345ebd0b8902cefae8",
+      "name": "AI evaluations",
+      "degree": 1
+    },
+    {
+      "id": "concept_bc2d4d9d87648d0a9d7b6eea",
+      "name": "robot RL",
+      "degree": 1
+    },
+    {
+      "id": "concept_bcc49782844f0b62474babdb",
+      "name": "learning theory",
+      "degree": 1
+    },
+    {
+      "id": "concept_bdf3da69d47ddf796aaf5bb3",
+      "name": "speech systems",
+      "degree": 1
+    },
+    {
+      "id": "concept_be6e35aeadd146625d6cd6be",
+      "name": "diffusion language models",
+      "degree": 1
+    },
+    {
+      "id": "concept_be92e94aba0be148ec1f142b",
+      "name": "optimization",
+      "degree": 1
+    },
+    {
+      "id": "concept_c12062d976159f33fd2bd04d",
+      "name": "language neuroscience",
+      "degree": 1
+    },
+    {
+      "id": "concept_c13ded99160405baec3a911f",
+      "name": "cognitive AI",
+      "degree": 1
+    },
+    {
+      "id": "concept_c6461f9534f02665c6127483",
+      "name": "agentic models",
+      "degree": 1
+    },
+    {
+      "id": "concept_c79b139e2e072bb076b5b543",
+      "name": "robust ML",
+      "degree": 1
+    },
+    {
+      "id": "concept_c903f1cdbe7408a7ff7898e5",
+      "name": "autonomous labs",
+      "degree": 1
+    },
+    {
+      "id": "concept_cb4dbb8be87629f335cc223f",
+      "name": "database systems",
+      "degree": 1
+    },
+    {
+      "id": "concept_d05e059eaea95789b65bb604",
+      "name": "parallel computing",
+      "degree": 1
+    },
+    {
+      "id": "concept_d293fcb2c129f45f18e0b5a6",
+      "name": "neurosymbolic AI",
+      "degree": 1
+    },
+    {
+      "id": "concept_d3cf69ad206b5e5e29251e79",
+      "name": "multilingual open science",
+      "degree": 1
+    },
+    {
+      "id": "concept_d64c91cf5d8ea8dba01d128b",
+      "name": "AI for biology",
+      "degree": 1
+    },
+    {
+      "id": "concept_e43a419297b9fe3ecc4cc958",
+      "name": "AI security",
+      "degree": 1
+    },
+    {
+      "id": "concept_e8b01b20d25c8ceb9b939ee1",
+      "name": "efficient training",
+      "degree": 1
+    },
+    {
+      "id": "concept_ea3ee23e97ee055112c75ee2",
+      "name": "efficient NLP",
+      "degree": 1
+    },
+    {
+      "id": "work_0354cef6dc81a6e2d5a2c2e7",
+      "name": "https://nousresearch.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_0b7bd7a34fe3b5209e11294b",
+      "name": "https://strubell.github.io/publications/",
+      "degree": 1
+    },
+    {
+      "id": "work_0da8091617ae35780d4207a7",
+      "name": "https://github.com/goodfire-ai",
+      "degree": 1
+    },
+    {
+      "id": "work_16ef940f30db7da42e64d898",
+      "name": "https://deepmind.google/blog/shaping-the-future-of-advanced-robotics/",
+      "degree": 1
+    },
+    {
+      "id": "work_1ab90bc4fcedceacac9a7fe4",
+      "name": "https://tridao.me/publications/",
+      "degree": 1
+    },
+    {
+      "id": "work_1b2d011c985d25e8b2a07144",
+      "name": "https://homes.cs.washington.edu/~yejin/",
+      "degree": 1
+    },
+    {
+      "id": "work_1dd3fda43f9ca16a02c64414",
+      "name": "https://www.inceptionlabs.ai/blog/introducing-mercury",
+      "degree": 1
+    },
+    {
+      "id": "work_1ee2c3727da9dfa1c0a46c2c",
+      "name": "M3Check",
+      "degree": 1
+    },
+    {
+      "id": "work_20014829acd84a08b655b48b",
+      "name": "https://crfm.stanford.edu/helm/",
+      "degree": 1
+    },
+    {
+      "id": "work_248279c03d1312a63404c996",
+      "name": "Gemini Robotics",
+      "degree": 1
+    },
+    {
+      "id": "work_24afd45cd0c6a05b6ab91b51",
+      "name": "Holistic Evaluation of Language Models",
+      "degree": 1
+    },
+    {
+      "id": "work_25b98ac30f34e96f82f7b8c6",
+      "name": "https://github.com/microsoft/Magentic-UI",
+      "degree": 1
+    },
+    {
+      "id": "work_278bbb432812507acafbdb23",
+      "name": "https://stellabiderman.ai/publications/",
+      "degree": 1
+    },
+    {
+      "id": "work_29afaee01ff96c04a729860a",
+      "name": "https://imbue.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_2dccc6760d29c89b4fcc60e3",
+      "name": "https://periodic.com/news",
+      "degree": 1
+    },
+    {
+      "id": "work_2e95ee3ff8d63dc909fb1084",
+      "name": "QLoRA",
+      "degree": 1
+    },
+    {
+      "id": "work_3097b51bfc44c2b9c52218d5",
+      "name": "How AI code review can make correct code worse",
+      "degree": 1
+    },
+    {
+      "id": "work_30e81c440338e7584baddfe3",
+      "name": "Open-sourcing circuit tracing tools",
+      "degree": 1
+    },
+    {
+      "id": "work_32b6236159e67581e2000854",
+      "name": "https://spcl.inf.ethz.ch/Research/",
+      "degree": 1
+    },
+    {
+      "id": "work_37166a4aa9ddd3771c32d6b7",
+      "name": "https://nlp.epfl.ch/contact.html",
+      "degree": 1
+    },
+    {
+      "id": "work_3814836bb8b520554703f536",
+      "name": "https://cs224r.stanford.edu/",
+      "degree": 1
+    },
+    {
+      "id": "work_392f08d8e7a9db6504769641",
+      "name": "https://deepmind.google/research/",
+      "degree": 1
+    },
+    {
+      "id": "work_3a2f3e9c1247ca10897a952e",
+      "name": "https://www.jasonwei.net/blog",
+      "degree": 1
+    },
+    {
+      "id": "work_3bf5669f1ec5007778ad402e",
+      "name": "https://ai.stanford.edu/~cbfinn/",
+      "degree": 1
+    },
+    {
+      "id": "work_4007a24a7b0b80d1cd813719",
+      "name": "https://mlcommons.org/research/",
+      "degree": 1
+    },
+    {
+      "id": "work_4112a351db45a37885c84834",
+      "name": "https://profiles.stanford.edu/yejin-choi",
+      "degree": 1
+    },
+    {
+      "id": "work_448664e0057ffcc8cdfb7b31",
+      "name": "https://www.cs.princeton.edu/~danqic/",
+      "degree": 1
+    },
+    {
+      "id": "work_4493e65a23314ac0ed06dc30",
+      "name": "https://crfm.stanford.edu/blog.html",
+      "degree": 1
+    },
+    {
+      "id": "work_44a624f2c438a4d023528fd7",
+      "name": "https://www.apolloresearch.ai/s/Toward_evaluations_based_safety_cases_for_AI_scheming-yzlc.pdf",
+      "degree": 1
+    },
+    {
+      "id": "work_45039f992058f1714848c352",
+      "name": "https://runwayml.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_4a0af98adea7a763c364147e",
+      "name": "On-Policy Distillation",
+      "degree": 1
+    },
+    {
+      "id": "work_4a86c21dc0b712da7dfa088f",
+      "name": "DaCe data-centric parallel programming",
+      "degree": 1
+    },
+    {
+      "id": "work_4a924c7ca0cf7d1b85295d8f",
+      "name": "What I learned from looking at 900 open source AI tools",
+      "degree": 1
+    },
+    {
+      "id": "work_4b27413e2df4aa8fc8f5d0b7",
+      "name": "https://lzy.thunlp.org/publication.html",
+      "degree": 1
+    },
+    {
+      "id": "work_4e379f391efd798ce18a0f22",
+      "name": "Gen-1",
+      "degree": 1
+    },
+    {
+      "id": "work_54aa351acde6fc3783bac519",
+      "name": "https://github.com/natolambert/rlhf-book",
+      "degree": 1
+    },
+    {
+      "id": "work_551756108ee8d1a9f1bcc0b4",
+      "name": "https://www.microsoft.com/en-us/research/lab/ai-frontiers/downloads/",
+      "degree": 1
+    },
+    {
+      "id": "work_591733c5bbcab0adb97cbc70",
+      "name": "https://github.com/Dao-AILab/flash-attention",
+      "degree": 1
+    },
+    {
+      "id": "work_5a37f864c9fe3a36310bada8",
+      "name": "ARC-AGI-2 technical report",
+      "degree": 1
+    },
+    {
+      "id": "work_60288e28bc70d57ddd1e942a",
+      "name": "https://arcprize.org/guide",
+      "degree": 1
+    },
+    {
+      "id": "work_62d9b1581cd9a1975adab785",
+      "name": "https://natolambert.com/writing",
+      "degree": 1
+    },
+    {
+      "id": "work_6329c3c29a4ccf27d37f543e",
+      "name": "https://spcl.inf.ethz.ch/Publications/",
+      "degree": 1
+    },
+    {
+      "id": "work_633b661f2a7a1e2ecfbcdfc8",
+      "name": "https://github.com/mit-han-lab",
+      "degree": 1
+    },
+    {
+      "id": "work_63fa742a8cd6261e93840ed5",
+      "name": "https://nlp.csai.tsinghua.edu.cn/~lzy/",
+      "degree": 1
+    },
+    {
+      "id": "work_664d6b22bd5b3d74b9a4fefe",
+      "name": "https://wing.comp.nus.edu.sg/contact/",
+      "degree": 1
+    },
+    {
+      "id": "work_6795cf0825b21c9f092bbbf3",
+      "name": "Apertus",
+      "degree": 1
+    },
+    {
+      "id": "work_67c88df2355b939bda5768ea",
+      "name": "https://www.cs.princeton.edu/~sayashk/",
+      "degree": 1
+    },
+    {
+      "id": "work_6df6373d3d37b7606e7a8e72",
+      "name": "https://wing.comp.nus.edu.sg/publication/pan-etal-2023-fact/",
+      "degree": 1
+    },
+    {
+      "id": "work_7190b0640fcafcf7d72566d7",
+      "name": "Nature Is Our Learning Environment",
+      "degree": 1
+    },
+    {
+      "id": "work_7593893108c08a58243d7bbc",
+      "name": "https://huggingface.co/EleutherAI",
+      "degree": 1
+    },
+    {
+      "id": "work_7c999eebfc6d9508646283b1",
+      "name": "https://epoch.ai/latest/what-is-epoch",
+      "degree": 1
+    },
+    {
+      "id": "work_7d17385aa235c58ebc407beb",
+      "name": "https://www.goodfire.com/research",
+      "degree": 1
+    },
+    {
+      "id": "work_7d42a191f4b30946c0366b54",
+      "name": "Chain-of-Thought Prompting",
+      "degree": 1
+    },
+    {
+      "id": "work_7d685c24d0f8a254ccb2d642",
+      "name": "Scheming reasoning evaluations",
+      "degree": 1
+    },
+    {
+      "id": "work_7e7d18cb4673a50d8a751f11",
+      "name": "https://research.nvidia.com/research-labs",
+      "degree": 1
+    },
+    {
+      "id": "work_81074f5f69144ab7a0765838",
+      "name": "Auto-review of agent actions without synchronous human oversight",
+      "degree": 1
+    },
+    {
+      "id": "work_81b630ada81dec0754141eb3",
+      "name": "https://www.jasonwei.net/thoughts",
+      "degree": 1
+    },
+    {
+      "id": "work_83d02ccbf6fe810160168601",
+      "name": "https://github.com/chiphuyen",
+      "degree": 1
+    },
+    {
+      "id": "work_84a19165f9f0c7ff179d0a33",
+      "name": "https://nlp.epfl.ch/publications.html",
+      "degree": 1
+    },
+    {
+      "id": "work_891a7aeec57609f67e4a91e7",
+      "name": "https://alignment.openai.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_8ab1e86c43eeae12db7384e3",
+      "name": "MLPerf Training benchmark",
+      "degree": 1
+    },
+    {
+      "id": "work_8cb7444b74bd1d3257fb957c",
+      "name": "https://arcprize.org/competitions/2026",
+      "degree": 1
+    },
+    {
+      "id": "work_8f3cc240c0cb2933e49c017d",
+      "name": "https://github.com/artidoro/qlora",
+      "degree": 1
+    },
+    {
+      "id": "work_8f472d123ffae71c69a5974e",
+      "name": "https://timdettmers.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_911b949aa8b4bf3d2b5e3665",
+      "name": "https://nlp.epfl.ch/team",
+      "degree": 1
+    },
+    {
+      "id": "work_931b832b661764a41437fd14",
+      "name": "Mercury: Ultra-Fast Language Models Based on Diffusion",
+      "degree": 1
+    },
+    {
+      "id": "work_94700b122c7029ed844f7501",
+      "name": "AI Agents That Matter",
+      "degree": 1
+    },
+    {
+      "id": "work_a4a3bd45da1e5a37f01b2e02",
+      "name": "https://imbue.com/blog/introducing-imbue",
+      "degree": 1
+    },
+    {
+      "id": "work_a5883b63099859af16999fda",
+      "name": "https://nlp.epfl.ch/",
+      "degree": 1
+    },
+    {
+      "id": "work_a5d8fe6ae51dfd8a3a810168",
+      "name": "Hermes 4 Technical Report",
+      "degree": 1
+    },
+    {
+      "id": "work_a5dde56082e995a9374b45e6",
+      "name": "https://thinkingmachines.ai/blog/interaction-models/",
+      "degree": 1
+    },
+    {
+      "id": "work_a5fd7aed45c1d19e7d278922",
+      "name": "https://sky.cs.berkeley.edu/people/",
+      "degree": 1
+    },
+    {
+      "id": "work_a6464e1ed6b934e6c3cd42ba",
+      "name": "https://www.apolloresearch.ai/",
+      "degree": 1
+    },
+    {
+      "id": "work_a7ada5ffd5856ddea02e3389",
+      "name": "CPM: A Large-scale Generative Chinese Pre-trained Language Model",
+      "degree": 1
+    },
+    {
+      "id": "work_a9fea074a323b6b133bb853e",
+      "name": "https://www.anthropic.com/research/engineering-challenges-interpretability",
+      "degree": 1
+    },
+    {
+      "id": "work_ac52e744a9d7b5186c3489ed",
+      "name": "https://github.com/OpenBMB/ToolBench",
+      "degree": 1
+    },
+    {
+      "id": "work_adce2a5160986a8f26acaca4",
+      "name": "https://mlcommons.org/working-groups/benchmarks/training/",
+      "degree": 1
+    },
+    {
+      "id": "work_ae62e6ebdce78055f7b71985",
+      "name": "https://research.nvidia.com/labs/gear/",
+      "degree": 1
+    },
+    {
+      "id": "work_aea518843ef62f4634655ca1",
+      "name": "Features as Rewards",
+      "degree": 1
+    },
+    {
+      "id": "work_b29328ed8cfc224e5388960d",
+      "name": "https://runwayml.com/research/",
+      "degree": 1
+    },
+    {
+      "id": "work_b2a838cf92c4ebe5176e8f66",
+      "name": "DreamDojo",
+      "degree": 1
+    },
+    {
+      "id": "work_b43b768348fab66e99146eab",
+      "name": "https://epoch.ai/publications",
+      "degree": 1
+    },
+    {
+      "id": "work_bf40f40459152a04988a96f2",
+      "name": "https://sky.cs.berkeley.edu/dots/",
+      "degree": 1
+    },
+    {
+      "id": "work_c2f9977db06804c629048938",
+      "name": "FlashAttention-3",
+      "degree": 1
+    },
+    {
+      "id": "work_c78e0e516b23f3f3ec6e07bb",
+      "name": "https://huyenchip.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_c802ce5f563aa3ea2eaba310",
+      "name": "https://haozhang.ai/",
+      "degree": 1
+    },
+    {
+      "id": "work_c8bdf6a4c2e43c531bf97217",
+      "name": "Magentic-UI",
+      "degree": 1
+    },
+    {
+      "id": "work_d0a7d699e0efc759ae6474ac",
+      "name": "BridgeData V2",
+      "degree": 1
+    },
+    {
+      "id": "work_d3f767d41a2804c99ed43050",
+      "name": "Compute trends across three eras of machine learning",
+      "degree": 1
+    },
+    {
+      "id": "work_d4ebfacd2f85202cc708e65f",
+      "name": "https://strubell.github.io/bio/",
+      "degree": 1
+    },
+    {
+      "id": "work_d73d294d5617ab3b576c48b4",
+      "name": "https://thinkingmachines.ai/blog/",
+      "degree": 1
+    },
+    {
+      "id": "work_ddfa2bc90e2618a62305a793",
+      "name": "https://cseweb.ucsd.edu/~haozhang/",
+      "degree": 1
+    },
+    {
+      "id": "work_dfc21a319f95a75d28f0d17a",
+      "name": "https://www.anthropic.com/research/team/interpretability",
+      "degree": 1
+    },
+    {
+      "id": "work_e31f59dfc5753153e94decb1",
+      "name": "https://periodic.com/",
+      "degree": 1
+    },
+    {
+      "id": "work_e4c4ca676500587eeb92df3d",
+      "name": "https://huggingface.co/NousResearch",
+      "degree": 1
+    },
+    {
+      "id": "work_e6a90398ea6eea60d1342a18",
+      "name": "RLHF Book",
+      "degree": 1
+    },
+    {
+      "id": "work_e78f3072b26ea36e618c71df",
+      "name": "Energy and Policy Considerations for Deep Learning in NLP",
+      "degree": 1
+    },
+    {
+      "id": "work_e7a6573cf34004f17eded6dd",
+      "name": "https://www.cs.princeton.edu/~danqic/papers.html",
+      "degree": 1
+    },
+    {
+      "id": "work_e9aaa7b5e18f9f41a5427be6",
+      "name": "https://openai.com/research/",
+      "degree": 1
+    },
+    {
+      "id": "work_ec50cd4547f20264069ca7fa",
+      "name": "https://www.inceptionlabs.ai/research",
+      "degree": 1
+    },
+    {
+      "id": "work_ecc8c88aadb9b9c628d9de9d",
+      "name": "Generalizing Experience for Language Agents with Hierarchical MetaFlows",
+      "degree": 1
+    },
+    {
+      "id": "work_f12b6e1e10e0aadf062e4736",
+      "name": "TinyChat 2.0",
+      "degree": 1
+    },
+    {
+      "id": "work_f5e41b0532dc43dc3965fc2b",
+      "name": "SkyPilot",
+      "degree": 1
+    },
+    {
+      "id": "work_f8a566a647a0acec5410940d",
+      "name": "https://sage.cs.princeton.edu/",
+      "degree": 1
+    },
+    {
+      "id": "work_f9fd48088a9bd1aed5737a5a",
+      "name": "https://nlp.csai.tsinghua.edu.cn/staff/",
+      "degree": 1
+    },
+    {
+      "id": "work_ffe2f7daf58b9f0e8a1405bd",
+      "name": "https://hanlab.mit.edu/",
+      "degree": 1
+    }
+  ],
+  "relationshipLabels": [
+    {
+      "text": "Directory research direction",
+      "characters": 28,
+      "basis": "export_vocabulary_not_database_edge"
+    },
+    {
+      "text": "Recommended reading (not authorship)",
+      "characters": 36,
+      "basis": "export_vocabulary_not_database_edge"
+    }
+  ],
+  "bodyIntegrity": [
+    {
+      "eventId": "norm_ce58dfa41c8c2da7",
+      "status": "hash_match",
+      "characters": 1825,
+      "bodyHash": "8619ecf4045961d8b10b061b695c2363d6ad976fe48f9594766aa73deb3149fd"
+    },
+    {
+      "eventId": "norm_d051d244b2b2afd0",
+      "status": "hash_match",
+      "characters": 25396,
+      "bodyHash": "a3338285186e75de02eb1f7db90595b09d1077388ca6c2ba5131c4383071a55f"
+    },
+    {
+      "eventId": "norm_db1a5affcd492fa8",
+      "status": "hash_match",
+      "characters": 24143,
+      "bodyHash": "cfe9a5b0fcf29f6fde63eadc5f7529f0111b97e0fabf0ce641161d46bb042561"
+    },
+    {
+      "eventId": "norm_e6330a92c2a7a102",
+      "status": "hash_match",
+      "characters": 1927,
+      "bodyHash": "bae7f992a6b5866b59fe65183a354e065a7d310d4aafc3e3c33084cc37a7de06"
+    },
+    {
+      "eventId": "norm_d0fd51d60f173b6e",
+      "status": "hash_match",
+      "characters": 9729,
+      "bodyHash": "cdd15c7f6e0184af46b66e94d849b00bd40288deb3405beee408cf2bb37c6994"
+    },
+    {
+      "eventId": "norm_a05d69f0d5f9aff9",
+      "status": "hash_match",
+      "characters": 11340,
+      "bodyHash": "4a5a3950ca015a18c8ed6cda4e704773e54ddee48c49faed912d8c4ecde2411a"
+    },
+    {
+      "eventId": "norm_4e6a802c437e12c5",
+      "status": "hash_match",
+      "characters": 2937,
+      "bodyHash": "a010bab00e6eff6db1003cff046f3d03c8d79e1186d2b3bebadd0ccc797f7f74"
+    },
+    {
+      "eventId": "norm_da682fc39c3a0d5e",
+      "status": "hash_match",
+      "characters": 3748,
+      "bodyHash": "9dbb65610dccec8f6ab5265b2cfc64adfe0b83720cf290fd9293ef1dbd64ca7c"
+    },
+    {
+      "eventId": "norm_30a8846cfd456e72",
+      "status": "hash_match",
+      "characters": 17758,
+      "bodyHash": "12049c758dcac0df41f0a20bdf57107ccae67bc5f712ab50f6ad10ef44b9532e"
+    },
+    {
+      "eventId": "norm_0a13e6348c147583",
+      "status": "hash_match",
+      "characters": 16253,
+      "bodyHash": "590e0b394cd8939b7a81cc8b2791fff2ea6ef35fdacdca130d2a0832c8621f62"
+    },
+    {
+      "eventId": "norm_18afc5a3532b6ac2",
+      "status": "hash_match",
+      "characters": 35132,
+      "bodyHash": "383efacbbed552261769b52c9f4cf038ce8c1702202461666a062ea43e633921"
+    },
+    {
+      "eventId": "norm_51a77f04a4bd1336",
+      "status": "hash_match",
+      "characters": 2365,
+      "bodyHash": "7ca0c5253be3244be68660df9a4feacac6bd6c0d66d71a020eb9e36668025520"
+    },
+    {
+      "eventId": "norm_f3a21b50a1dec82b",
+      "status": "hash_match",
+      "characters": 16011,
+      "bodyHash": "49fc7a9f841aca34fcef7b8412121b930dcfe3c476c03a64987011f3ce217d5f"
+    },
+    {
+      "eventId": "norm_3da8b4168aa5aa41",
+      "status": "hash_match",
+      "characters": 36457,
+      "bodyHash": "b69ad4561966f98b81e3a0e19428cbd306236fe7fcc57a20c4bf1d4bbca0c3ba"
+    },
+    {
+      "eventId": "norm_36ecd157096f04bb",
+      "status": "hash_match",
+      "characters": 5605,
+      "bodyHash": "b48aecccd32f11a5f21044b0baa1db3495253214a517dd4ca746c33200f1bf86"
+    },
+    {
+      "eventId": "norm_b53f8d690be28c4a",
+      "status": "hash_match",
+      "characters": 7278,
+      "bodyHash": "a28583566a2a249f5acda5fff26d3d5aa5ae6c9170c6680290a2ca415143f08b"
+    },
+    {
+      "eventId": "norm_77782362b6ca7a8a",
+      "status": "hash_match",
+      "characters": 7284,
+      "bodyHash": "f080fe44a50c0fcba40ea5825227275f18e03b71822f3b59b85454f51dd9c7a7"
+    },
+    {
+      "eventId": "norm_75a36723f39c1607",
+      "status": "hash_match",
+      "characters": 1491,
+      "bodyHash": "85fceb7e635323dd819a4593dce159f1a3aa8698673427f6bf7bf10133c2dbc4"
+    },
+    {
+      "eventId": "norm_ba4cf2ebd6562b88",
+      "status": "hash_match",
+      "characters": 17766,
+      "bodyHash": "76662286f3d670d2969945281b1e1a9d3c3620b269745f48812d2d10cf5547f6"
+    },
+    {
+      "eventId": "norm_690351a2fa7c8fc5",
+      "status": "hash_match",
+      "characters": 5912,
+      "bodyHash": "ca60ec9b279d4d3f2542ae79c9969cddcf438686d5215db528ecc42eb67e0cf0"
+    },
+    {
+      "eventId": "norm_fa1b1d1a0acaee2d",
+      "status": "hash_match",
+      "characters": 3549,
+      "bodyHash": "0c18eb4d8c8108bdf417cf074ead164fd6b80d82fd298300f387a3a7d7bfd3ac"
+    },
+    {
+      "eventId": "norm_1f8969fb944371b8",
+      "status": "hash_match",
+      "characters": 6655,
+      "bodyHash": "5ab218569350b5ce8eb7ea36bdf10d9b9a47ea7aff0c453bb3e421fbd5cee996"
+    },
+    {
+      "eventId": "norm_07644e9e2a9e9325",
+      "status": "hash_match",
+      "characters": 46050,
+      "bodyHash": "d6e62f74a2e6d068831a1b4db88a607f016c4838334f85ad0edc9dfd583c5f38"
+    },
+    {
+      "eventId": "norm_b24497679174a6fb",
+      "status": "hash_match",
+      "characters": 16332,
+      "bodyHash": "36550c0d346390d444823da47fa0edf61d50c2c67b96ef5cce1142f38ac60b5a"
+    },
+    {
+      "eventId": "norm_ca3a3d08f670227c",
+      "status": "hash_match",
+      "characters": 515,
+      "bodyHash": "bf20ff78a42462f78e2145fda1d161fb971843767bce3875d52b7d01cffefbcd"
+    },
+    {
+      "eventId": "norm_ec76ff598c4ae289",
+      "status": "hash_match",
+      "characters": 4207,
+      "bodyHash": "eebb1d67da5d5e4600b004cf5b4834636c33c1f85b18ee188b109966c063b7f0"
+    },
+    {
+      "eventId": "norm_3b194bb0d8131b6d",
+      "status": "hash_match",
+      "characters": 216,
+      "bodyHash": "12d719a73d12226032033b6510ffbe3bdb483a1d4884200fdcf2cacc4eb6b60e"
+    },
+    {
+      "eventId": "norm_e385be09dd73eca4",
+      "status": "hash_match",
+      "characters": 378626,
+      "bodyHash": "6551f08fc01b6a185b5ab3283670813e680c22d8ca07c869dfa44be37dd841f9"
+    },
+    {
+      "eventId": "norm_e8697dfc82a7d9af",
+      "status": "hash_match",
+      "characters": 3433,
+      "bodyHash": "99d111fcfec0d990a41238afd6a5a829613ab8181bf58b9a6d42e653afea9ba4"
+    },
+    {
+      "eventId": "norm_0426ac0f89e658ff",
+      "status": "hash_match",
+      "characters": 11603,
+      "bodyHash": "be281d4c9d523ed73df19ca58a6553d112db1d101fb1824a48f833e42e06ca78"
+    },
+    {
+      "eventId": "norm_fd57dcd08191b8ee",
+      "status": "hash_match",
+      "characters": 9687,
+      "bodyHash": "8f1d099d51f551bd21e5f7b535c7df8336cd8f97d3e16669c9ef14430f83008d"
+    },
+    {
+      "eventId": "norm_6c9512bde9b18af8",
+      "status": "hash_match",
+      "characters": 6977,
+      "bodyHash": "d148f36e015a695d5d75b60b3182cce960c68c5d844876493d89778554520750"
+    },
+    {
+      "eventId": "norm_7c550d3431697898",
+      "status": "hash_match",
+      "characters": 10911,
+      "bodyHash": "1e233b7fa5a65eb6f178c8b4df56cd9f4642dc18bb8100db5e9747d6d73b8c95"
+    },
+    {
+      "eventId": "norm_2cdc8793823fbff2",
+      "status": "hash_match",
+      "characters": 10802,
+      "bodyHash": "4b490660ac71ab0ad5006c833c0dd21cac7bba63c6947d7d806f91b9d241a537"
+    },
+    {
+      "eventId": "norm_29e8aa59119fd0d9",
+      "status": "hash_match",
+      "characters": 12501,
+      "bodyHash": "edfa20b3e09d698b9788387d4d9a45ae34c450c98fcf1ac00295b76fd72fbd0b"
+    },
+    {
+      "eventId": "norm_a114a69648144f15",
+      "status": "hash_match",
+      "characters": 459,
+      "bodyHash": "3e325c50be9a5ea5d0ba894855db2c09fe67a2a1520e725a17f034cfea92712a"
+    },
+    {
+      "eventId": "norm_6dd880c6a66e0328",
+      "status": "hash_match",
+      "characters": 1983,
+      "bodyHash": "458286dd7b7888d3ddeef63bdc5ed63ae3dcebdba9fd31560854203ff8406be3"
+    },
+    {
+      "eventId": "norm_962b4ecb3969d3aa",
+      "status": "hash_match",
+      "characters": 32779,
+      "bodyHash": "f41612483fe61e982f64cbe4f04ff82e00e912a249f790f87afb5e661aea51dd"
+    },
+    {
+      "eventId": "norm_00d6ad756e79efd5",
+      "status": "hash_match",
+      "characters": 965,
+      "bodyHash": "2a50a1a8f3bc8289b45c90896dfdef886a54dc4770f491b226205bdb9d47f7ff"
+    },
+    {
+      "eventId": "norm_8608d35907ad914d",
+      "status": "hash_match",
+      "characters": 1243,
+      "bodyHash": "9b493388bb035ae39688025a686fd594de9687a3b94ba8adc633206a51f5b2cf"
+    },
+    {
+      "eventId": "norm_de9a4c1e5ddf207f",
+      "status": "hash_match",
+      "characters": 6852,
+      "bodyHash": "ca0185cb99a9dd5f36c26fd71bb63569501588e5e9fd8206926f6fdc4cf5b3c1"
+    },
+    {
+      "eventId": "norm_9b28ec5102123ddc",
+      "status": "hash_match",
+      "characters": 13299,
+      "bodyHash": "021bba2f4e5085b480b5e54a095f3d48205ab5b019a7650095621398a4c14aef"
+    },
+    {
+      "eventId": "norm_8553cc0c6bd8e80c",
+      "status": "hash_match",
+      "characters": 15663,
+      "bodyHash": "174c4fed3771aa0f8b306d620598966a1da6bfd725226414cf2fadf281938c51"
+    },
+    {
+      "eventId": "norm_6e5cdcb08acee8f2",
+      "status": "hash_match",
+      "characters": 31200,
+      "bodyHash": "e8d2d9f4879d1a3f5e1ef80d8bab76440388178ecfbfa033a9c5fc339b7e0108"
+    },
+    {
+      "eventId": "norm_8390a3e6445cd9a0",
+      "status": "hash_match",
+      "characters": 13089,
+      "bodyHash": "443a78341bc75cdf7c73f5719aa7903b8f7dd5e47de9050019ec79c7d707bf70"
+    },
+    {
+      "eventId": "norm_81dda1095e5ee97b",
+      "status": "hash_match",
+      "characters": 5574,
+      "bodyHash": "36c7488acfe9b8607c1eb7afdca8975259ef1777851f673e9ada9fbc0e6604b6"
+    },
+    {
+      "eventId": "norm_844a37edffe57a41",
+      "status": "hash_match",
+      "characters": 19068,
+      "bodyHash": "ec36dc06f4a3ae6da5de336d523e3653d8d341ae930688c931687383ad8dad6f"
+    },
+    {
+      "eventId": "norm_ecdcea6c79a3fbd8",
+      "status": "hash_match",
+      "characters": 23050,
+      "bodyHash": "73dd6a8a463f67c1fe7ebeb4e39bb61931dca3ad9a45a4872c50be8fe2a5cf02"
+    },
+    {
+      "eventId": "norm_5d8acf819c24dc09",
+      "status": "hash_match",
+      "characters": 7946,
+      "bodyHash": "ffbf127b1e95eb45793dab9735c7628923cd4d834aed82ac544c6f3ad5dec6cf"
+    },
+    {
+      "eventId": "norm_be6ee50a4de00772",
+      "status": "hash_match",
+      "characters": 924,
+      "bodyHash": "bef0a3bcca7df6947deb7c954ad299ce7c2a951e10c64682bf11c736d918f529"
+    },
+    {
+      "eventId": "norm_b3a61551eb533ca2",
+      "status": "hash_match",
+      "characters": 3476,
+      "bodyHash": "87af07cd3eb3e377cb4bc81462580db05f9a0c47d6dd936a34accc3d319f541b"
+    },
+    {
+      "eventId": "norm_00ac95dbd4d36851",
+      "status": "hash_match",
+      "characters": 5052,
+      "bodyHash": "45502233b1a2a583e7c230ce2f239b19cbf1b67b705cba5c08b1d09350e01fe0"
+    },
+    {
+      "eventId": "norm_183d5c27875d716f",
+      "status": "hash_match",
+      "characters": 5425,
+      "bodyHash": "3546c177ca878a86e076e59f1ee51948ff4da9fde471bdb982b810d3bf7a6507"
+    },
+    {
+      "eventId": "norm_6b759121110981b6",
+      "status": "hash_match",
+      "characters": 4972,
+      "bodyHash": "8494af3d49f6f3c17ed6f367140ee9baaf7bc14549e9d1056d34b3e5795ed147"
+    },
+    {
+      "eventId": "norm_d49552ae63f3511e",
+      "status": "hash_match",
+      "characters": 3532,
+      "bodyHash": "c3c610f5f46bf1b29ba2ffaaffa3bc98e6b6d9a212edbf7451d2eed7a307c288"
+    },
+    {
+      "eventId": "norm_5106ff7310cd1d42",
+      "status": "hash_match",
+      "characters": 4610,
+      "bodyHash": "aa5fc242f9310b918cd64fb6f1c5229d842b92dd6c63a6065573402b8505470e"
+    },
+    {
+      "eventId": "norm_dc5b9eec528a0261",
+      "status": "hash_match",
+      "characters": 24299,
+      "bodyHash": "7a978f24f40909ac0b3e3a8a8dc6e221cfd96159e0288b02fb88c49187be05d5"
+    },
+    {
+      "eventId": "norm_57b89d7dd86c19d2",
+      "status": "hash_match",
+      "characters": 6796,
+      "bodyHash": "236d864ccaeabb2024067e67aa058079216315e72ed49764d6c339c55d33f4c9"
+    },
+    {
+      "eventId": "norm_6643b80b5cab5cb6",
+      "status": "hash_match",
+      "characters": 3407,
+      "bodyHash": "54d135dcbf5e2dab62434a14924544a2543641a698114404013486b751c6c8db"
+    },
+    {
+      "eventId": "norm_a0ba8edde07f3fc9",
+      "status": "hash_match",
+      "characters": 22599,
+      "bodyHash": "f22efbaca456d9b82a6bd17e428561b1c2a81b6dcc54b02ce94a62fb7e801c5a"
+    },
+    {
+      "eventId": "norm_6589b9aebd4597c8",
+      "status": "hash_match",
+      "characters": 8793,
+      "bodyHash": "257b50c73b264ced507c1a1ad54c9ac06d3b024d7e10804aed66a4fa8dd3ec50"
+    },
+    {
+      "eventId": "norm_3d9507b227e65ecb",
+      "status": "hash_match",
+      "characters": 36530,
+      "bodyHash": "ceceb424bcc43b296a5c6fbfcf16342195b8a72afd2f4574d897e8d100c45963"
+    },
+    {
+      "eventId": "norm_a453177bdb465723",
+      "status": "hash_match",
+      "characters": 4408,
+      "bodyHash": "2364addc0d7d6f4a6666e2b3f69e8114a54eaa5bb54a56ef6cc7a6111c71d719"
+    },
+    {
+      "eventId": "norm_5dea5863840b3041",
+      "status": "hash_match",
+      "characters": 5767,
+      "bodyHash": "e3decc53178a73115488ee0d49f3e92b7569b4804cc2b5854fcd8511bdca8388"
+    },
+    {
+      "eventId": "norm_dabf8abc5b97118d",
+      "status": "hash_match",
+      "characters": 19748,
+      "bodyHash": "31c76857b02906362ec2cb4594f409ab2980b7b940c99ff14a4540a89287c971"
+    },
+    {
+      "eventId": "norm_5fb755e5da1c52cd",
+      "status": "hash_match",
+      "characters": 2819,
+      "bodyHash": "a0fbf4d71f3306319b6f867b316f2e83147fe78399024e367d4130834b5ceafe"
+    },
+    {
+      "eventId": "norm_867293168607e9e5",
+      "status": "hash_match",
+      "characters": 3002,
+      "bodyHash": "b1d9801d728856cf6e9eb4414422189067733c0d02c09d8bf6ecd40e76413015"
+    },
+    {
+      "eventId": "norm_9f8dd420fde6b2ba",
+      "status": "hash_match",
+      "characters": 4498,
+      "bodyHash": "0255e0a0c34cb006b9cafd2333757dd270061f4dfecb2a33e610eaa11d540319"
+    },
+    {
+      "eventId": "norm_cd3866a088487ee9",
+      "status": "hash_match",
+      "characters": 804,
+      "bodyHash": "a4feb45db1abe89bad039bb4bdd599849adf7c84b40368e8bd0e7b57b3663900"
+    },
+    {
+      "eventId": "norm_a775286ab465b626",
+      "status": "hash_match",
+      "characters": 4005,
+      "bodyHash": "c51c18dce757d6115f1cc27a6781a62cd5de9b5f2f3b00e19414ac19b52ee7fd"
+    },
+    {
+      "eventId": "norm_9a9b92089d6aef03",
+      "status": "hash_match",
+      "characters": 9954,
+      "bodyHash": "e01f43bd4b45f417dbeae1328adcf4b49754f412248495e9a8146f8291813864"
+    },
+    {
+      "eventId": "norm_c01cfb02d80e986b",
+      "status": "hash_match",
+      "characters": 7641,
+      "bodyHash": "cb6465b921b22d13bb473d0d0a3de1fec570110362df38ac002567dc73d0b292"
+    },
+    {
+      "eventId": "norm_9f6b67e54f883e07",
+      "status": "hash_match",
+      "characters": 249,
+      "bodyHash": "922509fde42a2183850901e5f35a197ce5e0cb50c2d186879b1dc3224db3e693"
+    },
+    {
+      "eventId": "norm_702623a2f5e12c33",
+      "status": "hash_match",
+      "characters": 2279,
+      "bodyHash": "1bbf4af90b38ce5eed613844b7a584802b435027f4b069794e90b9a40c2790b9"
+    },
+    {
+      "eventId": "norm_99998ce7d8bd1cbd",
+      "status": "hash_match",
+      "characters": 5862,
+      "bodyHash": "4e41a9016b9b36961940d75ba7b3879e183b8b44d59b94127d4d06a7275e7a4a"
+    },
+    {
+      "eventId": "norm_9984663bf6466dba",
+      "status": "hash_match",
+      "characters": 1000,
+      "bodyHash": "87edc9bc18ae0055b99f111a1df542383e3912ad96663d752c324470c6e0750e"
+    },
+    {
+      "eventId": "norm_f2e2e598d5d1dec8",
+      "status": "hash_match",
+      "characters": 1000,
+      "bodyHash": "87edc9bc18ae0055b99f111a1df542383e3912ad96663d752c324470c6e0750e"
+    },
+    {
+      "eventId": "norm_801bcf36ca155bcc",
+      "status": "hash_match",
+      "characters": 4551,
+      "bodyHash": "cad289db1ac8c09a74fb3bcaccd1d9ba277121bcba602ce63614e5dd55a2ad48"
+    },
+    {
+      "eventId": "norm_b832c479165b8829",
+      "status": "hash_match",
+      "characters": 4299,
+      "bodyHash": "354e54a42f116d476ceb64167a8a58fd50c2dd3669f0ce6a82bde9689e8d9049"
+    },
+    {
+      "eventId": "norm_d1f81ae0cefa6ee9",
+      "status": "hash_match",
+      "characters": 58632,
+      "bodyHash": "1839c1557389a44736f2dcb3b153f79f6fba944daeaff48ee9c23e14976fc8d9"
+    },
+    {
+      "eventId": "norm_c984fbaffc4498c5",
+      "status": "hash_match",
+      "characters": 1511,
+      "bodyHash": "ca06969aa945e646905804e6f47667fb22ec0682a7160769f0bcad0760268423"
+    },
+    {
+      "eventId": "norm_ce789a0c03d43d84",
+      "status": "hash_match",
+      "characters": 11859,
+      "bodyHash": "d8699aa77ef1f7bd225f500a5868a0bf8e384070aa172fa71b15ec05a10811af"
+    },
+    {
+      "eventId": "norm_4e15f1d2e860ca8a",
+      "status": "hash_match",
+      "characters": 6144,
+      "bodyHash": "5ae4ad3c4334c72792491f075db401c63eb437dc67b7ca9b7a28e7430fbd2769"
+    },
+    {
+      "eventId": "norm_355f553360324285",
+      "status": "hash_match",
+      "characters": 6185,
+      "bodyHash": "5b9cb8b0fd0e9cc1a474585516046f53d4d5d66489b6f597982e5bcfafb5641c"
+    },
+    {
+      "eventId": "norm_9ff73b900cbd0019",
+      "status": "hash_match",
+      "characters": 2831,
+      "bodyHash": "62ffc06687dbcf23c82c652ca78a97e5d6f67db1116ec91be9ee39967612f77c"
+    },
+    {
+      "eventId": "norm_669150e4e8e8afe7",
+      "status": "hash_match",
+      "characters": 5023,
+      "bodyHash": "70906288eb42a9cfb28f965b6c0d60886e09d91da09d25b85e7fb34e83887ed5"
+    },
+    {
+      "eventId": "norm_8ec22a32571bf6bb",
+      "status": "hash_match",
+      "characters": 9142,
+      "bodyHash": "b63eb2d08f3d42ab53216158eb58810e490698f2098517e4d9c8f84522fedcfd"
+    },
+    {
+      "eventId": "norm_1256045af60b8c44",
+      "status": "hash_match",
+      "characters": 4217,
+      "bodyHash": "ec1b3598b2cda73d86a5bfbf56daaf038f4c422d8ce96b23add662d3c2a860cb"
+    },
+    {
+      "eventId": "norm_b813a4c15f06c3f6",
+      "status": "hash_match",
+      "characters": 657,
+      "bodyHash": "47817da71549698117bc62864ebb5256ccb501969bbe7cf82d58b0b5b38147fa"
+    },
+    {
+      "eventId": "norm_cb984418531daba5",
+      "status": "hash_match",
+      "characters": 4511,
+      "bodyHash": "e29595168bd8c68edb9d5b774335ed83c8e80ca7355839ae3e606fee568304e9"
+    },
+    {
+      "eventId": "norm_9020764744012cdf",
+      "status": "hash_match",
+      "characters": 2559,
+      "bodyHash": "961c77e9f62260ae329d59cf550bff24e4546a2f67cf35b25f6cb95e32158960"
+    },
+    {
+      "eventId": "norm_cf174375c7496d83",
+      "status": "hash_match",
+      "characters": 8673,
+      "bodyHash": "ba5d98272eccdd936dc266032dd5ddc283df002c6b768dd0f49409cf3d283033"
+    },
+    {
+      "eventId": "norm_5c9ce048f45f1fb8",
+      "status": "hash_match",
+      "characters": 7528,
+      "bodyHash": "a680d6af6fc59bcd39a8110f3e33d2f12aeb572cb484cac34f9b4edf18288900"
+    },
+    {
+      "eventId": "norm_c915daba81f25fc6",
+      "status": "hash_match",
+      "characters": 7340,
+      "bodyHash": "bd9c50d33bbf8d81ce4eead6d43ff1bdbf47acdb5ff69897919d98b0600e203c"
+    },
+    {
+      "eventId": "norm_1acf6e54515eb993",
+      "status": "hash_match",
+      "characters": 1435,
+      "bodyHash": "cc4504fee88332d5daea2ff8612e5f66a360d94a9bb2ba803156ea728464711c"
+    },
+    {
+      "eventId": "norm_58a85602f1ea0964",
+      "status": "hash_match",
+      "characters": 3029,
+      "bodyHash": "c5b24a114fbf62a58a4ef6e0ec330d80d5e9b0f6c965ad528a0552986030ef3b"
+    },
+    {
+      "eventId": "norm_4323e3a2d5f05331",
+      "status": "hash_match",
+      "characters": 5135,
+      "bodyHash": "508df724d1aa02f58471861c3f9e5628af73bf7666047d3c654d8d61bb59af17"
+    },
+    {
+      "eventId": "norm_baa16eefcf15d8b6",
+      "status": "hash_match",
+      "characters": 3454,
+      "bodyHash": "88767a6d2fb489dc4467e5fe97ce5ea84c7d7e5f140d4d67074c2179ebe378bd"
+    },
+    {
+      "eventId": "norm_1c9686ef4ea29582",
+      "status": "hash_match",
+      "characters": 600,
+      "bodyHash": "30c860560e3195e4cb003b7019e0d8bd1117d86027d94bc03f3ad84ba7caa677"
+    },
+    {
+      "eventId": "norm_040254a4ffc7eced",
+      "status": "hash_match",
+      "characters": 2796,
+      "bodyHash": "fde2d72a77e0763b32968e46fc68d918dfceade0c74a49dc13ce2eef94746076"
+    },
+    {
+      "eventId": "norm_wb_43e19cac5ca4688d79146efe",
+      "status": "hash_match",
+      "characters": 2467,
+      "bodyHash": "1f6b35d01c88f1a8ccc911bd9e8f2ac3a8c79be6277ae7b31da2049922f9147a"
+    },
+    {
+      "eventId": "norm_wb_b223b57277700a87a3d593db",
+      "status": "hash_match",
+      "characters": 2676,
+      "bodyHash": "049bfc799fa50fd89e142947ef1b09e93068c5faa52aaec37a2db0ac0f31f289"
+    },
+    {
+      "eventId": "norm_wb_dfc21a319f95a75d28f0d17a",
+      "status": "hash_match",
+      "characters": 2423,
+      "bodyHash": "0cf5ac9acb46636579325b0a3a36d9d730c5a9c1606dfd8cb9f161650e9bebc2"
+    },
+    {
+      "eventId": "norm_wb_87717fc65423856a3ab7fa44",
+      "status": "hash_match",
+      "characters": 2473,
+      "bodyHash": "c7288594dd56c9bb7bca960bebc0f306d3a47046ec8b2639a9b2b8f95d4edc6d"
+    },
+    {
+      "eventId": "norm_wb_5b3723c52c736368304bb70b",
+      "status": "hash_match",
+      "characters": 1927,
+      "bodyHash": "d3ba660f3ad2601ca72c4d0a8c7895f7d9427614b1921e50c74ecd95d9f25759"
+    },
+    {
+      "eventId": "norm_wb_e94fc2f0f03f56919cc939f7",
+      "status": "hash_match",
+      "characters": 17051,
+      "bodyHash": "a8dd364dd8d2937527ed26ab36daea1ccabf94e61ba332469ebdfdbbac617d7b"
+    },
+    {
+      "eventId": "norm_wb_415f8f1af13b2f4b565974b0",
+      "status": "hash_match",
+      "characters": 97624,
+      "bodyHash": "d337306a883678305cfbd52630cf58666f74ea21320d0de6b1d2b2c88167917d"
+    },
+    {
+      "eventId": "norm_wb_e49faaf95243e18293da306e",
+      "status": "hash_match",
+      "characters": 21830,
+      "bodyHash": "c7434ffe2a557afc5c6dc6dabdc48ab98895ab91e33c6ecb904654bd8faa4378"
+    },
+    {
+      "eventId": "norm_wb_c4f6b71acc4936ffd81d9a07",
+      "status": "hash_match",
+      "characters": 50745,
+      "bodyHash": "ad525c8db2607a068d2247b12fa772f12f5c1b3ff7484f632fc419fd65c13f3d"
+    },
+    {
+      "eventId": "norm_wb_b44c829b27028fd75a5359bf",
+      "status": "hash_match",
+      "characters": 13983,
+      "bodyHash": "5c13ff5784906412c3f3520535a8fc2275f7854ee1aff8e4f268668398fedfb6"
+    }
+  ],
+  "migrationVersions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "sharedIdentityUrls": {
+    "https://ai.stanford.edu/faculty": [
+      "atlas_researcher_diyi_yang",
+      "atlas_researcher_jeannette_bohg",
+      "atlas_researcher_stefano_ermon",
+      "atlas_researcher_emma_brunskill"
+    ],
+    "https://keg.cs.tsinghua.edu.cn/jietang": [
+      "atlas_researcher_jie_tang",
+      "atlas_university_group_tsinghua_keg"
+    ],
+    "https://research.nvidia.com/labs/dair": [
+      "atlas_researcher_umar_iqbal",
+      "atlas_researcher_davis_rempe",
+      "atlas_researcher_xue_bin_peng",
+      "atlas_researcher_ye_yuan",
+      "atlas_big_lab_team_nvidia_dair"
+    ],
+    "https://dlab.epfl.ch": [
+      "atlas_researcher_robert_west",
+      "atlas_university_group_epfl_dlab"
+    ],
+    "https://haozhang.ai": [
+      "atlas_person_hao_zhang_ucsd",
+      "atlas_uni_ucsd_hao_ai"
+    ]
+  }
+}

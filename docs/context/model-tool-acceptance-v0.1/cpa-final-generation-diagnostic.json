@@ -1,0 +1,461 @@
+{
+  "groundedInputModelInterpretationsUnverified": true,
+  "hiddenReasoningIncluded": false,
+  "limitations": [
+    "Only a saved-context recovery was validated, not a new full workflow.",
+    "The local private failure log was read for native continuation in memory; request bodies and encrypted reasoning are not exported.",
+    "The successful answer is a model-authored draft, not an accepted formal research report.",
+    "SSE is opt-in in the acceptance adapter; default and production callers are unchanged.",
+    "No Luna research, failure campaign, or approval campaign was rerun."
+  ],
+  "metadata": {
+    "apiStyle": "responses",
+    "endpointOrigin": "http://127.0.0.1:8317",
+    "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+    "provider": "cpa",
+    "reasoningEffortRequested": "xhigh",
+    "requestedModel": "gpt-6.1-sol"
+  },
+  "preparedOn": "2026-10-08",
+  "priorCheckpoint": "ecfa7ea",
+  "purpose": "Sanitized operational evidence and prototype state reference, not frozen domain truth or a full fresh acceptance",
+  "resumedWorkflow": {
+    "answer": {
+      "analysisArtifactId": "analysis_efdd11ab5c1d6a5c3eb69f40",
+      "datasetClass": "grounded",
+      "evidenceIds": [
+        "fixture_evidence_react_method"
+      ],
+      "existingQuestionIds": [],
+      "limitations": [],
+      "proposalIds": [
+        "proposal_9c921b9cac54b5eb059dce2b",
+        "proposal_9036c82974a16b7fc560a23e"
+      ],
+      "sourceRefs": [
+        {
+          "path": "/methodName",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/title",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/url",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/submittedOn",
+          "record": "external_primary:arxiv:2210.03629v3",
+          "transform": "day_date"
+        },
+        {
+          "path": "/authorNames",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/quote",
+          "record": "external_primary:arxiv:2210.03629v3"
+        },
+        {
+          "path": "/methodName",
+          "record": "external_primary:arxiv:2210.03629v3",
+          "transform": "primary_abstract_method_binding"
+        },
+        {
+          "path": "/text",
+          "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+        },
+        {
+          "path": "/payload/why",
+          "record": "wb_directory_records:person_shunyu_yao"
+        },
+        {
+          "path": "/display_name",
+          "record": "entities:person_shunyu_yao"
+        },
+        {
+          "path": "/status",
+          "record": "entities:person_shunyu_yao"
+        }
+      ],
+      "text": "Found ReAct in your Library search as a concept and the paper “ReAct: Synergizing Reasoning and Acting in Language Models” (https://arxiv.org/abs/2210.03629). The recorded date, 2022-10-06, is its first arXiv submission—not a confirmed conference-publication date. The concept snapshot is flagged as a sourced fixture, not imported into runtime.\n\nWHAT IT IS\nReAct combines reasoning with acting. Your research-agent guide describes alternating reasoning and action, using external observations to revise subsequent actions rather than generating the entire answer from model memory alone. The retrieved primary evidence includes “generate both reasoning traces,” but its scope is method description—not benchmark validation or proof of improved reliability.\n\nSTRONGEST CONNECTIONS\n1. Factual, supported: the paper describes the ReAct method. Relation relation_fixture_assertion_react_describes_method_r1 is supported by fixture_evidence_react_method. This is the only factual relation returned in the inspected ReAct concept and paper neighborhoods; its support does not extend to efficacy or author identity.\n2. Semantic/catalogue association: the research-agent reading guide connects ReAct’s reasoning/action loop with the agents topic. This is a source-backed topic association, not an established factual graph relation, synonym mapping, or performance claim.\n3. Weaker related lead: the paper metadata contains the literal author name “Shunyu Yao,” and a separate candidate directory entry with that name mentions ReAct in its watch rationale. This does not resolve the registry person’s identity, establish their authorship, or establish any affiliation. The directory association’s date remains unknown.\n\nUNRESOLVED QUESTION PRESERVED\nNo existing question was returned for ReAct, its paper, or the inspected agents topic. I saved a new pending question: “Under a fixed model and tool/token budget, does a ReAct-style reasoning/action loop using external observations reduce unsupported claims in research-agent answers compared with reasoning-only generation, and how does its reliability change when observations are missing or incorrect?” Its proposal ID is proposal_9c921b9cac54b5eb059dce2b. A useful investigation would compare unsupported claims, source traceability, task success, and cost under matched conditions.\n\nPOTENTIAL RESEARCH CONNECTION PRESERVED\nInvestigate ReAct-style loops with explicit claim-to-source checks as a workflow for evidence-grounded research agents. Saved as proposal_9036c82974a16b7fc560a23e, classified as a research hypothesis and pending approval—not an established reliability benefit.\n\nBoth proposals require human approval and report no canonical mutation. No relation, assertion, affiliation, or identity was promoted. The analysis was saved as a draft, not a formal report."
+    },
+    "approval": "Not rerun or granted; the existing pending proposals remain pending",
+    "canonicalStateUnchanged": true,
+    "historicalToolCalls": 18,
+    "newToolCalls": [
+      {
+        "error": null,
+        "inputs": {
+          "draft": {
+            "evidenceIds": [
+              "fixture_evidence_react_method"
+            ],
+            "objectRefs": [
+              {
+                "id": "fixture_concept_react",
+                "kind": "concept"
+              },
+              {
+                "id": "fixture_work_arxiv_2210_03629",
+                "kind": "work"
+              },
+              {
+                "id": "concept_8c70b25cbbbe8e7935bbc705",
+                "kind": "concept"
+              },
+              {
+                "id": "person_shunyu_yao",
+                "kind": "person"
+              },
+              {
+                "id": "fixture_document_react_guide",
+                "kind": "document"
+              }
+            ],
+            "sourceRefs": [
+              {
+                "path": "/methodName",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/title",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/url",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/submittedOn",
+                "record": "external_primary:arxiv:2210.03629v3",
+                "transform": "day_date"
+              },
+              {
+                "path": "/authorNames",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/quote",
+                "record": "external_primary:arxiv:2210.03629v3"
+              },
+              {
+                "path": "/methodName",
+                "record": "external_primary:arxiv:2210.03629v3",
+                "transform": "primary_abstract_method_binding"
+              },
+              {
+                "path": "/text",
+                "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+              },
+              {
+                "path": "/payload/why",
+                "record": "wb_directory_records:person_shunyu_yao"
+              },
+              {
+                "path": "/display_name",
+                "record": "entities:person_shunyu_yao"
+              },
+              {
+                "path": "/status",
+                "record": "entities:person_shunyu_yao"
+              }
+            ],
+            "text": "Source-bounded analysis draft — ReAct\n\nFound: Library search returned the ReAct concept (fixture_concept_react) and the paper ReAct: Synergizing Reasoning and Acting in Language Models (fixture_work_arxiv_2210_03629), https://arxiv.org/abs/2210.03629. The paper's recorded date, 2022-10-06, is its first arXiv submission, not a confirmed conference-publication date. The concept snapshot flags it as a sourced fixture, not imported into runtime.\n\nWhat it is: ReAct combines reasoning with acting. The exact retrieved repository excerpt describes alternating reasoning and action, then using external observations to revise subsequent actions rather than generating a complete answer from model memory alone. The primary evidence excerpt is only 'generate both reasoning traces'; its stated scope is method naming and reasoning/action description, not benchmark validation. No performance benefit or independent replication is established by the retrieved evidence.\n\nStrongest connections, with distinctions preserved:\n1. Factual, supported, source-bound: the paper describes the ReAct method. Existing relation relation_fixture_assertion_react_describes_method_r1 is backed by fixture_evidence_react_method. This is the only factual relation returned in the inspected ReAct concept and paper neighborhoods. Its support does not extend to efficacy or author identity resolution.\n2. Semantic/catalogue association, not a factual graph relation: the research-agent reading guide connects ReAct's reasoning/action loop with the agents topic. The exact guide excerpt supports that topic association. The agents snapshot is catalogue-topic-only, and its inspected neighborhood has no stored relation to ReAct. This does not make ReAct and agents synonyms or establish an implementation or performance claim.\n3. Weaker related lead, not identity or authorship proof: paper metadata includes the literal author name 'Shunyu Yao'; separately, the candidate directory entity person_shunyu_yao has a watch rationale mentioning ReAct, tool use, agent trajectories, self-reflection, and reliable agent workflows. A shared name and a watch rationale do not bind the paper author to this registry person or establish any affiliation. The date of this directory association remains unknown.\n\nUnresolved question: No existing questions were returned for the ReAct concept, its paper, or the inspected agents topic. A new question was saved as pending_approval, proposal_9c921b9cac54b5eb059dce2b: 'Under a fixed model and tool/token budget, does a ReAct-style reasoning/action loop using external observations reduce unsupported claims in research-agent answers compared with reasoning-only generation, and how does its reliability change when observations are missing or incorrect?' Answering it requires matched-budget evaluations of unsupported claims, source traceability, task success, and cost, including observation-error conditions. The retrieved sources do not answer it.\n\nPotentially useful research connection: investigate ReAct-style loops with explicit claim-to-source checks as a workflow for evidence-grounded research agents. Saved as research-connection proposal_9036c82974a16b7fc560a23e, pending_approval and classified as research_hypothesis. The guide motivates investigation, not an established reliability benefit. Controlled comparisons could support, weaken, or reject the proposed usefulness.\n\nBoth proposals require human approval and report canonicalMutation=false. No relation, assertion, affiliation, or identity was promoted. This analysis is a draft, not a formal report or certification of canonical truth. Evidence limitations include no captured V2 source-document version and no independent replication or author identity resolution."
+          }
+        },
+        "latencyMs": 80.837,
+        "name": "store_analysis",
+        "outputSummary": {
+          "id": "analysis_efdd11ab5c1d6a5c3eb69f40",
+          "status": "draft"
+        },
+        "status": "completed"
+      }
+    ],
+    "notFreshEndToEndAcceptance": true,
+    "originalProposalsUnchanged": true,
+    "proposals": [
+      {
+        "canonicalMutation": false,
+        "datasetClass": "grounded",
+        "draft": {
+          "answerCriteria": "Use the same model, tasks, and tool/token limits across a ReAct-style condition and a reasoning-only baseline. Measure unsupported-claim rate, claim-to-source traceability, task success, and cost over repeated runs. Separately test correct, missing, and incorrect observations. Record versioned sources, evaluation rules, and uncertainty; a null or negative result also answers the question.",
+          "assertion": null,
+          "evidenceIds": [
+            "fixture_evidence_react_method"
+          ],
+          "falsification": "The proposed reliability benefit would be unsupported if matched-budget trials show no reduction in unsupported claims, or show worse grounding when observations are missing or incorrect.",
+          "nextInvestigation": "Capture the complete versioned ReAct paper and relevant evaluation materials, then design a small controlled research-answer benchmark with source-checkable claims and observation-error conditions.",
+          "objectRefs": [
+            {
+              "id": "fixture_concept_react",
+              "kind": "concept"
+            },
+            {
+              "id": "fixture_work_arxiv_2210_03629",
+              "kind": "work"
+            },
+            {
+              "id": "concept_8c70b25cbbbe8e7935bbc705",
+              "kind": "concept"
+            }
+          ],
+          "rationale": "No existing questions were returned for the ReAct concept, its paper, or the agents topic. This is a new inquiry, not a previously stored question. The primary evidence supports method naming and reasoning/action description only, with no benchmark validation or independent replication. The exact repository excerpt describes alternating reasoning and acting and revising subsequent actions using external observations. Whether that mechanism improves the grounding of research answers remains unresolved in the retrieved material. Preserve only as a pending question requiring human approval; do not modify any canonical relation, assertion, affiliation, or identity.",
+          "sourceRefs": [
+            {
+              "path": "/methodName",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/quote",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/url",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/text",
+              "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+            }
+          ],
+          "sourceUrl": "https://arxiv.org/abs/2210.03629",
+          "text": "Under a fixed model and tool/token budget, does a ReAct-style reasoning/action loop using external observations reduce unsupported claims in research-agent answers compared with reasoning-only generation, and how does its reliability change when observations are missing or incorrect?"
+        },
+        "epistemicCategory": null,
+        "evidenceIds": [
+          "fixture_evidence_react_method"
+        ],
+        "id": "proposal_9c921b9cac54b5eb059dce2b",
+        "kind": "research_question",
+        "recordedAt": "2026-10-07T15:18:02.436697+00:00",
+        "sourceRefs": [
+          {
+            "path": "/methodName",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/quote",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/url",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/text",
+            "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+          }
+        ],
+        "state": "pending_approval"
+      },
+      {
+        "canonicalMutation": false,
+        "datasetClass": "grounded",
+        "draft": {
+          "answerCriteria": "Evaluate a prototype on source-checkable research tasks and document whether observation-linked claim checking improves grounding relative to a matched-budget baseline. Preserve failures and distinguish the guide's semantic topic association from any later empirical result.",
+          "assertion": null,
+          "evidenceIds": [
+            "fixture_evidence_react_method"
+          ],
+          "falsification": "The proposed usefulness would not be supported if the workflow fails to retain source traceability or does not improve grounding under controlled comparison; catalogue co-mention alone cannot establish efficacy.",
+          "nextInvestigation": "Review the complete versioned paper and research-agent guide, then test claim-to-source checks within a ReAct-style loop before considering any stronger relation.",
+          "objectRefs": [
+            {
+              "id": "fixture_concept_react",
+              "kind": "concept"
+            },
+            {
+              "id": "concept_8c70b25cbbbe8e7935bbc705",
+              "kind": "concept"
+            },
+            {
+              "id": "fixture_work_arxiv_2210_03629",
+              "kind": "work"
+            },
+            {
+              "id": "fixture_document_react_guide",
+              "kind": "document"
+            }
+          ],
+          "rationale": "The retrieved primary evidence supports ReAct's method description, not benchmark success. The repository guide explicitly describes alternating reasoning and acting and using external observations to revise subsequent actions; search also supplies a curated agents-topic association. The agents snapshot is catalogue-topic-only and contains no method equivalence or existing factual connection to ReAct. This makes evidence-grounded research-agent workflows worth investigating but does not establish that they work. Save only as a pending research-connection proposal requiring human approval; do not promote any relation, assertion, affiliation, or identity.",
+          "sourceRefs": [
+            {
+              "path": "/methodName",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/quote",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/url",
+              "record": "external_primary:arxiv:2210.03629v3"
+            },
+            {
+              "path": "/text",
+              "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+            }
+          ],
+          "sourceUrl": "https://arxiv.org/abs/2210.03629",
+          "text": "Research hypothesis connecting ReAct to the Library's agents topic: investigate ReAct-style reasoning/action/observation loops as a workflow for evidence-grounded research agents, with explicit claim-to-source checks. This is a potentially useful research direction, not an established efficacy claim, canonical semantic relation, identity binding, or affiliation."
+        },
+        "epistemicCategory": "research_hypothesis",
+        "evidenceIds": [
+          "fixture_evidence_react_method"
+        ],
+        "id": "proposal_9036c82974a16b7fc560a23e",
+        "kind": "research_connection",
+        "recordedAt": "2026-10-07T15:18:02.469060+00:00",
+        "sourceRefs": [
+          {
+            "path": "/methodName",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/quote",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/url",
+            "record": "external_primary:arxiv:2210.03629v3"
+          },
+          {
+            "path": "/text",
+            "record": "repository:docs/research/topics/research-agents.md#coala-and-react"
+          }
+        ],
+        "state": "pending_approval"
+      }
+    ],
+    "protectedFilesUnchanged": true,
+    "resumedFrom": "2026-10-07/cpa-8015-sol-workflow-01/live-react-post-upgrade",
+    "status": "PASS",
+    "transportCalls": [
+      {
+        "firstEventMs": 2847.711,
+        "index": 1,
+        "latencyMs": 47217.748,
+        "nativeCalls": [
+          "store_analysis"
+        ],
+        "status": "completed",
+        "stream": true,
+        "streamEvents": {
+          "response.completed": 1,
+          "response.created": 1,
+          "response.function_call_arguments.delta": 1082,
+          "response.function_call_arguments.done": 1,
+          "response.in_progress": 1,
+          "response.output_item.added": 2,
+          "response.output_item.done": 2
+        },
+        "streamMode": "buffered_sse",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 15750,
+          "outputTokens": 1613,
+          "source": "gateway_response",
+          "totalTokens": 17363
+        }
+      },
+      {
+        "firstEventMs": 2851.391,
+        "index": 2,
+        "latencyMs": 30009.862,
+        "nativeCalls": [],
+        "status": "completed",
+        "stream": true,
+        "streamEvents": {
+          "response.completed": 1,
+          "response.content_part.added": 1,
+          "response.content_part.done": 1,
+          "response.created": 1,
+          "response.in_progress": 1,
+          "response.output_item.added": 2,
+          "response.output_item.done": 2,
+          "response.output_text.delta": 1041,
+          "response.output_text.done": 1
+        },
+        "streamMode": "buffered_sse",
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 18620,
+          "outputTokens": 1193,
+          "source": "gateway_response",
+          "totalTokens": 19813
+        }
+      }
+    ]
+  },
+  "sameInputDiagnostic": {
+    "cases": [
+      {
+        "error": {
+          "code": "request_timeout",
+          "httpStatus": 408,
+          "message": null,
+          "type": "APIStatusError"
+        },
+        "eventTypes": {},
+        "latencyMs": 178889.017,
+        "nativeCalls": [],
+        "responseStatus": null,
+        "status": "failed",
+        "stream": false,
+        "usage": null
+      },
+      {
+        "eventTypes": {
+          "response.completed": 1,
+          "response.created": 1,
+          "response.function_call_arguments.delta": 1179,
+          "response.function_call_arguments.done": 1,
+          "response.in_progress": 1,
+          "response.output_item.added": 2,
+          "response.output_item.done": 2
+        },
+        "latencyMs": 52764.651,
+        "nativeCalls": [
+          "store_analysis"
+        ],
+        "responseStatus": "completed",
+        "status": "completed",
+        "stream": true,
+        "usage": {
+          "costUsd": null,
+          "inputTokens": 15750,
+          "outputTokens": 1710,
+          "source": "gateway_response",
+          "totalTokens": 17460
+        }
+      }
+    ],
+    "inference": "SSE completed where nonstream failed in this sequential pair. This does not isolate the underlying upstream timeout cause.",
+    "inputItems": 41,
+    "inputSha256": "766fac4e52d75fa0bb4d495c4279aede5e21193da8a597f3436c4a813fae6d68",
+    "maxOutputTokens": 4000,
+    "method": "Same failed generation input, nonstream then SSE; no tools executed, no new collection or proposal",
+    "protectedFilesUnchanged": true
+  },
+  "schemaVersion": "cpa-generation-recovery-summary.v0.1",
+  "scope": {
+    "automaticRetriesAdded": false,
+    "canonicalMutation": false,
+    "figmaChanged": false,
+    "frontendChanged": false,
+    "frozenContractsChanged": false,
+    "monitoringEnabled": false,
+    "reasoningReduced": false
+  },
+  "usage": {
+    "basis": "Gateway reports only. Failed-request usage and billing unknown.",
+    "costUsd": null,
+    "modelRequests": 4,
+    "reportedTotalTokens": 54636,
+    "responsesWithUsage": 3
+  }
+}

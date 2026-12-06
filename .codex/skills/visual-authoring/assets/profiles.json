@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "status": "experimental portable adaptation; no global theme",
+  "font": "system-ui, sans-serif; measure in destination; no bundled font",
+  "ratios": {
+    "title": 1.1538461538461537,
+    "module": 1,
+    "body": 0.8461538461538461,
+    "edge": 0.7692307692307693,
+    "auxiliary": 0.6538461538461539
+  },
+  "profiles": [
+    {
+      "id": "textbook-detail",
+      "palette": "classic-paper-c",
+      "purpose": "Computation, dependency and hardware detail",
+      "nodes": "role fills; necessary explanations retained",
+      "arrows": "open-v for ordinary directed relations; source notation wins"
+    },
+    {
+      "id": "mechanism-overview",
+      "palette": "classic-paper-c",
+      "purpose": "Responsibilities, requests and loops",
+      "nodes": "white interiors; role outlines; selective icons",
+      "arrows": "open-v; independent request/return anchors",
+      "labelBackdrop": "local surface only; no border or shadow; clear both arrow wings",
+      "preferredFont": "paper",
+      "alternativeFonts": [
+        "arial",
+        "avenir",
+        "georgia",
+        "system"
+      ],
+      "fontPreferenceScope": "New icon-and-colored-outline mechanism diagrams; user or active project typography and source-faithful reproduction take precedence. Does not restyle quantitative figures, code or math."
+    }
+  ],
+  "origin": {
+    "profileSha256": "b30aa0bdd81faeac22f34e8efb7170ac34a244cbf1cbfa8437d9e72cc16a832d",
+    "adaptation": "Preserves relative typography; removes proprietary font dependency and domain-specific roles/topology. Not a copy of an accepted figure."
+  },
+  "fontPresets": [
+    {
+      "id": "paper",
+      "label": "论文手绘",
+      "stack": "\"Chalkboard SE\", \"Comic Neue\", \"Comic Sans MS\", \"PingFang SC\", sans-serif",
+      "purpose": "Chalkboard SE；手绘感机制图与短标签",
+      "source": "Prior mechanism overview pilot uses installed Chalkboard SE; not evidence of author paper font identity. Apple system font, not redistributed"
+    },
+    {
+      "id": "system",
+      "label": "系统",
+      "stack": "system-ui, sans-serif",
+      "purpose": "标准无衬线；保持原稿字体",
+      "source": "Host system font, not redistributed"
+    },
+    {
+      "id": "arial",
+      "label": "Arial",
+      "stack": "Arial, \"PingFang SC\", sans-serif",
+      "purpose": "规整紧凑；技术说明、密集标签与方法图",
+      "source": "https://developer.apple.com/fonts/system-fonts/"
+    },
+    {
+      "id": "avenir",
+      "label": "Avenir Next",
+      "stack": "\"Avenir Next\", \"PingFang SC\", sans-serif",
+      "purpose": "圆润清晰；少实体图标图与系统概览",
+      "source": "https://developer.apple.com/fonts/system-fonts/"
+    },
+    {
+      "id": "georgia",
+      "label": "Georgia",
+      "stack": "Georgia, \"Songti SC\", serif",
+      "purpose": "书卷式衬线；概念图与文稿气质对照",
+      "source": "https://developer.apple.com/fonts/system-fonts/"
+    }
+  ]
+}

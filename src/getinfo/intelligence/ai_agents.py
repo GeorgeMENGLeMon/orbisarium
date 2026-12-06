@@ -673,7 +673,7 @@ def _cpa_model(
         model
         or values.get("GETINFO_CPA_MODEL")
         or values.get("CPA_MODEL")
-        or "gpt-5.6-sol"
+        or "gpt-6.1-sol"
     )
 
 
@@ -682,9 +682,7 @@ def _cpa_model_aliases(env: Mapping[str, str] | None = None) -> dict[str, str]:
     aliases = {
         "gpt-5.5-xhigh": "gpt-5.5",
         "gpt-5.5-high": "gpt-5.5",
-        "gpt-5.5-mid": "gpt-5.4-mini",
         "gpt-5.4-high": "gpt-5.4",
-        "gpt-5.4-mid": "gpt-5.4-mini",
     }
     raw = values.get("GETINFO_CPA_MODEL_ALIASES") or values.get("CPA_MODEL_ALIASES") or ""
     for part in raw.split(","):

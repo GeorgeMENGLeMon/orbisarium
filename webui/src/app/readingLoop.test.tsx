@@ -39,7 +39,11 @@ describe("real reading loop interactions", () => {
     selection.removeAllRanges();
     selection.addRange(range);
     fireEvent.mouseUp(paragraph);
-    fireEvent.click(await screen.findByRole("button", { name: "Highlight selection" }));
+    const highlight = await screen.findByRole("button", { name: "Highlight selection" });
+    expect(node.isConnected).toBe(true);
+    expect(container.querySelector(".prose p[data-annotation-block]")).toBe(paragraph);
+    expect(selection.toString()).toBe(node.textContent!.slice(0, 4));
+    fireEvent.click(highlight);
     await waitFor(() => expect(screen.getByText("1 saved highlights")).toBeVisible());
     unmount();
     render(<App client={client} />);

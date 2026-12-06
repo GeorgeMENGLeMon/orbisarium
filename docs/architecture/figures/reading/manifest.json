@@ -1,0 +1,229 @@
+{
+  "kind": "DOCUMENTATION_EXPORT_NOT_RUNTIME_ACCEPTANCE",
+  "schemaVersion": 1,
+  "source": "docs/architecture/figures/reading/model.cjs",
+  "modelSha256": "b4b12e8002e8e59e8c0989bfa92ec9ea28ec90cf97510c2d14a7775c58d6550f",
+  "styleSource": "docs/context/figures/reference-book/figures.json",
+  "styleSha256": "e67b506946cc374ffb38e980b7615a83402cb4f7b23bd954c8691efe11e4c68d",
+  "renderer": "scripts/export_reference_figures.cjs",
+  "rendererSha256": "d49114eb8ef181a06c4f722dff30b2345794891ea58418f7cb7c379865858295",
+  "iconsSha256": "f0a545ae05998e375350d3c7b350b617613b46e6839ba61afd904aae4887001c",
+  "document": "docs/architecture/reading-architecture.md",
+  "documentSha256": "35192138a69595535656a6f496e278f02abd7ea7c8d1549e9b09c132366ad3aa",
+  "scope": "Lexical bindings and reproducible SVG; manual semantic/rendering review is still required.",
+  "figures": [
+    {
+      "id": "system-boundaries",
+      "status": "Current Implementation",
+      "chapter": "2",
+      "sourceKeys": [
+        "app",
+        "routes",
+        "local",
+        "prepared",
+        "reader",
+        "graph",
+        "store",
+        "version",
+        "inspector"
+      ],
+      "editable": "docs/architecture/figures/reading/model.cjs",
+      "svg": "system-boundaries.svg",
+      "svgSha256": "5d7324f9100daa2dabeebb7aa623b2f20568568c60bb163409c14abab454993b",
+      "png": "system-boundaries.png"
+    },
+    {
+      "id": "version-evidence",
+      "status": "Current Implementation",
+      "chapter": "3",
+      "sourceKeys": [
+        "version",
+        "sql",
+        "store",
+        "dto",
+        "local"
+      ],
+      "editable": "docs/architecture/figures/reading/model.cjs",
+      "svg": "version-evidence.svg",
+      "svgSha256": "d35d6e4eba435f7e1c6aac08f2380bd6d2bd6004deb4f9ddf13083a01e07e624",
+      "png": "version-evidence.png"
+    },
+    {
+      "id": "navigation-sequence",
+      "status": "Current Implementation",
+      "chapter": "4",
+      "sourceKeys": [
+        "reader",
+        "position",
+        "graph",
+        "inspector",
+        "routes",
+        "prepared",
+        "localTest",
+        "continuityTest"
+      ],
+      "editable": "docs/architecture/figures/reading/model.cjs",
+      "svg": "navigation-sequence.svg",
+      "svgSha256": "47c136de964d00bdd6734b4b35f6096e127e978122ba1fb856a7eb317ceac3da",
+      "png": "navigation-sequence.png"
+    },
+    {
+      "id": "collection-recovery",
+      "status": "Current Implementation",
+      "chapter": "5",
+      "sourceKeys": [
+        "collection",
+        "quality",
+        "material",
+        "store"
+      ],
+      "editable": "docs/architecture/figures/reading/model.cjs",
+      "svg": "collection-recovery.svg",
+      "svgSha256": "c87252c375d885e3824315203a166df574d7b4b1ff2e1f26ea26a4fc1b9ed4f7",
+      "png": "collection-recovery.png"
+    }
+  ],
+  "sources": {
+    "app": {
+      "path": "src/getinfo/workbench/app.py",
+      "anchors": [
+        "def create_workbench_app(",
+        "def local_boundary(",
+        "install_research_routes(app)"
+      ]
+    },
+    "local": {
+      "path": "src/getinfo/workbench/research.py",
+      "anchors": [
+        "class ArticleJournal(Journal):",
+        "read_only=True",
+        "excluded_heads"
+      ]
+    },
+    "routes": {
+      "path": "src/getinfo/workbench/research_routes.py",
+      "anchors": [
+        "/api/v1/workbench/research/grounded",
+        "/documents/{document_id}/event"
+      ]
+    },
+    "prepared": {
+      "path": "src/getinfo/api/routes/research.py",
+      "anchors": [
+        "ResearchApplication",
+        "snapshot",
+        "evidence"
+      ]
+    },
+    "reader": {
+      "path": "webui/src/app/App.tsx",
+      "anchors": [
+        "function openGraph(entry: GraphEntry)",
+        "persistPosition();",
+        "annotationReady === readerKey(item)",
+        "function closeGraph()"
+      ]
+    },
+    "position": {
+      "path": "webui/src/features/reader/readingContinuity.ts",
+      "anchors": [
+        "item.documentId, item.versionId, item.bodyHash, \"source-render-v1\"",
+        "export function restoreAnchor(",
+        "export function useStreamAnchor("
+      ]
+    },
+    "graph": {
+      "path": "webui/src/features/graph/GraphModal.tsx",
+      "anchors": [
+        "export type GraphMemory",
+        "entry.onDocument",
+        "Back to evidence",
+        "No stored relations"
+      ]
+    },
+    "inspector": {
+      "path": "webui/src/features/library/ResearchLibraryWorkspace.tsx",
+      "anchors": [
+        "export function ResearchEvidence(",
+        "source.kind === \"external_source\"",
+        "source.kind === \"document_version\"",
+        "External primary source; not a captured local document version."
+      ]
+    },
+    "version": {
+      "path": "src/getinfo/source_documents/versioning.py",
+      "anchors": [
+        "class DocumentVersion:",
+        "class CleanRepresentation:",
+        "class PassageAnchor:"
+      ]
+    },
+    "sql": {
+      "path": "src/getinfo/storage/migrations/0003_source_universe_v2.sql",
+      "anchors": [
+        "CREATE TABLE IF NOT EXISTS source_document_records_v2",
+        "original_version_id TEXT NOT NULL REFERENCES source_document_versions_v2",
+        "representation_id TEXT REFERENCES source_document_representations_v2"
+      ]
+    },
+    "store": {
+      "path": "src/getinfo/workbench/store.py",
+      "anchors": [
+        "CREATE TABLE IF NOT EXISTS wb_annotations",
+        "FOREIGN KEY(event_id) REFERENCES wb_items(id)",
+        "def create_annotation(",
+        "reading position version mismatch",
+        "def recover_jobs("
+      ]
+    },
+    "dto": {
+      "path": "docs/contracts/ui-read-model-v0.1.ts",
+      "anchors": [
+        "export interface EvidenceReference",
+        "anchorId: Id | null",
+        "polarity: \"supports\" | \"contradicts\" | \"qualifies\"",
+        "export interface EntityRelationView"
+      ]
+    },
+    "collection": {
+      "path": "src/getinfo/workbench/collection.py",
+      "anchors": [
+        "class Collection:",
+        "def startup(self):",
+        "Previous process stopped. Refresh to retry.",
+        "def record(self, run_id, source, row, session, try_body):",
+        "quality=\"FULL_TEXT\""
+      ]
+    },
+    "quality": {
+      "path": "src/getinfo/workbench/ingest.py",
+      "anchors": [
+        "class HtmlQuality:",
+        "\"FULL_TEXT\", \"EXCERPT_ONLY\", \"METADATA_ONLY\", \"BLOCKED\", \"FAILED\"",
+        "def classify_html("
+      ]
+    },
+    "material": {
+      "path": "src/getinfo/discovery/materials.py",
+      "anchors": [
+        "class WorkspaceResearch",
+        "def save_material("
+      ]
+    },
+    "localTest": {
+      "path": "tests/test_workbench_local_research.py",
+      "anchors": [
+        "def test_",
+        "contentHash",
+        "versionId"
+      ]
+    },
+    "continuityTest": {
+      "path": "webui/tests/browser/continuity.spec.ts",
+      "anchors": [
+        "versioned Reader and graph survive",
+        "late annotation loading"
+      ]
+    }
+  }
+}

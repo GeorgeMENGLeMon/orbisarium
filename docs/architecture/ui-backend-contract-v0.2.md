@@ -6,6 +6,13 @@ Updated: 2026-09-29.
 
 Supersedes `ui-backend-contract-v0.1.md` for the current Figma prototype direction while preserving V0.1 as historical design context.
 
+2026-10-05 review companion: [UI Read Model V0.1](../contracts/ui-read-model-v0.1.md)
+and [Research Intelligence Model V0.1](research-intelligence-model-v0.1.md)
+refine domain/query semantics without changing this implemented behavior
+contract or Approved Figma visuals. The read-model artifact freeze includes the
+2026-10-06 final amendments, not new runtime endpoints, persistence tables, or
+authorization to begin migration.
+
 ## 1. Product shell
 
 The current desktop workbench keeps four functional regions:

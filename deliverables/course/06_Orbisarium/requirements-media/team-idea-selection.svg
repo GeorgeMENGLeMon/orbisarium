@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="265" viewBox="0 0 860 265" role="img" aria-labelledby="t d">
+<title id="t">从候选问题到可以验证的芯片改写</title><desc id="d">宽泛的提速设想保留为灰色，能界定用途和验证条件的问题高亮，连到局部电路实现与等价验证。灰色项是说明用的设问。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#161616" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:"LXGW WenKai","Kaiti SC","PingFang SC",serif;fill:#151515}.label{font-size:23px;text-anchor:middle}.small{font-size:18px}.lead{font-size:24px;font-weight:600}.arrow{fill:none;stroke:#171717;stroke-width:2;marker-end:url(#arr);stroke-linecap:round}.gray{fill:#686868;font-size:19px}</style>
+<rect width="860" height="265" fill="white"/>
+<text class="lead" x="25" y="36">可以问很多问题</text>
+<g fill="#f3f3f3"><rect x="25" y="54" width="233" height="35" rx="6"/><rect x="25" y="96" width="233" height="35" rx="6"/><rect x="25" y="208" width="233" height="35" rx="6"/></g>
+<g class="gray"><text x="38" y="78">能不能让芯片更快？</text><text x="38" y="120">再生成几种设计？</text><text x="38" y="232">要不要重写整个模块？</text></g>
+<rect x="25" y="140" width="245" height="57" rx="8" fill="#fff0aa" stroke="#92751b" stroke-width="1.6"/>
+<text x="39" y="164" font-size="20">在结果不变的前提下，</text><text x="39" y="186" font-size="20">哪些位可以去掉？</text>
+<path class="arrow" d="M276 169C300 169 302 144 330 144"/>
+<rect x="341" y="88" width="206" height="108" rx="10" fill="#d6eeff" stroke="#477f9d"/>
+<text class="label" x="444" y="123">局部实现</text><g fill="#4b738b"><rect x="373" y="142" width="15" height="16"/><rect x="391" y="142" width="15" height="16"/><rect x="409" y="142" width="15" height="16"/><rect x="427" y="142" width="15" height="16"/></g><path d="M446 150h20m-4 -4 5 4-5 4" fill="none" stroke="#171717"/><g fill="#4b738b"><rect x="473" y="142" width="15" height="16"/><rect x="491" y="142" width="15" height="16"/></g>
+<text class="small" x="444" y="184" text-anchor="middle">改写矩阵乘法电路</text>
+<path class="arrow" d="M552 144H605"/>
+<rect x="616" y="88" width="219" height="108" rx="10" fill="#cbf4e1" stroke="#478675"/>
+<text class="label" x="725" y="124">检验后再采用</text><text class="small" text-anchor="middle" x="725" y="159">同一输入下</text><text class="small" text-anchor="middle" x="725" y="184">电路功能是否等价？</text>
+</svg>

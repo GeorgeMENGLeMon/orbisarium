@@ -1,0 +1,251 @@
+{
+  "results": [
+    {
+      "apiStyle": "chat_completions",
+      "attempt": 1,
+      "capabilities": {
+        "nativeFunctionCalling": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "sequentialMultiTurn": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "streamedToolCalls": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "streaming": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "structuredToolArguments": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "toolErrorRecovery": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "toolResultContinuation": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "usageMetadata": {
+          "basis": [],
+          "status": "not_tested"
+        }
+      },
+      "endpointOrigin": "http://127.0.0.1:8317",
+      "failure": {
+        "code": "internal_server_error",
+        "httpStatus": 502,
+        "message": "unknown provider for model gpt-5.4-mini",
+        "type": "InternalServerError"
+      },
+      "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+      "overall": "FAIL",
+      "provider": "cpa",
+      "reasoningEffortRequested": "xhigh",
+      "requestedModel": "gpt-5.4-mini",
+      "role": "configured",
+      "type": "ModelRuntimeCapabilities"
+    },
+    {
+      "apiStyle": "chat_completions",
+      "attempt": 1,
+      "capabilities": {
+        "nativeFunctionCalling": {
+          "basis": [
+            1,
+            2
+          ],
+          "status": "supported"
+        },
+        "sequentialMultiTurn": {
+          "basis": [
+            1,
+            2
+          ],
+          "status": "supported"
+        },
+        "streamedToolCalls": {
+          "basis": [
+            4
+          ],
+          "status": "supported"
+        },
+        "streaming": {
+          "basis": [
+            4
+          ],
+          "status": "supported"
+        },
+        "structuredToolArguments": {
+          "basis": [
+            2
+          ],
+          "status": "supported"
+        },
+        "toolErrorRecovery": {
+          "basis": [
+            1,
+            2
+          ],
+          "status": "supported"
+        },
+        "toolResultContinuation": {
+          "basis": [
+            1,
+            2,
+            3
+          ],
+          "status": "supported"
+        },
+        "usageMetadata": {
+          "basis": [
+            4
+          ],
+          "status": "supported"
+        }
+      },
+      "endpointOrigin": "http://127.0.0.1:8317",
+      "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+      "overall": "PASS",
+      "provider": "cpa",
+      "reasoningEffortRequested": "xhigh",
+      "reasoningExecutionVerified": false,
+      "reasoningNote": "Effort is sent to the gateway; hidden reasoning is neither inspected nor retained.",
+      "requestedModel": "gpt-5.6-sol",
+      "role": "reference",
+      "type": "ModelRuntimeCapabilities"
+    },
+    {
+      "apiStyle": "chat_completions",
+      "attempt": 2,
+      "capabilities": {
+        "nativeFunctionCalling": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "sequentialMultiTurn": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "streamedToolCalls": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "streaming": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "structuredToolArguments": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "toolErrorRecovery": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "toolResultContinuation": {
+          "basis": [],
+          "status": "not_tested"
+        },
+        "usageMetadata": {
+          "basis": [],
+          "status": "not_tested"
+        }
+      },
+      "endpointOrigin": "http://127.0.0.1:8317",
+      "failure": {
+        "code": "internal_server_error",
+        "httpStatus": 502,
+        "message": "unknown provider for model gpt-5.4-mini",
+        "type": "InternalServerError"
+      },
+      "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+      "overall": "FAIL",
+      "provider": "cpa",
+      "reasoningEffortRequested": "xhigh",
+      "requestedModel": "gpt-5.4-mini",
+      "returnedModels": [],
+      "role": "configured",
+      "type": "ModelRuntimeCapabilities"
+    },
+    {
+      "apiStyle": "chat_completions",
+      "attempt": 2,
+      "capabilities": {
+        "nativeFunctionCalling": {
+          "basis": [
+            1,
+            2
+          ],
+          "status": "supported"
+        },
+        "sequentialMultiTurn": {
+          "basis": [
+            1,
+            2
+          ],
+          "status": "supported"
+        },
+        "streamedToolCalls": {
+          "basis": [
+            4
+          ],
+          "status": "supported"
+        },
+        "streaming": {
+          "basis": [
+            4
+          ],
+          "status": "supported"
+        },
+        "structuredToolArguments": {
+          "basis": [
+            2
+          ],
+          "status": "supported"
+        },
+        "toolErrorRecovery": {
+          "basis": [
+            1,
+            2
+          ],
+          "status": "supported"
+        },
+        "toolResultContinuation": {
+          "basis": [
+            1,
+            2,
+            3
+          ],
+          "status": "supported"
+        },
+        "usageMetadata": {
+          "basis": [
+            4
+          ],
+          "status": "supported"
+        }
+      },
+      "endpointOrigin": "http://127.0.0.1:8317",
+      "identityAttestation": "gateway-reported model ID only; upstream routing not attested",
+      "overall": "PASS",
+      "provider": "cpa",
+      "reasoningEffortRequested": "xhigh",
+      "reasoningExecutionVerified": false,
+      "reasoningNote": "Effort is sent to the gateway; hidden reasoning is neither inspected nor retained.",
+      "requestedModel": "gpt-5.6-sol",
+      "returnedModels": [
+        "gpt-5.6-sol"
+      ],
+      "role": "reference",
+      "type": "ModelRuntimeCapabilities"
+    }
+  ],
+  "schemaVersion": "model-runtime-capabilities.v0.1"
+}

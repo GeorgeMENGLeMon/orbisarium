@@ -5,6 +5,12 @@ general-purpose delete command.
 
 ## Safety Contract
 
+The user-approved [disposable test exception](disposable-test-retention-v0.1.md)
+applies only to its exact hash-bound LC-T1-T6 batch of proven regenerated test
+files. It uses a separate operator-only executor and does not relax these rules
+for user databases, private evidence, production state or unique backups. Future
+batches need fresh explicit approval; this is not an age/name-based exemption.
+
 No runtime file may be deleted unless all of these artifacts agree:
 
 1. A complete recovery manifest with no traversal or hashing gaps.

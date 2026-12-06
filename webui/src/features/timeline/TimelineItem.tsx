@@ -1,6 +1,7 @@
 import { dateLabel, type Entity, type Entry } from "../../api/workbench";
 
 export type TimelineItemProps = {
+  compact?: boolean;
   item: Entry;
   selected: boolean;
   onSelect: (id: string) => void;
@@ -12,6 +13,7 @@ export function TimelineItem({
   selected,
   onSelect,
   onTarget,
+  compact = false,
 }: TimelineItemProps) {
   const entity = item.entities[0];
   const identity = (
@@ -24,7 +26,7 @@ export function TimelineItem({
     </>
   );
   return (
-    <article className={`timeline-item ${selected ? "selected" : ""}`}>
+    <article data-stream-entry={item.id} className={`timeline-item ${selected ? "selected" : ""}`}>
       <div className="item-meta">
         {entity && onTarget ? (
           <button
@@ -55,7 +57,8 @@ export function TimelineItem({
         onClick={() => onSelect(item.id)}
       >
         <span className="item-title">{item.title}</span>
-        <span className="item-footer">
+        {compact ? <>{((entity && item.sourceLabel !== entity.name) || item.dataKind === "demo") && <span className="item-source">{item.dataKind === "demo" ? "Demo · " : ""}{item.sourceLabel}</span>}
+          {item.analysis?.versionId === item.versionId && <span className="scan-excerpt">Analysis · {item.analysis.text}</span>}</> : <span className="item-footer">
           <span className="item-source">{item.sourceLabel}</span>
           <span className="item-state">
             {item.dataKind === "demo"
@@ -66,7 +69,7 @@ export function TimelineItem({
                   ? "Existing analysis"
                   : "Not analyzed"}
           </span>
-        </span>
+        </span>}
       </button>
     </article>
   );
