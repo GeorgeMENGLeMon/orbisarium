@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="1004" viewBox="-12 -12 1464 1004" role="img" aria-labelledby="figure-title figure-description">
-  <rect x="-12" y="-12" width="1464" height="1004" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1424" height="924" viewBox="8 52 1424 924" role="img" aria-labelledby="figure-title figure-description">
+  <rect x="8" y="52" width="1424" height="924" fill="white"/>
   <title id="figure-title">核心SQLite数据模型ER关系与关键索引落点</title>
   <desc id="figure-description">展示客观原文版本轴、本地阅读锚点轴与实体研究修订轴之间的ER关系与索引分布</desc>
   <defs>
@@ -23,11 +23,7 @@
     </marker>
     
   </defs>
-  <rect width="1440" height="980" fill="white"/>
-  <g fill="#111111" font-family='"Chalkboard SE", "LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
-    <text x="36" y="38" font-size="22" font-weight="700" text-anchor="start">ORBISARIUM</text>
-    <text x="1404" y="38" font-size="20" font-weight="400" text-anchor="end" fill="#334155">SQLite核心ER模型 · 三轴分层与索引落点</text>
-    <line x1="36" y1="54" x2="1404" y2="54" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g fill="#111111" font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
     <g id="col-d1"><rect x="28" y="72" width="424" height="884" rx="14" fill="#ECFBF5" stroke="#25876C" stroke-width="2" stroke-dasharray="7 5"/><text x="240.0" y="104" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">① 客观原文版本轴（D1 · 不可变）</text></g>
 <g id="col-read"><rect x="502" y="72" width="440" height="884" rx="14" fill="#F0F8FF" stroke="#387FC1" stroke-width="2" stroke-dasharray="7 5"/><text x="722.0" y="104" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">② 本地阅读与版本锚点轴</text></g>
 <g id="col-d2"><rect x="992" y="72" width="420" height="884" rx="14" fill="#F6F2FF" stroke="#8361BC" stroke-width="2" stroke-dasharray="7 5"/><text x="1202.0" y="104" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">③ 实体关系与研究修订轴（D2）</text></g>
@@ -139,6 +135,5 @@
 <g id="fk-ann-repr" data-edge="true"><path d="M 520 676 L 438 676" stroke="#25876C" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-green)"/></g>
 <g id="fk-edge-item" data-edge="true"><path d="M 1010 448 L 967 448 L 967 220 L 928 220" stroke="#8361BC" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-purple)"/></g>
 <g id="fk-dossier-ann" data-edge="true"><path d="M 1010 698 L 928 698" stroke="#8361BC" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-purple)"/></g>
-<text x="720" y="982" font-size="15.5" text-anchor="middle" fill="#475569">实线箭头：表内主外键层级（1:1 / 1:N）　　虚线箭头：跨轴只读引用（锁定 version_id / body_hash，不回写客观原件）　　白底标签：已落地SQLite索引</text>
   </g>
 </svg>

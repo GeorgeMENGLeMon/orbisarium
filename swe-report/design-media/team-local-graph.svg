@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="920" viewBox="-12 -12 1464 920" role="img" aria-labelledby="figure-title figure-description">
-  <rect x="-12" y="-12" width="1464" height="920" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1418" height="830" viewBox="12 54 1418 830" role="img" aria-labelledby="figure-title figure-description">
+  <rect x="12" y="54" width="1418" height="830" fill="white"/>
   <title id="figure-title">Library局部关系图（Local Graph）架构、四类证据边与回跳设计</title>
   <desc id="figure-description">展示以中心实体展开的1跳局部关系图、四类证据边分层与侧栏依据回跳机制</desc>
   <defs>
@@ -23,11 +23,7 @@
     </marker>
     
   </defs>
-  <rect width="1440" height="896" fill="white"/>
-  <g fill="#111111" font-family='"Chalkboard SE", "LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
-    <text x="36" y="38" font-size="22" font-weight="700" text-anchor="start">ORBISARIUM</text>
-    <text x="1404" y="38" font-size="20" font-weight="400" text-anchor="end" fill="#334155">Library 局部关系图 · 契约 ui-read.v0.1</text>
-    <line x1="36" y1="54" x2="1404" y2="54" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g fill="#111111" font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
     <g id="canvas-frame"><rect x="32" y="74" width="860" height="790" rx="14" fill="#FAFCFF" stroke="#94A3B8" stroke-width="2.4"/><path d="M 46 74 H 878 Q 892 74 892 88 V 130 H 32 V 88 Q 32 74 46 74 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/><text x="54" y="109" font-size="18.5" font-weight="700" fill="#111111">Local Graph 局部画布（按需展开 · maxHops=1）</text>
 <g><rect x="592" y="87" width="134" height="30" rx="15.0" fill="#CBF4E4" stroke="#25876C" stroke-width="1.8"/><text x="659.0" y="106.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">✓ 仅已核实</text></g>
 <g><rect x="736" y="87" width="140" height="30" rx="15.0" fill="#FFE4C4" stroke="#C07428" stroke-width="1.8"/><text x="806.0" y="106.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">+ 展开候选边</text></g>
@@ -83,6 +79,5 @@
 <text x="1010" y="734" font-size="15.5" font-weight="700" fill="#C07428" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>Hypothesis</text>
 <text x="1170" y="734" font-size="14.5" fill="#334155">研究假设，须经人工审阅晋级</text>
 <rect x="944" y="762" width="446" height="82" rx="8" fill="#F0F8FF" stroke="#387FC1" stroke-width="1.5"/><text x="958" y="792" font-size="15" font-weight="700" fill="#111111">有界扩展与记忆护栏（GraphModal.tsx）：</text><text x="958" y="818" font-size="14.5" fill="#1E293B">单枝扩展 ≤ +5节点/+12边；超限显式标记 truncated，</text><text x="958" y="838" font-size="14.5" fill="#1E293B">通过 GraphMemory 保留缩放视口与选中态，绝不渲染全库毛球</text></g>
-<text x="720" y="894" font-size="15" text-anchor="middle" fill="#475569">基于主工程 GraphModal.tsx 与 layout.ts 真实契约（ui-read.v0.1）绘制；点击任意关系边即可核查出处并回跳原版正文。</text>
   </g>
 </svg>
