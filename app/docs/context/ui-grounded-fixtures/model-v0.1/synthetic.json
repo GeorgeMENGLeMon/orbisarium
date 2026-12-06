@@ -1,0 +1,2541 @@
+{
+  "contractVersion": "ui-read.v0.1",
+  "preparedOn": "2026-10-05",
+  "datasetClass": "synthetic",
+  "basisObservedOn": null,
+  "entities": {
+    "fixture_person_a": {
+      "ref": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "displayName": "Example Researcher A",
+      "aliases": [],
+      "canonicalUrl": null,
+      "identityState": "resolved",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "tracking": "paused",
+      "portrait": null,
+      "workMetadata": null,
+      "currentFactRefs": [
+        {
+          "id": "fixture_affiliation_b",
+          "revision": 1
+        },
+        {
+          "id": "fixture_parallel_role",
+          "revision": 1
+        }
+      ],
+      "historyAvailable": true,
+      "researchDirectionRefs": [],
+      "recommendedWorkRefs": [],
+      "sourceChannels": [],
+      "directory": null,
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/displayName": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people/fixture_person_a"
+          }
+        ]
+      }
+    },
+    "fixture_person_b": {
+      "ref": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "displayName": "Example Researcher B",
+      "aliases": [],
+      "canonicalUrl": null,
+      "identityState": "resolved",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "tracking": "not_tracked",
+      "portrait": null,
+      "workMetadata": null,
+      "currentFactRefs": [],
+      "historyAvailable": false,
+      "researchDirectionRefs": [],
+      "recommendedWorkRefs": [],
+      "sourceChannels": [],
+      "directory": null,
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/displayName": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people/fixture_person_b"
+          }
+        ]
+      }
+    },
+    "fixture_lab_a": {
+      "ref": {
+        "id": "fixture_lab_a",
+        "kind": "lab"
+      },
+      "displayName": "Example Lab A",
+      "aliases": [],
+      "canonicalUrl": null,
+      "identityState": "resolved",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "tracking": "not_tracked",
+      "portrait": null,
+      "workMetadata": null,
+      "currentFactRefs": [],
+      "historyAvailable": false,
+      "researchDirectionRefs": [],
+      "recommendedWorkRefs": [],
+      "sourceChannels": [],
+      "directory": null,
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/displayName": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs/fixture_lab_a"
+          }
+        ]
+      }
+    },
+    "fixture_team_b": {
+      "ref": {
+        "id": "fixture_team_b",
+        "kind": "team"
+      },
+      "displayName": "Example Team B",
+      "aliases": [],
+      "canonicalUrl": null,
+      "identityState": "resolved",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "tracking": "not_tracked",
+      "portrait": null,
+      "workMetadata": null,
+      "currentFactRefs": [],
+      "historyAvailable": false,
+      "researchDirectionRefs": [],
+      "recommendedWorkRefs": [],
+      "sourceChannels": [],
+      "directory": null,
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/displayName": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs/fixture_team_b"
+          }
+        ]
+      }
+    },
+    "fixture_work_a": {
+      "ref": {
+        "id": "fixture_work_a",
+        "kind": "work"
+      },
+      "displayName": "Example Adaptive Search Study",
+      "aliases": [],
+      "canonicalUrl": null,
+      "identityState": "resolved",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "tracking": "not_tracked",
+      "portrait": null,
+      "workMetadata": null,
+      "currentFactRefs": [],
+      "historyAvailable": false,
+      "researchDirectionRefs": [],
+      "recommendedWorkRefs": [],
+      "sourceChannels": [],
+      "directory": null,
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/displayName": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/works/fixture_work_a"
+          }
+        ]
+      }
+    },
+    "fixture_concept_a": {
+      "ref": {
+        "id": "fixture_concept_a",
+        "kind": "concept"
+      },
+      "displayName": "Example Search Budget Method",
+      "aliases": [],
+      "canonicalUrl": null,
+      "identityState": "resolved",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "tracking": "not_tracked",
+      "portrait": null,
+      "workMetadata": null,
+      "currentFactRefs": [],
+      "historyAvailable": false,
+      "researchDirectionRefs": [],
+      "recommendedWorkRefs": [],
+      "sourceChannels": [],
+      "directory": null,
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/displayName": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/concepts/fixture_concept_a"
+          }
+        ]
+      }
+    }
+  },
+  "trackedEntities": {
+    "fixture_tracking_a": {
+      "id": "fixture_tracking_a",
+      "target": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "state": "paused",
+      "reason": "Explicit fictional subscription, not implied by discovery",
+      "allowedChannelUrls": [],
+      "threadIds": [
+        "fixture_thread_a"
+      ],
+      "questionIds": [
+        "fixture_question_a"
+      ],
+      "budget": null,
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/target": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ]
+      }
+    }
+  },
+  "assertions": {
+    "fixture_affiliation_a@1": {
+      "id": "fixture_affiliation_a",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {},
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2023",
+        "precision": "year"
+      },
+      "validTo": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_a_r1"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "historical",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldFrom"
+          }
+        ],
+        "/validTo": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldTo"
+          }
+        ]
+      }
+    },
+    "fixture_affiliation_a@2": {
+      "id": "fixture_affiliation_a",
+      "revision": 2,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {
+        "boundaryNote": "End within 2025; exact day unknown"
+      },
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2023",
+        "precision": "year"
+      },
+      "validTo": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_a_r2"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": {
+        "id": "fixture_affiliation_a",
+        "revision": 1
+      },
+      "revisionAction": "correction",
+      "revisionReason": "Clarify the fictional end boundary without rewriting the original assertion",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "historical",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldFrom"
+          }
+        ],
+        "/validTo": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldTo"
+          }
+        ]
+      }
+    },
+    "fixture_affiliation_b@1": {
+      "id": "fixture_affiliation_b",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_team_b",
+          "kind": "team"
+        }
+      },
+      "qualifiers": {
+        "currentBasis": "Fictional source explicitly says current; unknown end alone is not enough"
+      },
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "validTo": null,
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_b_r1"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/newFrom"
+          }
+        ]
+      }
+    },
+    "fixture_parallel_role@1": {
+      "id": "fixture_parallel_role",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "holds_role_at",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {
+        "role": "Fictional advisory appointment",
+        "currentBasis": "Explicit parallel role in contract case"
+      },
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "validTo": null,
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_parallel_role_r1"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/newFrom"
+          }
+        ]
+      }
+    },
+    "fixture_candidate_affiliation@1": {
+      "id": "fixture_candidate_affiliation",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {},
+      "epistemicCategory": "factual",
+      "validFrom": null,
+      "validTo": null,
+      "intervalConvention": "not_applicable",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [],
+      "verification": {
+        "state": "candidate",
+        "basis": "fictional_case",
+        "rationale": "Homepage difference is insufficient to confirm membership",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ]
+      }
+    },
+    "fixture_candidate_affiliation@2": {
+      "id": "fixture_candidate_affiliation",
+      "revision": 2,
+      "subject": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {},
+      "epistemicCategory": "factual",
+      "validFrom": null,
+      "validTo": null,
+      "intervalConvention": "not_applicable",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [],
+      "verification": {
+        "state": "candidate",
+        "basis": "fictional_case",
+        "rationale": "Homepage difference is insufficient to confirm membership",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": {
+        "id": "fixture_candidate_affiliation",
+        "revision": 1
+      },
+      "revisionAction": "retraction",
+      "revisionReason": "Withdraw the unsupported homepage-based inference; membership is not proven false",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ]
+      }
+    },
+    "fixture_hypothesis_transfer@1": {
+      "id": "fixture_hypothesis_transfer",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_work_a",
+        "kind": "work"
+      },
+      "predicate": "possible_transfer",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_concept_a",
+          "kind": "concept"
+        }
+      },
+      "qualifiers": {
+        "prediction": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+        "falsification": "No benefit at matched coverage, or benefit disappears on workload shift"
+      },
+      "epistemicCategory": "research_hypothesis",
+      "validFrom": null,
+      "validTo": null,
+      "intervalConvention": "not_applicable",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [],
+      "verification": {
+        "state": "unresolved",
+        "basis": "fictional_case",
+        "rationale": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/qualifiers": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/hypothesis"
+          }
+        ]
+      }
+    }
+  },
+  "temporalFacts": {
+    "fixture_affiliation_a@1": {
+      "id": "fixture_affiliation_a",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {},
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2023",
+        "precision": "year"
+      },
+      "validTo": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_a_r1"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "historical",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldFrom"
+          }
+        ],
+        "/validTo": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldTo"
+          }
+        ]
+      }
+    },
+    "fixture_affiliation_a@2": {
+      "id": "fixture_affiliation_a",
+      "revision": 2,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {
+        "boundaryNote": "End within 2025; exact day unknown"
+      },
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2023",
+        "precision": "year"
+      },
+      "validTo": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_a_r2"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": {
+        "id": "fixture_affiliation_a",
+        "revision": 1
+      },
+      "revisionAction": "correction",
+      "revisionReason": "Clarify the fictional end boundary without rewriting the original assertion",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "historical",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldFrom"
+          }
+        ],
+        "/validTo": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldTo"
+          }
+        ]
+      }
+    },
+    "fixture_affiliation_b@1": {
+      "id": "fixture_affiliation_b",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_team_b",
+          "kind": "team"
+        }
+      },
+      "qualifiers": {
+        "currentBasis": "Fictional source explicitly says current; unknown end alone is not enough"
+      },
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "validTo": null,
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_b_r1"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/newFrom"
+          }
+        ]
+      }
+    },
+    "fixture_parallel_role@1": {
+      "id": "fixture_parallel_role",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "predicate": "holds_role_at",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {
+        "role": "Fictional advisory appointment",
+        "currentBasis": "Explicit parallel role in contract case"
+      },
+      "epistemicCategory": "factual",
+      "validFrom": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "validTo": null,
+      "intervalConvention": "source_unspecified",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [
+        "fixture_evidence_fixture_parallel_role_r1"
+      ],
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/newFrom"
+          }
+        ]
+      }
+    },
+    "fixture_candidate_affiliation@1": {
+      "id": "fixture_candidate_affiliation",
+      "revision": 1,
+      "subject": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {},
+      "epistemicCategory": "factual",
+      "validFrom": null,
+      "validTo": null,
+      "intervalConvention": "not_applicable",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [],
+      "verification": {
+        "state": "candidate",
+        "basis": "fictional_case",
+        "rationale": "Homepage difference is insufficient to confirm membership",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": null,
+      "revisionAction": "assertion",
+      "revisionReason": null,
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ]
+      }
+    },
+    "fixture_candidate_affiliation@2": {
+      "id": "fixture_candidate_affiliation",
+      "revision": 2,
+      "subject": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "predicate": "affiliated_with",
+      "object": {
+        "kind": "reference",
+        "ref": {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        }
+      },
+      "qualifiers": {},
+      "epistemicCategory": "factual",
+      "validFrom": null,
+      "validTo": null,
+      "intervalConvention": "not_applicable",
+      "publishedAt": null,
+      "observedAt": null,
+      "recordedAt": null,
+      "evidenceIds": [],
+      "verification": {
+        "state": "candidate",
+        "basis": "fictional_case",
+        "rationale": "Homepage difference is insufficient to confirm membership",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "supersedes": {
+        "id": "fixture_candidate_affiliation",
+        "revision": 1
+      },
+      "revisionAction": "retraction",
+      "revisionReason": "Withdraw the unsupported homepage-based inference; membership is not proven false",
+      "asOf": {
+        "value": "2026-10-05",
+        "precision": "day"
+      },
+      "freshness": "unknown",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ]
+      }
+    }
+  },
+  "relations": {
+    "relation_fixture_affiliation_a_r1": {
+      "id": "relation_fixture_affiliation_a_r1",
+      "assertion": {
+        "id": "fixture_affiliation_a",
+        "revision": 1
+      },
+      "from": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "to": {
+        "id": "fixture_lab_a",
+        "kind": "lab"
+      },
+      "meaning": "affiliated_with",
+      "label": "Past affiliation; year boundaries uncertain",
+      "epistemicCategory": "factual",
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "explanation": "State-machine example only; not a verified real-world fact",
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_a_r1"
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldFrom"
+          }
+        ],
+        "/validTo": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldTo"
+          }
+        ]
+      }
+    },
+    "relation_fixture_affiliation_a_r2": {
+      "id": "relation_fixture_affiliation_a_r2",
+      "assertion": {
+        "id": "fixture_affiliation_a",
+        "revision": 2
+      },
+      "from": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "to": {
+        "id": "fixture_lab_a",
+        "kind": "lab"
+      },
+      "meaning": "affiliated_with",
+      "label": "Past affiliation; corrected boundary qualifier",
+      "epistemicCategory": "factual",
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "explanation": "State-machine example only; not a verified real-world fact",
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_a_r2"
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldFrom"
+          }
+        ],
+        "/validTo": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/oldTo"
+          }
+        ]
+      }
+    },
+    "relation_fixture_affiliation_b_r1": {
+      "id": "relation_fixture_affiliation_b_r1",
+      "assertion": {
+        "id": "fixture_affiliation_b",
+        "revision": 1
+      },
+      "from": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "to": {
+        "id": "fixture_team_b",
+        "kind": "team"
+      },
+      "meaning": "affiliated_with",
+      "label": "Current affiliation (fictional source statement)",
+      "epistemicCategory": "factual",
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "explanation": "State-machine example only; not a verified real-world fact",
+      "evidenceIds": [
+        "fixture_evidence_fixture_affiliation_b_r1"
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/newFrom"
+          }
+        ]
+      }
+    },
+    "relation_fixture_parallel_role_r1": {
+      "id": "relation_fixture_parallel_role_r1",
+      "assertion": {
+        "id": "fixture_parallel_role",
+        "revision": 1
+      },
+      "from": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "to": {
+        "id": "fixture_lab_a",
+        "kind": "lab"
+      },
+      "meaning": "holds_role_at",
+      "label": "Parallel advisory role (fictional)",
+      "epistemicCategory": "factual",
+      "verification": {
+        "state": "supported",
+        "basis": "fictional_case",
+        "rationale": "State-machine example only; not a verified real-world fact",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "explanation": "State-machine example only; not a verified real-world fact",
+      "evidenceIds": [
+        "fixture_evidence_fixture_parallel_role_r1"
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ],
+        "/validFrom": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/newFrom"
+          }
+        ]
+      }
+    },
+    "relation_fixture_candidate_affiliation_r1": {
+      "id": "relation_fixture_candidate_affiliation_r1",
+      "assertion": {
+        "id": "fixture_candidate_affiliation",
+        "revision": 1
+      },
+      "from": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "to": {
+        "id": "fixture_lab_a",
+        "kind": "lab"
+      },
+      "meaning": "affiliated_with",
+      "label": "Possible affiliation; not verified",
+      "epistemicCategory": "factual",
+      "verification": {
+        "state": "candidate",
+        "basis": "fictional_case",
+        "rationale": "Homepage difference is insufficient to confirm membership",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "explanation": "Homepage difference is insufficient to confirm membership",
+      "evidenceIds": [],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/subject": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ],
+        "/object": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/labs"
+          }
+        ]
+      }
+    },
+    "relation_fixture_hypothesis_transfer_r1": {
+      "id": "relation_fixture_hypothesis_transfer_r1",
+      "assertion": {
+        "id": "fixture_hypothesis_transfer",
+        "revision": 1
+      },
+      "from": {
+        "id": "fixture_work_a",
+        "kind": "work"
+      },
+      "to": {
+        "id": "fixture_concept_a",
+        "kind": "concept"
+      },
+      "meaning": "possible_transfer",
+      "label": "Possible mechanism transfer",
+      "epistemicCategory": "research_hypothesis",
+      "verification": {
+        "state": "unresolved",
+        "basis": "fictional_case",
+        "rationale": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+        "assessedOn": {
+          "value": "2026-10-05",
+          "precision": "day"
+        },
+        "independentCorroboration": "not_assessed"
+      },
+      "explanation": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+      "evidenceIds": [],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/qualifiers": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/hypothesis"
+          }
+        ]
+      }
+    }
+  },
+  "signals": {
+    "fixture_signal_unassigned": {
+      "id": "fixture_signal_unassigned",
+      "title": "Example study announced",
+      "signalType": "work_announced",
+      "state": "supported",
+      "involvedObjects": [
+        {
+          "object": {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          "role": "announced_work"
+        }
+      ],
+      "occurredAt": {
+        "value": "2026-09-01",
+        "precision": "day"
+      },
+      "publishedAt": {
+        "value": "2026-09-01",
+        "precision": "day"
+      },
+      "observedAt": null,
+      "recordedAt": null,
+      "timeBasis": "published",
+      "sourceUrl": null,
+      "documentId": null,
+      "documentVersionId": null,
+      "threadIds": [],
+      "questionIds": [],
+      "evidenceIds": [],
+      "interpretationState": "unavailable",
+      "gaps": [
+        {
+          "code": "fictional",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/title": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/signalTitle"
+          }
+        ],
+        "/publishedAt": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/signalDay"
+          }
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "fixture_evidence_fixture_affiliation_a_r1": {
+      "id": "fixture_evidence_fixture_affiliation_a_r1",
+      "source": {
+        "kind": "synthetic",
+        "caseId": "history-question-monitoring"
+      },
+      "quote": null,
+      "scope": "Fictional appointment and date-precision example",
+      "uses": [
+        {
+          "target": {
+            "id": "fixture_affiliation_a",
+            "revision": 1,
+            "kind": "assertion"
+          },
+          "polarity": "supports",
+          "scope": "Contract history example only"
+        }
+      ],
+      "limitations": [
+        "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/scope": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/disclaimer"
+          }
+        ]
+      }
+    },
+    "fixture_evidence_fixture_affiliation_a_r2": {
+      "id": "fixture_evidence_fixture_affiliation_a_r2",
+      "source": {
+        "kind": "synthetic",
+        "caseId": "history-question-monitoring"
+      },
+      "quote": null,
+      "scope": "Fictional appointment and date-precision example",
+      "uses": [
+        {
+          "target": {
+            "id": "fixture_affiliation_a",
+            "revision": 2,
+            "kind": "assertion"
+          },
+          "polarity": "supports",
+          "scope": "Contract history example only"
+        }
+      ],
+      "limitations": [
+        "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/scope": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/disclaimer"
+          }
+        ]
+      }
+    },
+    "fixture_evidence_fixture_affiliation_b_r1": {
+      "id": "fixture_evidence_fixture_affiliation_b_r1",
+      "source": {
+        "kind": "synthetic",
+        "caseId": "history-question-monitoring"
+      },
+      "quote": null,
+      "scope": "Fictional appointment and date-precision example",
+      "uses": [
+        {
+          "target": {
+            "id": "fixture_affiliation_b",
+            "revision": 1,
+            "kind": "assertion"
+          },
+          "polarity": "supports",
+          "scope": "Contract history example only"
+        }
+      ],
+      "limitations": [
+        "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/scope": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/disclaimer"
+          }
+        ]
+      }
+    },
+    "fixture_evidence_fixture_parallel_role_r1": {
+      "id": "fixture_evidence_fixture_parallel_role_r1",
+      "source": {
+        "kind": "synthetic",
+        "caseId": "history-question-monitoring"
+      },
+      "quote": null,
+      "scope": "Fictional appointment and date-precision example",
+      "uses": [
+        {
+          "target": {
+            "id": "fixture_parallel_role",
+            "revision": 1,
+            "kind": "assertion"
+          },
+          "polarity": "supports",
+          "scope": "Contract history example only"
+        }
+      ],
+      "limitations": [
+        "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/scope": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/disclaimer"
+          }
+        ]
+      }
+    },
+    "fixture_evidence_support": {
+      "id": "fixture_evidence_support",
+      "source": {
+        "kind": "synthetic",
+        "caseId": "history-question-monitoring"
+      },
+      "quote": "One fictional trace reuses prior results and retains required source categories on the same workload.",
+      "scope": "Fictional candidate answer; not measured results",
+      "uses": [
+        {
+          "target": {
+            "id": "fixture_answer_a",
+            "revision": 1,
+            "kind": "answer"
+          },
+          "polarity": "supports",
+          "scope": "Same workload; fictional trace only"
+        }
+      ],
+      "limitations": [
+        "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/quote": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/support"
+          }
+        ]
+      }
+    },
+    "fixture_evidence_contradict": {
+      "id": "fixture_evidence_contradict",
+      "source": {
+        "kind": "synthetic",
+        "caseId": "history-question-monitoring"
+      },
+      "quote": "Another fictional trace omits one required source category on the same workload.",
+      "scope": "Fictional candidate answer; not measured results",
+      "uses": [
+        {
+          "target": {
+            "id": "fixture_answer_a",
+            "revision": 1,
+            "kind": "answer"
+          },
+          "polarity": "contradicts",
+          "scope": "Same workload; fictional trace only"
+        }
+      ],
+      "limitations": [
+        "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/quote": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/contradiction"
+          }
+        ]
+      }
+    }
+  },
+  "questionRevisions": {
+    "fixture_question_a@1": {
+      "questionId": "fixture_question_a",
+      "revision": 1,
+      "text": "What controls retrieval efficiency for the same search workload?",
+      "scope": {
+        "objectRefs": [
+          {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          {
+            "id": "fixture_concept_a",
+            "kind": "concept"
+          }
+        ],
+        "target": "Same workload retrieval efficiency",
+        "answerCriteria": "Operational metric not yet fixed"
+      },
+      "recordedAt": null,
+      "supersedesRevision": null,
+      "changeReason": "Initial fictional inquiry",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/text": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/question1"
+          }
+        ]
+      }
+    },
+    "fixture_question_a@2": {
+      "questionId": "fixture_question_a",
+      "revision": 2,
+      "text": "Does adaptive allocation reduce end-to-end latency at unchanged source coverage on the same workload?",
+      "scope": {
+        "objectRefs": [
+          {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          {
+            "id": "fixture_concept_a",
+            "kind": "concept"
+          }
+        ],
+        "target": "Same workload retrieval efficiency",
+        "answerCriteria": "Lower end-to-end latency with matched source coverage"
+      },
+      "recordedAt": null,
+      "supersedesRevision": 1,
+      "changeReason": "Clarifies metric and unchanged coverage while retaining the same target",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/text": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/question2"
+          }
+        ]
+      }
+    },
+    "fixture_question_reframed@1": {
+      "questionId": "fixture_question_reframed",
+      "revision": 1,
+      "text": "Does this mechanism transfer to a different workload and source distribution?",
+      "scope": {
+        "objectRefs": [
+          {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          {
+            "id": "fixture_concept_a",
+            "kind": "concept"
+          }
+        ],
+        "target": "Cross-workload transfer",
+        "answerCriteria": "Maintain matched coverage on a different distribution"
+      },
+      "recordedAt": null,
+      "supersedesRevision": null,
+      "changeReason": "New population/application changes the inquiry target",
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/text": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/reframed"
+          }
+        ]
+      }
+    }
+  },
+  "answers": {
+    "fixture_answer_a@1": {
+      "id": "fixture_answer_a",
+      "revision": 1,
+      "question": {
+        "id": "fixture_question_a",
+        "revision": 2
+      },
+      "text": "The proposed policy might avoid repeated retrieval while retaining required source coverage on the same workload.",
+      "assertionRefs": [
+        {
+          "id": "fixture_hypothesis_transfer",
+          "revision": 1
+        }
+      ],
+      "evidenceIds": [
+        "fixture_evidence_support",
+        "fixture_evidence_contradict"
+      ],
+      "state": "disputed",
+      "limitations": [
+        "Not measured; coverage contradiction unresolved"
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/text": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/answer"
+          }
+        ]
+      }
+    }
+  },
+  "questions": {
+    "fixture_question_a": {
+      "id": "fixture_question_a",
+      "currentRevision": 2,
+      "revisionIds": [
+        "fixture_question_a@1",
+        "fixture_question_a@2"
+      ],
+      "status": "investigating",
+      "linkedObjects": [
+        {
+          "id": "fixture_person_a",
+          "kind": "person"
+        },
+        {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        },
+        {
+          "id": "fixture_work_a",
+          "kind": "work"
+        },
+        {
+          "id": "fixture_concept_a",
+          "kind": "concept"
+        }
+      ],
+      "threadIds": [
+        "fixture_thread_a",
+        "fixture_thread_b"
+      ],
+      "relevantEvidence": [
+        {
+          "evidenceId": "fixture_evidence_support",
+          "purpose": "motivated_question"
+        }
+      ],
+      "candidateAnswerRefs": [
+        {
+          "id": "fixture_answer_a",
+          "revision": 1
+        }
+      ],
+      "reframes": [],
+      "childQuestionIds": [],
+      "nextInvestigationStep": "Compare matched workloads, define coverage and inspect omissions",
+      "gaps": [
+        {
+          "code": "unresolved",
+          "detail": "No evaluated answer or real experiment"
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/currentRevision": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/question2"
+          }
+        ]
+      }
+    },
+    "fixture_question_reframed": {
+      "id": "fixture_question_reframed",
+      "currentRevision": 1,
+      "revisionIds": [
+        "fixture_question_reframed@1"
+      ],
+      "status": "open",
+      "linkedObjects": [
+        {
+          "id": "fixture_person_a",
+          "kind": "person"
+        },
+        {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        },
+        {
+          "id": "fixture_work_a",
+          "kind": "work"
+        },
+        {
+          "id": "fixture_concept_a",
+          "kind": "concept"
+        }
+      ],
+      "threadIds": [
+        "fixture_thread_a"
+      ],
+      "relevantEvidence": [
+        {
+          "evidenceId": "fixture_evidence_support",
+          "purpose": "motivated_question"
+        }
+      ],
+      "candidateAnswerRefs": [],
+      "reframes": [
+        {
+          "questionId": "fixture_question_a",
+          "reason": "New workload and intended application"
+        }
+      ],
+      "childQuestionIds": [],
+      "nextInvestigationStep": "Compare matched workloads, define coverage and inspect omissions",
+      "gaps": [
+        {
+          "code": "unresolved",
+          "detail": "No evaluated answer or real experiment"
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/currentRevision": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/reframed"
+          }
+        ]
+      }
+    }
+  },
+  "threads": {
+    "fixture_thread_a": {
+      "id": "fixture_thread_a",
+      "title": "Example acquisition-efficiency inquiry",
+      "dossierId": null,
+      "scope": "Fictional cross-object method inquiry",
+      "status": "investigating",
+      "objectLinks": [
+        {
+          "object": {
+            "id": "fixture_person_a",
+            "kind": "person"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        },
+        {
+          "object": {
+            "id": "fixture_lab_a",
+            "kind": "lab"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        },
+        {
+          "object": {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        },
+        {
+          "object": {
+            "id": "fixture_concept_a",
+            "kind": "concept"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        }
+      ],
+      "questionIds": [
+        "fixture_question_a",
+        "fixture_question_reframed"
+      ],
+      "signalIds": [],
+      "progress": [],
+      "nextInvestigationStep": "Assess conflicting candidate-answer evidence",
+      "gaps": [
+        {
+          "code": "not_persisted",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/scope": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/thread"
+          }
+        ]
+      }
+    },
+    "fixture_thread_b": {
+      "id": "fixture_thread_b",
+      "title": "Example coverage-review inquiry",
+      "dossierId": null,
+      "scope": "Fictional cross-object method inquiry",
+      "status": "investigating",
+      "objectLinks": [
+        {
+          "object": {
+            "id": "fixture_person_a",
+            "kind": "person"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        },
+        {
+          "object": {
+            "id": "fixture_lab_a",
+            "kind": "lab"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        },
+        {
+          "object": {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        },
+        {
+          "object": {
+            "id": "fixture_concept_a",
+            "kind": "concept"
+          },
+          "role": "subject_of_inquiry",
+          "reason": "Fictional comparison case"
+        }
+      ],
+      "questionIds": [
+        "fixture_question_a"
+      ],
+      "signalIds": [],
+      "progress": [],
+      "nextInvestigationStep": "Assess conflicting candidate-answer evidence",
+      "gaps": [
+        {
+          "code": "not_persisted",
+          "detail": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+        }
+      ],
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/scope": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/thread"
+          }
+        ]
+      }
+    }
+  },
+  "provenanceRecords": {
+    "synthetic:history-question-monitoring": {
+      "table": "synthetic_contract_case",
+      "recordId": "history-question-monitoring",
+      "fields": {
+        "disclaimer": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt.",
+        "people": {
+          "fixture_person_a": "Example Researcher A",
+          "fixture_person_b": "Example Researcher B"
+        },
+        "labs": {
+          "fixture_lab_a": "Example Lab A",
+          "fixture_team_b": "Example Team B"
+        },
+        "works": {
+          "fixture_work_a": "Example Adaptive Search Study"
+        },
+        "concepts": {
+          "fixture_concept_a": "Example Search Budget Method"
+        },
+        "hypothesis": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+        "answer": "The proposed policy might avoid repeated retrieval while retaining required source coverage on the same workload.",
+        "question1": "What controls retrieval efficiency for the same search workload?",
+        "question2": "Does adaptive allocation reduce end-to-end latency at unchanged source coverage on the same workload?",
+        "reframed": "Does this mechanism transfer to a different workload and source distribution?",
+        "thread": "Example acquisition-efficiency inquiry",
+        "support": "One fictional trace reuses prior results and retains required source categories on the same workload.",
+        "contradiction": "Another fictional trace omits one required source category on the same workload.",
+        "oldFrom": "2023",
+        "oldTo": "2025",
+        "newFrom": "2025",
+        "signalTitle": "Example study announced",
+        "signalDay": "2026-09-01"
+      },
+      "sha256": "33dd20de53352655bb7e131f6e58d9d5cad4e8753951842709e9c9a1a37f785c"
+    }
+  },
+  "searches": [],
+  "neighborhoods": [
+    {
+      "contractVersion": "ui-read.v0.1",
+      "id": "fictional-history-requested",
+      "center": {
+        "id": "fixture_person_a",
+        "kind": "person"
+      },
+      "query": {
+        "maxHops": 1,
+        "nodeLimit": 3,
+        "includeIdentityCandidates": false,
+        "includeHistory": true,
+        "includeHypotheses": false,
+        "includeMentions": false
+      },
+      "nodes": [
+        {
+          "object": {
+            "id": "fixture_person_a",
+            "kind": "person"
+          },
+          "primaryGroup": "core",
+          "memberships": [
+            "core"
+          ],
+          "hopCount": 0,
+          "relationContext": [
+            {
+              "relationId": "relation_fixture_affiliation_a_r2",
+              "assertion": {
+                "id": "fixture_affiliation_a",
+                "revision": 2
+              },
+              "evidenceIds": [
+                "fixture_evidence_fixture_affiliation_a_r2"
+              ],
+              "verification": {
+                "state": "supported",
+                "basis": "fictional_case",
+                "rationale": "State-machine example only; not a verified real-world fact",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "historical"
+            },
+            {
+              "relationId": "relation_fixture_affiliation_b_r1",
+              "assertion": {
+                "id": "fixture_affiliation_b",
+                "revision": 1
+              },
+              "evidenceIds": [
+                "fixture_evidence_fixture_affiliation_b_r1"
+              ],
+              "verification": {
+                "state": "supported",
+                "basis": "fictional_case",
+                "rationale": "State-machine example only; not a verified real-world fact",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "current"
+            },
+            {
+              "relationId": "relation_fixture_parallel_role_r1",
+              "assertion": {
+                "id": "fixture_parallel_role",
+                "revision": 1
+              },
+              "evidenceIds": [
+                "fixture_evidence_fixture_parallel_role_r1"
+              ],
+              "verification": {
+                "state": "supported",
+                "basis": "fictional_case",
+                "rationale": "State-machine example only; not a verified real-world fact",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "current"
+            }
+          ],
+          "inclusionReason": "Selected center"
+        },
+        {
+          "object": {
+            "id": "fixture_lab_a",
+            "kind": "lab"
+          },
+          "primaryGroup": "history",
+          "memberships": [
+            "history",
+            "context"
+          ],
+          "hopCount": 1,
+          "relationContext": [
+            {
+              "relationId": "relation_fixture_affiliation_a_r2",
+              "assertion": {
+                "id": "fixture_affiliation_a",
+                "revision": 2
+              },
+              "evidenceIds": [
+                "fixture_evidence_fixture_affiliation_a_r2"
+              ],
+              "verification": {
+                "state": "supported",
+                "basis": "fictional_case",
+                "rationale": "State-machine example only; not a verified real-world fact",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "historical"
+            },
+            {
+              "relationId": "relation_fixture_parallel_role_r1",
+              "assertion": {
+                "id": "fixture_parallel_role",
+                "revision": 1
+              },
+              "evidenceIds": [
+                "fixture_evidence_fixture_parallel_role_r1"
+              ],
+              "verification": {
+                "state": "supported",
+                "basis": "fictional_case",
+                "rationale": "State-machine example only; not a verified real-world fact",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "current"
+            }
+          ],
+          "inclusionReason": "Past membership and separately sourced parallel current role; query memberships overlap"
+        },
+        {
+          "object": {
+            "id": "fixture_team_b",
+            "kind": "team"
+          },
+          "primaryGroup": "context",
+          "memberships": [
+            "context"
+          ],
+          "hopCount": 1,
+          "relationContext": [
+            {
+              "relationId": "relation_fixture_affiliation_b_r1",
+              "assertion": {
+                "id": "fixture_affiliation_b",
+                "revision": 1
+              },
+              "evidenceIds": [
+                "fixture_evidence_fixture_affiliation_b_r1"
+              ],
+              "verification": {
+                "state": "supported",
+                "basis": "fictional_case",
+                "rationale": "State-machine example only; not a verified real-world fact",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "current"
+            }
+          ],
+          "inclusionReason": "Current appointment retained alongside requested history"
+        }
+      ],
+      "relationIds": [
+        "relation_fixture_affiliation_a_r2",
+        "relation_fixture_affiliation_b_r1",
+        "relation_fixture_parallel_role_r1"
+      ],
+      "excluded": [
+        {
+          "reason": "Pure mentions / unresolved identity / unsupported inference excluded by query",
+          "count": null
+        }
+      ],
+      "truncated": false,
+      "cursor": null,
+      "issues": []
+    },
+    {
+      "contractVersion": "ui-read.v0.1",
+      "id": "fictional-hypothesis-requested",
+      "center": {
+        "id": "fixture_work_a",
+        "kind": "work"
+      },
+      "query": {
+        "maxHops": 1,
+        "nodeLimit": 2,
+        "includeIdentityCandidates": false,
+        "includeHistory": false,
+        "includeHypotheses": true,
+        "includeMentions": false
+      },
+      "nodes": [
+        {
+          "object": {
+            "id": "fixture_work_a",
+            "kind": "work"
+          },
+          "primaryGroup": "core",
+          "memberships": [
+            "core"
+          ],
+          "hopCount": 0,
+          "relationContext": [
+            {
+              "relationId": "relation_fixture_hypothesis_transfer_r1",
+              "assertion": {
+                "id": "fixture_hypothesis_transfer",
+                "revision": 1
+              },
+              "evidenceIds": [],
+              "verification": {
+                "state": "unresolved",
+                "basis": "fictional_case",
+                "rationale": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "atemporal"
+            }
+          ],
+          "inclusionReason": "Selected center"
+        },
+        {
+          "object": {
+            "id": "fixture_concept_a",
+            "kind": "concept"
+          },
+          "primaryGroup": "context",
+          "memberships": [
+            "context"
+          ],
+          "hopCount": 1,
+          "relationContext": [
+            {
+              "relationId": "relation_fixture_hypothesis_transfer_r1",
+              "assertion": {
+                "id": "fixture_hypothesis_transfer",
+                "revision": 1
+              },
+              "evidenceIds": [],
+              "verification": {
+                "state": "unresolved",
+                "basis": "fictional_case",
+                "rationale": "An adaptive evidence-acquisition budget might reduce repeated retrieval without reducing source coverage.",
+                "assessedOn": {
+                  "value": "2026-10-05",
+                  "precision": "day"
+                },
+                "independentCorroboration": "not_assessed"
+              },
+              "temporalStatus": "atemporal"
+            }
+          ],
+          "inclusionReason": "Explicit catalogue/contract view; see linked assertion basis and state"
+        }
+      ],
+      "relationIds": [
+        "relation_fixture_hypothesis_transfer_r1"
+      ],
+      "excluded": [
+        {
+          "reason": "Pure mentions / unresolved identity / unsupported inference excluded by query",
+          "count": null
+        }
+      ],
+      "truncated": false,
+      "cursor": null,
+      "issues": []
+    }
+  ],
+  "monitoringCases": [
+    {
+      "id": "fixture_monitoring_homepage",
+      "target": {
+        "id": "fixture_person_b",
+        "kind": "person"
+      },
+      "capture": {
+        "id": "fixture_capture",
+        "state": "success",
+        "detail": "Fictional transport/content success, not affiliation verification"
+      },
+      "observations": [
+        {
+          "id": "fixture_observation_before",
+          "versionLabel": "fictional-v1",
+          "observedAt": null
+        },
+        {
+          "id": "fixture_observation_after",
+          "versionLabel": "fictional-v2",
+          "observedAt": null
+        }
+      ],
+      "candidateChange": {
+        "id": "fixture_change",
+        "meaning": "affiliation_changed",
+        "state": "unresolved",
+        "beforeObservationId": "fixture_observation_before",
+        "afterObservationId": "fixture_observation_after",
+        "reason": "Homepage text differs; target membership is not confirmed"
+      },
+      "verifiedSignalId": null,
+      "revisedFactRef": null,
+      "origin": "synthetic_contract_case",
+      "provenance": {
+        "/target": [
+          {
+            "record": "synthetic:history-question-monitoring",
+            "path": "/people"
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "history-question-monitoring",
+      "refs": [
+        {
+          "id": "fixture_person_a",
+          "kind": "person"
+        },
+        {
+          "id": "fixture_lab_a",
+          "kind": "lab"
+        },
+        {
+          "id": "fixture_team_b",
+          "kind": "team"
+        },
+        {
+          "id": "fixture_work_a",
+          "kind": "work"
+        },
+        {
+          "id": "fixture_concept_a",
+          "kind": "concept"
+        },
+        {
+          "id": "fixture_question_a",
+          "kind": "question"
+        },
+        {
+          "id": "fixture_thread_a",
+          "kind": "thread"
+        }
+      ],
+      "purpose": "History/revision, unresolved question, many-to-many threads, unassigned signal and candidate factual claim",
+      "limitation": "Entirely fictional contract scenario. No real-world person, affiliation, result or receipt."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+!src/data/
+src/data/*
+!src/data/types.ts
+!src/data/exampleEvents.ts
+!src/data/exampleEvents.test.ts

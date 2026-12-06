@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单链路发送 · 可操作教学组件</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--surface:#f3f6f8;--line:#c5cfd5;--accent:#245b77;font:17px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif}*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink)}main{max-width:1040px;margin:auto}h1{font-size:1.65rem;line-height:1.3;margin:0 0 10px}h2{font-size:1.2rem;margin:0 0 8px}p{margin:8px 0 16px;max-width:74ch}button,input{font:inherit}button,a{touch-action:manipulation}button{min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}button:hover{background:var(--surface)}button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--surface)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent)}section{border-top:1px solid var(--line);padding:20px 0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions{margin:12px 0}.optional{display:none}.js .optional{display:flex}.js .parameters,.js .checks{display:grid}.art{background:white;border:1px solid var(--line);border-radius:7px;overflow:auto;line-height:0}.art svg{display:block;width:900px;height:auto;max-width:none}.art.fit svg{width:100%}.diagram-cue{font-size:.9rem;margin:8px 0}#stage-name{font-weight:600}.detail{padding:14px 0;min-height:100px;max-width:74ch}.detail h2{font-size:1.05rem}.parameters{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}.parameter{display:flex;flex-direction:column;gap:6px}.parameter input{width:100%;min-height:42px}input[type=number]{border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--bg);color:var(--ink)}input[type=range],progress{accent-color:var(--accent)}.result{font-size:1.5rem;font-variant-numeric:tabular-nums;font-weight:600}.unit{font-size:.9rem}#input-error{color:#9e2a20;font-weight:600}#curve-box svg{width:900px;min-width:0}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}.checks{display:grid;gap:10px}.checks label{display:flex;align-items:flex-start;gap:10px}.checks input{width:20px;height:20px;margin-top:5px;flex:none}details{margin:14px 0}summary{cursor:pointer;min-height:40px;font-weight:600}.sources{font-size:.85rem}progress{width:180px;height:12px}#copy-status{font-size:.9rem}.theme{margin-left:auto}code{font-family:ui-monospace,monospace}svg [data-part]{cursor:pointer}@media(max-width:500px){body{padding:18px 12px}.parameters{grid-template-columns:1fr}h1{font-size:1.35rem}.theme{margin-left:0}}html.dark{color-scheme:dark;--bg:#191b1e;--ink:#f3f3f3;--surface:#282e32;--line:#626c73;--accent:#b3d5ec}html.dark #input-error{color:#ffb4a7}[hidden]{display:none!important}@media print{.optional{display:none!important}.art svg{width:100%}}
+</style></head><body><main>
+<h1>同一条链路，怎样读懂发送时延？</h1>
+<p>先定位部件，再沿步骤看一次发送。数据量 <i>S</i> 固定时，链路速率 <i>R</i> 越大，串行发送时延 <i>t = S/R</i> 越小。本模型假设一条恒速链路，不计传播、排队、处理、重传和协议开销。</p>
+<p class="sources">这是本包自建的公式教学样例，曲线由输入直接计算；不代表实测网络性能或 ChatGPT 内部实现。</p>
+<div class="row optional actions"><button id="reset" type="button">全部复位</button><button id="dark" type="button" aria-pressed="false" class="theme">深色宿主</button></div>
+<section aria-labelledby="structure-title"><h2 id="structure-title">1 · 查看职责，追踪步骤</h2>
+<div class="row optional actions" role="group" aria-label="查看部件，不改变步骤"><button data-focus="all" type="button" aria-pressed="true">全部</button><button data-focus="source" type="button" aria-pressed="false">Source</button><button data-focus="link" type="button" aria-pressed="false">Link</button><button data-focus="receiver" type="button" aria-pressed="false">Receiver</button></div>
+<div class="row optional actions"><button id="prev" type="button" disabled>← 上一步</button><button id="next" type="button">下一步 →</button><span id="stage-name" aria-live="polite">1 / 3 · 准备数据</span><button id="fit" type="button" aria-pressed="false">适合栏宽</button></div>
+<div class="art" id="mechanism-box" tabindex="0" aria-label="单链路示意，窄栏可横向查看"><svg xmlns="http://www.w3.org/2000/svg" id="mechanism" width="900" height="300" viewBox="0 0 900 300" role="group" aria-labelledby="mechanism-title"><title id="mechanism-title">Single-link serialization example</title><rect width="900" height="300" fill="white"/><g fill="#111" font-family="Arial, PingFang SC, sans-serif"><g data-part="source" data-home-x="40"><rect x="40" y="70" width="200" height="150" rx="12" fill="white" stroke="#F0C7A6" stroke-width="3"/><text x="140" y="112" text-anchor="middle" font-family="Chalkboard SE, Arial, sans-serif" font-size="26" font-weight="600">Source</text><g data-icon="files" transform="translate(117 140) scale(1.9166666666666667)" color="#111" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2" />
+  <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" />
+  <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" />
+</g></g><g data-part="link" data-home-x="350"><rect x="350" y="70" width="200" height="150" rx="12" fill="white" stroke="#BED8EF" stroke-width="3"/><text x="450" y="112" text-anchor="middle" font-family="Chalkboard SE, Arial, sans-serif" font-size="26" font-weight="600">Link</text><g data-icon="workflow" transform="translate(427 140) scale(1.9166666666666667)" color="#111" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" />
+</g></g><g data-part="receiver" data-home-x="660"><rect x="660" y="70" width="200" height="150" rx="12" fill="white" stroke="#CFE3CF" stroke-width="3"/><text x="760" y="112" text-anchor="middle" font-family="Chalkboard SE, Arial, sans-serif" font-size="26" font-weight="600">Receiver</text><g data-icon="box" transform="translate(737 140) scale(1.9166666666666667)" color="#111" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+</g></g><g data-route="1" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M250 145H340"/><path d="M330 139L340 145L330 151"/></g><text data-route-label="1" x="295.0" y="130" font-size="19" text-anchor="middle">send</text><g data-route="2" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M560 145H650"/><path d="M640 139L650 145L640 151"/></g><text data-route-label="2" x="605.0" y="130" font-size="19" text-anchor="middle">receive</text><text id="mechanism-caption" x="450" y="266" font-size="18" text-anchor="middle">One constant-rate link · t = S / R</text></g></svg></div>
+<p class="diagram-cue">蓝色路径／底色表示当前步骤；黑色加粗轮廓表示查看对象。窄栏可横向查看，点选部件可直接定位，或切换总览。</p>
+<div class="detail" id="part-detail" aria-live="polite"><h2>先从 Source 沿箭头读到 Receiver</h2><p>Source 提供数据，Link 按速率送出比特，Receiver 收到本例的完整数据。上一步／下一步改变过程位置，部件选择只切换职责说明。</p></div>
+<p class="optional row"><button type="button" data-export="mechanism">图源 SVG</button></p>
+</section>
+<section aria-labelledby="parameter-title"><h2 id="parameter-title">2 · 改输入，核对公式与曲线</h2>
+<div class="parameters optional"><label class="parameter">数据量 S <span class="unit">KiB，1–1024；1 KiB = 1024 B</span><input id="size" type="number" min="1" max="1024" step="1" value="64" required></label><label class="parameter">链路速率 R <span class="unit">Mbit/s，10–200</span><input id="rate" type="range" min="10" max="200" step="10" value="100"><output id="rate-value" for="rate">100 Mbit/s</output></label></div>
+<p id="input-error" role="alert" hidden>请输入 1–1024 之间的整数 KiB；图与结果保留上一次有效输入。</p>
+<p id="calculation">64 × 1024 × 8 ÷ (100 × 10⁶) × 1000</p><p class="result" id="result" aria-live="polite">5.243 ms</p>
+<div class="art" id="curve-box"><svg xmlns="http://www.w3.org/2000/svg" id="curve" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="curve-title"><title id="curve-title">Calculated serialization time versus rate</title><rect width="900" height="340" fill="white"/><g fill="#111" font-family="Arial, PingFang SC, sans-serif" font-size="18"><text x="16" y="25">t · ms</text><path data-grid="0" d="M76 272H864" fill="none" stroke="#d3dbe0"/><text id="y-tick-0" x="65" y="278" text-anchor="end">0.0</text><path data-grid="1" d="M76 157.0H864" fill="none" stroke="#d3dbe0"/><text id="y-tick-1" x="65" y="163.0" text-anchor="end">26.2</text><path data-grid="2" d="M76 42H864" fill="none" stroke="#d3dbe0"/><text id="y-tick-2" x="65" y="48" text-anchor="end">52.4</text><text data-x-tick="10" x="76.0" y="297" text-anchor="middle">10</text><text data-x-tick="50" x="241.89473684210526" y="297" text-anchor="middle">50</text><text data-x-tick="100" x="449.2631578947368" y="297" text-anchor="middle">100</text><text data-x-tick="150" x="656.6315789473684" y="297" text-anchor="middle">150</text><text data-x-tick="200" x="864.0" y="297" text-anchor="middle">200</text><path id="curve-axis" d="M76 42V272H864" fill="none" stroke="#111" stroke-width="1.8"/><path id="curve-path" d="M76.000 42.000 L117.474 157.000 L158.947 195.333 L200.421 214.500 L241.895 226.000 L283.368 233.667 L324.842 239.143 L366.316 243.250 L407.789 246.444 L449.263 249.000 L490.737 251.091 L532.211 252.833 L573.684 254.308 L615.158 255.571 L656.632 256.667 L698.105 257.625 L739.579 258.471 L781.053 259.222 L822.526 259.895 L864.000 260.500" fill="none" stroke="#245b77" stroke-width="3"/><circle id="current-point" cx="449.2631578947368" cy="249" r="6" fill="#111" stroke="white" stroke-width="2"><title>100 Mbit/s · 5.243 ms</title></circle><text id="x-axis-title" x="864" y="323" text-anchor="end">R · Mbit/s</text><text id="curve-caption" x="76" y="25">S = 64 KiB</text></g></svg></div>
+<p class="sources">横轴为链路速率，纵轴为计算得到的发送时延；圆点对应当前输入。改变 S 时纵轴范围随之变化，比较不同 S 请看数值。</p>
+<details><summary>查看当前输入对应的数值</summary><table><thead><tr><th>R · Mbit/s</th><th>t · ms</th></tr></thead><tbody id="curve-values"><tr><td>10</td><td>52.428800</td></tr><tr><td>50</td><td>10.485760</td></tr><tr><td>100</td><td>5.242880</td></tr><tr><td>150</td><td>3.495253</td></tr><tr><td>200</td><td>2.621440</td></tr></tbody></table></details>
+<div class="row optional actions"><button type="button" data-export="curve">曲线 SVG</button><button id="png" type="button">曲线 PNG</button><button id="csv" type="button">数值 CSV</button><button id="copy" type="button">复制计算</button></div><p id="copy-status" role="status"></p>
+</section>
+<section aria-labelledby="check-title"><h2 id="check-title">3 · 自查与静态解释</h2><div class="checks optional"><label><input type="checkbox" data-check="units">我能把 KiB 换算为 bit，再与 Mbit/s 对齐。</label><label><input type="checkbox" data-check="scaling">我能用输入验证：同一速率下，S 加倍，t 加倍。</label><label><input type="checkbox" data-check="scope">我能区分发送时延与传播、排队、处理时延。</label></div><p class="row optional"><progress id="progress" max="3" value="0" aria-label="已勾选自查数"></progress><output id="check-count">0 / 3</output><button type="button" id="save-state">保存当前查看状态</button></p>
+<details open><summary>不操作也能读懂</summary><p>本例发送 64 KiB、速率 100 Mbit/s：S = 64 × 1024 × 8 = 524288 bit，t = 524288 / 100000000 s = 5.24288 ms。相同速率下，128 KiB 需要 10.48576 ms；相同数据量下，200 Mbit/s 需要 2.62144 ms。</p><ol><li>准备数据：Source 持有这次要发送的 S。</li><li>按速率送出：Link 将这份数据的比特序列送出，t 表示送完所需的时间。</li><li>示例接收完成：Receiver 得到本例数据。这里没有模拟丢失、确认或重传。</li></ol><p>单步图仅表达该受控例子的顺序；节点数、图形长度与切步次数都不编码真实硬件数量或时间。</p></details>
+<noscript><p>脚本未运行，当前展示默认输入、完整步骤说明与默认曲线。可直接阅读并保留公式。</p></noscript>
+</section>
+</main><script type="application/json" id="pattern-data">{"sizeKiB": 64, "rateMbps": 100, "colors": {"source": "#F0C7A6", "link": "#BED8EF", "receiver": "#CFE3CF"}}</script><script>'use strict';
+(() => {
+  const model = JSON.parse(document.getElementById('pattern-data').textContent);
+  const byId = id => document.getElementById(id);
+  let state = {sizeKiB:64, rateMbps:100, step:0, focus:'all'};
+  const stages = ['准备数据', '按速率送出', '示例接收完成'];
+  const explanations = {
+    all:['先从 Source 沿箭头读到 Receiver','Source 提供数据，Link 按速率送出比特，Receiver 收到本例的完整数据。上一步／下一步改变过程位置，部件选择只切换职责说明。'],
+    source:['Source · 数据来源','本例每次跟踪同一份 S。改变 S 会改变发送所需时间；选中 Source 不会发送数据或改变过程位置。'],
+    link:['Link · 串行发送','R 的单位是 bit/s。S 换算为 bit 后，t = S/R 给出送出全部比特所需时间，不包含传播与排队。'],
+    receiver:['Receiver · 示例接收端','在这个不模拟丢失和重传的受控例子中，最后一步表示完整数据到达。这里的按步查看不是网络仿真。']
+  };
+  const time = (size, rate) => size*1024*8/(rate*1e6)*1000;
+  const rates = () => Array.from({length:20},(_,i)=>(i+1)*10);
+  function values() { return rates().map(rate=>({rateMbps:rate,timeMs:time(state.sizeKiB,rate)})); }
+  function updateDiagram() {
+    const box=byId('mechanism-box'),svg=byId('mechanism');
+    const vertical=box.clientWidth<700,width=vertical?Math.max(300,Math.min(500,box.clientWidth-2)):900,height=vertical?700:300;
+    svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.style.width=box.classList.contains('fit')?'100%':width+'px';
+    for(const [i,node] of [...svg.querySelectorAll('[data-part]')].entries()) {
+      node.setAttribute('transform',vertical?'translate('+((width-200)/2-Number(node.dataset.homeX))+' '+(40+220*i-70)+')':'translate(0 0)');
+      const selected = node.dataset.part===state.focus;
+      node.setAttribute('aria-pressed',String(selected));
+      const rect=node.querySelector('rect');rect.setAttribute('stroke',selected?'#111':model.colors[node.dataset.part]);rect.setAttribute('stroke-width',selected?'4.5':'3');
+      rect.setAttribute('fill', ['source','link','receiver'][state.step]===node.dataset.part?'#e6f1f8':'white');
+    }
+    for(const edge of svg.querySelectorAll('[data-route]')) {
+      const n=Number(edge.dataset.route),x=width/2,start=198+(n-1)*220,end=252+(n-1)*220;
+      const paths=edge.querySelectorAll('path');
+      paths[0].setAttribute('d',vertical?'M'+x+' '+start+'V'+end:'M'+(n===1?250:560)+' 145H'+(n===1?340:650));
+      paths[1].setAttribute('d',vertical?'M'+(x-6)+' '+(end-10)+'L'+x+' '+end+'L'+(x+6)+' '+(end-10):'M'+(n===1?330:640)+' 139L'+(n===1?340:650)+' 145L'+(n===1?330:640)+' 151');
+      const label=svg.querySelector('[data-route-label="'+n+'"]');label.setAttribute('x',vertical?x+38:n===1?295:605);label.setAttribute('y',vertical?(start+end)/2+6:130);
+      const active=Number(edge.dataset.route)===state.step;
+      edge.setAttribute('stroke',active?'#245b77':'#111');edge.setAttribute('stroke-width',active?'3.6':'2.4');
+    }
+    byId('mechanism-caption').setAttribute('x',width/2);byId('mechanism-caption').setAttribute('y',vertical?676:266);
+    byId('stage-name').textContent=(state.step+1)+' / 3 · '+stages[state.step];
+    byId('prev').disabled=state.step===0;byId('next').disabled=state.step===2;
+    for(const button of document.querySelectorAll('[data-focus]')) button.setAttribute('aria-pressed',String(button.dataset.focus===state.focus));
+    const [title,explain]=explanations[state.focus];const area=byId('part-detail');area.replaceChildren();
+    const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=explain;area.append(h,p);
+  }
+  function updateCurve() {
+    const width=Math.max(300,Math.min(900,byId('curve-box').clientWidth-2));
+    const max=time(state.sizeKiB,10),left=76,right=width-24,top=42,bottom=272;
+    byId('curve').setAttribute('width',width);byId('curve').setAttribute('viewBox','0 0 '+width+' 340');byId('curve').style.width=width+'px';
+    byId('curve-axis').setAttribute('d','M'+left+' '+top+'V'+bottom+'H'+right);
+    byId('x-axis-title').setAttribute('x',right);
+    byId('curve-caption').setAttribute('x',left);
+    for(const grid of byId('curve').querySelectorAll('[data-grid]')) {const y=bottom-Number(grid.dataset.grid)*.5*(bottom-top);grid.setAttribute('d','M'+left+' '+y+'H'+right)}
+    const x=r=>left+(r-10)/190*(right-left),y=t=>bottom-t/max*(bottom-top);
+    for(const tick of byId('curve').querySelectorAll('[data-x-tick]'))tick.setAttribute('x',x(Number(tick.dataset.xTick)));
+    byId('curve-path').setAttribute('d', values().map((d,i)=>(i?'L':'M')+x(d.rateMbps).toFixed(3)+' '+y(d.timeMs).toFixed(3)).join(' '));
+    const t=time(state.sizeKiB,state.rateMbps);
+    byId('current-point').setAttribute('cx',x(state.rateMbps));byId('current-point').setAttribute('cy',y(t));
+    byId('current-point').querySelector('title').textContent=state.rateMbps+' Mbit/s · '+t.toFixed(3)+' ms';
+    [0,.5,1].forEach((p,i)=>{const tick=byId('y-tick-'+i);tick.textContent=(max*p).toFixed(max<1?2:1);tick.setAttribute('x',left-10)});
+    byId('curve-caption').textContent='S = '+state.sizeKiB+' KiB';
+    byId('curve-values').replaceChildren(...values().filter((_,i)=>[0,4,9,14,19].includes(i)).map(d=>{
+      const row=document.createElement('tr');for(const v of [d.rateMbps,d.timeMs.toFixed(6)]){const c=document.createElement('td');c.textContent=v;row.append(c)}return row;
+    }));
+    byId('rate-value').textContent=state.rateMbps+' Mbit/s';byId('calculation').textContent=state.sizeKiB+' × 1024 × 8 ÷ ('+state.rateMbps+' × 10⁶) × 1000';byId('result').textContent=t.toFixed(3)+' ms';
+    window.componentFixture={...state,timeMs:t,curve:values()};
+  }
+  function update(){updateDiagram();updateCurve()}
+  function locate(part){
+    const view=byId('mechanism-box');if(view.classList.contains('fit'))return;
+    if(part==='all'){view.scrollLeft=0;return}
+    const node=byId('mechanism').querySelector('[data-part="'+part+'"]');const b=node.getBoundingClientRect(),v=view.getBoundingClientRect();
+    view.scrollLeft+=b.left+b.width/2-v.left-view.clientWidth/2;
+  }
+  function select(part){state.focus=part;updateDiagram();window.componentFixture.focus=part;locate(part)}
+  function advance(delta){state.step=Math.max(0,Math.min(2,state.step+delta));update();locate(['source','link','receiver'][state.step])}
+  function downloadable(name,blob){
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function svgBlob(id){return new Blob([new XMLSerializer().serializeToString(byId(id))],{type:'image/svg+xml;charset=utf-8'})}
+  for(const button of document.querySelectorAll('[data-focus]'))button.addEventListener('click',()=>select(button.dataset.focus));
+  const buttons=[...document.querySelectorAll('[data-focus]')];buttons.forEach((button,i)=>button.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[n].focus();buttons[n].click();
+  }));
+  for(const group of byId('mechanism').querySelectorAll('[data-part]')){
+    group.setAttribute('role','button');group.setAttribute('tabindex','0');group.setAttribute('aria-label','查看 '+group.dataset.part+' 职责');
+    group.addEventListener('click',()=>select(group.dataset.part));group.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(group.dataset.part)}});
+  }
+  byId('next').addEventListener('click',()=>advance(1));byId('prev').addEventListener('click',()=>advance(-1));
+  byId('size').addEventListener('input',()=>{
+    const input=byId('size');const valid=input.value!==''&&input.checkValidity();byId('input-error').hidden=valid;input.setAttribute('aria-invalid',String(!valid));if(!valid)return;state.sizeKiB=Number(input.value);updateCurve();
+  });
+  byId('rate').addEventListener('input',()=>{state.rateMbps=Number(byId('rate').value);updateCurve()});
+  byId('fit').addEventListener('click',()=>{const fit=byId('mechanism-box').classList.toggle('fit');byId('fit').textContent=fit?'原尺寸':'适合栏宽';byId('fit').setAttribute('aria-pressed',String(fit));byId('mechanism-box').scrollLeft=0;updateDiagram()});
+  byId('dark').addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');byId('dark').setAttribute('aria-pressed',String(dark))});
+  const checks=[...document.querySelectorAll('[data-check]')];const updateChecks=()=>{const n=checks.filter(c=>c.checked).length;byId('progress').value=n;byId('check-count').textContent=n+' / 3'};
+  for(const c of checks)c.addEventListener('change',updateChecks);
+  byId('reset').addEventListener('click',()=>{
+    state={sizeKiB:64,rateMbps:100,step:0,focus:'all'};byId('size').value='64';byId('size').setAttribute('aria-invalid','false');byId('rate').value='100';byId('input-error').hidden=true;checks.forEach(c=>c.checked=false);updateChecks();byId('copy-status').textContent='';byId('mechanism-box').classList.remove('fit');byId('fit').textContent='适合栏宽';byId('fit').setAttribute('aria-pressed','false');update();locate('all');
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){select('all');buttons[0].focus()}});
+  for(const button of document.querySelectorAll('[data-export]'))button.addEventListener('click',()=>downloadable(button.dataset.export+'.svg',svgBlob(button.dataset.export)));
+  byId('csv').addEventListener('click',()=>downloadable('serialization-time.csv',new Blob(['size_KiB,rate_Mbit_per_s,time_ms\n'+values().map(d=>[state.sizeKiB,d.rateMbps,d.timeMs].join(',')).join('\n')+'\n'],{type:'text/csv;charset=utf-8'})));
+  byId('save-state').addEventListener('click',()=>downloadable('teaching-view.json',new Blob([JSON.stringify({...state,checked:checks.filter(c=>c.checked).map(c=>c.dataset.check)},null,2)],{type:'application/json'})));
+  byId('png').addEventListener('click',async()=>{
+    const url=URL.createObjectURL(svgBlob('curve'));try{
+      const image=new Image();image.src=url;await image.decode();const canvas=document.createElement('canvas');const v=byId('curve').viewBox.baseVal;canvas.width=2*v.width;canvas.height=2*v.height;canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG unavailable');downloadable('serialization-time.png',blob);byId('copy-status').textContent='已导出当前曲线 PNG。';
+    }catch{byId('copy-status').textContent='PNG 导出未完成，可先下载 SVG。'}finally{URL.revokeObjectURL(url)}
+  });
+  byId('copy').addEventListener('click',async()=>{
+    const content=byId('calculation').textContent+' = '+byId('result').textContent;
+    try{await navigator.clipboard.writeText(content);byId('copy-status').textContent='已复制当前计算。'}catch{byId('copy-status').textContent='可选择复制：'+content}
+  });
+  document.documentElement.classList.add('js');update();new ResizeObserver(()=>{updateDiagram();updateCurve()}).observe(byId('curve-box'));
+})();
+</script></body></html>

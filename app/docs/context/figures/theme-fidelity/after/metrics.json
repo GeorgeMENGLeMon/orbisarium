@@ -1,0 +1,2256 @@
+{
+  "at": "2026-11-11T03:06:59.038Z",
+  "baseline": false,
+  "source": {
+    "id": "norm_wb_e97319d8730a2e8019549014",
+    "versionId": "source_document_version_895688570bb1c1e3522190bd3dd70e0b",
+    "bodyHash": "04ea6ce38e7ab6fe036160c84c8a670ff44998445d2022d32204cd185253e285"
+  },
+  "build": {
+    "buildId": "theme-f01057b0d476",
+    "sourceFiles": [
+      {
+        "path": "main.tsx",
+        "sha256": "c662fd4d1536068e4ae238f57d72eed90b6d027cb18204babf1507934ec5ebea"
+      },
+      {
+        "path": "ReaderBody.tsx",
+        "sha256": "fd635b76575ffe99f8076ea56f46133d4e26a0f426926c4c92fd2aad5bf41211"
+      },
+      {
+        "path": "styles.css",
+        "sha256": "d27ed9420d32f001ecd1e289e535a8f8efdb171d868915fc5952d80a9b818b10"
+      },
+      {
+        "path": "graph.tsx",
+        "sha256": "a3bf0779cdd3e2b7e57898f6bea02ea684eea2c798f8cc0279fc76f57a417524"
+      },
+      {
+        "path": "layout.mjs",
+        "sha256": "228762bad092a0e8a5d9d2306fb784525e2f70e7474bbad43fef0b9859e6c735"
+      },
+      {
+        "path": "entry-context.tsx",
+        "sha256": "2c628bc7d1e33b038d0d6bfbd98eb8cc615d87f4ef23d8b05f1b22d71f8ef3a8"
+      },
+      {
+        "path": "vite.config.mjs",
+        "sha256": "901ad4de6f905208f5b931faf1f7c2f2b6520dd71b7bb3377e04a700c1e847de"
+      },
+      {
+        "path": "../../webui/src/styles/reader-preview-tokens.css",
+        "sha256": "272064797ac3f40fc6fedfe5c94504122b24f7cddaba3f0f668c0023516cdca3"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 320,
+        "clientWidth": 320,
+        "visualWidth": 320,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "320px",
+      "readerWidth": 320,
+      "bodyWidth": 288,
+      "headingFont": "24px",
+      "headingLines": 4,
+      "bodyStart": 310.78125,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ],
+      "graphColors": {
+        ".kg-map": "rgb(24, 24, 24)",
+        ".kg-inspector": "rgb(34, 34, 34)"
+      }
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 390,
+        "clientWidth": 390,
+        "visualWidth": 390,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "390px",
+      "readerWidth": 390,
+      "bodyWidth": 358,
+      "headingFont": "24px",
+      "headingLines": 3,
+      "bodyStart": 281.03125,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 600,
+        "clientWidth": 600,
+        "visualWidth": 600,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "600px",
+      "readerWidth": 600,
+      "bodyWidth": 568,
+      "headingFont": "28px",
+      "headingLines": 2,
+      "bodyStart": 261.21875,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 700,
+        "clientWidth": 700,
+        "visualWidth": 700,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "700px",
+      "readerWidth": 700,
+      "bodyWidth": 652,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ],
+      "graphColors": {
+        ".kg-map": "rgb(24, 24, 24)",
+        ".kg-inspector": "rgb(34, 34, 34)"
+      }
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 800,
+        "clientWidth": 800,
+        "visualWidth": 800,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "800px",
+      "readerWidth": 800,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 900,
+        "clientWidth": 900,
+        "visualWidth": 900,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "900px",
+      "readerWidth": 900,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 950,
+        "clientWidth": 950,
+        "visualWidth": 950,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "950px",
+      "readerWidth": 950,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 980,
+        "clientWidth": 980,
+        "visualWidth": 980,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "980px",
+      "readerWidth": 980,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 981,
+        "clientWidth": 981,
+        "visualWidth": 981,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": false,
+      "grid": "264px 659px",
+      "readerWidth": 659,
+      "bodyWidth": 595,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": true,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 1024,
+        "clientWidth": 1024,
+        "visualWidth": 1024,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": false,
+      "grid": "264px 702px",
+      "readerWidth": 702,
+      "bodyWidth": 638,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": true,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 1440,
+        "clientWidth": 1440,
+        "visualWidth": 1440,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": false,
+      "grid": "264px 1118px",
+      "readerWidth": 1118,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": true,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(232, 232, 232) rgb(232, 232, 232) rgb(56, 56, 56)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(32, 32, 32)",
+          "border": "rgb(232, 232, 232) rgb(56, 56, 56) rgb(232, 232, 232) rgb(232, 232, 232)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(24, 24, 24)",
+          "border": "rgb(232, 232, 232)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(214, 214, 214)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(214, 214, 214)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(185, 185, 185)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(185, 185, 185)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(163, 203, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(163, 203, 217)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(232, 232, 232)",
+          "background": "rgb(48, 48, 48)",
+          "border": "rgb(232, 232, 232)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ],
+      "graphColors": {
+        ".kg-map": "rgb(24, 24, 24)",
+        ".kg-inspector": "rgb(34, 34, 34)"
+      }
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 320,
+        "clientWidth": 320,
+        "visualWidth": 320,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "320px",
+      "readerWidth": 320,
+      "bodyWidth": 288,
+      "headingFont": "24px",
+      "headingLines": 4,
+      "bodyStart": 310.78125,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ],
+      "graphColors": {
+        ".kg-map": "rgb(250, 250, 250)",
+        ".kg-inspector": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 390,
+        "clientWidth": 390,
+        "visualWidth": 390,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "390px",
+      "readerWidth": 390,
+      "bodyWidth": 358,
+      "headingFont": "24px",
+      "headingLines": 3,
+      "bodyStart": 281.03125,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 600,
+        "clientWidth": 600,
+        "visualWidth": 600,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "600px",
+      "readerWidth": 600,
+      "bodyWidth": 568,
+      "headingFont": "28px",
+      "headingLines": 2,
+      "bodyStart": 261.21875,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 700,
+        "clientWidth": 700,
+        "visualWidth": 700,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "700px",
+      "readerWidth": 700,
+      "bodyWidth": 652,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ],
+      "graphColors": {
+        ".kg-map": "rgb(250, 250, 250)",
+        ".kg-inspector": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 800,
+        "clientWidth": 800,
+        "visualWidth": 800,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "800px",
+      "readerWidth": 800,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 900,
+        "clientWidth": 900,
+        "visualWidth": 900,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "900px",
+      "readerWidth": 900,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 950,
+        "clientWidth": 950,
+        "visualWidth": 950,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "950px",
+      "readerWidth": 950,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 980,
+        "clientWidth": 980,
+        "visualWidth": 980,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": true,
+      "grid": "980px",
+      "readerWidth": 980,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": false,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 981,
+        "clientWidth": 981,
+        "visualWidth": 981,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": false,
+      "grid": "264px 659px",
+      "readerWidth": 659,
+      "bodyWidth": 595,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": true,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 1024,
+        "clientWidth": 1024,
+        "visualWidth": 1024,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": false,
+      "grid": "264px 702px",
+      "readerWidth": 702,
+      "bodyWidth": 638,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": true,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "colorScheme": "light",
+      "url": "http://127.0.0.1:5209/?event=norm_wb_e97319d8730a2e8019549014",
+      "viewport": {
+        "width": 1440,
+        "clientWidth": 1440,
+        "visualWidth": 1440,
+        "scale": 1,
+        "dpr": 1
+      },
+      "buildId": "theme-f01057b0d476",
+      "theme": "system",
+      "compactQuery": false,
+      "grid": "264px 1118px",
+      "readerWidth": 1118,
+      "bodyWidth": 672,
+      "headingFont": "30px",
+      "headingLines": 2,
+      "bodyStart": 270.15625,
+      "streamVisible": true,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "colors": {
+        "body": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(250, 250, 250)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-top": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 35, 35) rgb(35, 35, 35) rgb(222, 222, 222)"
+        },
+        ".kg-nav": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-stream": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(245, 245, 245)",
+          "border": "rgb(35, 35, 35) rgb(222, 222, 222) rgb(35, 35, 35) rgb(35, 35, 35)"
+        },
+        ".kg-reader": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-article-toolbar": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(35, 35, 35)"
+        },
+        ".kg-source-prose": {
+          "foreground": "rgb(51, 51, 51)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(51, 51, 51)"
+        },
+        ".kg-byline": {
+          "foreground": "rgb(93, 93, 93)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(93, 93, 93)"
+        },
+        ".kg-original": {
+          "foreground": "rgb(35, 95, 115)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(35, 95, 115)"
+        },
+        ".kg-stream-row[aria-current=\"true\"]": {
+          "foreground": "rgb(35, 35, 35)",
+          "background": "rgb(232, 232, 232)",
+          "border": "rgb(35, 35, 35)"
+        }
+      },
+      "stylesheets": [
+        "http://127.0.0.1:5209/assets/index-DTswaSIY.css"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "serviceWorker": false,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:5209/assets/index-DTswaSIY.css",
+          "sha256": "8e036a7edeacf8d7a328cebea00cc68f18da908b740b4ff2768fca6dc7455c09",
+          "bytes": 42191,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5209/assets/index-Bpr1H6te.js",
+          "sha256": "b90202ac7a6975d4de741f9c330453487291d06d324531ac667c73e01daadcf0",
+          "bytes": 631618,
+          "status": 200
+        }
+      ],
+      "graphColors": {
+        ".kg-map": "rgb(250, 250, 250)",
+        ".kg-inspector": "rgb(255, 255, 255)"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0.328125,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 600,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 700,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 800,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 900,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 950,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 980,
+      "colorScheme": "dark",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "returnVisibilityError": 0,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "returnVisibilityError": 0.328125,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 600,
+      "colorScheme": "light",
+      "returnVisibilityError": 0,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 700,
+      "colorScheme": "light",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 800,
+      "colorScheme": "light",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 900,
+      "colorScheme": "light",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 950,
+      "colorScheme": "light",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    },
+    {
+      "width": 980,
+      "colorScheme": "light",
+      "returnVisibilityError": 0.09375,
+      "streamAnchorError": 0,
+      "readerError": 0
+    }
+  ],
+  "errors": [],
+  "denied": []
+}

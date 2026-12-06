@@ -1,0 +1,80 @@
+const { expect } = require("@playwright/test");
+const assert = require("node:assert/strict");
+
+// Called only inside reading-stream-journey's temporary, network-isolated workspace.
+module.exports = async function passageJourney({page, origin, view, snap}) {
+  const api = "/api/v1/workbench/reading-stream";
+  const article = view.items.find(i => i.kind === "original" && i.publisher === "OpenAI Developers");
+  const report = view.items.find(i => i.kind === "report");
+  const url = item => origin + "/?item=" + item.id + "&version=" + item.versionId;
+  const button = name => page.getByRole("button", {name, exact:true});
+  const waitHighlights = op => page.waitForResponse(r => r.url().endsWith(api + "/highlights") &&
+    r.request().method() === "POST" && r.request().postDataJSON().op === op);
+  let read = waitHighlights("list");
+  await page.goto(url(article));
+  assert.equal((await read).status(), 200);
+  await expect(page.getByRole("textbox",{name:"第 1 节正文",exact:true})).toHaveCount(0);
+  const block = page.locator(".rs-body p[data-annotation-block]").filter({hasText:/When an alert/}).first();
+  await block.scrollIntoViewIfNeeded();
+  const word = await block.evaluate(el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const text = walker.nextNode(), range = document.createRange();
+    const start = text.textContent.indexOf("an alert");
+    range.setStart(text,start); range.setEnd(text,start+8);
+    const bounds=range.getBoundingClientRect();
+    return {left:bounds.left,right:bounds.right,y:(bounds.top+bounds.bottom)/2};
+  });
+  await page.mouse.move(word.left + .4,word.y);
+  await page.mouse.down();
+  await page.mouse.move(word.right - .4,word.y,{steps:8});
+  await page.mouse.up();
+  const highlight = button("高亮选区");
+  await expect(highlight).toBeVisible();
+  const selection = await page.evaluate(() => window.getSelection().toString());
+  assert.equal(selection,"an alert");
+  const tools = await highlight.boundingBox();
+  assert.ok(Math.abs((tools.y+tools.height/2)-word.y) < 90 && Math.abs(tools.x-word.right) < 125,
+    "Highlighter should be adjacent to the selection end");
+  await snap("highlight-selection");
+  await highlight.click();
+  const book = page.locator(".rs-passage-book");
+  await book.locator("summary").click();
+  await expect(book.getByRole("blockquote").filter({hasText:selection})).toBeVisible();
+  await book.getByRole("button",{name:"添加批注"}).first().click();
+  await page.getByRole("textbox",{name:"段落批注"}).fill("临时验收：核对报警场景。");
+  await button("保存批注").click();
+  await expect(book).toContainText("临时验收：核对报警场景。");
+  read = waitHighlights("list"); await page.reload(); assert.equal((await read).status(),200);
+  await book.locator("summary").click();
+  await expect(book).toContainText("临时验收：核对报警场景。");
+  await button("定位").first().click();
+  assert.equal(await page.evaluate(() => window.getSelection().toString()),selection);
+  await expect.poll(() => page.evaluate(() => CSS.highlights.get("rs-saved-passage")?.size)).toBeGreaterThan(0);
+  const marked = await page.evaluate(() => {
+    const range = [...CSS.highlights.get("rs-saved-passage")][0];
+    const rect = range.getClientRects()[0];
+    window.getSelection().removeAllRanges();
+    return {x:(rect.left+rect.right)/2,y:(rect.top+rect.bottom)/2};
+  });
+  await page.mouse.click(marked.x,marked.y);
+  await page.getByRole("button",{name:"移除高亮",exact:true}).click();
+  await expect(book).toHaveCount(0);
+  read = waitHighlights("list"); await page.reload(); assert.equal((await read).status(),200);
+  await expect.poll(() => page.evaluate(() => CSS.highlights.get("rs-saved-passage")?.size ?? 0)).toBe(0);
+  await page.goto(url(report));
+  const field = page.getByRole("textbox",{name:"第 1 节正文",exact:true});
+  await expect(field).toBeEnabled();
+  await expect(button("请求修改选区")).toHaveCount(0);
+  await snap("direct-editor");
+  const original = await field.inputValue();
+  await field.fill(original + "\n临时验收：不改变发布版本。");
+  await button("保存本地稿").click();
+  await expect(button("保存本地稿")).toBeDisabled();
+  await page.reload();
+  await expect(field).toBeEnabled();
+  await expect(field).toHaveValue(original + "\n临时验收：不改变发布版本。");
+  const after = await (await page.request.get(origin + api)).json();
+  assert.deepEqual(after.items.find(i => i.id === report.id).sections, report.sections);
+  assert.deepEqual(after.items.find(i => i.id === article.id).sections, article.sections);
+  assert.deepEqual(after.items.find(i => i.id === report.id).citations, report.citations);
+};

@@ -1,0 +1,1139 @@
+{
+  "collections": [
+    {
+      "id": "paper",
+      "title": "论文与技术图",
+      "scenes": [
+        {
+          "id": "computation",
+          "title": "教材精讲 · 架构与计算",
+          "question": "Transformer 的跨塔输入从哪里来？",
+          "guidance": "同一套填色和对齐标出模块、操作数和重复层。总览追 K/V 的来源，局部图再按公式核对每个头。",
+          "works": [
+            "transformer",
+            "attention",
+            "cuda"
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "机制概览 · 职责与协作",
+          "question": "一次请求经过谁，结果交还给谁？",
+          "guidance": "沿主线读角色、请求和返回。少数关键实体可用白底彩边和黑色图标；循环和状态交接要看得见。",
+          "works": [
+            "agent",
+            "cachesmith",
+            "style-transfer"
+          ]
+        },
+        {
+          "id": "decision",
+          "title": "权限与决策",
+          "question": "询问之后回到哪里？谁选择批次和配置？",
+          "guidance": "追每条条件到终点。先读作者决策依据，再看讲解者如何将正文整理成决策图。",
+          "works": [
+            "permission",
+            "cs-alg",
+            "cs-decision"
+          ]
+        },
+        {
+          "id": "hardware",
+          "title": "硬件与专业记法",
+          "question": "一个 Block 包含哪些 Thread？",
+          "guidance": "归属看边界，访问看端点，放大看对应标记。保留有意义的端口、专业符号与比例。",
+          "works": [
+            "cuda",
+            "seq"
+          ]
+        },
+        {
+          "id": "state",
+          "title": "算法与协议状态",
+          "question": "变化前后，哪个对象保持身份？",
+          "guidance": "中间状态影响答案时使用分镜或单步。固定输入，找出刚改变的对象和触发条件。",
+          "works": [
+            "astar",
+            "agent-loop",
+            "memory",
+            "thariq"
+          ]
+        },
+        {
+          "id": "math",
+          "title": "公式、伪代码与查表",
+          "question": "怎样从公式得到一个输出，或从伪代码检查判断？",
+          "guidance": "公式保持可编辑，控制结构保留缩进；从一个输入追到输出，精确值用表格。",
+          "works": [
+            "attention",
+            "cs-alg",
+            "claude-code"
+          ]
+        },
+        {
+          "id": "science",
+          "title": "实验与数量证据",
+          "question": "在怎样的预算和工作负载下差多少？",
+          "guidance": "查单位、比较条件、样本与误差含义。切换刻度再读趋势，区分测量值、示意长度和合成数据。",
+          "works": [
+            "cs-result",
+            "layercake",
+            "latency"
+          ]
+        },
+        {
+          "id": "image",
+          "title": "科学图像与多面板",
+          "question": "两个面板显示的是同一位置吗？",
+          "guidance": "先确认采样条件、裁切与配准。同坐标可切层，观察范围不同则并排标明差异。",
+          "works": [
+            "iiif",
+            "erie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "整站与阅读",
+      "scenes": [
+        {
+          "id": "publication",
+          "title": "论文、海报与报告",
+          "question": "能否从一句结论找到对应面板？",
+          "guidance": "沿图号、图注和正文引用往返，在目标栏宽检查层级和面板。",
+          "works": [
+            "transformer",
+            "cachesmith"
+          ]
+        },
+        {
+          "id": "edition",
+          "title": "长文、数字书与笔记",
+          "question": "查完一个术语还能回到原句吗？",
+          "guidance": "连续阅读和有目标复访各走一遍。关注正文、注释、引用预览与返回。",
+          "works": [
+            "gwern",
+            "stripe"
+          ]
+        },
+        {
+          "id": "learning",
+          "title": "课程与互动教学",
+          "question": "换一个输入，我能预测结果吗？",
+          "guidance": "明确初始状态与可变因素。操作后回答一个原来难以回答的问题。",
+          "works": [
+            "jpeg",
+            "astar",
+            "sampling"
+          ]
+        },
+        {
+          "id": "talk",
+          "title": "课件、演讲与设计视频",
+          "question": "哪一刻揭示了关键变化？",
+          "guidance": "现场看揭示顺序，复访看章节与回放。只核对过逐字稿时把这项证据写明。",
+          "works": [
+            "wwdc",
+            "composer",
+            "bret"
+          ]
+        },
+        {
+          "id": "journalism",
+          "title": "新闻专题与数据叙事",
+          "question": "个体体验与总体判断各由什么支持？",
+          "guidance": "从现场读到调查与方法说明。核实重建的边界、数据出处和不确定性。",
+          "works": [
+            "reporter"
+          ]
+        },
+        {
+          "id": "wandering",
+          "title": "展览与创意漫游",
+          "question": "我想随便逛，再找回一个细节。",
+          "guidance": "第一次用作者的导览，再尝试自由探索。可以仅为节奏、气质或空间想象收藏。",
+          "works": [
+            "banner",
+            "vermeer",
+            "erie",
+            "stove-clock"
+          ]
+        },
+        {
+          "id": "catalog",
+          "title": "目录、搜索与档案",
+          "question": "能否既找到已知作品，又偶遇陌生作者？",
+          "guidance": "测试名称检索与开放浏览，点进详情后能找回原位置和发现路径。",
+          "works": [
+            "htmlreview",
+            "stripe",
+            "banner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "产品与工具",
+      "scenes": [
+        {
+          "id": "launch",
+          "title": "产品官网、发布与作品集",
+          "question": "首屏许下的价值在哪里能实际看到？",
+          "guidance": "从印象进入真实演示或产品详情，观察品牌表达与完成任务的成本。",
+          "works": [
+            "stripe",
+            "justfont",
+            "playdate"
+          ]
+        },
+        {
+          "id": "service",
+          "title": "服务与多步流程",
+          "question": "中途离开后，下一步在哪里？",
+          "guidance": "查前置条件、失败、恢复与返回位置，再检查真实研究发现的困难。",
+          "works": [
+            "gov",
+            "edu-service"
+          ]
+        },
+        {
+          "id": "workspace",
+          "title": "工作台、分析与仪表盘",
+          "question": "选择范围后，哪些视图和结果同步改变？",
+          "guidance": "带一份输入，走完筛选、下钻与复核。观察筛选条件在视图切换后能否辨认。",
+          "works": [
+            "latency",
+            "layercake",
+            "playdate"
+          ]
+        },
+        {
+          "id": "component",
+          "title": "组件与设计系统",
+          "question": "能否触发等待、禁用和恢复？",
+          "guidance": "运行组件、试键盘与边界状态，再看源码。记录演示和真实产品对应的部分。",
+          "works": [
+            "spectrum",
+            "drawer",
+            "olli",
+            "mafs",
+            "tangle",
+            "idyll",
+            "thariq"
+          ]
+        },
+        {
+          "id": "identity",
+          "title": "字体、图标与视觉身份",
+          "question": "缩回真实字号，这个选择还合适吗？",
+          "guidance": "用连续段落、小字号、相邻颜色或真实应用检验独立资产。",
+          "works": [
+            "justfont",
+            "olli",
+            "stove-clock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "previews",
+      "title": "预览与比较",
+      "scenes": [
+        {
+          "id": "choose",
+          "title": "决定是否打开",
+          "question": "什么画面或片段能代表这件作品？",
+          "guidance": "选最具辨识度的内容或真实状态，留直达入口。装饰性的加载页通常缺少判断价值。",
+          "works": [
+            "gwern",
+            "htmlreview",
+            "stripe"
+          ]
+        },
+        {
+          "id": "gloss",
+          "title": "就地查词与查引用",
+          "question": "不离开原段，能读懂引用吗？",
+          "guidance": "选摘要或来源片段。测试聚焦、关闭、触屏进入和回到正文。",
+          "works": [
+            "gwern",
+            "wiki"
+          ]
+        },
+        {
+          "id": "zoom",
+          "title": "原件与局部",
+          "question": "能从完整图找到需要的同一块区域吗？",
+          "guidance": "从总览进入局部再返回，保留页码、对象名或空间标识。",
+          "works": [
+            "iiif",
+            "cuda",
+            "vermeer"
+          ]
+        },
+        {
+          "id": "compare-versions",
+          "title": "版本与证据对照",
+          "question": "两版的实际差异在哪里？",
+          "guidance": "同宽并排，尺寸不同时独立缩放；先核对象身份与版本。配准的影像可叠看。文本查看实际差异。",
+          "works": [
+            "cachesmith",
+            "cs-faithful",
+            "cs-redraw",
+            "c82",
+            "erie",
+            "iiif",
+            "composer"
+          ]
+        },
+        {
+          "id": "live",
+          "title": "试参数与组件",
+          "question": "换一个输入，哪项输出会变化？",
+          "guidance": "使用真实段落、按钮或函数，检查输入、输出、等待与复位。",
+          "works": [
+            "justfont",
+            "spectrum",
+            "mafs",
+            "tangle"
+          ]
+        },
+        {
+          "id": "sequence",
+          "title": "时间与分镜",
+          "question": "回退一步，究竟改了什么？",
+          "guidance": "选关键帧或带章节的视频，保留前后状态差异及原作者讲述。",
+          "works": [
+            "composer",
+            "wwdc",
+            "bret"
+          ]
+        },
+        {
+          "id": "delivery",
+          "title": "交付与宿主",
+          "question": "接收者在最终环境中能读到什么？",
+          "guidance": "打开最终文件或出版版，检查裁切、分页、字体和交互回退。屏幕模拟、实际导出及真机结果分列。",
+          "works": [
+            "transformer",
+            "print-fixture",
+            "playdate"
+          ]
+        }
+      ]
+    }
+  ],
+  "featured": [
+    "cachesmith",
+    "justfont",
+    "erie",
+    "gov",
+    "banner",
+    "composer"
+  ],
+  "works": [
+    {
+      "id": "composer",
+      "title": "The life of a composer",
+      "by": "Pablo Stanley · Sketch Together",
+      "kind": "作者交互分镜",
+      "url": "https://composer.pablostanley.com/#1",
+      "state": "用左右键看同一个输入框的两个相邻版本，定位加号。",
+      "more": [
+        {
+          "label": "分镜实现",
+          "url": "https://composer.pablostanley.com/script.js"
+        },
+        {
+          "label": "作者视频",
+          "url": "https://www.youtube.com/watch?v=8q0pwh98qmU"
+        }
+      ],
+      "evidence": "已操作作者分镜并核对源码；视频仅核实发布身份，未完整观看。",
+      "why": "对象持续出现在相邻设计稿，位置变化比单独的一张结果图更容易比较。",
+      "limit": "分镜可以逐帧比较；视频还包含作者口述，观看证据分别记录。"
+    },
+    {
+      "id": "wwdc",
+      "title": "Design with SwiftUI",
+      "by": "Apple Maps 设计团队 · WWDC23",
+      "kind": "作者演讲",
+      "url": "https://developer.apple.com/videos/play/wwdc2023/10115/?time=710",
+      "state": "从 11:50 的测试章节看真实路线如何改变纵轴选择。",
+      "more": [
+        {
+          "label": "演讲与逐字稿",
+          "url": "https://developer.apple.com/videos/play/wwdc2023/10115/"
+        },
+        {
+          "label": "可切换刻度的演示",
+          "url": "https://layercake.graphics/example-ssr/SmallMultiples"
+        }
+      ],
+      "evidence": "已读官方逐字稿并核对章节入口；影片未逐段播放。",
+      "why": "设计团队发现一组平坦路线被纵轴放大得像登山，再调整刻度。",
+      "limit": "章节与逐字稿的核对不等于完整视频试播。"
+    },
+    {
+      "id": "bret",
+      "title": "Media for Thinking the Unthinkable",
+      "by": "Bret Victor",
+      "kind": "作者演讲与分镜",
+      "url": "https://worrydream.com/MediaForThinkingTheUnthinkable/",
+      "state": "重点看 Demo 3，同一次参数变化在五种表示中同时出现。用在信号处理笔记里，先选读者需要建立联系的两个视图，再判断第三个是否提供新信息。作者整理的分镜可逐段阅读。",
+      "more": [
+        {
+          "label": "关联交互作品",
+          "url": "https://worrydream.com/ExplorableExplanations/"
+        }
+      ],
+      "evidence": "作者讲稿与演示分镜",
+      "why": "多个表示随同一变量联动。",
+      "limit": "只保留能帮助读者回答问题的视图。"
+    },
+    {
+      "id": "jpeg",
+      "title": "Unraveling the JPEG",
+      "by": "Omar Shehata · Parametric Press",
+      "kind": "作者作品",
+      "url": "https://parametric.press/issue-01/unraveling-the-jpeg/",
+      "state": "固定照片，改变抽样比例，比较通道损失。",
+      "more": [
+        {
+          "label": "文章实现",
+          "url": "https://github.com/ParametricPress/01-unraveling-the-jpeg/"
+        },
+        {
+          "label": "第一期目录",
+          "url": "https://parametric.press/issue-01/"
+        }
+      ],
+      "why": "滑块和同一输入并排，能逐步追到 JPEG 的字节与可见结果。",
+      "evidence": "桌面键盘将抽样比例从 15% 调到 20%；已核对来源及公开实现。"
+    },
+    {
+      "id": "sampling",
+      "title": "Reservoir Sampling",
+      "by": "Sam Who",
+      "kind": "作者作品",
+      "url": "https://samwho.dev/reservoir-sampling/",
+      "state": "同一副牌洗一次和洗一百次，比较哪些牌更常进入抽出的三张。讲授水塘抽样时，先让读者区分样本频率与公平性的数学依据。",
+      "more": [],
+      "evidence": "原作与作者说明已登记。下列操作可在原站复查，本轮未重新操作。"
+    },
+    {
+      "id": "thariq",
+      "title": "The unreasonable effectiveness of HTML",
+      "by": "Thariq",
+      "kind": "作者编选的生成作品",
+      "url": "https://thariqs.github.io/html-effectiveness/15-research-concept-explainer.html",
+      "state": "作者收集的 Agent 生成作品。一致性哈希页可以移除节点，沿圆环看哪些键换了归属；卡片对照页在同一份内容上改变边框、留白和阴影。",
+      "more": [
+        {
+          "label": "卡片变体",
+          "url": "https://thariqs.github.io/html-effectiveness/06-component-variants.html"
+        },
+        {
+          "label": "完整作品集",
+          "url": "https://thariqs.github.io/html-effectiveness/"
+        }
+      ],
+      "evidence": "作者作品集与公开演示",
+      "why": "同一个内容可以比较参数、组件与独立 HTML 交付。",
+      "limit": "生成例子各有来源身份，技术结论需独立核对。"
+    },
+    {
+      "id": "drawer",
+      "title": "Building a drawer component",
+      "by": "Emil Kowalski",
+      "kind": "作者作品",
+      "url": "https://emilkowal.ski/ui/building-a-drawer-component",
+      "state": "同一次向下拖动，何时该滚动内容，何时该关闭抽屉？作者把手势、输入框和性能问题分开讲，并给出实现。适合窄屏图注面板。",
+      "more": [
+        {
+          "label": "Vaul 源码",
+          "url": "https://github.com/emilkowalski/vaul"
+        }
+      ],
+      "evidence": "原作与作者说明已登记。下列操作可在原站复查，本轮未重新操作。"
+    },
+    {
+      "id": "astar",
+      "title": "Introduction to A*",
+      "by": "Red Blob Games",
+      "kind": "作者作品",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "state": "移动地图上的起点或终点，再逐步观察搜索前沿。可借用“固定输入、比较算法”的编排来讲同一棵树在路径压缩前后的变化。",
+      "more": [],
+      "evidence": "原作与作者说明已登记。下列操作可在原站复查，本轮未重新操作。"
+    },
+    {
+      "id": "memory",
+      "title": "Memory Allocation",
+      "by": "Sam Who",
+      "kind": "作者作品",
+      "url": "https://samwho.dev/memory-allocation/",
+      "state": "来回拖动时间，看同一片内存怎样随 malloc 和 free 改变。固定地址位置，让碎片问题从操作历史中显现。",
+      "more": [],
+      "evidence": "原作与作者说明已登记。下列操作可在原站复查，本轮未重新操作。"
+    },
+    {
+      "id": "latency",
+      "title": "Web Latency",
+      "by": "UW Interactive Data Lab · Mosaic 复现",
+      "kind": "研究团队复现",
+      "url": "https://idl.uw.edu/mosaic-framework-example/observable-latency",
+      "state": "圈出一段时间和延迟，查看关联请求路由。",
+      "more": [],
+      "evidence": "已核对复现说明、交互设计和作者所列来源；此处收录的是 Mosaic 实现。",
+      "why": "热图与明细联动。维护者说明复现时怎样从聚合数据重建分箱，并提供原作入口。",
+      "limit": "重建用的是已聚合分箱，原始请求粒度另查。"
+    },
+    {
+      "id": "olli",
+      "title": "用键盘探索滑轮图",
+      "by": "Olli",
+      "kind": "维护者演示",
+      "url": "https://umwelt-data.github.io/olli/gallery/pulley.html",
+      "state": "一个滑轮的外轮和轴心由两个圆画成。源码给整个滑轮命名，并把装饰圆从朗读结构中跳过。给机制图加键盘导航时，这能帮助决定 Tab 或方向键应该落在哪一层。",
+      "more": [
+        {
+          "label": "研究来源",
+          "url": "https://vis.csail.mit.edu/pubs/olli/"
+        }
+      ],
+      "evidence": "官方演示与说明入口"
+    },
+    {
+      "id": "tangle",
+      "title": "Tangle",
+      "by": "Bret Victor",
+      "kind": "维护者演示",
+      "url": "https://worrydream.com/Tangle/",
+      "state": "把句子里的饼干数量调大一块，下一项热量随之增加 50 卡路里。适合参考行内如何放置可调参数，作品页同时给出实现示例。",
+      "more": [],
+      "evidence": "官方演示与说明入口"
+    },
+    {
+      "id": "mafs",
+      "title": "React 数学图形",
+      "by": "Mafs",
+      "kind": "维护者演示",
+      "url": "https://mafs.dev/guides/get-started/hello-f-x",
+      "state": "水平拖点改变正弦曲线的相位。点的运动方向表达了参数的自由度。",
+      "more": [
+        {
+          "label": "MIT 源码",
+          "url": "https://github.com/stevenpetryk/mafs"
+        }
+      ],
+      "evidence": "官方演示与说明入口"
+    },
+    {
+      "id": "layercake",
+      "title": "Svelte 小多图",
+      "by": "LayerCake",
+      "kind": "维护者演示",
+      "url": "https://layercake.graphics/example-ssr/SmallMultiples",
+      "state": "在独立刻度与共享刻度间切换。前者便于看每组内部的波动，后者便于比较组间的绝对差异。",
+      "more": [
+        {
+          "label": "MIT 源码",
+          "url": "https://github.com/mhkeller/layercake"
+        }
+      ],
+      "evidence": "官方演示与说明入口"
+    },
+    {
+      "id": "idyll",
+      "title": "交互文章",
+      "by": "Idyll",
+      "kind": "维护者演示",
+      "url": "https://idyll-lang.org/docs",
+      "state": "用正文中的变量同步驱动图形。先看 Range 与正弦图共享状态，再看 Dynamic 与 Stepper 怎样用于行内参数和分步讲解。",
+      "more": [
+        {
+          "label": "组件目录",
+          "url": "https://idyll-lang.org/docs/components"
+        },
+        {
+          "label": "MIT 源码",
+          "url": "https://github.com/idyll-lang/idyll"
+        }
+      ],
+      "evidence": "官方演示与说明入口"
+    },
+    {
+      "id": "agent",
+      "title": "Dive into Claude Code · 系统职责",
+      "by": "Jiacheng Liu 等 · Dive into Claude Code · Figure 1",
+      "kind": "作者原图",
+      "url": "https://arxiv.org/html/2604.14228v3#S2.F1",
+      "state": "先沿中间一行看请求和结果，再看上方的权限判断与下方的状态读写。上下位置让两类支线各有归属。",
+      "more": [
+        {
+          "label": "作者单图",
+          "url": "https://arxiv.org/html/2604.14228v3/main_structure.png"
+        }
+      ],
+      "evidence": "论文 Figure 1",
+      "why": "从 Agent Loop 按方向区分请求、结果、授权和持久化。",
+      "limit": "借画法讲其他系统要重新核实职责和事件。",
+      "remoteImages": [
+        "https://arxiv.org/html/2604.14228v3/main_structure.png"
+      ],
+      "patternCatalog": true
+    },
+    {
+      "id": "permission",
+      "title": "Dive into Claude Code · 权限门",
+      "by": "Jiacheng Liu 等 · Dive into Claude Code · Figure 4",
+      "kind": "作者原图",
+      "url": "https://arxiv.org/html/2604.14228v3#S4.F4",
+      "state": "从工具请求读到策略与决策，再分别追踪三种结果。留意允许执行和拒绝执行各自通到哪里。",
+      "more": [
+        {
+          "label": "作者单图",
+          "url": "https://arxiv.org/html/2604.14228v3/permission.png"
+        }
+      ],
+      "evidence": "论文 Figure 4",
+      "why": "三条结局放进同一视野，适合核查询问结果的归属。",
+      "limit": "一条来源图不能证明其他产品采用相同权限策略。",
+      "localWork": "Dive_Into_Claude_Code/source/author-figures/permission.pdf",
+      "localLabel": "打开本机作者原图 PDF",
+      "remoteImages": [
+        "https://arxiv.org/html/2604.14228v3/permission.png"
+      ]
+    },
+    {
+      "id": "cuda",
+      "title": "CUDA · Grid、Block 与 Thread",
+      "by": "NVIDIA · CUDA Programming Guide · Figure 3",
+      "kind": "官方原图",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/_images/grid-of-thread-blocks.png",
+      "state": "先找到 Grid 中的一个 Block，再在该 Block 中辨认 Thread。比较两个层级各自使用的坐标。",
+      "more": [
+        {
+          "label": "阅读官方讲解",
+          "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html#thread-blocks-and-grids"
+        }
+      ],
+      "evidence": "官方手册原图",
+      "why": "嵌套比跨层长箭头更直接地说明包含关系。",
+      "limit": "索引层级与到 SM 的调度是两道题。",
+      "remoteImages": [
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/_images/grid-of-thread-blocks.png"
+      ],
+      "patternCatalog": true
+    },
+    {
+      "id": "erie",
+      "title": "纽约与伊利铁路组织图 · 1855",
+      "by": "D. C. McCallum、G. H. Henshaw · 美国国会图书馆藏",
+      "kind": "馆藏原件",
+      "url": "https://www.loc.gov/resource/g3301p.ct007696/",
+      "state": "对照馆藏原件顶部的缺损与 Nicholas Rougeux 的复原过程。铁路年报能支持部分判断，另一些细节仍依赖推断。给技术论文作重绘时也可以用这一对训练来源判断。",
+      "more": [
+        {
+          "label": "C82 制作记录",
+          "url": "https://www.c82.net/blog/making-of-the-new-york-and-erie-railroad-organizational-diagram"
+        },
+        {
+          "label": "馆方图像服务 · 扫描原件",
+          "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3301:g3301p:ct007696/full/pct:12.5/0/default.jpg"
+        }
+      ],
+      "evidence": "包内有馆藏扫描全幅缩略图。本轮原站目录向自动浏览器显示验证页；也可打开馆方图像服务。",
+      "why": "树形分支与纸张缺损均可追溯到馆藏。",
+      "limit": "现代复原的推断应单独署名。",
+      "image": "erie.webp"
+    },
+    {
+      "id": "transformer",
+      "title": "Transformer · Encoder & Decoder",
+      "by": "Vaswani 等 · Figure 1",
+      "kind": "作者原图",
+      "url": "https://arxiv.org/html/1706.03762#S3.F1",
+      "state": "从解码器中间的 Attention 回追。Q 来自解码器前一子层，K、V 来自编码器输出。",
+      "evidence": "原图、图注与 §3.2.3 核对",
+      "why": "跨塔线和层内残差线服务于两种不同的追踪任务。",
+      "limit": "图中的 N× 表示重复层。验证具体算子时再看 Figure 2。",
+      "more": [
+        {
+          "label": "Figure 1 单图",
+          "url": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-21.png"
+        },
+        {
+          "label": "出版 PDF · 第 3 页",
+          "url": "https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=3"
+        }
+      ],
+      "remoteImages": [
+        "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-21.png"
+      ]
+    },
+    {
+      "id": "attention",
+      "title": "单头计算与多头并行",
+      "by": "Vaswani 等 · Figure 2",
+      "kind": "作者原图",
+      "url": "https://arxiv.org/html/1706.03762#S3.F2",
+      "state": "从 Q、K 的乘积追到 softmax，再找到 V 的入口。右图把多个头的输出拼接、投影。",
+      "evidence": "两幅原图和 §3.2 核对",
+      "why": "并排两图让读者按需切换计算粒度。",
+      "limit": "软最大化的轴和张量形状还需结合公式阅读。",
+      "more": [
+        {
+          "label": "单头面板",
+          "url": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-19.png"
+        },
+        {
+          "label": "多头面板",
+          "url": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-20.png"
+        },
+        {
+          "label": "出版 PDF · 第 4 页",
+          "url": "https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=4"
+        }
+      ],
+      "remoteImages": [
+        "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-19.png",
+        "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-20.png"
+      ]
+    },
+    {
+      "id": "cachesmith",
+      "title": "CacheSmith · 系统架构",
+      "by": "Ma、Lee、Shah、Jeon · Figure 6",
+      "kind": "作者原图",
+      "url": "https://arxiv.org/html/2610.18925v1#S5.F6",
+      "state": "沿 Scheduler 给出的 batch 与 budget 找到 Planner，再沿配置和反馈线追到 Runtime。",
+      "evidence": "原图与图注核对 · 本地有全幅",
+      "why": "请求身份和计划条带在多个位置重复，读者能核对同一次安排。",
+      "limit": "条带长度只作示意，性能比较另看 Figure 5。",
+      "more": [],
+      "image": "cachesmith.webp",
+      "patternCatalog": true
+    },
+    {
+      "id": "cs-alg",
+      "title": "CacheSmith-Scheduler",
+      "by": "Ma 等 · Algorithm 1 与 §5",
+      "kind": "作者伪代码",
+      "url": "https://arxiv.org/html/2610.18925v1#alg1",
+      "state": "固定一次候选批次，读伪代码的条件、预算及返回值；再从 §5 找到 Planner 的独立职责。",
+      "evidence": "算法、章节与定位核对",
+      "why": "返回值为从伪代码重新组织说明提供了边界。",
+      "limit": "把 Planner 与 Runtime 一同画入决策图时，须另引正文。",
+      "more": []
+    },
+    {
+      "id": "cs-redraw",
+      "title": "Figure 6 · 改绘对照",
+      "by": "StudyOS · 依据 Ma 等 Figure 6",
+      "kind": "依据原图改绘",
+      "url": "reference-media/studyos-cachesmith-architecture.svg",
+      "state": "将可编辑重绘与 Figure 6 同宽打开，再分别放大 Scheduler、计划条带和反馈端。",
+      "evidence": "本地可编辑 SVG",
+      "why": "同一任务允许比较原色与 Classic Paper C 的角色指示。",
+      "limit": "颜色和箭头均有改动。要求忠实复现时，以作者 Figure 6 为核对基准。",
+      "more": [
+        {
+          "label": "作者 Figure 6",
+          "url": "https://arxiv.org/html/2610.18925v1#S5.F6"
+        }
+      ],
+      "image": "studyos-cachesmith-architecture.svg"
+    },
+    {
+      "id": "cs-decision",
+      "title": "Scheduler、Planner 与重规划",
+      "by": "StudyOS · 依据 Ma 等 §5 及 Algorithm 1",
+      "kind": "依据正文重新构图",
+      "url": "reference-media/studyos-cachesmith-decision.svg",
+      "state": "先读批次与预算选择，再追配置选择与执行反馈，按节点返回相应论文段落。",
+      "evidence": "本地可编辑 SVG",
+      "why": "分开两个选择者，可以检验“是谁针对什么约束选了什么”。",
+      "limit": "作者仅将 Scheduler 单列为 Algorithm 1；整张决策图由 StudyOS 整理。",
+      "more": [
+        {
+          "label": "作者 Algorithm 1",
+          "url": "https://arxiv.org/html/2610.18925v1#alg1"
+        },
+        {
+          "label": "作者 §5",
+          "url": "https://arxiv.org/html/2610.18925v1#S5"
+        }
+      ],
+      "image": "studyos-cachesmith-decision.svg"
+    },
+    {
+      "id": "cs-result",
+      "title": "同一组配置，两种预算",
+      "by": "Ma 等 · Figure 5",
+      "kind": "作者实验图",
+      "url": "https://arxiv.org/html/2610.18925v1#S3.F5",
+      "state": "在 350 ms 和 900 ms 两个预算下分别比较配置，核对坐标轴和信号选择。",
+      "evidence": "图注与两面板条件核对",
+      "why": "对应面板让预算改变时的配置表现可以比较。",
+      "limit": "单个条件下的结果只支持对应实验。",
+      "more": [],
+      "patternCatalog": true
+    },
+    {
+      "id": "seq",
+      "title": "SEQ · 完整数据通路",
+      "by": "Bryant & O’Hallaron · CS:APP Figure 4.23",
+      "kind": "教材原图",
+      "url": "https://csapp.cs.cmu.edu/3e/ics3/arch/seq-full.pdf",
+      "state": "在寄存器文件找到 M、E 两个写入口，分别反追 valM 和 valE；再找 New PC 的输入。",
+      "evidence": "教材独立 PDF",
+      "why": "同一个器件保留全部端口，分支的去向可以逐条核对。",
+      "limit": "讲一次特定指令时，可选一条路径局部放大。",
+      "more": []
+    },
+    {
+      "id": "agent-loop",
+      "title": "一次回合，多次迭代",
+      "by": "Liu 等 · Dive into Claude Code · Figure 2",
+      "kind": "作者原图",
+      "url": "https://arxiv.org/html/2604.14228v3#S3.F2",
+      "state": "对照允许工具调用、拒绝调用与直接输出，找到下一次迭代接收的反馈。",
+      "evidence": "图注与原作定位核对",
+      "why": "重复布局突出了回合中哪一项改变。",
+      "limit": "示例迭代数没有规定真实请求必须执行几轮。",
+      "more": []
+    },
+    {
+      "id": "claude-code",
+      "title": "Agent Loop · 扩展的介入点",
+      "by": "Liu 等 · Figure 5",
+      "kind": "作者伪代码",
+      "url": "https://arxiv.org/html/2604.14228v3#S6.F5",
+      "state": "从一次工具调用开始，在伪代码中找执行前、执行后各自能够介入的位置。",
+      "evidence": "原作、图注与伪代码定位核对",
+      "why": "缩进保留分支层级，旁注能直接对应一条操作。",
+      "limit": "这是论文的机制说明；核对产品实现应另查对应版本。",
+      "more": []
+    },
+    {
+      "id": "print-fixture",
+      "title": "富文本与两种表格",
+      "by": "Visual Authoring · 本地练习",
+      "kind": "验证夹具",
+      "url": "fixtures.html?case=rich",
+      "state": "在原尺寸和窄栏阅读一张普通表、一张三线表，再打开可编辑原稿。",
+      "evidence": "本包教学夹具",
+      "why": "适合检查样式更改是否破坏排版。",
+      "limit": "宿主显示和最终导出须分别打开验证。",
+      "more": [],
+      "patternCatalog": true
+    },
+    {
+      "id": "c82",
+      "title": "复原一张铁路组织图",
+      "by": "Nicholas Rougeux · C82",
+      "kind": "第三方复原与制作记录",
+      "url": "https://www.c82.net/blog/making-of-the-new-york-and-erie-railroad-organizational-diagram",
+      "state": "从复原图顶部回到馆藏同一区域，对读缺损和作者解释。",
+      "evidence": "已登记作者制作记录和馆藏依据。本轮桌面自动浏览器遇到网站验证页，未重访全文。",
+      "why": "保留推断依据能让读者区分可见线索及补绘。",
+      "limit": "研究 1855 年实物须返回美国国会图书馆的馆藏扫描。",
+      "more": [
+        {
+          "label": "馆藏原件",
+          "url": "https://www.loc.gov/resource/g3301p.ct007696/"
+        }
+      ]
+    },
+    {
+      "id": "stripe",
+      "title": "Stripe Press",
+      "by": "Stripe Press",
+      "url": "https://stripe.press/",
+      "kind": "作者作品",
+      "state": "在同一本书上比较 Open book 和 View details。",
+      "why": "两种入口分别支持翻阅与查书目信息，目录也串起影像和数字版。",
+      "evidence": "桌面浏览器已核实两个入口；全书翻页与试听未实测。",
+      "more": [
+        {
+          "label": "完整数字版实例",
+          "url": "https://stripe.press/poor-charlies-almanack"
+        }
+      ]
+    },
+    {
+      "id": "gwern",
+      "title": "Design of This Website",
+      "by": "Gwern Branwen",
+      "url": "https://gwern.net/design",
+      "kind": "作者作品",
+      "state": "读到 sidenotes 时停在原段，展开引用预览。",
+      "why": "正文旁可以直接查释义。作者还记录了批量首页截图常被弹窗遮住的失败尝试。",
+      "evidence": "桌面悬停实测，显示 Sidenotes In Web Design；另已读作者复盘。",
+      "more": [
+        {
+          "label": "已放弃的截图预览",
+          "url": "https://gwern.net/design-graveyard#link-screenshot-previews"
+        },
+        {
+          "label": "另一种做法的读者实验",
+          "url": "https://www.mediawiki.org/wiki/Page_Previews/2017-18_A/B_Tests"
+        }
+      ]
+    },
+    {
+      "id": "reporter",
+      "title": "通學路上",
+      "by": "《報導者》數位敘事團隊",
+      "url": "https://www.twreporter.org/a/school-zone-safety-pov-game",
+      "kind": "作者作品",
+      "state": "从学生视高看一段道路，再读多校调查。",
+      "why": "一条街的视线遮挡与多校调查分别提供现场体验和范围证据，作者交代了采集和模拟的部分。",
+      "evidence": "已读专题、制作说明及多校调查；未实测 3D 路线。",
+      "more": [
+        {
+          "label": "多校数据调查",
+          "url": "https://www.twreporter.org/a/data-reporter-school-zone-safety-1"
+        },
+        {
+          "label": "數位敘事栏目",
+          "url": "https://www.twreporter.org/tags/630f029461ca4e07004ef530"
+        }
+      ]
+    },
+    {
+      "id": "htmlreview",
+      "title": "the html review · 往期目录",
+      "by": "the html review 编辑部",
+      "url": "https://thehtml.review/archive",
+      "kind": "编辑选集",
+      "state": "选一期，打开陌生作品，再沿署名进入作者站。",
+      "why": "档案同时提供每件作品和创作者链接，适合追溯已知作品及继续发现其他作者。",
+      "evidence": "已核对目录、作品与署名链接。",
+      "more": [
+        {
+          "label": "一期作品实例",
+          "url": "https://highway-01.banner-depot-2000.net/"
+        }
+      ]
+    },
+    {
+      "id": "banner",
+      "title": "Banner Highway 01",
+      "by": "Richard Lewei Huang、Yufeng Zhao",
+      "url": "https://highway-01.banner-depot-2000.net/",
+      "kind": "作者作品",
+      "state": "进入公路，前进或后退，沿路牌追到广告来源。",
+      "why": "路牌把网页广告档案变成可漫游的视觉诗，方向控制服务于观看节奏。",
+      "evidence": "桌面已启动并开关 About，查阅了来源说明；未逐一核对路牌目标或实测触屏。",
+      "more": [
+        {
+          "label": "编辑收录与署名",
+          "url": "https://thehtml.review/archive"
+        },
+        {
+          "label": "作者项目目录",
+          "url": "https://lewei.me/"
+        },
+        {
+          "label": "从 Logo design 署名走到 Kay Zeng 的作品集",
+          "url": "https://www.kayzeng.com/"
+        }
+      ]
+    },
+    {
+      "id": "vermeer",
+      "title": "Closer to Johannes Vermeer",
+      "by": "Rijksmuseum",
+      "url": "https://www.rijksmuseum.nl/en/johannes-vermeer",
+      "kind": "作者作品",
+      "state": "比较被讲述者带领的观看路径与自行寻找细节的路径。",
+      "why": "一个展览让初访者跟随讲述，复访者可以放大、比较或收藏画中细部。",
+      "evidence": "已核对馆方说明与展览入口；未实测手势或完整听取音轨。",
+      "more": [
+        {
+          "label": "馆方项目说明",
+          "url": "https://www.rijksmuseum.nl/en/story/closer-to-johannes-vermeer"
+        }
+      ]
+    },
+    {
+      "id": "playdate",
+      "title": "Playdate",
+      "by": "Panic",
+      "url": "https://play.date/",
+      "kind": "作者作品",
+      "state": "找到侧面摇柄的用途，再进入真实游戏与创作工具。",
+      "why": "握持照片、内部爆炸图和游戏演示依次解释尺度、构造与模拟输入。Pulp 将浏览器编辑、预览和设备交付相连。",
+      "evidence": "已读官方产品页、Pulp 与 SDK 说明；未操作实物或在设备验收导出。",
+      "more": [
+        {
+          "label": "创作、预览与成品",
+          "url": "https://play.date/pulp/"
+        },
+        {
+          "label": "模拟器与真机工具",
+          "url": "https://play.date/dev/"
+        }
+      ]
+    },
+    {
+      "id": "gov",
+      "title": "Learn to drive a car",
+      "by": "英国 Government Digital Service",
+      "url": "https://www.gov.uk/learn-to-drive-a-car",
+      "kind": "正式服务",
+      "state": "展开 Driving lessons and practice，找回对应办事入口。",
+      "why": "有先后依赖的任务分步展开，可以并行的复习标为 and。",
+      "evidence": "桌面已将该步骤从折叠切至展开，确认驾校检索链接可见。",
+      "more": [
+        {
+          "label": "设计系统的使用条件",
+          "url": "https://design-system.service.gov.uk/patterns/step-by-step-navigation/"
+        }
+      ],
+      "image": "gov-steps.webp"
+    },
+    {
+      "id": "spectrum",
+      "title": "Spectrum Button · Pending",
+      "by": "Adobe React Spectrum 团队",
+      "url": "https://react-spectrum.adobe.com/v3/Button.html#pending",
+      "kind": "维护者演示",
+      "state": "按下示例按钮，观察等待、禁用与恢复。",
+      "why": "交互回稳过程会改变控件的含义，静态截帧只记录其中一刻。",
+      "evidence": "桌面键盘实测计数从 0 增至 1，另实测异步等待和恢复。",
+      "more": [
+        {
+          "label": "页面、状态与示例代码",
+          "url": "https://react-spectrum.adobe.com/v3/Button.html"
+        }
+      ]
+    },
+    {
+      "id": "justfont",
+      "title": "金萱 · 文章探索",
+      "by": "justfont",
+      "url": "https://justfont.com/jinxuan/#ch-explore",
+      "kind": "作者作品",
+      "state": "用同一段中文切换字号与字重，再看街头应用。",
+      "why": "同一个「秀」展示九档字重。文章试读和实际应用给出了字形、段落与整件作品三个观察尺度。",
+      "evidence": "桌面实测同一段中文从 18px、字重 300 调到 20px，再调到字重 400，最后回到 18px、300。每步已读回正文预览样式。",
+      "more": [
+        {
+          "label": "街頭金萱应用",
+          "url": "https://justfont.com/jinxuan/lookbook-street"
+        }
+      ]
+    },
+    {
+      "id": "iiif",
+      "title": "同一画布的可见光与 X 光图像",
+      "by": "IIIF 社群 · Wellcome Collection 藏品",
+      "url": "https://iiif.io/api/cookbook/recipe/0033-choice/",
+      "kind": "标准组织案例",
+      "state": "在同一画布比较同一物体的两种采集方式。",
+      "why": "图像先配准到同一观察区域，切换后注解仍能指向同一位置。示例提供清单和独立阅读器入口。",
+      "evidence": "已读案例与资源清单；未实测阅读器切层。",
+      "more": []
+    },
+    {
+      "id": "wiki",
+      "title": "Page Previews",
+      "by": "Wikimedia Reading Web",
+      "kind": "产品与研究记录",
+      "url": "https://www.mediawiki.org/wiki/Page_Previews",
+      "state": "先看短摘要能回答什么，再读对照实验怎样定义成功。",
+      "evidence": "产品说明与公开实验",
+      "why": "短释义能让读者留在原段；追溯较长论证时可与 Gwern 的丰富弹层对读。",
+      "more": [
+        {
+          "label": "原团队 A/B 研究",
+          "url": "https://www.mediawiki.org/wiki/Page_Previews/2017-18_A/B_Tests"
+        }
+      ]
+    },
+    {
+      "id": "edu-service",
+      "title": "申请教师培训 · 开课日期",
+      "by": "英国教育部 · Apply for teacher training",
+      "kind": "团队设计复盘",
+      "url": "https://design-histories.education.gov.uk/apply-for-teacher-training/testing-content-january-starts",
+      "state": "沿团队的研究记录查看开课日期文案如何接受测试。",
+      "evidence": "团队发布的研究记录",
+      "why": "把实际用户的判断放回文案所在的任务里，才能知道改字会影响什么。",
+      "more": [
+        {
+          "label": "继续读其他服务的设计记录",
+          "url": "https://design-histories.education.gov.uk/"
+        }
+      ]
+    },
+    {
+      "id": "cs-faithful",
+      "title": "Figure 6 · 按原配色复现",
+      "by": "StudyOS · 依据 Ma 等 Figure 6",
+      "kind": "忠实复现候选",
+      "url": "reference-media/studyos-cachesmith-reproduction.svg",
+      "state": "沿用原配色制作的 SVG，逐项对读分组、请求身份、条带和回线。",
+      "evidence": "同宽对读后可见三处差异：Plan 旁省去了剪贴板图标；Planner 右侧计时器下方，原来沿三行计划条带右缘向下的橙色虚线被省略；Batch 内的方色块改成了圆形。",
+      "why": "对象可编辑，适合看重新排布时哪些身份仍能被识别。",
+      "limit": "以作者图为基准。复现候选仍需核对差异。",
+      "more": [
+        {
+          "label": "作者 Figure 6",
+          "url": "https://arxiv.org/html/2610.18925v1#S5.F6"
+        }
+      ],
+      "image": "studyos-cachesmith-reproduction.svg"
+    },
+    {
+      "id": "style-transfer",
+      "title": "Codex 总览 · 借用 Agent 论文的画法",
+      "by": "StudyOS · ChatGPT／Codex 架构提案",
+      "kind": "借用画法讲新对象",
+      "url": "https://developers.openai.com/codex/app-server/",
+      "localWork": "Dive_Into_Claude_Code/paper-style-study/overview-loop-pilot/svg/codex-overview.svg",
+      "state": "把彩色轮廓、循环图标和独立返回通道用于 Codex。沿虚线核查提案入口的身份。",
+      "evidence": "本机项目图源；可移交版保留论文与机制文档入口",
+      "why": "可迁移的是读图顺序。节点与关系需要对应新系统的资料。",
+      "more": [
+        {
+          "label": "借鉴的论文原图",
+          "url": "https://arxiv.org/html/2604.14228v3#S2.F1"
+        }
+      ],
+      "openLabel": "核对新对象的官方资料",
+      "localLabel": "打开本机 Codex 提案图"
+    },
+    {
+      "id": "stove-clock",
+      "title": "Stove clock",
+      "kind": "作者作品",
+      "by": "Kay Zeng",
+      "url": "https://kayzeng777.github.io/stove-clock/stove-clock.html",
+      "state": "看炉灶照片中央的绿色时钟。面板和旋钮固定，显示窗里的数字随本机时间更新。",
+      "why": "把时间放回一种熟悉的器物，读者只需一次注视就能认出它的用途。单独看数字会丢掉这层趣味。",
+      "limit": "读数在原作里刻意很小。仪表盘或投影若把精确读数当主任务，要重新确定尺度。",
+      "evidence": "从 the html review 到 Banner Highway 01，沿 Logo design 署名找到作者，再从作品集进入时钟。桌面已打开完整作品，核对四位显示位置与读本机时间的实现。",
+      "more": [
+        {
+          "label": "Kay Zeng 的作品集",
+          "url": "https://www.kayzeng.com/"
+        },
+        {
+          "label": "发现它的作品署名",
+          "url": "https://highway-01.banner-depot-2000.net/"
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "discover": "<section id=\"discover\"><h2>继续发现</h2>\n<p>熟悉的作者从订阅追踪。要找到新作者，从期刊目录、会议节目或制作笔记追到具体作品，再用同一个读者问题评阅。</p>\n<article><h3>跟进作者的新作</h3><p><a href=\"https://www.youtube.com/@SketchTogether/videos\">Sketch Together 视频档案</a>、<a href=\"https://samwho.dev/\">Sam Who</a> 与 <a href=\"https://www.redblobgames.com/blog/\">Red Blob Games</a> 均有公开订阅。<a href=\"https://www.redblobgames.com/blog/2026-04-16-highlighting-interactive-code-blocks/\">交互代码高亮的制作笔记</a>记录了语法着色与交互标记怎样共存。</p><a href=\"reference-feeds.json\">订阅源清单</a> · <a href=\"../README.md\">读取和比较两次更新</a></article>\n<article><h3>从策展人与维护者向外找</h3><p>从 <a href=\"https://developer.apple.com/videos/design/\">Apple Design 会议视频目录</a> 找含实际取舍的团队讲解。在 <a href=\"https://parametric.press/issue-01/\">Parametric Press 第一期</a> 按教学问题查不同作者的交互文章。从 <a href=\"https://www.c82.net/blog/\">C82 制作笔记</a> 回溯原始史料，也可以从 <a href=\"https://worrydream.com/\">Bret Victor 的作品目录</a> 沿设计思想追到具体实现。</p>\n<p><a href=\"https://component.gallery/components/combobox/\">The Component Gallery · Combobox</a> 从同一个控件进入多个设计系统，可按技术栈、无障碍说明和代码示例筛选。</p>\n<p><a href=\"https://distill.pub/2020/communicating-with-interactive-articles/\">Distill · Communicating with Interactive Articles</a> 从“让读者先预测”“按需展开细节”等教学意图沿引文寻找作品。</p></article></section>",
+    "compare": "<section id=\"compare\"><h2>同题对读</h2><div class=\"pair-grid\">\n<article><h3>读者要看清分支，还是理解变化？</h3><p>在权限图上找回 Ask 的去向。然后在 Composer 里向前、向后各翻一步，找出移动的控件。</p>\n<div class=\"links\"><a href=\"#permission\">权限门原图</a><a href=\"#composer\">Composer 分镜</a></div>\n<details><summary>比较之后怎么选</summary><p>询问、允许、拒绝要同时可见时，一张静态分支图方便反查。要说明“为什么把加号移到这里”，连续两稿中固定的输入框提供了比较基准。逐步播放用在权限图上，会让另两条分支暂时消失。</p></details></article>\n<article><h3>参数放在句子里，还是放到图上？</h3><p>在 Tangle 改一次饼干数量，再在 Mafs 水平拖点。试着说清操作方向有没有传达知识。</p>\n<div class=\"links\"><a href=\"https://worrydream.com/Tangle/\">Tangle 行内数量</a><a href=\"https://mafs.dev/guides/get-started/hello-f-x\">Mafs 相位拖点</a></div>\n<details><summary>比较之后怎么选</summary><p>“多吃一块会多摄入多少”在原句中就能回答。讲正弦相位时，点的水平位移对应波形的平移，空间动作本身提供了解释。取舍依据是读者需要理解的关系。</p></details></article></div><article><h3>读到一个陌生术语，短释义还是展开引用？</h3><p>从同一句话进入引用，再回到原句。短摘要适合确认词义，丰富的引文预览适合追查论据；同时比较打开与退出的成本。</p><a href=\"#gwern\">Gwern 的旁注</a> · <a href=\"#wiki\">Wikipedia 的短摘要与评估</a></article></section>"
+  }
+}

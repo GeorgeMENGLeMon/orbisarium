@@ -1,0 +1,42 @@
+{
+  "kind": "document_presentation_build_not_product_runtime",
+  "sourceAuthority": "provided_discussion_not_approved_architecture",
+  "inputSha256": {
+    "README.md": "b533e39d593893c2697458e52a91944e74b0214b2ec782af3a12ec2a705f8d2f",
+    "source.txt": "d3e460ae02af9c42e7f88d59eec72dd1c34ba40b4f8a2049d6d6e233bdfcc385",
+    "restoration.json": "719f7b31ee99972e81afac842da8303b717d6d7cb6427f13b818f56847d63cf0",
+    "core-data-relations.mmd": "33a9b1641e92027742667bde8500a7f9f372847b6c240caf731c3688ba8cf00b",
+    "rich-layout.json": "246a6be5b2331cd900fb4022f7c6e316fe117f652d5a2b744ac66ade0f5cf05a",
+    "rich-icons.json": "f0a545ae05998e375350d3c7b350b617613b46e6839ba61afd904aae4887001c",
+    "lucide-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "rich-text.css": "c0380f614c5a46b9957a4d412e9635ee1efbb262597ba8a8ef42248078b60f50",
+    "rich-text.js": "f04b400e444e89451b5af3a586001b72e3f4bd331477acee3a65b711b98a9090",
+    "build-rich-text.py": "9306657366c19aa5da91b05af492327acb3d4c93e5fad3d879fb022ca3b3ac0f"
+  },
+  "output": "reading.html",
+  "outputSha256": "3d582cc33b919f170e397fceac7d72eb0035c0f9229f9c2fd64b35481cd2bb02",
+  "renderer": "Python + markdown-it-py + BeautifulSoup; offline HTML/CSS/JS/MathML/inline SVG",
+  "icons": {
+    "library": "lucide",
+    "version": "1.8.0",
+    "license": "lucide-LICENSE"
+  },
+  "components": {
+    "architectureMaps": 1,
+    "orchestrationMaps": 1,
+    "deploymentCards": 4,
+    "kernelIconRows": 5,
+    "verticalFlows": 3,
+    "scenarioSteps": 7,
+    "milestoneSteps": 6
+  },
+  "originalParagraphsRetained": 223,
+  "originalCodeBlocksRetained": 10,
+  "sections": 15,
+  "graphNodes": 14,
+  "graphEdges": 17,
+  "networkRequestsRequired": 0,
+  "rasterContent": 0,
+  "exactProprietaryChatComponents": false,
+  "databaseOrAppChanges": false
+}

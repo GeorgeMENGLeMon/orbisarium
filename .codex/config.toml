@@ -1,8 +1,0 @@
-model = "gpt-5.4-mini"
-reasoning_effort = "medium"
-
-[features]
-hooks = true
-
-[sandbox]
-mode = "workspace-write"

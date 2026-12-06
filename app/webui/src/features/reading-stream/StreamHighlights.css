@@ -1,0 +1,37 @@
+::highlight(rs-saved-passage) {
+  color: inherit;
+  background-color: light-dark(#ffe59b, #75591e);
+}
+.rs-passages { min-width: 0; }
+.rs-passage-book, .rs-passage-popup, .rs-passage-status {
+  font: 14px/1.5 var(--gi-font-sans, system-ui, sans-serif); color: var(--rs-ink);
+}
+.rs-passage-book { margin-block: 12px; }
+.rs-passage-book summary { cursor: pointer; color: var(--rs-sub); width: fit-content; }
+.rs-passage-book summary svg { vertical-align: -2px; margin-inline: 4px; }
+.rs-passage-book ol { list-style: none; padding: 0; margin: 8px 0; }
+.rs-passage-book li { padding: 9px 0; border-bottom: 1px solid var(--rs-fine); }
+.rs-passage-book li blockquote, .rs-passage-book li p {
+  margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.rs-passage-book li blockquote { padding-left: 10px; border-left: 3px solid light-dark(#dcb856, #ab883a); }
+.rs-passage-book small { color: var(--rs-sub); }
+.rs-passage-book button, .rs-passage-popup button, .rs-passage-status button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border: 0; border-radius: 4px; padding: 6px 8px; background: transparent; min-height: 32px;
+}
+.rs-passage-book button:hover, .rs-passage-popup button:hover, .rs-passage-status button:hover { background: var(--rs-active); }
+.rs-passage-popup { position: fixed; z-index: 4; display: flex; flex-wrap: wrap; align-items: center;
+  padding: 4px; gap: 2px; overflow: auto; border: 1px solid var(--rs-line);
+  border-radius: 6px; background: var(--rs-page); box-shadow: var(--rs-lift); }
+.rs-passage-actions { display: flex; flex-wrap: wrap; gap: 2px; }
+.rs-passage-popup [role="status"] { flex-basis: 100%; padding: 4px 8px; color: var(--rs-sub); }
+.rs-passage-popup textarea { width: 100%; min-height: 64px; padding: 6px; font: inherit;
+  background: var(--rs-soft); color: inherit; border: 1px solid var(--rs-fine); resize: vertical; }
+.rs-passage-status { position: sticky; top: 0; z-index: 3; padding: 5px 8px; background: var(--rs-soft); }
+.rs-passage-status button { text-decoration: underline; }
+.rs-passage-comparison { width: 100%; min-width: 0; }
+.rs-passage-comparison p { margin: 4px 0; max-height: 8em; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (max-width: 640px) {
+  .rs-passage-book button, .rs-passage-popup button, .rs-passage-status button { min-height: 44px; min-width: 44px; }
+}

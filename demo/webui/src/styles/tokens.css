@@ -1,0 +1,25 @@
+:root {
+  /* Figma 7:4 / 20:39. Font files are bundled, with system CJK fallbacks. */
+  --gi-font-sans:
+    "Geist Variable", "Inter Variable", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --gi-font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --gi-font-control: "Inter Variable", var(--gi-font-sans);
+  --gi-bg: #ffffff;
+  --gi-bg-subtle: #f6f6f6;
+  --gi-bg-selected: #ebebeb;
+  --gi-text: #1f1f1f;
+  --gi-text-secondary: #626262;
+  --gi-border: #d6d6d6;
+  --gi-accent: #2563eb;
+  --gi-radius: 6px;
+  --gi-nav-width: 64px;
+  --gi-timeline-width: 340px;
+  --gi-context-width: 220px;
+  --gi-space-1: 4px;
+  --gi-space-2: 8px;
+  --gi-space-3: 12px;
+  --gi-space-4: 16px;
+  --gi-space-6: 24px;
+  --gi-space-8: 32px;
+}

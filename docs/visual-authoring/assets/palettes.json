@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "status": "derived-snapshot; not palette authority",
+  "source": {
+    "catalog": "StudyOS / Artifacts/Reading_Layout/Color_Palettes.json",
+    "sha256": "0ea5c1afafa17c9587c84b49b8726b778435ef4ef454521e76a4dcb702c0c39a",
+    "profile": "StudyOS / mechanism-overview.style.json",
+    "profileSha256": "b30aa0bdd81faeac22f34e8efb7170ac34a244cbf1cbfa8437d9e72cc16a832d"
+  },
+  "palettes": [
+    {
+      "id": "classic-paper-c",
+      "type": "qualitative-diagram",
+      "source": "Retained local Classic Paper C / technical figure examples",
+      "colors": [
+        "#BED8EF",
+        "#F0C7A6",
+        "#CFE3CF",
+        "#DDD0EC"
+      ],
+      "meaning": "Local display colors, not a numerical scale or a journal-mandated palette.",
+      "origin": {
+        "sourceLabel": "StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map",
+        "sha256": "175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911",
+        "classification": "local diagram palette; preserved snapshot"
+      }
+    },
+    {
+      "id": "okabe-ito",
+      "name": "Okabe–Ito",
+      "source": "https://jfly.uni-koeln.de/color/",
+      "sourceColors": [
+        "#000000",
+        "#E69F00",
+        "#56B4E9",
+        "#009E73",
+        "#F0E442",
+        "#0072B2",
+        "#D55E00",
+        "#CC79A7"
+      ],
+      "paperSeries": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73"
+      ],
+      "type": "qualitative-data"
+    },
+    {
+      "id": "tol-bright",
+      "name": "Tol Bright",
+      "source": "https://sronpersonalpages.nl/~pault/",
+      "sourceColors": [
+        "#4477AA",
+        "#EE6677",
+        "#228833",
+        "#CCBB44",
+        "#66CCEE",
+        "#AA3377",
+        "#BBBBBB"
+      ],
+      "paperSeries": [
+        "#4477AA",
+        "#EE6677",
+        "#228833"
+      ],
+      "type": "qualitative-data"
+    }
+  ],
+  "note": "Original colors and local adaptations are separate; select roles explicitly. Do not hand-edit this derivative as a second source catalog."
+}

@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 2,
+  "status": "DOCUMENT_EXPLANATION_NOT_RUNTIME_ACCEPTANCE",
+  "source": "../../getinformation-chat-handoff.md",
+  "iconSource": "../../records/2026-11-06-world-intelligence-architecture/rich-icons.json",
+  "iconLicense": "../../records/2026-11-06-world-intelligence-architecture/lucide-LICENSE",
+  "figures": [
+    {
+      "id": "knowledge-map",
+      "chapter": "0.5",
+      "title": "One Book, Multiple Reading Paths",
+      "description": "源码、批准契约和原始证据为总书提供核对依据；总书统筹专题展开与同源速览。箭头为文档关系，不是执行权限。",
+      "width": 960,
+      "height": 614,
+      "nodes": [
+        {
+          "id": "code",
+          "x": 32,
+          "y": 86,
+          "w": 272,
+          "h": 94,
+          "title": "Code & Tests",
+          "icon": "CodeXml",
+          "role": "blue",
+          "lines": [],
+          "kind": "stacked"
+        },
+        {
+          "id": "contract",
+          "x": 344,
+          "y": 86,
+          "w": 272,
+          "h": 94,
+          "title": "Approved Contracts",
+          "icon": "ShieldCheck",
+          "role": "purple",
+          "lines": [],
+          "kind": "stacked"
+        },
+        {
+          "id": "evidence",
+          "x": 656,
+          "y": 86,
+          "w": 272,
+          "h": 94,
+          "title": "Sources & Evidence",
+          "icon": "FileText",
+          "role": "orange",
+          "lines": [],
+          "kind": "stacked"
+        },
+        {
+          "id": "book",
+          "x": 352,
+          "y": 303,
+          "w": 256,
+          "h": 86,
+          "title": "Reference Book",
+          "icon": "BookOpen",
+          "role": "green",
+          "lines": [
+            "完整解释的母本"
+          ],
+          "kind": "card",
+          "core": true,
+          "fullTitle": "Orbisarium Reference Book"
+        },
+        {
+          "id": "chapters",
+          "x": 76,
+          "y": 510,
+          "w": 348,
+          "h": 80,
+          "title": "Chapter Expansions",
+          "icon": "Layers",
+          "role": "green",
+          "lines": [
+            "专题 · 详细报告"
+          ],
+          "kind": "plain"
+        },
+        {
+          "id": "views",
+          "x": 536,
+          "y": 510,
+          "w": 348,
+          "h": 80,
+          "title": "Generated Short Views",
+          "icon": "Workflow",
+          "role": "blue",
+          "lines": [
+            "进度 · 系统地图"
+          ],
+          "kind": "plain"
+        }
+      ],
+      "edges": [
+        {
+          "id": "code-book",
+          "from": "code",
+          "to": "book",
+          "points": [
+            [
+              168,
+              180
+            ],
+            [
+              168,
+              225
+            ],
+            [
+              392,
+              225
+            ],
+            [
+              392,
+              303
+            ]
+          ],
+          "meaning": "代码和测试是书中说明的核对依据",
+          "label": {
+            "text": "行为核对",
+            "segment": 1,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "contract-book",
+          "from": "contract",
+          "to": "book",
+          "points": [
+            [
+              480,
+              180
+            ],
+            [
+              480,
+              303
+            ]
+          ],
+          "meaning": "批准契约提供精确语义",
+          "label": {
+            "text": "精确语义",
+            "segment": 0,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "evidence-book",
+          "from": "evidence",
+          "to": "book",
+          "points": [
+            [
+              792,
+              180
+            ],
+            [
+              792,
+              225
+            ],
+            [
+              568,
+              225
+            ],
+            [
+              568,
+              303
+            ]
+          ],
+          "meaning": "来源和原始证据支持书中说明",
+          "label": {
+            "text": "出处与证据",
+            "segment": 1,
+            "width": 103,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "book-chapters",
+          "from": "book",
+          "to": "chapters",
+          "points": [
+            [
+              392,
+              389
+            ],
+            [
+              392,
+              444
+            ],
+            [
+              250,
+              444
+            ],
+            [
+              250,
+              510
+            ]
+          ],
+          "meaning": "总书的章节在专题中展开",
+          "label": {
+            "text": "展开专题",
+            "segment": 1,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "book-views",
+          "from": "book",
+          "to": "views",
+          "points": [
+            [
+              568,
+              389
+            ],
+            [
+              568,
+              444
+            ],
+            [
+              710,
+              444
+            ],
+            [
+              710,
+              510
+            ]
+          ],
+          "meaning": "从总书生成简短视图",
+          "label": {
+            "text": "生成速览",
+            "segment": 1,
+            "width": 84,
+            "fraction": 0.5
+          }
+        }
+      ],
+      "question": "总书依据什么核对，又怎样连接专题与速览？",
+      "answer": "源码和测试核对实际行为，契约提供精确语义，来源保留出处；总书展开专题并生成速览，均不是软件调用或权限传递。",
+      "colorAssignments": {
+        "blue": [
+          "code",
+          "views"
+        ],
+        "orange": [
+          "evidence"
+        ],
+        "green": [
+          "book",
+          "chapters"
+        ],
+        "purple": [
+          "contract"
+        ]
+      }
+    },
+    {
+      "id": "scholar-route",
+      "chapter": "2.3",
+      "title": "Following Is Not Authorship",
+      "description": "邮件只形成候选。作者身份、研究相关性和证据独立性并列核验；未知单独记录，并不成为与本人作品互斥的类别。提醒价值另判。图是验收设计，不是产品执行回执。",
+      "width": 960,
+      "height": 692,
+      "nodes": [
+        {
+          "id": "alert",
+          "x": 32,
+          "y": 86,
+          "w": 286,
+          "h": 90,
+          "title": "Scholar Alert",
+          "icon": "Radar",
+          "role": "blue",
+          "lines": [
+            "Related Research"
+          ],
+          "kind": "card"
+        },
+        {
+          "id": "candidate",
+          "x": 566,
+          "y": 86,
+          "w": 362,
+          "h": 90,
+          "title": "Candidate Material",
+          "icon": "FileText",
+          "role": "blue",
+          "lines": [
+            "出处 · 版本 · 日期"
+          ],
+          "kind": "card"
+        },
+        {
+          "id": "authored",
+          "x": 48,
+          "y": 364,
+          "w": 272,
+          "h": 80,
+          "title": "Authorship",
+          "icon": "Link",
+          "role": "purple",
+          "lines": [
+            "署名与身份"
+          ],
+          "kind": "plain"
+        },
+        {
+          "id": "related",
+          "x": 344,
+          "y": 364,
+          "w": 272,
+          "h": 80,
+          "title": "Research Relevance",
+          "icon": "Network",
+          "role": "green",
+          "lines": [
+            "问题与方法"
+          ],
+          "kind": "plain"
+        },
+        {
+          "id": "independence",
+          "x": 640,
+          "y": 364,
+          "w": 272,
+          "h": 80,
+          "title": "Evidence Lineage",
+          "icon": "GitBranch",
+          "role": "blue",
+          "lines": [
+            "原件与转载"
+          ],
+          "kind": "plain"
+        },
+        {
+          "id": "unknown",
+          "x": 32,
+          "y": 584,
+          "w": 500,
+          "h": 84,
+          "title": "Insufficient Evidence",
+          "icon": "FileText",
+          "role": "purple",
+          "lines": [
+            "记录缺口，不制造关系"
+          ],
+          "kind": "plain"
+        },
+        {
+          "id": "attention",
+          "x": 608,
+          "y": 584,
+          "w": 320,
+          "h": 84,
+          "title": "Attention Value",
+          "icon": "Lightbulb",
+          "role": "orange",
+          "lines": [
+            "新意 · 关联 · 打断成本"
+          ],
+          "kind": "card"
+        }
+      ],
+      "edges": [
+        {
+          "id": "alert-candidate",
+          "from": "alert",
+          "to": "candidate",
+          "points": [
+            [
+              318,
+              131
+            ],
+            [
+              566,
+              131
+            ]
+          ],
+          "meaning": "邮件成为可检查的发现线索，不是作者事实",
+          "label": {
+            "text": "发现线索",
+            "segment": 0,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "candidate-verify",
+          "from": "candidate",
+          "to": "verify",
+          "points": [
+            [
+              747,
+              176
+            ],
+            [
+              747,
+              230
+            ],
+            [
+              480,
+              230
+            ],
+            [
+              480,
+              303
+            ]
+          ],
+          "meaning": "同一候选的作者、研究内容和证据独立性分别核验",
+          "label": {
+            "text": "同一候选",
+            "segment": 1,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "verify-attention",
+          "from": "verify",
+          "to": "attention",
+          "points": [
+            [
+              768,
+              462
+            ],
+            [
+              768,
+              584
+            ]
+          ],
+          "meaning": "核验结果带依据进入提醒判断，不由署名或推荐标签自动决定",
+          "label": {
+            "text": "另评提醒价值",
+            "segment": 0,
+            "width": 122,
+            "fraction": 0.5
+          }
+        }
+      ],
+      "question": "一篇 Scholar 推荐论文在什么依据下可与研究者关联，什么时候才值得提醒？",
+      "answer": "沿发现线索到候选材料，分别检查作者身份、研究内容和证据独立性；不能消歧或只有推荐标签时保留缺口，不制造关系。本人作品也不自动重要，非本人作品也可相关；提醒另评新意、关联、可行动性和打断成本。",
+      "groups": [
+        {
+          "id": "verify",
+          "x": 32,
+          "y": 303,
+          "w": 896,
+          "h": 159,
+          "title": "Parallel Checks",
+          "icon": "SearchCheck",
+          "role": "purple",
+          "relationship": "parallel-checks",
+          "members": [
+            "authored",
+            "related",
+            "independence"
+          ]
+        }
+      ],
+      "colorAssignments": {
+        "blue": [
+          "alert",
+          "candidate",
+          "independence"
+        ],
+        "orange": [
+          "attention"
+        ],
+        "green": [
+          "related"
+        ],
+        "purple": [
+          "verify",
+          "authored",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "research-loops",
+      "chapter": "11.6",
+      "title": "Research Continues Beyond a Run",
+      "description": "新材料或旧问题触发有界调查，形成版本化证据、分析草稿和机会候选。用户审阅与权限规则控制正式变更；保留条件、失败和未决问题，新证据可触发重新调查而非无限自动循环。",
+      "width": 1120,
+      "height": 660,
+      "nodes": [
+        {
+          "id": "trigger",
+          "x": 32,
+          "y": 86,
+          "w": 242,
+          "h": 88,
+          "title": "Question / Change",
+          "icon": "Lightbulb",
+          "role": "blue",
+          "lines": [
+            "新材料 · 旧问题"
+          ],
+          "kind": "card"
+        },
+        {
+          "id": "run",
+          "x": 418,
+          "y": 86,
+          "w": 284,
+          "h": 88,
+          "title": "Bounded Investigation",
+          "icon": "Bot",
+          "role": "orange",
+          "lines": [
+            "范围 · 预算 · 终点"
+          ],
+          "kind": "card",
+          "core": true
+        },
+        {
+          "id": "outputs",
+          "x": 844,
+          "y": 86,
+          "w": 248,
+          "h": 88,
+          "title": "Evidence / Drafts",
+          "icon": "FileText",
+          "role": "blue",
+          "lines": [
+            "版本与出处"
+          ],
+          "kind": "card",
+          "fullTitle": "Evidence & Proposals"
+        },
+        {
+          "id": "revisit",
+          "x": 32,
+          "y": 294,
+          "w": 340,
+          "h": 88,
+          "title": "Revisit Conditions",
+          "icon": "GitBranch",
+          "role": "purple",
+          "lines": [
+            "提出复查候选"
+          ],
+          "kind": "plain"
+        },
+        {
+          "id": "review",
+          "x": 844,
+          "y": 294,
+          "w": 248,
+          "h": 88,
+          "title": "Review & Approval",
+          "icon": "ShieldCheck",
+          "role": "purple",
+          "lines": [
+            "审阅 · 审批"
+          ],
+          "kind": "card"
+        },
+        {
+          "id": "state",
+          "x": 28,
+          "y": 510,
+          "w": 1064,
+          "h": 130,
+          "title": "Persistent Research",
+          "icon": "Database",
+          "role": "green",
+          "lines": [
+            "问题 · 版本依据 · 修订 · 反馈"
+          ],
+          "kind": "foundation"
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-run",
+          "from": "trigger",
+          "to": "run",
+          "points": [
+            [
+              274,
+              130
+            ],
+            [
+              418,
+              130
+            ]
+          ],
+          "meaning": "获准范围内开始有界调查",
+          "label": {
+            "text": "启动调查",
+            "segment": 0,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "run-outputs",
+          "from": "run",
+          "to": "outputs",
+          "points": [
+            [
+              702,
+              130
+            ],
+            [
+              844,
+              130
+            ]
+          ],
+          "meaning": "执行产生材料与草稿，允许没有有价值的发现",
+          "label": {
+            "text": "产出草稿",
+            "segment": 0,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "outputs-review",
+          "from": "outputs",
+          "to": "review",
+          "points": [
+            [
+              968,
+              174
+            ],
+            [
+              968,
+              294
+            ]
+          ],
+          "meaning": "候选进入审阅而非直接改事实",
+          "label": {
+            "text": "候选待审",
+            "segment": 0,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "review-state",
+          "from": "review",
+          "to": "state",
+          "points": [
+            [
+              968,
+              382
+            ],
+            [
+              968,
+              510
+            ]
+          ],
+          "meaning": "按权限保存审阅结果；正式事实变更仍依批准规则",
+          "label": {
+            "text": "按权限保存",
+            "segment": 0,
+            "width": 103,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "state-revisit",
+          "from": "state",
+          "to": "revisit",
+          "points": [
+            [
+              153,
+              510
+            ],
+            [
+              153,
+              382
+            ]
+          ],
+          "meaning": "积累可重新调查的问题与条件",
+          "label": {
+            "text": "复查条件",
+            "segment": 0,
+            "width": 84,
+            "fraction": 0.5
+          }
+        },
+        {
+          "id": "revisit-trigger",
+          "from": "revisit",
+          "to": "trigger",
+          "points": [
+            [
+              153,
+              294
+            ],
+            [
+              153,
+              174
+            ]
+          ],
+          "meaning": "新证据满足条件时提出重启候选，重新核查范围与预算",
+          "label": {
+            "text": "新证据支持时",
+            "segment": 0,
+            "width": 122,
+            "fraction": 0.5
+          },
+          "dashed": true
+        },
+        {
+          "id": "state-run",
+          "from": "state",
+          "to": "run",
+          "points": [
+            [
+              560,
+              510
+            ],
+            [
+              560,
+              174
+            ]
+          ],
+          "meaning": "读取保留的版本依据、问题和反馈，不把旧摘要当独立证据",
+          "label": {
+            "text": "读取既有依据",
+            "segment": 0,
+            "width": 122,
+            "fraction": 0.5
+          }
+        }
+      ],
+      "question": "调查结束后什么继续存在，又在什么条件下可以再次调查？",
+      "answer": "主线在授权和预算内调查，产出候选并经用户审阅；底层持续保存问题、版本依据、修订、否决、失败与反馈。旧依据可供下一次读取，条件变化仅提出新的调查候选，仍需重新核查范围和预算。",
+      "colorAssignments": {
+        "blue": [
+          "trigger",
+          "outputs"
+        ],
+        "orange": [
+          "run"
+        ],
+        "green": [
+          "state"
+        ],
+        "purple": [
+          "revisit",
+          "review"
+        ]
+      }
+    }
+  ],
+  "style": {
+    "family": "mechanism-overview",
+    "scope": "reference-book figures only; not a product UI or global style",
+    "palette": {
+      "id": "classic-paper-c",
+      "colors": {
+        "blue": "#BED8EF",
+        "orange": "#F0C7A6",
+        "green": "#CFE3CF",
+        "purple": "#DDD0EC"
+      },
+      "origin": {
+        "sourceLabel": "StudyOS / Dive_Into_Claude_Code / body-first-experiment / author.py C map",
+        "sha256": "175d7c80b790b3a2adcbd3a1a8b6f2f995630b109c9a8fb5206a0e6eb9ea9911",
+        "classification": "local diagram palette; preserved snapshot"
+      },
+      "snapshotSha256": "994cef467617ab0efff5fabfba0219660c581eed1b6cc6e67dd9caa5d3f16ba1"
+    },
+    "nodeFill": "#FFFFFF",
+    "text": "#111111",
+    "edge": "#111111",
+    "outline": "original palette colors, no untracked per-node overrides",
+    "font": "User-approved Chalkboard SE throughout diagram titles, copy, field descriptions, arrow labels and notes; Chinese: PingFang SC fallback; no fonts embedded",
+    "typography": {
+      "conceptualHeading": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", sans-serif",
+      "technicalHeading": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", sans-serif",
+      "body": "\"Chalkboard SE\", \"Comic Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif"
+    },
+    "sizes": {
+      "title": 29,
+      "module": 19,
+      "body": 17,
+      "edge": 17,
+      "auxiliary": 13
+    },
+    "route": "orthogonal centerline with radius-12 quadratic bends, clamped for short segments; open-V marker in drawing units",
+    "rolePolicy": "Named hues are assigned explicitly per figure, not a global status, trust or quality scale; labels carry meaning."
+  }
+}

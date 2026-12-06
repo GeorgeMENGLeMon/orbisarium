@@ -1,0 +1,129 @@
+{
+  "local": [
+    {
+      "id": "cachesmith",
+      "file": "cachesmith.webp",
+      "title": "CacheSmith · Figure 6",
+      "credit": "Xinyue Ma、Damin Lee、Aashaka Shah、Myeongjae Jeon",
+      "source": "https://arxiv.org/html/2610.18925v1#S5.F6",
+      "asset": "https://arxiv.org/html/2610.18925v1/figure5_cab_cachesmith.png",
+      "rights": "CC BY 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "change": "作者原图；转为 WebP，透明区域合成白底，保留完整画面及原尺寸。",
+      "alt": "Scheduler 和 Planner 的请求与计划条带连接右侧 Serving Runtime。",
+      "size": [
+        903,
+        457
+      ],
+      "sha256": "8226d0ccce3d65a23855b3569f9c41750a631df59c74300f179071bf4c8d08a6"
+    },
+    {
+      "id": "erie",
+      "file": "erie.webp",
+      "title": "New York and Erie Railroad diagram · 1855",
+      "credit": "D. C. McCallum、G. H. Henshaw；New York and Erie Railroad Company 出版；Library of Congress, Geography and Map Division 藏",
+      "source": "https://www.loc.gov/item/2017586274/",
+      "asset": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3301:g3301p:ct007696/full/pct:12.5/0/default.jpg",
+      "rights": "1855 年美国出版物；馆藏说明允许自由使用和再利用。",
+      "rightsUrl": "https://www.loc.gov/item/2017586274/#rights-and-access",
+      "change": "馆藏原件扫描全幅等比缩小、转为 WebP。保留纸张缺损；并非 C82 的复原图。",
+      "alt": "馆藏的铁路组织图由树状分支组成，上下边缘可见原件缺损。",
+      "size": [
+        670,
+        1050
+      ],
+      "sha256": "df37a13b8435057d379ec0e1879d812a133cd740ffb98167e8b48a5111785ff2"
+    },
+    {
+      "id": "gov-steps",
+      "file": "gov-steps.webp",
+      "title": "Learn to drive a car · step by step",
+      "credit": "GOV.UK / Government Digital Service，含公共部门信息。",
+      "source": "https://www.gov.uk/learn-to-drive-a-car",
+      "asset": "https://www.gov.uk/learn-to-drive-a-car#driving-lessons-and-practice",
+      "rights": "Open Government Licence v3.0",
+      "rightsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "change": "2026-12-04 桌面 Chromium 中实际展开第三步；截取步骤列表、转为 WebP。",
+      "alt": "第三步 Driving lessons and practice 已展开，其他步骤收起。",
+      "size": [
+        630,
+        980
+      ],
+      "sha256": "af09093480ff7197813d4d3f06873892fafb83bc08c51dbeb372be0a75f1b372"
+    },
+    {
+      "id": "local-reproduction",
+      "file": "studyos-cachesmith-reproduction.svg",
+      "title": "Figure 6 · 原配色复现候选",
+      "credit": "StudyOS 制图；论文作者 Xinyue Ma、Damin Lee、Aashaka Shah、Myeongjae Jeon",
+      "source": "https://arxiv.org/html/2610.18925v1#S5.F6",
+      "projectSource": "CacheSmith/methods/svg/architecture.svg",
+      "rights": "原论文 CC BY 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "change": "重新绘制为带独立对象的 SVG，原件与复现分开标注。",
+      "alt": "Figure 6 · 原配色复现候选",
+      "sha256": "120ea40db6f9043e34036e2b73f52a35899b5e2b71f75d60cb5936b989521cb4"
+    },
+    {
+      "id": "local-architecture",
+      "file": "studyos-cachesmith-architecture.svg",
+      "title": "Figure 6 · 改绘",
+      "credit": "StudyOS 制图；论文作者 Xinyue Ma、Damin Lee、Aashaka Shah、Myeongjae Jeon",
+      "source": "https://arxiv.org/html/2610.18925v1#S5.F6",
+      "projectSource": "CacheSmith/classic-refinement/architecture.svg",
+      "rights": "原论文 CC BY 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "change": "重新编排并使用 Classic Paper C 配色、开口箭头；保留作者图定位。",
+      "alt": "Figure 6 · 改绘",
+      "sha256": "b829a5aae44eee102b7105b0fa5babd760af261550e849c5654fd7db6ae50dec"
+    },
+    {
+      "id": "local-decision",
+      "file": "studyos-cachesmith-decision.svg",
+      "title": "§5 · 决策讲解",
+      "credit": "StudyOS 制图；论文作者 Xinyue Ma、Damin Lee、Aashaka Shah、Myeongjae Jeon",
+      "source": "https://arxiv.org/html/2610.18925v1#alg1",
+      "projectSource": "CacheSmith/classic-refinement/decision.svg",
+      "rights": "原论文 CC BY 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "change": "依据 §5 和 Algorithm 1 独立整理对象与关系，图由 StudyOS 制作。",
+      "alt": "§5 · 决策讲解",
+      "sha256": "489b32f2cb9a60471e71b1cb62e053d9b876ad79a1b27b07b9946fa83cc2ebeb"
+    }
+  ],
+  "remote": [
+    {
+      "id": "transformer-system",
+      "source": "https://arxiv.org/html/1706.03762#S3.F1",
+      "images": [
+        "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-21.png"
+      ],
+      "rights": "arXiv 非独占许可；另有经署名的学术或新闻使用授权，保留作者原站入口。"
+    },
+    {
+      "id": "transformer-attention",
+      "source": "https://arxiv.org/html/1706.03762#S3.F2",
+      "images": [
+        "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-19.png",
+        "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-20.png"
+      ],
+      "rights": "同 Figure 1；左右面板分别呈现。"
+    },
+    {
+      "id": "agent-overview",
+      "source": "https://arxiv.org/html/2604.14228v3#S2.F1",
+      "images": [
+        "https://arxiv.org/html/2604.14228v3/main_structure.png"
+      ],
+      "rights": "作者论文 CC BY-NC-SA 4.0；图像保留在原站。"
+    },
+    {
+      "id": "permission",
+      "source": "https://arxiv.org/html/2604.14228v3#S4.F4",
+      "images": [
+        "https://arxiv.org/html/2604.14228v3/permission.png"
+      ],
+      "rights": "作者论文 CC BY-NC-SA 4.0；图像保留在原站。"
+    }
+  ]
+}

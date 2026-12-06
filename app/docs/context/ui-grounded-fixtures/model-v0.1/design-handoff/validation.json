@@ -1,0 +1,30 @@
+{
+  "coverage": {
+    "grounded": {
+      "documentVersions": 4,
+      "entities": 14,
+      "evidence": 1,
+      "neighborhoods": 2,
+      "questions": 0,
+      "relations": 6,
+      "signals": 4,
+      "threads": 0
+    },
+    "synthetic": {
+      "documentVersions": 0,
+      "entities": 8,
+      "evidence": 10,
+      "neighborhoods": 3,
+      "questions": 2,
+      "relations": 11,
+      "signals": 1,
+      "threads": 2
+    }
+  },
+  "objectRefs": 185,
+  "packetSha256": "ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489",
+  "provenancePointers": 329,
+  "revisionRefs": 100,
+  "status": "passed",
+  "unresolvedRefs": []
+}

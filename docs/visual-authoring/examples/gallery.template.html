@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Authoring · 实现练习与检查</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1660px;padding:28px;color:#111;background:#fff;font:18px/1.65 system-ui,sans-serif}
+h1{font-size:1.7em;line-height:1.3;margin:0 0 12px}header p{margin:0 0 26px;max-width:72ch}
+button,a{font:inherit}button{color:inherit;cursor:pointer}a{color:#175b89}
+button{border:0;background:transparent;border-radius:8px;padding:8px 12px;min-height:44px;line-height:1.4}
+button:hover,a.action:hover{background:#f0f2f4}button[aria-pressed=true]{background:#e9edf0}
+button:focus-visible,a:focus-visible,summary:focus-visible,#stage:focus-visible{outline:2px solid #175b89;outline-offset:3px}
+#case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 24px}
+#case button{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:14px 12px;min-width:0}
+#case button[aria-selected=true]{background:#eef1f3;box-shadow:inset 0 -2px #111}
+.case-number{font-size:14px;font-variant-numeric:tabular-nums;padding-top:3px}.case-name{font-weight:600}.case-detail{display:block;font-size:15px;font-weight:400;margin-top:3px}
+#toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:0 0 20px}
+#font-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}#font-options>span{margin-right:6px;white-space:nowrap}
+.view-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.action{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-radius:8px;padding:8px 12px}
+#font-note{font-size:15px;margin:0 0 16px}#question{font-size:22px;font-weight:600;margin:0 0 20px}
+#stage{overflow:auto;max-width:100%;min-width:0;scrollbar-gutter:stable;overscroll-behavior-x:contain;margin-bottom:22px}
+#stage>svg{display:block;width:960px;height:auto;max-width:none}#stage.fit>svg{width:100%}
+iframe{display:block;border:0;width:100%;height:760px}
+details{font-size:16px;padding:12px 0}summary{cursor:pointer;width:fit-content;min-height:44px;display:list-item;align-content:center}details p{max-width:75ch}
+[hidden]{display:none!important}
+@media(max-width:1150px){#case{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){body{padding:20px}h1{font-size:1.5em}header p{font-size:16px;margin-bottom:20px}#case{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:20px}#case button{padding:12px 9px;gap:8px}.case-detail{font-size:14px}#toolbar{gap:12px;padding-bottom:16px}#font-options{gap:4px}#font-options>span{width:100%;margin-bottom:2px}#font-options button{padding:8px 10px}#question{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){button,a.action{transition:background-color .12s ease}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 原作参考</a><h1>Visual Authoring · 实现练习与检查</h1><p>合成教学与排版样例。选择场景查看；图形可在原尺寸和总览之间切换。</p></header>
+<nav id="case" role="tablist" aria-label="场景">@@TABS@@</nav>
+<div id="toolbar">
+ <div id="font-options" role="group" aria-label="机制图字体"><span>图内字体</span>@@FONT_BUTTONS@@</div>
+ <div class="view-actions"><button id="fit" aria-pressed="false">适合栏宽</button><a id="font-export" class="action" download>下载当前 SVG ↓</a></div>
+</div>
+<p id="font-note"></p>
+<section id="content" role="tabpanel" aria-labelledby="case-0">
+ <h2 id="question"></h2>
+ <div id="stage" tabindex="0" aria-label="图形原尺寸，可横向查看"></div>
+ <details><summary>答案与原稿</summary><p id="case-answer"></p><a id="source-link">打开可编辑原稿</a><p>样例不代表实际产品架构或实验结果。机制图字体只影响当前预览与下载；原稿保留系统字体。字体取自本机，移交到其他设备时可能回退；没有分发专有字体。</p></details>
+</section>
+<script>
+const cases=@@CASES@@;
+const figures=@@FIGURES@@;
+const fonts=@@FONTS@@;
+let active=0,font=@@DEFAULT_FONT@@,fit=false,downloadURL=null,frameSizer=null;
+const stage=document.querySelector('#stage'),tabs=[...document.querySelectorAll('[role=tab]')];
+const fontButtons=[...document.querySelectorAll('[data-font]')];
+const params=new URLSearchParams(location.search);
+if(cases.some(c=>c.id===params.get('case')))active=cases.findIndex(c=>c.id===params.get('case'));
+if(fonts.some(f=>f.id===params.get('font')))font=params.get('font');
+function applyFont(){
+ const c=cases[active],eligible=active<3,selected=fonts.find(f=>f.id===font);
+ document.querySelector('#font-options').hidden=!eligible;
+ document.querySelector('#font-note').hidden=!eligible;
+ document.querySelector('#font-note').textContent=selected.label+' · '+selected.purpose;
+ for(const button of fontButtons)button.setAttribute('aria-pressed',String(button.dataset.font===font));
+ const svg=stage.querySelector('svg');
+ if(svg){
+  const group=svg.querySelector('g[font-family]');
+  if(eligible)group.setAttribute('font-family',selected.stack);
+  if(downloadURL)URL.revokeObjectURL(downloadURL);
+  downloadURL=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));
+  const link=document.querySelector('#font-export');link.href=downloadURL;link.download=c.id+'-'+(eligible?font:'source')+'.svg';
+ }
+}
+function applyView(){
+ const svg=stage.querySelector('svg');stage.classList.toggle('fit',fit);
+ const button=document.querySelector('#fit');button.hidden=!svg;
+ button.setAttribute('aria-pressed',String(fit));button.textContent=fit?'原尺寸':'适合栏宽';
+ stage.setAttribute('aria-label',svg?(fit?'图形总览':'图形原尺寸，可横向查看'):'可操作样例');
+}
+function show(){
+ if(frameSizer){frameSizer.disconnect();frameSizer=null;}
+ const c=cases[active];
+ for(let i=0;i<tabs.length;i++){tabs[i].setAttribute('aria-selected',String(i===active));tabs[i].tabIndex=i===active?0:-1;}
+ document.querySelector('#content').setAttribute('aria-labelledby','case-'+active);
+ document.querySelector('#question').textContent=c.question;
+ document.querySelector('#case-answer').textContent=c.answer;
+ document.querySelector('#source-link').href=c.markdown||c.file;
+ document.querySelector('#font-export').hidden=c.kind!=='svg';
+ stage.replaceChildren();
+ if(c.kind==='svg'){
+  const doc=new DOMParser().parseFromString(figures[c.file],'image/svg+xml');
+  stage.append(document.importNode(doc.documentElement,true));
+ }else{
+  const iframe=document.createElement('iframe');iframe.title=c.title;iframe.src=c.file;
+  iframe.addEventListener('load',()=>{try{const doc=iframe.contentDocument;const resize=()=>{iframe.style.height=doc.documentElement.scrollHeight+'px'};frameSizer=new ResizeObserver(resize);frameSizer.observe(doc.body);resize();}catch{}});
+  stage.append(iframe);
+ }
+ stage.scrollLeft=0;stage.scrollTop=0;
+ applyFont();applyView();
+}
+tabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>{if(active!==i){active=i;show();}});
+ tab.addEventListener('keydown',event=>{
+  let next=i;
+  if(['ArrowRight','ArrowDown'].includes(event.key))next=(i+1)%tabs.length;
+  else if(['ArrowLeft','ArrowUp'].includes(event.key))next=(i+tabs.length-1)%tabs.length;
+  else if(event.key==='Home')next=0;
+  else if(event.key==='End')next=tabs.length-1;
+  else return;
+  event.preventDefault();active=next;show();tabs[next].focus();
+ });
+});
+for(const button of fontButtons)button.onclick=()=>{font=button.dataset.font;applyFont();};
+document.querySelector('#fit').onclick=()=>{fit=!fit;applyView();};
+addEventListener('pagehide',()=>{if(downloadURL)URL.revokeObjectURL(downloadURL);if(frameSizer)frameSizer.disconnect();});
+show();
+</script>
+</body>
+</html>
