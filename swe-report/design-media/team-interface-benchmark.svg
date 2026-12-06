@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="427" viewBox="0 0 820 427" role="img" aria-labelledby="title desc">
   <title id="title">本地接口中位与95分位延迟及三组已执行测试</title>
-  <desc id="desc">列表中位3.97 ms、P95 4.92 ms；正文中位4.41 ms、P95 5.09 ms。原Mac样本各接口预热3次、实测30次。20毫秒为课程上限。12月7日审校复验分别为课程后端两组18例、主工程后端六组93例、阅读流前端三组70例。</desc>
+  <desc id="desc">列表中位3.97 ms、P95 4.92 ms；正文中位4.41 ms、P95 5.09 ms。Apple M2本机环境各接口预热3次、实测30次。20毫秒为课程上限。自动化回归测试分别为课程后端两组18例、主工程后端六组93例、阅读流前端三组70例。</desc>
   <defs>
     <marker id="blue" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 13 13">
       <path d="M2 1.5 L10 6.5 L2 11.5" stroke="#456A86" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -19,7 +19,7 @@
   <rect x="0" y="0" width="820" height="427" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
   <g id="figure-content">
     <text x="24" y="40" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">课程离线HTTP接口延迟</text>
-    <text x="24" y="73" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">原Mac样本（Apple M2） · 各接口预热3次、采样30次</text>
+    <text x="24" y="73" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">Apple M2 本机环境 · 各接口预热3次、采样30次</text>
     <path d="M160.0 111L160.0 273" fill="none" stroke="#B2C5D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="160.0" y="296" text-anchor="middle" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">0</text>
     <path d="M307.0 111L307.0 273" fill="none" stroke="#B2C5D2" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,7 +45,7 @@
     <rect x="315.64599999999996" y="239.0" width="49" height="22" fill="#fff" class="value-back"/><text x="319.64599999999996" y="256" text-anchor="start" font-size="19" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">5.09</text>
     <text x="795" y="297" text-anchor="end" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#40586C" font-weight="400">ms</text>
     <path d="M24 316L795 316" fill="none" stroke="#B2C5D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="24" y="350" text-anchor="start" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">12月7日审校复验 · 报告选定套件</text>
+    <text x="24" y="350" text-anchor="start" font-size="21" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="700">自动化回归测试 · 核心功能套件（2026年12月6日）</text>
     <rect x="25" y="366" width="246" height="41" rx="4" fill="#ECF3F8" stroke="#B2C5D2" stroke-width="1.2"/>
     <text x="38" y="393" text-anchor="start" font-size="23" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#27465E" font-weight="700">18</text>
     <text x="83" y="393" text-anchor="start" font-size="18" font-family="LXGW WenKai, Kaiti SC, Noto Sans CJK SC, sans-serif" fill="#172B3C" font-weight="400">课程后端 · 2组</text>

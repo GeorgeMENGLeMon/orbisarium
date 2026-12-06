@@ -37,7 +37,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE if DEFAULT_SOURCE.is_file() else BASE/"报告校样.md")
 parser.add_argument("--outdir", type=Path, default=BASE)
 parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="学校原始Word封面模板路径")
-parser.add_argument("--date", default="2026年12月7日", help="团队稿封面报告日期（仅 --team-wps 生效）")
+parser.add_argument("--date", default="2026年12月6日", help="团队稿封面报告日期（仅 --team-wps 生效）")
 parser.add_argument("--team-wps", action="store_true", help="生成团队DOCX，由WPS更新目录并导出PDF，不启动Word")
 parser.add_argument("--office-vectors", type=Path, help="使用印刷插图脚本生成的矢量副本；未指定时采用高分辨率PNG")
 parser.add_argument("--preview-pdf", action="store_true", help="用LibreOffice导出PDF，将实际页码写入Word可更新目录的缓存（需PyMuPDF）")
@@ -121,7 +121,7 @@ for node in list(section_end.itersiblings()):
 values = {8:"Orbisarium多源研究观测台",14:"数据科学2402班",15:"智能软件研究小组",
           16:"U202312140",17:"蒙志侨",18:"U202410035",19:"李思远",
           20:"U202414631",21:"李嘉",22:"U202414609",23:"王博文",
-          24:"冯琪",25:"2026年12月7日（校样）"}
+          24:"冯琪",25:"2026年12月6日（校样）"}
 if args.team_wps:
     values.update({8:"Orbisarium：主动研究伙伴",14:"数据科学2401班、2402班",15:"智能软件研究小组",25:args.date})
 for idx, value in values.items():
