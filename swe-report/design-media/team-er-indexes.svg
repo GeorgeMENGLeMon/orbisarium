@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1424" height="924" viewBox="8 52 1424 924" role="img" aria-labelledby="figure-title figure-description">
+  <rect x="8" y="52" width="1424" height="924" fill="white"/>
+  <title id="figure-title">核心SQLite数据模型ER关系与关键索引落点</title>
+  <desc id="figure-description">展示客观原文版本轴、本地阅读锚点轴与实体研究修订轴之间的ER关系与索引分布</desc>
+  <defs>
+    <marker id="open-v" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-green" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#25876C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-blue" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#387FC1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-purple" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#8361BC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-amber" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#C07428" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-rose" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#BE123C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    
+  </defs>
+  <g fill="#111111" font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
+    <g id="col-d1"><rect x="28" y="72" width="424" height="884" rx="14" fill="#ECFBF5" stroke="#25876C" stroke-width="2" stroke-dasharray="7 5"/><text x="240.0" y="104" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">① 客观原文版本轴（D1 · 不可变）</text></g>
+<g id="col-read"><rect x="502" y="72" width="440" height="884" rx="14" fill="#F0F8FF" stroke="#387FC1" stroke-width="2" stroke-dasharray="7 5"/><text x="722.0" y="104" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">② 本地阅读与版本锚点轴</text></g>
+<g id="col-d2"><rect x="992" y="72" width="420" height="884" rx="14" fill="#F6F2FF" stroke="#8361BC" stroke-width="2" stroke-dasharray="7 5"/><text x="1202.0" y="104" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">③ 实体关系与研究修订轴（D2）</text></g>
+<g id="tbl-records" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="46" y="120" width="388" height="168" rx="10" fill="white" stroke="#25876C" stroke-width="2.8"/>
+  <path d="M 56 120 H 424 Q 434 120 434 130 V 164 H 46 V 130 Q 46 120 56 120 Z" fill="#CBF4E4" stroke="#25876C" stroke-width="2.2"/>
+  <text x="62" y="149" font-size="18" font-weight="700" text-anchor="start" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' data-node-label="true">source_document_records_v2</text>
+  <text x="62" y="190" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK id · canonical_url · source_id</text>
+  <text x="62" y="215" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>title · author · privacy_scope</text>
+  <text x="62" y="240" font-size="16" font-weight="400" text-anchor="start" fill="#111111">标识逻辑文档身份，区分公开与私有权限</text>
+</g>
+<g id="tbl-versions" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="46" y="344" width="388" height="198" rx="10" fill="white" stroke="#25876C" stroke-width="2.8"/>
+  <path d="M 56 344 H 424 Q 434 344 434 354 V 388 H 46 V 354 Q 46 344 56 344 Z" fill="#CBF4E4" stroke="#25876C" stroke-width="2.2"/>
+  <text x="62" y="373" font-size="18" font-weight="700" text-anchor="start" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' data-node-label="true">source_document_versions_v2</text>
+  <text x="62" y="414" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK id · FK document_id · version_number</text>
+  <text x="62" y="439" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>content_sha256 · semantic_sha256</text>
+  <text x="62" y="464" font-size="16" font-weight="400" text-anchor="start" fill="#111111">object_path → Source Files 不可变原件</text>
+  <rect x="58" y="504" width="364" height="28" rx="6" fill="#FFFFFF" stroke="#25876C" stroke-width="1.5"/>
+  <text x="240.0" y="523" font-size="13.5" font-weight="600" text-anchor="middle" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>内容变更新增版本 · 永不覆盖旧快照</text>
+</g>
+<g id="tbl-repr" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="46" y="598" width="388" height="192" rx="10" fill="white" stroke="#25876C" stroke-width="2.8"/>
+  <path d="M 56 598 H 424 Q 434 598 434 608 V 642 H 46 V 608 Q 46 598 56 598 Z" fill="#CBF4E4" stroke="#25876C" stroke-width="2.2"/>
+  <text x="62" y="627" font-size="18" font-weight="700" text-anchor="start" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' data-node-label="true">source_document_representations_v2</text>
+  <text x="62" y="668" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK id · FK original_version_id</text>
+  <text x="62" y="693" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>cleaner_version · representation_sha256</text>
+  <text x="62" y="718" font-size="16" font-weight="400" text-anchor="start" fill="#111111">object_path → 清洗后Markdown正文</text>
+  <rect x="58" y="752" width="364" height="28" rx="6" fill="#FFFFFF" stroke="#25876C" stroke-width="1.5"/>
+  <text x="240.0" y="771" font-size="13.5" font-weight="600" text-anchor="middle" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>清洗规则升级独立生成新正文指纹</text>
+</g>
+<g id="note-d1" data-node="true"><rect x="46" y="818" width="388" height="114" rx="10" fill="white" stroke="#25876C" stroke-width="2.2"/><text x="64" y="852" font-size="17" font-weight="700" fill="#25876C">磁盘双轨：Source Files 原件目录</text><text x="64" y="882" font-size="15.5" fill="#111111">原始HTML/PDF与清洗正文按哈希独立落盘，</text><text x="64" y="908" font-size="15.5" fill="#111111">避免大文本挤占SQLite页缓存，支持独立校验</text></g>
+<g data-edge="true"><path d="M 240 288 L 240 340" stroke="#111111" stroke-width="2.6" fill="none" marker-end="url(#open-v)"/></g>
+<g><rect x="252" y="303.0" width="56" height="26" rx="13.0" fill="white" stroke="#25876C" stroke-width="1.8"/><text x="280.0" y="320.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">1 : N</text></g>
+<g data-edge="true"><path d="M 240 542 L 240 594" stroke="#111111" stroke-width="2.6" fill="none" marker-end="url(#open-v)"/></g>
+<g><rect x="252" y="557.0" width="56" height="26" rx="13.0" fill="white" stroke="#25876C" stroke-width="1.8"/><text x="280.0" y="574.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">1 : N</text></g>
+<g id="tbl-items" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="520" y="120" width="404" height="198" rx="10" fill="white" stroke="#387FC1" stroke-width="2.8"/>
+  <path d="M 530 120 H 914 Q 924 120 924 130 V 164 H 520 V 130 Q 520 120 530 120 Z" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.2"/>
+  <text x="536" y="149" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">wb_items（时间线与现版入口）</text>
+  <text x="536" y="190" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK id · UQ url · document_id · version_id</text>
+  <text x="536" y="215" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>source_id · published_at · captured_at</text>
+  <text x="536" y="240" font-size="16" font-weight="400" text-anchor="start" fill="#111111">时间线列表主表，指向当前可读版本</text>
+  <rect x="532" y="280" width="380" height="28" rx="6" fill="#FFFFFF" stroke="#387FC1" stroke-width="1.5"/>
+  <text x="722.0" y="299" font-size="13.5" font-weight="600" text-anchor="middle" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>IDX wb_items_time(captured_at DESC, id)</text>
+</g>
+<g id="tbl-state" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="520" y="366" width="404" height="152" rx="10" fill="white" stroke="#387FC1" stroke-width="2.8"/>
+  <path d="M 530 366 H 914 Q 924 366 924 376 V 410 H 520 V 376 Q 520 366 530 366 Z" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.2"/>
+  <text x="536" y="395" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">wb_read_state（同事务版本锁）</text>
+  <text x="536" y="436" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK/FK event_id · read · saved</text>
+  <text x="536" y="461" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>position · version_id · updated_at</text>
+  <text x="536" y="486" font-size="16" font-weight="400" text-anchor="start" fill="#111111">更新position强校验version_id，防旧页污染</text>
+</g>
+<g id="tbl-ann" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="520" y="566" width="404" height="210" rx="10" fill="white" stroke="#387FC1" stroke-width="2.8"/>
+  <path d="M 530 566 H 914 Q 924 566 924 576 V 610 H 520 V 576 Q 520 566 530 566 Z" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.2"/>
+  <text x="536" y="595" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">wb_annotations（UTF-16版本批注）</text>
+  <text x="536" y="636" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK id · FK event_id · version_id · body_hash</text>
+  <text x="536" y="661" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>block_id · start_offset · end_offset · quote</text>
+  <text x="536" y="686" font-size="16" font-weight="400" text-anchor="start" fill="#111111">换版后按指纹自动切分现版与stale待核批注</text>
+  <rect x="532" y="738" width="380" height="28" rx="6" fill="#FFFFFF" stroke="#387FC1" stroke-width="1.5"/>
+  <text x="722.0" y="757" font-size="13.5" font-weight="600" text-anchor="middle" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>IDX wb_annotations_event(event,ver,hash)</text>
+</g>
+<g id="tbl-jobs" data-node="true"><rect x="520" y="804" width="196" height="128" rx="10" fill="white" stroke="#387FC1" stroke-width="2.4"/><path d="M 530 804 H 706 Q 716 804 716 814 V 840 H 520 V 814 Q 520 804 530 804 Z" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.0"/><text x="532" y="828" font-size="16" font-weight="700" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>wb_jobs</text><text x="532" y="864" font-size="14" fill="#111111">部分唯一索引去重队列</text><text x="532" y="888" font-size="13" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' fill="#1E293B">wb_active_job</text><text x="532" y="910" font-size="12.5" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' fill="#475569">WHERE queued/running</text></g>
+<g id="tbl-note" data-node="true"><rect x="728" y="804" width="196" height="128" rx="10" fill="white" stroke="#387FC1" stroke-width="2.4"/><path d="M 738 804 H 914 Q 924 804 924 814 V 840 H 728 V 814 Q 728 804 738 804 Z" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.0"/><text x="740" y="828" font-size="16" font-weight="700" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>wb_stream_note</text><text x="740" y="864" font-size="14" fill="#111111">双文摘录幂等落库</text><text x="740" y="888" font-size="13" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' fill="#1E293B">UQ request_id</text><text x="740" y="910" font-size="13" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace' fill="#475569">modelUsed=false</text></g>
+<g data-edge="true"><path d="M 722 318 L 722 362" stroke="#111111" stroke-width="2.6" fill="none" marker-end="url(#open-v)"/></g>
+<g><rect x="734" y="327" width="56" height="26" rx="13.0" fill="white" stroke="#387FC1" stroke-width="1.8"/><text x="762.0" y="344.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">1 : 1</text></g>
+<g data-edge="true"><path d="M 722 518 L 722 562" stroke="#111111" stroke-width="2.6" fill="none" marker-end="url(#open-v)"/></g>
+<g><rect x="734" y="527" width="56" height="26" rx="13.0" fill="white" stroke="#387FC1" stroke-width="1.8"/><text x="762.0" y="544.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">1 : N</text></g>
+<g id="tbl-entities" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="1010" y="120" width="384" height="186" rx="10" fill="white" stroke="#8361BC" stroke-width="2.8"/>
+  <path d="M 1020 120 H 1384 Q 1394 120 1394 130 V 164 H 1010 V 130 Q 1010 120 1020 120 Z" fill="#EBE1FF" stroke="#8361BC" stroke-width="2.2"/>
+  <text x="1026" y="149" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">entity_profiles_v2（实体目录）</text>
+  <text x="1026" y="190" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>PK entity_id · kind · display_name</text>
+  <text x="1026" y="215" font-size="16" font-weight="400" text-anchor="start" fill="#111111">关联 channels_v2 &amp; claims(valid_from..to)</text>
+  <rect x="1022" y="268" width="360" height="28" rx="6" fill="#FFFFFF" stroke="#8361BC" stroke-width="1.5"/>
+  <text x="1202.0" y="287" font-size="13.5" font-weight="600" text-anchor="middle" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>IDX wb_directory_entity(entity_id)</text>
+</g>
+<g id="tbl-edges" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="1010" y="354" width="384" height="212" rx="10" fill="white" stroke="#8361BC" stroke-width="2.8"/>
+  <path d="M 1020 354 H 1384 Q 1394 354 1394 364 V 398 H 1010 V 364 Q 1010 354 1020 354 Z" fill="#EBE1FF" stroke="#8361BC" stroke-width="2.2"/>
+  <text x="1026" y="383" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">entity_edges（双向关系边表）</text>
+  <text x="1026" y="424" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>from_entity_id · to_entity_id · edge_type</text>
+  <text x="1026" y="449" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>verification_state · evidence_version_id</text>
+  <text x="1026" y="474" font-size="16" font-weight="400" text-anchor="start" fill="#111111">支持一跳/两跳双向邻域查询（无需图库）</text>
+  <rect x="1022" y="528" width="360" height="28" rx="6" fill="#FFFFFF" stroke="#8361BC" stroke-width="1.5"/>
+  <text x="1202.0" y="547" font-size="13.5" font-weight="600" text-anchor="middle" fill="#111111" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>双端IDX: (from_id,type) + (to_id,type)</text>
+</g>
+<g id="tbl-dossiers" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="1010" y="612" width="384" height="174" rx="10" fill="white" stroke="#8361BC" stroke-width="2.8"/>
+  <path d="M 1020 612 H 1384 Q 1394 612 1394 622 V 656 H 1010 V 622 Q 1010 612 1020 612 Z" fill="#EBE1FF" stroke="#8361BC" stroke-width="2.2"/>
+  <text x="1026" y="641" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">research_dossiers / dossier_*</text>
+  <text x="1026" y="682" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>questions · claims · hypotheses</text>
+  <text x="1026" y="707" font-size="16" font-weight="400" text-anchor="start" fill="#111111">dossier_events（追加式判断修订流）</text>
+  <text x="1026" y="732" font-size="16" font-weight="400" text-anchor="start" fill="#111111">仅按version_id引用原件，绝不回写D1</text>
+</g>
+<g id="tbl-budget" data-node="true" data-shape="box">
+  <rect data-node-frame="true" x="1010" y="814" width="384" height="118" rx="10" fill="white" stroke="#C07428" stroke-width="2.8"/>
+  <path d="M 1020 814 H 1384 Q 1394 814 1394 824 V 858 H 1010 V 824 Q 1010 814 1020 814 Z" fill="#FFE4C4" stroke="#C07428" stroke-width="2.2"/>
+  <text x="1026" y="843" font-size="18" font-weight="700" text-anchor="start" fill="#111111" data-node-label="true">budget（失败关闭预算账本 · 隔离Demo）</text>
+  <text x="1026" y="884" font-size="15" font-weight="400" text-anchor="start" fill="#1E293B" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>单行STRICT: id=1 · committed · pending∈{0,1}</text>
+</g>
+<g data-edge="true"><path d="M 1202 306 L 1202 350" stroke="#111111" stroke-width="2.6" fill="none" marker-end="url(#open-v)"/></g>
+<g><rect x="1214" y="315" width="56" height="26" rx="13.0" fill="white" stroke="#8361BC" stroke-width="1.8"/><text x="1242.0" y="332.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">1 : N</text></g>
+<g data-edge="true"><path d="M 1202 566 L 1202 608" stroke="#111111" stroke-width="2.6" fill="none" marker-end="url(#open-v)"/></g>
+<g><rect x="1214" y="574" width="56" height="26" rx="13.0" fill="white" stroke="#8361BC" stroke-width="1.8"/><text x="1242.0" y="591.9" font-size="14" font-weight="600" text-anchor="middle" fill="#111111">1 : N</text></g>
+<g id="fk-item-ver" data-edge="true"><path d="M 520 220 L 478 220 L 478 410 L 438 410" stroke="#25876C" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-green)"/></g>
+<g id="fk-ann-repr" data-edge="true"><path d="M 520 676 L 438 676" stroke="#25876C" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-green)"/></g>
+<g id="fk-edge-item" data-edge="true"><path d="M 1010 448 L 967 448 L 967 220 L 928 220" stroke="#8361BC" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-purple)"/></g>
+<g id="fk-dossier-ann" data-edge="true"><path d="M 1010 698 L 928 698" stroke="#8361BC" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#open-v-purple)"/></g>
+  </g>
+</svg>

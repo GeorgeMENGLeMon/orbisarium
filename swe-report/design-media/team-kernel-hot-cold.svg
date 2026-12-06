@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1338" height="514" viewBox="0 18 1338 514" role="img" aria-labelledby="figure-title figure-description">
+  <rect x="0" y="18" width="1338" height="514" fill="white"/>
+  <title id="figure-title">Kernel概率价值筛选、热冷分层存储与冷热唤醒机制（目标设计）</title>
+  <desc id="figure-description">展示多源观察经去重粗筛、Kernel五维概率价值打分后分流至热存、温存与冷存三级存储，并通过新信号实体命中触发冷热唤醒。</desc>
+  <defs>
+    <marker id="open-v" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-green" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#25876C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-blue" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#387FC1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-purple" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#8361BC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-amber" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#C07428" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="open-v-rose" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#BE123C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    
+    <marker id="open-v-slate" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 18 18">
+      <path d="M3 2.5 L14.5 9 L3 15.5" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g fill="#111111" font-family='"LXGW WenKai", "Kaiti SC", "Noto Sans CJK SC", sans-serif'>
+    <rect x="20" y="138" width="256" height="204" rx="14" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.8"/><text x="148" y="178" font-size="21" font-weight="700" text-anchor="middle">多源候选观察</text><text x="148" y="206" font-size="14.5" text-anchor="middle" fill="#334155">零成本确定性粗筛</text><line x1="42" y1="222" x2="254" y2="222" stroke="#387FC1" stroke-width="1.4" opacity="0.45"/><text x="42" y="252" font-size="16" fill="#111111">· 官网 / 论文 / 财报 / RSS</text><text x="42" y="282" font-size="16" fill="#111111">· URL规范化与指纹去重</text><text x="42" y="312" font-size="16" fill="#111111">· 同源转载折叠（防刷热度）</text>
+<path d="M278 240 H364" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#open-v)"/><text x="321" y="226" font-size="15.5" font-weight="700" text-anchor="middle">候选 x</text>
+<rect x="368" y="56" width="376" height="368" rx="14" fill="#EBE1FF" stroke="#8361BC" stroke-width="3.2"/><text x="556.0" y="94" font-size="22" font-weight="700" text-anchor="middle">Kernel 概率价值打分</text><text x="556.0" y="121" font-size="15" text-anchor="middle" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>P(V=1 | x, Q) · U(a)</text><line x1="390" y1="138" x2="722" y2="138" stroke="#8361BC" stroke-width="1.6" opacity="0.45"/>
+<text x="394" y="172" font-size="16.5" fill="#111111">1. 来源独立与一手权重</text>
+<text x="718" y="172" font-size="15" font-weight="700" text-anchor="end" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>I(x)</text>
+<text x="394" y="211" font-size="16.5" fill="#111111">2. 关注库与问题匹配度</text>
+<text x="718" y="211" font-size="15" font-weight="700" text-anchor="end" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>R(x, Q)</text>
+<text x="394" y="250" font-size="16.5" fill="#111111">3. 分歧消解与反例扰动</text>
+<text x="718" y="250" font-size="15" font-weight="700" text-anchor="end" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>ΔH(x)</text>
+<text x="394" y="289" font-size="16.5" fill="#111111">4. 跨领域图谱桥接潜力</text>
+<text x="718" y="289" font-size="15" font-weight="700" text-anchor="end" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>C(x)</text>
+<text x="394" y="328" font-size="16.5" fill="#111111">5. 时间衰减与深挖成本</text>
+<text x="718" y="328" font-size="15" font-weight="700" text-anchor="end" fill="#8361BC" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>−λ·Cost</text>
+<g><rect x="390" y="374" width="332" height="34" rx="17.0" fill="white" stroke="#8361BC" stroke-width="1.8"/><text x="556.0" y="396.1" font-size="14.5" font-weight="600" text-anchor="middle" fill="#8361BC">目标：可解释权重 → 用户反馈贝叶斯校准</text></g>
+<path d="M746 240 H794" stroke="#111111" stroke-width="3" fill="none"/><path d="M794 240 H876" stroke="#387FC1" stroke-width="3" fill="none" marker-end="url(#open-v-blue)"/><text x="838" y="226" font-size="15.5" font-weight="700" text-anchor="middle" fill="#387FC1">中分</text>
+<path d="M794 240 V106 Q794 96 804 96 H876" stroke="#C07428" stroke-width="3.2" fill="none" marker-end="url(#open-v-amber)"/><text x="838" y="84" font-size="15.5" font-weight="700" text-anchor="middle" fill="#C07428">高分</text>
+<path d="M794 240 V374 Q794 384 804 384 H876" stroke="#475569" stroke-width="3" fill="none" marker-end="url(#open-v-slate)"/><text x="838" y="370" font-size="15.5" font-weight="700" text-anchor="middle" fill="#475569">低分</text>
+<circle cx="794" cy="240" r="4.5" fill="#111111"/>
+<rect x="880" y="39" width="436" height="114" rx="12" fill="#FFE4C4" stroke="#C07428" stroke-width="2.8"/><text x="900" y="73" font-size="19.5" font-weight="700" fill="#111111">热存区 Hot Tier</text><text x="1298" y="72" font-size="14" font-weight="700" text-anchor="end" fill="#C07428" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>S(x) ≥ θ_hot</text><text x="900" y="105" font-size="15.5" fill="#1E293B">SQLite热表 · 内存缓存 · FTS5与局部图热邻域</text><text x="900" y="132" font-size="15" fill="#475569">优先推送简报、默认视野与Agent高优召回</text>
+<rect x="880" y="183" width="436" height="114" rx="12" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.8"/><text x="900" y="217" font-size="19.5" font-weight="700" fill="#111111">温存区 Warm Tier</text><text x="1298" y="216" font-size="14" font-weight="700" text-anchor="end" fill="#387FC1" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>θ_cold ≤ S(x) &lt; θ_hot</text><text x="900" y="249" font-size="15.5" fill="#1E293B">常规SQLite索引 · 普通时间线浏览流</text><text x="900" y="276" font-size="15" fill="#475569">不打断不自动耗费模型 · 供按需检索与双文摘录</text>
+<rect x="880" y="327" width="436" height="114" rx="12" fill="#F1F5F9" stroke="#475569" stroke-width="2.8"/><text x="900" y="361" font-size="19.5" font-weight="700" fill="#111111">冷存区 Cold Tier</text><text x="1298" y="360" font-size="14" font-weight="700" text-anchor="end" fill="#475569" font-family='"Geist Mono", "SF Mono", "Noto Sans Mono CJK SC", monospace'>S(x) &lt; θ_cold</text><text x="900" y="393" font-size="15.5" fill="#1E293B">剥离热索引 · 仅保留实体指针与元数据指纹</text><text x="900" y="420" font-size="15" fill="#475569">D1原件压缩沉淀归档（零删除 · 压低检索噪声）</text>
+<path d="M1098 443 V488 Q1098 498 1088 498 H566 Q556 498 556 488 V428" stroke="#25876C" stroke-width="3" stroke-dasharray="9 5" fill="none" marker-end="url(#open-v-green)"/><rect x="600" y="476" width="458" height="32" rx="6" fill="white"/><text x="829" y="497" font-size="15.5" font-weight="700" text-anchor="middle" fill="#25876C">冷热唤醒 Reheat：新信号命中历史实体 → 携原版D1回升热存</text>
+  </g>
+</svg>

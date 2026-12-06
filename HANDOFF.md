@@ -1,58 +1,76 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新于 2026-12-06。
+> 最后更新：**2026-12-07 03:35（CST）**（云端分支 `cloud/20261206-report-polish`）
 
 ## 1. 当前首要目标与硬截止时间
 
 - **当前第一优先级**：完成华中科技大学《软件工程》课程最终交付（详见 [swe-report/delivery-and-grading.md](swe-report/delivery-and-grading.md)）：
   - **纸质版**：每组 1 份，**双面打印**，各班学委收齐后于 **2026-12-07 15:00 前**送至新大楼 3042（去之前先给老师发信息）。
-  - **电子版**：组长于 **2026-12-07 前**发到老师邮箱（注意核实原通知邮箱，转贴中 `盲se_2014@sina.com` 首字疑为复制错误），打包内容为：**电子报告（Word/PDF）+ 能基本正常运行的系统代码（推荐 `demo/`）+ 简明安装运行说明**，文件夹按「选题名称+组长姓名」命名。
+  - **电子版**：组长于 **2026-12-07 前**发到老师邮箱（注意核实原通知邮箱，转贴中 `盲se_2014@sina.com` 首字疑为复制错误），打包内容为：**电子报告（Word/PDF）+ 能基本正常运行的系统代码（推荐 `demo/` 与根目录 `orbi-run`）+ 简明安装运行说明**，文件夹按「选题名称+组长姓名」命名。
 - **交完作业后的下一步**：对公开仓库（GitHub + Gitee）中的报告封面进行脱敏，然后回到主工程 `app/` 继续推进研究闭环。
 
 ## 2. 团队项目报告各章进度（`swe-report/Orbisarium团队项目报告.md`）
 
 | 章节 | 当前状态 | 说明与待办 |
 | --- | --- | --- |
-| **第 1 章　项目背景与计划** | **已定稿（锁定不动）** | 1.1–1.6，8 图（图 1-1 至 1-8）+ 表 1-1（32 项任务）。 |
-| **第 2 章　需求分析与使用体验** | **已补强（初轮完成）** | 保留 2.1–2.5 值班工程师场景与 5 图；新增 **2.6 需求模型**（表 2-2 核心用例 `UC-01`~`UC-08` + 表 2-3 `课程-R01`~`R08` 需求追踪矩阵）。可按需在 Cloud 做行文微调。 |
-| **第 3 章　系统设计（35% 最高权重）** | **已大幅补强（初轮完成）** | 保留 3.1–3.6 全部 7 图及承接正文；新增 **3.1.2 核心模块职责表（表 3-1）**、**3.2.2 SQLite 核心表字典与 ER 关系（表 3-3）**、**3.3.1 四段确定性核心算法与状态机**、**3.4.1 安全边界/失败关闭预算账本与异常降级表（表 3-4）**、**3.5.1 核心 HTTP 接口契约清单（表 3-6）**。全部核对自 `app/` 与 `demo/` 真实源码。 |
-| **第 4 章　核心实现与验证（30%）** | **已补强（初轮完成）** | 新增代码目录映射（表 4-1）、四项关键机制实现说明、2026-12-06 实跑自动化测试汇总（表 4-3：`demo` 18/18、`app` 核心 78/78 全部通过）、四项真实缺陷修复记录（表 4-4）及离线 `demo/` 评阅安装步骤。 |
-| **第 5 章　用户验收与反馈（5%）** | **已结构化（待真实外部试用）** | 保留 5.1–5.2 独立试用与反例盲测方案；新增表 5-1 区分「已完成本机内部走查及 3 项改进」与「待开展外部盲测」。严禁编造反馈；若交课前有同学实测可直接补充真实记录。 |
-| **第 6 章　成员体会与结项依据** | **待 3 位队友补写个人体会** | 已补齐 6.1 团队总结与 6.2 蒙志侨个人体会；**李思远、李嘉、王博文** 留有明确待补标记。 |
-| **附录　关键实现与图像来源** | **已完成** | 补齐 4 段真实核心边界代码节选（同事务版本锁、UTF-16 批注核验、双文幂等摘录、课程隔离中间件）+ 完整图像来源许可 + 64 条参考资料。 |
+| **第 1 章　项目背景与计划** | **已定稿（§1.1 首段改写为科技新闻领衔）** | 改写 `§1.1` 开篇为模型评测/推理框架领先、财报与算力投入后置（去掉 `央行` 与生硬过渡）；清理 `§1.3` 标点多余空格；同步 `§1.7` 一键运行表述。8 图 + 2 表。 |
+| **第 2 章　需求分析与使用体验** | **已完成（逻辑与语气润色完毕）** | 保留值班工程师场景与全部 6 图 + 4 表；修正 `§2.2` 口语表述（`用嘴回复`→`以纯文本回复`）与 `§2.4` 评价措辞（`落后版本形态`→`原型形态`），正文零加粗。 |
+| **第 3 章　系统设计（35% 最高权重）** | **已完成（跨章一致性已对齐）** | 共 **13 图 + 8 表**：消除 `§3.5` 与 `§4.4` 关于外部运行时核验的状态滞后，统一 `§3.2`/`§3.2.3` 的 FTS5 表述，平滑 `§3.2.4` 图谱演进措辞并消除多处 `顺着`/`需要XX的是` 机械重复。 |
+| **第 4 章　核心实现与验证（30%）** | **已同步 `6f22141` 与 `orbi-run` 实测** | 1 图 + 5 表；同步 `§4.1`、`表 4-1`（补列 `agent_runtime.py`/`agent_tools.py`/`kernel_scoring.py` 与零 Node.js 启动入口）及 `§4.2.1`（V1/V2 换版防污染与五维热冷原型）。 |
+| **第 5 章　用户验收、反馈与全文总结** | **已同步 `§5.4` 总结（待真实外部试用）** | 保留 5.1–5.3 与表 5-1（零编造外部反馈），对齐 **§5.4 全文总结与演进展望**与第 4 章实测基线。 |
+| **第 6 章　团队分工与体会** | **已完成（团队统一体会）** | **§6.1 表 6-1** 按王博文、蒙志侨、李思远、李嘉排序，成员姓名仅出现在第 1 列；**§6.2 体会**为团队统一体会。 |
+| **附录　关键实现与图像来源** | **已完成（标准学术论文 `[1]` 引用）** | 4 段核心边界代码（配 `kate` 浅色高亮卡片）+ 附录 B（统一 `[64]` 上标）+ **71 条实证参考资料**（半角 `[1]`~`[71]` 全部正文引用无悬空）。 |
 
-## 3. 尚未完成的收口动作（按顺序）
+## 3. 最近一次云端接力记录（`cloud/20261206-report-polish`）
 
-1. **[Cloud 或本机均可]** 通读第 2–6 章，按个人口吻细调措辞；收集并填入 **李思远、李嘉、王博文** 的个人体会（§6.2）与学号。
-2. **[仅本机 Mac]** 若正文有新增修改，重新执行矢量插图与 DOCX 重建：
+- **最新一轮（12-07 凌晨 · 全文逻辑润色 + 封面学号组名补全 + 学术论文 `[1]` 引用规范化）**：
+  1. 重写 `§1.1` 首段为科技新闻开篇（实验室新模型评测 + 开源社区推理框架在先，科技公司财报与算力投入在后，去掉 `央行` 及生硬的“等到真正想弄清…”）；
+  2. 完成全篇 1–6 章逻辑与行文审查，修正跨章滞后（`§1.7`、`§3.5`、`§4.1`/`表 4-1`、`§4.2.1`、`§5.4` 与 `main` `6f22141` 及 `orbi-run` 实测完全一致），统一 `§3.2`/`§3.2.3` FTS5 措辞，消除口语词（`用嘴回复`、`落后版本形态`）、标点多余空格与多处 `顺着`/`需要XX的是` 重复过渡；
+  3. 补全 `swe-report/build-tools/生成校样.py` 封面字段（保持原有封面顺序 **蒙志侨 → 李思远 → 李嘉 → 王博文** 不变）：组名 **`智能软件研究小组`**、蒙志侨 `U202312140`、李思远 `U202410035`、李嘉 `U202414631`、王博文 `U202414609`，默认日期更新为 `2026年12月7日`；
+  4. 按标准学术论文格式（GB/T 7714 / IEEE，确认学校模板无特殊要求）将正文中宽全角 `〔1〕` 全面切换为紧凑半角 `Times New Roman` 上标 **`[1]`**（黑色无下划线、保留 PDF 内部点击跳转），并将 71 条 `参考资料` 升级为 `[1] ...` 10.5pt 悬挂缩进统一排布（修复旧版超链接文字未套用字号与颜色的问题）。
+- **代码 / Demo / 报告一致性核对备忘（回本机处理）**：
+  1. `demo/README.md` 第 18 行仍留有旧路径 `cd implementation/orbisarium-reader`（应改为 `cd demo`）；
+  2. `origin/main` 与 PR #18（`cloud/20261206-reading-graph-composer`，OPEN）中的 `orbi-run` 局部图谱 `EntityGraphCanvas.tsx` 默认 `showExploratory`/`exploratory = true`（便于演示展示橙色虚线假设边，可勾选关闭），而主工程统一阅读界面 `GraphModal.tsx` 默认隐藏假设边；PR #18 图谱与分屏 Ion 按钮仍有少量英文文案，合并前可按需微调；
+  3. 封面 `专业班级` 当前为 `数据科学2401班、2402班`，因蒙志侨学号为 `U202312140`，导出前请在 WPS 核对班级字段是否准确。
+
+## 4. 尚未完成的收口动作（回本机后按顺序）
+
+1. **[本机 Mac · 合并代码与云端报告分支]** 先审阅/合并 PR #18（如需，并顺手将 `demo/README.md` L18 改为 `cd demo`），再将 `cloud/20261206-report-polish` 合入 `main`（以云端分支的报告、排版脚本、`README.md` 与 `HANDOFF.md` 为准）：
+   ```bash
+   git fetch origin
+   git checkout main && git pull --ff-only origin main
+   git merge --no-commit origin/cloud/20261206-report-polish || true
+   git checkout origin/cloud/20261206-report-polish -- \
+     swe-report/Orbisarium团队项目报告.md \
+     swe-report/build-tools/生成校样.py \
+     swe-report/build-tools/检查PDF版面.py \
+     README.md HANDOFF.md
+   git add swe-report/Orbisarium团队项目报告.md swe-report/build-tools/ README.md HANDOFF.md
+   git commit -m "merge: integrate polished report, cover IDs, paper [1] citations, and clean README into main"
+   ```
+2. **[仅本机 Mac]** 终稿定版后，重新执行矢量插图与 DOCX 重建（`生成印刷插图.py` 将自动处理全部 **24 幅** `team-*.svg` 转曲；封面组名与四位学号已写入 `生成校样.py`）：
    ```bash
    PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3
    OUT_VEC=$(mktemp -d) && OUT_DOC=$(mktemp -d)
    $PY -B swe-report/build-tools/生成印刷插图.py swe-report "$OUT_VEC"
    $PY -B swe-report/build-tools/生成校样.py --source swe-report/Orbisarium团队项目报告.md --team-wps --date 2026年12月7日 --office-vectors "$OUT_VEC" --outdir "$OUT_DOC"
    ```
-3. **[仅本机 Mac · WPS]** 用 WPS 打开最新 `Orbisarium团队项目报告.docx`，补填三位组员学号 → 执行「更新整个目录」→ 导出最终核版 PDF → 逐页检查封面、目录页码、图题同页、表格分页与双面打印效果。
-4. **[仅本机 Mac]** 在 `demo/` 中执行一次干净安装与 `npm --prefix webui run build:course` + `course_preview` 实启复验，然后将最终 Word/PDF、`demo/`（不含 `.venv`/`node_modules`/`.runtime`）与简明安装说明整理进 `submission/Orbisarium：主动研究伙伴+蒙志侨/`。
-5. **[本机收工后 · 交课后]** 把公开仓 `swe-report/` 里的 DOCX/PDF 替换为脱敏封面并推送。
+3. **[仅本机 Mac · WPS]** 用 WPS 打开最新 `Orbisarium团队项目报告.docx`，核对封面（特别是 `专业班级`、组名与四位学号）→ 右键目录执行 **「更新整个目录」**（防止空目录！）→ 导出核版 PDF → 运行 `$PY swe-report/build-tools/检查PDF版面.py <PDF路径>` 3 秒扫描大空白页与异常页，微调后再导出最终双面打印 PDF。
+4. **[仅本机 Mac]** 在干净环境中复验启动入口（`orbi-run` 与 `demo/`），将最终 Word/PDF、可运行系统代码（不含 `.venv`/`node_modules`/`.runtime`/`.env.local`）与简明安装说明整理进 `submission/Orbisarium：主动研究伙伴+蒙志侨/`。
+5. **[本机收工后 · 交课后]** 把公开仓 `swe-report/` 里的 DOCX/PDF 替换为脱敏封面并推送至 GitHub 与 Gitee。
 
-## 4. 已验证的测试与环境基线（2026-12-06）
-
-阅读台交互更新在 `cloud/20261206-reading-graph-composer`。从仓库根目录运行 `./orbi-run`，在 Library → 关系图谱拖动节点，点击实体后的引文可跳回保存版本。阅读文章时打开 Ion 可以拖动分隔线，输入框支持 `@` 提及资料、`/` 选择操作。详细范围记录在[当前能力](app/docs/context/current-progress.md#current-state)。
+## 5. 已验证的测试与环境基线（2026-12-06）
 
 - `demo/tests/test_course_preview.py`（11）+ `demo/tests/test_workbench_reading_loop.py`（7）：**18 passed**
-- `app/tests/test_agent_runtime.py`（6）+ `app/tests/test_workbench_reading_loop.py`（7）+ `app/tests/test_reading_note_tool.py`（9）+ `app/tests/test_reading_stream_agent.py`（43）+ `app/tests/test_research_application.py`（19）：**84 passed**
-- **单命令工作台 + 可插拔 OpenAI Agents API 骨架已实测跑通**：
-  - 核心模块：`app/src/getinfo/workbench/agent_runtime.py`（`AgentRuntime`、`LocalExcerptRuntime`、`OpenAIAgentsApiRuntime`、`verify_citations`、`InvestigationService`）、`investigation_routes.py`、`demo_ui.html`、`app/scripts/run_orbisarium_demo.py`。
-  - 无 Key 默认离线运行 `LocalExcerptRuntime`（`modelUsed=false`）；配置受限权限 `.env.local`（绝不入库）后可显式勾选外发至 OpenAI Agents API（`OpenAI-Beta: agents=v1`，`environment={"type":"none"}`）。
-  - **真实联调验收（2026-12-06 21:09）**：通过本机代理 `127.0.0.1:7892` 调用保存的 `Research Evidence Verifier`（`agent_6b155abf9a3c81919034802ebefa502f`，`gpt-6.2-sol`）核查 Azure Cobalt 200 + OpenAI 值班案例：HTTP 201 完成、**5/5 条本地引文全部通过 `CitationVerifier` 逐字核验（0 幻觉）**、远端会话自动删除（`remoteSessionDeleted=true`）、草稿落盘 SQLite、消耗 `15,447 input (14,461 cached) / 1,694 output`。
-- 报告正文 20 张配图全部存在、0 缺失；`生成印刷插图.py` 16/16 SVG 矢量转曲通过；`生成校样.py --team-wps --office-vectors` 生成真实封面 DOCX 通过。
+- `app/` 阅读流与运行时 5 组 `pytest` 套件（含最新 `orbi-run` / `OpenAIAgentsApiRuntime` 闭环，`main` 提交 `779c13c`）：**87 passed**；`1440×900` 浏览器端到端验收 `http://127.0.0.1:5262/` 控制台与网络 0 报错
+- 报告正文 **28 张配图**全部存在、0 缺失（含 **24 幅** `team-*.svg` 可编辑矢量源与对应 PNG）；回本机合入 `main` 后执行 `生成印刷插图.py`、`生成校样.py` 与 WPS 最终导出。
 
-## 5. 双仓同步命令速查（本机）
+## 6. 双仓同步命令速查（本机）
 
 ```bash
-# 1. 拉取云端更新（若通勤时在 Cloud 改过）
-git fetch origin && git pull --rebase origin main
+# 1. 拉取并合并云端分支（见第 4 节第 1 步）
+git fetch origin && git checkout main && git pull --ff-only origin main
 
 # 2. 推送 GitHub main
 git push origin main
