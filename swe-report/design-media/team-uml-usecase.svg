@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1044" height="780" viewBox="0 0 1044 780" role="img" aria-labelledby="figure-title figure-description">
+  <rect id="white-background" x="0" y="0" width="1044" height="780" fill="#FFFFFF"/>
+  <title id="figure-title">Orbisarium 研究工作台 UML 用例图</title>
+  <desc id="figure-description">依据报告 §2.6 表 2-3。本机读者参与阅读、批注、双文摘录、局部图、手动刷新及两项目标用例。换版复核在批注与同版续读中按条件触发。UC-02 与 UC-04 包含版本与出处锁定。UC-03 与 UC-08 包含分层授权与预算校验。公开来源供手动刷新，可选模型提供方参与经授权的调查，可选云托管属于未来扩展。实线椭圆表示已实现能力，虚线椭圆与虚线云端框均标注目标。</desc>
+  <defs>
+    <marker id="open-v" markerWidth="15" markerHeight="15" refX="12" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2.3 2.4 L 12 7.5 L 2.3 12.6" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g id="system-boundary">
+    <rect x="153" y="25" width="670" height="729" rx="11" fill="#FFFFFF" stroke="#8361BC" stroke-width="2.5"/>
+    <text x="177" y="60" font-size="27" font-weight="700" fill="#111111" text-anchor="start" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">Orbisarium 研究工作台</text>
+  </g>
+  <g id="actor-associations">
+    <g id="reader-uc-06" data-edge="true" data-source="actor-reader" data-target="uc-06">
+      <path d="M 93 401 H 108 L 183 115 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-01" data-edge="true" data-source="actor-reader" data-target="uc-01">
+      <path d="M 93 401 H 108 L 183 210 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-02" data-edge="true" data-source="actor-reader" data-target="uc-02">
+      <path d="M 93 401 H 108 L 183 305 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-04" data-edge="true" data-source="actor-reader" data-target="uc-04">
+      <path d="M 93 401 H 108 L 183 400 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-05" data-edge="true" data-source="actor-reader" data-target="uc-05">
+      <path d="M 93 401 H 108 L 183 495 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-03" data-edge="true" data-source="actor-reader" data-target="uc-03">
+      <path d="M 93 401 H 108 L 183 590 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-08" data-edge="true" data-source="actor-reader" data-target="uc-08">
+      <path d="M 93 401 H 108 L 183 699 H 199" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="reader-uc-07" data-edge="true" data-source="actor-reader" data-target="uc-07">
+      <path d="M 93 401 H 108 L 183 162 H 553 L 609.1 190" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="source-uc-06" data-edge="true" data-source="uc-06" data-target="actor-public-sources">
+      <path d="M 489 115 H 906" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="provider-uc-03" data-edge="true" data-source="uc-03" data-target="actor-model">
+      <path d="M 466.4 570.7 H 541 L 667 502 H 906" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="cloud-uc-08" data-edge="true" data-source="uc-08" data-target="actor-cloud">
+      <path d="M 489 699 H 787 L 816 678 H 906" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+    </g>
+  </g>
+  <g id="use-case-dependencies">
+    <g id="change-extends-reading" data-edge="true" data-source="uc-07" data-target="uc-02">
+      <path d="M 591 210 H 548 V 292 H 481.7" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6.5 5.5" marker-end="url(#open-v)"/>
+      <rect x="465.0" y="266" width="80" height="20" rx="4" fill="#FFFFFF"/>
+      <text x="505" y="282" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">«extend»</text>
+    </g>
+    <g id="reading-includes-lock" data-edge="true" data-source="uc-02" data-target="version-lock">
+      <path d="M 489 305 H 544 L 602.8 333.6" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6.5 5.5" marker-end="url(#open-v)"/>
+      <rect x="480.0" y="323" width="84" height="20" rx="4" fill="#FFFFFF"/>
+      <text x="522" y="339" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">«include»</text>
+    </g>
+    <g id="excerpt-includes-lock" data-edge="true" data-source="uc-04" data-target="version-lock">
+      <path d="M 489 400 H 544 L 602.8 371.4" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6.5 5.5" marker-end="url(#open-v)"/>
+      <rect x="491.0" y="411" width="84" height="20" rx="4" fill="#FFFFFF"/>
+      <text x="533" y="427" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">«include»</text>
+    </g>
+    <g id="investigation-includes-gate" data-edge="true" data-source="uc-03" data-target="authorization-gate">
+      <path d="M 466.4 609.3 H 538 L 602.2 626.9" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6.5 5.5" marker-end="url(#open-v)"/>
+      <rect x="497.0" y="585" width="84" height="20" rx="4" fill="#FFFFFF"/>
+      <text x="539" y="601" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">«include»</text>
+    </g>
+    <g id="orchestration-includes-gate" data-edge="true" data-source="uc-08" data-target="authorization-gate">
+      <path d="M 466.4 679.7 H 538 L 602.2 663.1" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6.5 5.5" marker-end="url(#open-v)"/>
+      <rect x="484.0" y="647" width="84" height="20" rx="4" fill="#FFFFFF"/>
+      <text x="526" y="663" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">«include»</text>
+    </g>
+  </g>
+  <g id="use-cases">
+    <g id="uc-06" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="344" cy="115" rx="145" ry="36" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.6" data-node-frame="true"/>
+      <text x="344" y="109" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-06</text>
+      <text x="344" y="130" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">手动刷新与诊断</text>
+    </g>
+    <g id="uc-01" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="344" cy="210" rx="145" ry="36" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.6" data-node-frame="true"/>
+      <text x="344" y="204" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-01</text>
+      <text x="344" y="225" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">阅读并查证</text>
+    </g>
+    <g id="uc-02" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="344" cy="305" rx="145" ry="36" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.6" data-node-frame="true"/>
+      <text x="344" y="299" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-02</text>
+      <text x="344" y="320" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">批注与同版续读</text>
+    </g>
+    <g id="uc-04" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="344" cy="400" rx="145" ry="36" fill="#D8EEFF" stroke="#387FC1" stroke-width="2.6" data-node-frame="true"/>
+      <text x="344" y="394" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-04</text>
+      <text x="344" y="415" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">双文摘录与回跳</text>
+    </g>
+    <g id="uc-05" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="344" cy="495" rx="145" ry="36" fill="#EBE1FF" stroke="#8361BC" stroke-width="2.6" data-node-frame="true"/>
+      <text x="344" y="489" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-05</text>
+      <text x="344" y="510" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">对象目录与局部关系图</text>
+    </g>
+    <g id="uc-03" data-node="true" data-shape="ellipse" data-status="target">
+      <ellipse cx="344" cy="590" rx="145" ry="36" fill="#FFE4C4" stroke="#C07428" stroke-width="2.6" stroke-dasharray="9 6" data-node-frame="true"/>
+      <text x="344" y="584" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-03 · 目标</text>
+      <text x="344" y="605" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">跨源调查与机会候选</text>
+    </g>
+    <g id="uc-08" data-node="true" data-shape="ellipse" data-status="target">
+      <ellipse cx="344" cy="699" rx="145" ry="36" fill="#FFE4C4" stroke="#C07428" stroke-width="2.6" stroke-dasharray="9 6" data-node-frame="true"/>
+      <text x="344" y="693" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-08 · 目标</text>
+      <text x="344" y="714" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">原生总控Agent与受控执行</text>
+    </g>
+    <g id="uc-07" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="698" cy="210" rx="107" ry="36" fill="#FFE4E6" stroke="#BE123C" stroke-width="2.6" data-node-frame="true"/>
+      <text x="698" y="204" font-size="17" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;Geist Mono&quot;, &quot;SF Mono&quot;, &quot;Noto Sans Mono CJK SC&quot;, monospace">UC-07</text>
+      <text x="698" y="225" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">换版复核与拦截</text>
+    </g>
+    <g id="version-lock" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="698" cy="352.5" rx="108" ry="34" fill="#ECFBF5" stroke="#25876C" stroke-width="2.6" data-node-frame="true"/>
+      <text x="698" y="359.5" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">版本与出处锁定</text>
+    </g>
+    <g id="authorization-gate" data-node="true" data-shape="ellipse" data-status="implemented">
+      <ellipse cx="698" cy="645" rx="108" ry="34" fill="#FFF6EB" stroke="#C07428" stroke-width="2.6" data-node-frame="true"/>
+      <text x="698" y="652" font-size="20" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">分层授权与预算校验</text>
+    </g>
+  </g>
+  <g id="actors">
+    <g id="actor-reader" data-node="true" data-shape="actor">
+      <g id="actor-reader-figure">
+        <circle cx="73" cy="379" r="9.5" fill="#D8EEFF" stroke="#111111" stroke-width="2.6"/>
+        <path d="M 73 389 V 412 M 53 401 H 93 M 73 412 L 59 430 M 73 412 L 87 430" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="65" y="455" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">本机读者</text>
+    </g>
+    <g id="actor-public-sources" data-node="true" data-shape="actor">
+      <g id="actor-public-sources-figure">
+        <circle cx="926" cy="93" r="9.5" fill="#CBF4E4" stroke="#111111" stroke-width="2.6"/>
+        <path d="M 926 103 V 126 M 906 115 H 946 M 926 126 L 912 144 M 926 126 L 940 144" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="926" y="169" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">外部公开信息源</text>
+      <text x="926" y="192" font-size="16" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">官网 / 论文 / RSS</text>
+    </g>
+    <g id="actor-model" data-node="true" data-shape="actor">
+      <g id="actor-model-figure">
+        <circle cx="926" cy="480" r="9.5" fill="#FFE4C4" stroke="#111111" stroke-width="2.6"/>
+        <path d="M 926 490 V 513 M 906 502 H 946 M 926 513 L 912 531 M 926 513 L 940 531" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="926" y="556" font-size="21" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">可选模型提供方</text>
+      <text x="926" y="579" font-size="16" font-weight="500" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">Ollama / 外部 API</text>
+    </g>
+    <g id="actor-cloud" data-node="true" data-shape="actor">
+      <rect x="837" y="614" width="182" height="134" rx="10" fill="#FFF6EB" stroke="#C07428" stroke-width="2.15" stroke-dasharray="8 6" data-node-frame="true"/>
+      <path d="M 838 678 H 906" fill="none" stroke="#111111" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+      <g id="actor-cloud-figure">
+        <circle cx="926" cy="656" r="9.5" fill="#FFE4C4" stroke="#111111" stroke-width="2.6"/>
+        <path d="M 926 666 V 689 M 906 678 H 946 M 926 689 L 912 707 M 926 689 L 940 707" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="926" y="731" font-size="19.5" font-weight="700" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" data-node-label="true">可选云端托管环境</text>
+      <text x="926" y="638" font-size="16" font-weight="600" fill="#111111" text-anchor="middle" font-family="&quot;LXGW WenKai&quot;, &quot;Kaiti SC&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">目标</text>
+    </g>
+  </g>
+</svg>
