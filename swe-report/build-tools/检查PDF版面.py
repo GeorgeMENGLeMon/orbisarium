@@ -20,11 +20,13 @@ def main() -> None:
     ap.add_argument("--gap-cm", type=float, default=5.5, help="触发大空白告警的页底留白阈值(cm)")
     ap.add_argument("--render-dir", type=Path, default=None, help="可选：把告警页渲染为PNG保存至此目录")
     ap.add_argument("--json", type=Path, help="输出逐页净空、下一章起页标记及告警，供不同校样比较")
+    ap.add_argument("--strict", action="store_true", help="发现空白页或非章末、非卷末的异常净空时返回非零退出码")
     args = ap.parse_args()
 
     doc = pymupdf.open(args.pdf)
     print(f"PDF: {args.pdf.name} | 总页数: {len(doc)}")
     flagged: list[tuple[int, str]] = []
+    unexpected = []
     pages = []
     chapters = {page: title for level, title, page in doc.get_toc() if level == 1}
     if args.render_dir:
@@ -63,6 +65,8 @@ def main() -> None:
                       "下一页章标题": chapters.get(idx + 1), "卷末": idx == len(doc),
                       "告警": reasons})
         if reasons:
+            if (idx + 1 not in chapters and idx != len(doc)) or (text_chars < 40 and not imgs):
+                unexpected.append(idx)
             preview = body_lines[0] if body_lines else "(无正文)"
             msg = f"P{idx:02d} | {'; '.join(reasons)} | 首行: {preview}"
             flagged.append((idx, msg))
@@ -75,8 +79,11 @@ def main() -> None:
         print("全部页面未发现空白目录或超过阈值的大留白。")
     else:
         print(f"共标记 {len(flagged)} 页供WPS核查（含章末自然留白页，请结合是否章末判断）。")
+    print(f"异常空白页与非章末、非卷末的净空告警：{len(unexpected)} 页 {unexpected}")
     if args.json:
         args.json.write_text(json.dumps(pages, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.strict and unexpected:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

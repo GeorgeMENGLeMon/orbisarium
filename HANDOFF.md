@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-07 06:15（CST）**（已将 PR #19 第二轮出版稿与全文人味行文精修统一合入 `main`，报告封面与实测日期统一为 **2026年12月6日**）
+> 最后更新：**2026-12-07**。交付分支为 `cloud/20261207-course-submission-final`，报告正式封面日期为 **2026年12月6日**。
 
 ## 1. 当前首要目标与硬截止时间
 
@@ -30,16 +30,18 @@
 
 ## 4. 终审与交课收口
 
+交付分支 `cloud/20261207-course-submission-final` 以 `main@681b258` 为基线，纳入 PR #21 的 Windows UTF-8 启动修复。正式稿共 91 页，67 个单行题注、91 个页眉、40 个目录条目及 74 条参考资料均已核验。[全 91 页逐页视觉终审结论表](swe-report/全91页逐页视觉终审结论表.md)
+
 ```bash
 python swe-report/build-tools/生成校样.py --source swe-report/Orbisarium团队项目报告.md --team-wps --date 2026年12月6日 --outdir proof --preview-pdf
-python swe-report/build-tools/检查图表编排.py --source swe-report/Orbisarium团队项目报告.md --pdf proof/Orbisarium团队项目报告.pdf --docx proof/Orbisarium团队项目报告.docx
-python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报告.pdf
+python swe-report/build-tools/检查图表编排.py --source swe-report/Orbisarium团队项目报告.md --pdf proof/Orbisarium团队项目报告.pdf --docx proof/Orbisarium团队项目报告.docx --team-print
+python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报告.pdf --gap-cm 5.5 --strict
+python3 submission/build_submission.py /tmp/orbisarium-delivery
 ```
 
-1. **[云端 · 终审完成]** 已基于 `main@cb0f6a5` 逐页核对 92 页。参考[全 92 页逐页视觉终审结论表](swe-report/全92页逐页视觉终审结论表.md)查看补图、续表、净空、目录及回归结果。终审分支为 `cloud/20261207-final-print-audit`。
-2. **[本机 Mac · WPS 最终核版与双面打印]** 拉取最新 `origin/main`，用 WPS 打开 `swe-report/Orbisarium团队项目报告.docx` → 核对封面日期 **`2026年12月6日`**、组名与四位学号 → 右键目录 **「更新整个目录」** → 导出最终双面打印 PDF；
-3. **[本机 Mac · 组装交付包与同步 Gitee]** 整理 `submission/Orbisarium：主动研究伙伴+蒙志侨/`（最新 `.docx` + `.pdf` + 干净源码 `app/`、`demo/`、`orbi-run`、`启动 Orbisarium.command/.bat` + `README.md`，剔除 `.venv`/`node_modules`/`.runtime`/`.env.local`），核实老师原通知邮箱后发送；同步推至 Gitee `main`。
-4. **[交课后]** 把公开仓 `swe-report/` 里的 DOCX/PDF 替换为脱敏封面并推送。
+邮件包在独立空目录解压后完成两套应用的冷启动验收。主阅读台的六条浏览器路线通过，独立课程版的收藏和批注可跨重启恢复，受限 POST 返回 403。两套后端分别通过 93 和 91 项。完整包及独立打印件由上述打包命令生成。[交付清单和构建说明](submission/README.md)
+
+打印使用已核对的 PDF。封面单面、背面留白，从 PDF 第 2 页起长边双面。邮件收件地址请组长对照教师原始通知确认。
 
 ## 5. 当前统一 `main` 测试与报告基线
 
@@ -54,8 +56,8 @@ python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报
 ```bash
 # 1. 拉取并合并云端分支（见第 4 节第 1 步）
 git fetch origin
-   git switch cloud/20261207-architecture-print-review
-   git pull --ff-only origin cloud/20261207-architecture-print-review
+   git switch cloud/20261207-course-submission-final
+   git pull --ff-only origin cloud/20261207-course-submission-final
 
 # 2. 推送 GitHub main
 git push origin main

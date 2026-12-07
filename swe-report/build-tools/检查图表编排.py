@@ -94,6 +94,68 @@ def normalized(text):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
 
 
+def inspect_team_proof(source_path, pdf_path, captions):
+    """Check the Chinese course template against the actual glyph runs in its print PDF."""
+    import pymupdf
+    expected = {normalized(c): c.split("　")[0] for c in captions}
+    caption_pages, fonts, sizes, header_offsets, title_offsets = {}, set(), set(), [], []
+    errors = []
+    counts = Counter(c[0] for c in captions)
+    if counts != {"图": 46, "表": 21}:
+        errors.append(f"交课定稿应为46图、21表，实际为 {dict(counts)}")
+    occurrences = []
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+    with pymupdf.open(pdf_path) as pdf:
+        appendix = next((p for level, title, p in pdf.get_toc()
+                         if level == 1 and title.startswith("附录")), None)
+        if appendix is None:
+            errors.append("未找到附录书签")
+            appendix = len(pdf) + 1
+        for n, page in enumerate(pdf, 1):
+            headers, body = [], []
+            for block in page.get_text("dict", flags=flags)["blocks"]:
+                for line in block.get("lines", []):
+                    spans = [s for s in line["spans"] if s["text"].strip()]
+                    value = normalized("".join(s["text"] for s in spans))
+                    x0, y0, x1, _ = line["bbox"]
+                    offset = abs((x0 + x1 - page.rect.width) / 2)
+                    faces = {s["font"] for s in spans}
+                    if y0 < 65 and value == "华中科技大学计算机科学与技术学院软工项目报告":
+                        headers.append(offset)
+                        if faces != {"NotoSerifCJKsc-Regular"} or offset > 1:
+                            errors.append(f"P{n} 页眉：{faces}，偏移 {offset:.3f} pt")
+                    if n < appendix and 65 <= y0 < page.rect.height - 65:
+                        body.append(value)
+                        if value in expected:
+                            tag = expected[value]
+                            caption_pages[tag] = n
+                            title_offsets.append(offset)
+                            fonts.update(faces)
+                            points = {s["size"] for s in spans}
+                            sizes.update(points)
+                            if faces != {"NotoSansCJKsc-Bold", "LiberationSerif-Bold"} or points != {12}:
+                                errors.append(f"P{n} {tag}：{faces}，{points} pt")
+            if len(headers) != 1:
+                errors.append(f"P{n} 匹配到 {len(headers)} 个页眉")
+            header_offsets.extend(headers)
+            occurrences.extend((m[0], n) for m in re.finditer("如下[图表]所示", "".join(body)))
+
+    # Link each generic reference to the next numbered exhibit of the requested kind in the source.
+    body_source = source_path.read_text(encoding="utf-8").split("# 附录", 1)[0]
+    targets = []
+    for match in re.finditer("如下([图表])所示", body_source):
+        target = re.search(r"^(?:Table: )?(" + match[1] + r"\d+-\d+)　", body_source[match.end():], re.M)
+        targets.append((match[0], target[1] if target else ""))
+    if len(targets) != len(occurrences):
+        errors.append(f"源稿 {len(targets)} 个指示语，逐页匹配 {len(occurrences)} 个")
+    for (phrase, target), (rendered, n) in zip(targets, occurrences):
+        if phrase != rendered or caption_pages.get(target) != n:
+            errors.append(f"P{n} {rendered} 对应 {target}（P{caption_pages.get(target)}）")
+    print(f"题注 {len(title_offsets)} 个，{sorted(fonts)}，{sorted(sizes)} pt，最大中心偏差 {max(title_offsets, default=0):.3f} pt")
+    print(f"页眉 {len(header_offsets)} 个，最大中心偏差 {max(header_offsets, default=0):.3f} pt；核对图表指示语 {len(targets)} 处")
+    return {"交课字体页眉及指示语异常": errors}
+
+
 def inspect_pdf(path, captions):
     import pymupdf
     expected = {normalized(c): c for c in captions}
@@ -167,7 +229,10 @@ def main():
     parser.add_argument("--pdf", type=Path)
     parser.add_argument("--docx", type=Path, help="与PDF一并提供，逐项目录核对实际印刷页码")
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--team-print", action="store_true", help="额外核对交课 PDF 指定字体、页眉及跨页图表指示语")
     args = parser.parse_args()
+    if args.team_print and not args.pdf:
+        parser.error("--team-print 需要同时提供 --pdf")
     if args.docx and not args.pdf:
         parser.error("--docx 需要同时提供 --pdf")
     captions, result = inspect_source(args.source)
@@ -175,11 +240,13 @@ def main():
         result.update(inspect_pdf(args.pdf, captions))
     if args.docx:
         result.update(inspect_contents(args.docx, args.pdf))
+    if args.team_print:
+        result.update(inspect_team_proof(args.source, args.pdf, captions))
     for key, value in result.items():
         print(f"{key}：{len(value)}")
     if args.json:
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    errors = ("节尾图表", "间距不足", "源文件异常", "未唯一单行排出", "字号居中异常", "图与题脱离", "目录页码异常")
+    errors = ("节尾图表", "间距不足", "源文件异常", "未唯一单行排出", "字号居中异常", "图与题脱离", "目录页码异常", "交课字体页眉及指示语异常")
     return int(any(result.get(k) for k in errors))
 
 

@@ -330,7 +330,7 @@ def build_code_card(code_paras, tok_styles):
         borders.append(elem(loc, val="single" if sz else "nil", sz=sz, color=col))
     tblPr.append(borders)
     cellMar = elem("tblCellMar")
-    for side, val in (("top", 100), ("bottom", 100), ("left", 160), ("right", 120)):
+    for side, val in (("top", 20), ("bottom", 20), ("left", 120), ("right", 80)):
         cellMar.append(elem(side, w=val, type="dxa"))
     tblPr.append(cellMar)
     tbl.append(tblPr)
@@ -356,7 +356,7 @@ def build_code_card(code_paras, tok_styles):
             if old is not None:
                 ppr.remove(old)
         ppr.append(elem("ind", left=0, firstLine=0))
-        ppr.append(elem("spacing", before=0, after=0, line=283, lineRule="auto"))
+        ppr.append(elem("spacing", before=0, after=0, line=196, lineRule="exact"))
         spacing(ppr)
         for r in cp.iter(qn("w:r")):
             rpr = r.find(qn("w:rPr"))
@@ -489,11 +489,13 @@ def column_widths(table):
     data=[[c.text for c in row.cells] for row in table.rows]
     # Targeted widths for key 3-column tables to prevent single-character orphan wraps.
     fixed_3col = {
-        "用例编号与名称": (4.45, 5.95, 4.20),
-        "需求编号与类别": (4.45, 5.65, 4.50),
-        "模块域": (2.75, 5.45, 6.40),
+        "用例编号与名称": (5.26, 5.54, 3.80),
+        "需求编号与类别": (4.86, 5.44, 4.30),
+        "模块域": (3.55, 5.00, 6.05),
         "所属核心表": (3.65, 6.45, 4.50),
         "谁交给谁": (4.15, 5.40, 5.05),
+        "用例编号与对应模块": (5.65, 4.45, 4.50),
+        "缺陷现象": (3.70, 4.45, 6.45),
     }
     if len(data[0])==3 and data[0][0].strip() in fixed_3col:
         return [Cm(x) for x in fixed_3col[data[0][0].strip()]]
@@ -687,6 +689,7 @@ with TemporaryDirectory() as tmp:
     pending_code=[]
     first=True
     in_refs=False
+    in_code_appendix=False
 
     def flush_code():
         if not pending_code:
@@ -742,6 +745,7 @@ with TemporaryDirectory() as tmp:
             end.addprevious(copy)
             p=doc.paragraphs[-1]
             if name.startswith("Heading") and name[7:].isdigit():
+                in_code_appendix = p.text.startswith("附录A")
                 lvl=int(name[7:])
                 p.style=get_style("Heading "+str(lvl))
                 if p.text.strip()=="参考资料":
@@ -809,7 +813,7 @@ with TemporaryDirectory() as tmp:
                     p.paragraph_format.left_indent=Pt(24)
                     p.paragraph_format.first_line_indent=Pt(-24)
                     p.paragraph_format.line_spacing=1.25
-                    p.paragraph_format.space_after=Pt(2)
+                    p.paragraph_format.space_after=Pt(1.5)
                     p.alignment=WD_ALIGN_PARAGRAPH.LEFT
                     for r_el in copy.iter(qn("w:r")):
                         rpr=r_el.find(qn("w:rPr"))
@@ -825,6 +829,14 @@ with TemporaryDirectory() as tmp:
                         set_prop(rpr,"sz",val=21)
                         set_prop(rpr,"szCs",val=21)
                         set_prop(rpr,"u",val="none")
+                if in_code_appendix and num_pr is not None:
+                    p.paragraph_format.line_spacing=Pt(13)
+                    p.paragraph_format.space_before=Pt(0)
+                    p.paragraph_format.space_after=Pt(1)
+                    p.paragraph_format.first_line_indent=Pt(-12)
+                    p.paragraph_format.left_indent=Pt(12)
+                    for run in p.runs:
+                        run.font.size = Pt(10)
                 # An unbroken identifier or a series of type names can stretch a
                 # justified Chinese line into widely separated characters.
                 long_latin = r"[A-Za-z0-9_./:{}-]{24,}|(?:[A-Za-z_][A-Za-z0-9_]*、){3}"
@@ -839,7 +851,7 @@ for t in doc.tables:
     if t._tbl in code_tables:
         following=t._tbl.getnext()
         if following is not None and following.tag==qn("w:p"):
-            Paragraph(following,doc._body).paragraph_format.space_before=Pt(8)
+            Paragraph(following,doc._body).paragraph_format.space_before=Pt(3)
         continue
     following=t._tbl.getnext()
     if following is not None and following.tag==qn("w:p"):

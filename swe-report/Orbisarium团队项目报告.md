@@ -32,7 +32,7 @@ Transformer刚出现时，往哪条路投入算力，也不是一道已有答案
 
 今天请AI围绕一个题目列出十个问题、十种设想，再给其中一种写出能跑的原型，一个下午就可能看到结果。可如果十种设想都押在同一个错误前提上，实现得越快，人也可能越晚才停下来问：这件事值得做吗？代码容易得到，点子本身也容易得到。珍贵的是有人看出了别人还没说清的问题，并想出一种办法，能让现实告诉自己究竟想对了没有。
 
-早在生成式AI出现以前，Mac开发者Dan Wood就遇到过这个区别。他参与开发的Watson让用户不必逐个访问网站，就能查询电影场次、航班等信息。产品做出来了，需求也是真的。2002年，苹果把相近的查询能力装进随系统提供的Sherlock 3。Wood后来回忆，消息传来时，他一度考虑停止开发Watson<sup>[55](#ref-55)</sup><sup>[56](#ref-56)</sup>。用户仍要查航班，却少了一个专门安装另一款软件的理由。假如今天让AI再快十倍写完那些查询窗口，改变的是开发耗时，不是用户为什么还要选它。
+早在生成式AI出现以前，Mac开发者Dan Wood就遇到过这个区别。他参与开发的Watson让用户不必逐个访问网站，就能查询电影场次、航班等信息。产品做出来了，需求也是真的。2002年，苹果把相近的查询能力装进随系统提供的Sherlock 3。Wood回忆，消息传来时，他一度考虑停止开发Watson<sup>[55](#ref-55)</sup><sup>[56](#ref-56)</sup>。用户仍要查航班，却少了一个专门安装另一款软件的理由。假如今天让AI再快十倍写完那些查询窗口，改变的是开发耗时，不是用户为什么还要选它。
 
 芯片设计里有一个方向相反的例子。Google的工程师手头有一段用于矩阵乘法的电路，它已经被反复优化过。他们没有把“替我设计一颗更好的芯片”交给模型，而是圈出这段电路：如果计算结果必须保持正确，内部是否还有多余的位可以去掉？2025年，DeepMind报告，AlphaEvolve改写了描述这段电路的代码；方案经过硬件正确性验证，被纳入后续一代TPU的设计<sup>[57](#ref-57)</sup>。这里只改了芯片的一部分，改动却值得认真验证：一旦采用，同一段电路会在大量矩阵运算中反复使用。工程师的眼光在于找到了这样一个位置，改对有分量，改错也有办法识别。
 
@@ -181,7 +181,7 @@ Orbisarium面向的目标用户是持续跟踪前沿技术、产业动态或跨�
 
 图2-2　新材料怎样把读者带回一个旧问题
 
-回到原文核查之后，闭环才算真正转起来：读者依据新条件修订旧问题，把“还要找什么证据”写得更具体，从而抬高下一轮对照的准度。在这一过程中，点开查证、暂且搁置以及指出两份材料并不相干，传达的是三种截然不同的用户意图，后续反馈机制也应分别记录。类似的细分需求在既有科研与阅读工具社区里早已反复出现：Zotero用户一直希望在同一视图里分清“已收录”与“已细读”<sup>[18](#ref-18)</sup><sup>[19](#ref-19)</sup>，FreshRSS用户困扰于跨订阅源重复读到同一篇报道<sup>[20](#ref-20)</sup>，arXiv读者则专门寻找跨学科交叉收录的论文<sup>[21](#ref-21)</sup>；公开的论文推荐案例同样提醒我们，系统推对了什么与漏掉了什么必须分开检验<sup>[22](#ref-22)</sup><sup>[23](#ref-23)</sup>。把重复投递归并到同一出处，绝不意味着抹掉从另一学科或渠道发现这份材料的线索入口。
+回到原文核查之后，闭环才算真正转起来：读者依据新条件修订旧问题，把“还要找什么证据”写得更具体，从而抬高下一轮对照的准度。在这一过程中，点开查证、暂且搁置以及指出两份材料并不相干，传达的是三种截然不同的用户意图，后续反馈机制也应分别记录。类似的细分需求在既有科研与阅读工具社区里早已反复出现：Zotero用户一直希望在同一视图里分清“已收录”与“已细读”<sup>[18](#ref-18)</sup><sup>[19](#ref-19)</sup>，FreshRSS用户困扰于跨订阅源重复看到同篇报道<sup>[20](#ref-20)</sup>，arXiv读者则专门寻找跨学科交叉收录的论文<sup>[21](#ref-21)</sup>；公开的论文推荐案例同样提醒我们，系统推对了什么与漏掉了什么必须分开检验<sup>[22](#ref-22)</sup><sup>[23](#ref-23)</sup>。把重复投递归并到同一出处，绝不意味着抹掉从另一学科或渠道发现这份材料的线索入口。
 
 ### 2.1.1　从一条性能消息到单点问题的深入研究
 
@@ -217,7 +217,7 @@ Table: 表2-1　检验工具提速是否缩短整次处置
 
 ### 2.1.3　跨源信息聚合与潜藏时代机遇的主动发现
 
-把单点深挖与多源多视角观察拉长到几个月乃至几年的时间维度，许多研究者与创业者心底最深层的诉求便浮现出来：在行业共识尚未形成之前，识别出潜藏的时代机遇。回看第1.1节与第1.3节的案例就能体会，真正足以改变格局的结构性机会极少直接写在某一条爆款标题里：2006年亚马逊推出按需计费的S3与EC2时，眼前的卖点只是小网站省下预购服务器的成本，直到多年后与AI大模型的弹性训练、推理需求汇合，才成长为整个智能时代的算力基础设施<sup>[11](#ref-11)</sup><sup>[12](#ref-12)</sup>；乳腺筛查的临床运营空白，也是在影像医学、美国密度告知法规、瑞典成本模拟与长期随访试验四路线索彼此照亮后才显现出来<sup>[45](#ref-45)</sup><sup>[46](#ref-46)</sup><sup>[47](#ref-47)</sup><sup>[61](#ref-61)</sup>。单篇阅读看到的往往是孤立的点，只有把跨领域、跨时间的碎片消息按实体、机制与约束条件持续聚合，那些正在暗处成型的交汇点才会被提前捕捉。
+把单点深挖与多源多视角观察拉长到几个月乃至几年的时间维度，许多研究者与创业者心底最深层的诉求便浮现出来：在行业共识尚未形成之前，识别出潜藏的时代机遇。回看第1.1节与第1.3节的案例就能体会，足以改变格局的机会极少直接写在某一条爆款标题里：2006年亚马逊推出按需计费的S3与EC2时，眼前的卖点只是小网站省下预购服务器的成本，直到多年后与AI大模型的弹性训练、推理需求汇合，才成长为智能时代的算力基础设施<sup>[11](#ref-11)</sup><sup>[12](#ref-12)</sup>；乳腺筛查的临床运营空白，也是在影像医学、美国密度告知法规、瑞典成本模拟与长期随访试验四路线索彼此照亮后才显现出来<sup>[45](#ref-45)</sup><sup>[46](#ref-46)</sup><sup>[47](#ref-47)</sup><sup>[61](#ref-61)</sup>。单篇阅读看到的往往是孤立的点，只有把跨领域、跨时间的碎片消息按实体、机制与约束条件持续聚合，那些正在暗处成型的交汇点才会被提前捕捉。
 
 顺着这一思路，我们并不追求每天替用户硬造一堆宏大的“风口预测”，而是希望依托长期积累的实体目录、不可变原文库与个人研究记录，通过三条有据可查的聚合路径主动发现并提出潜藏机遇：
 
@@ -457,7 +457,7 @@ Table: 表3-1　系统核心模块职责、代码位置与实现状态
 
 ### 3.1.4　核心领域与服务类设计
 
-按一次调查使用的数据来看，系统分别要回答三个问题：原文取自哪个版本、读者在这个版本上留下了什么，以及助手当次获准处理哪些材料。如下图所示，核心类按原文版本库、阅读与状态内核、可插拔运行时划分职责。
+按一次调查使用的数据来看，系统分别要回答三个问题：原文取自哪个版本、读者在这个版本上留下了什么，以及助手当次获准处理哪些材料。如图3-6所示，核心类按原文版本库、阅读与状态内核、可插拔运行时划分职责。
 
 D1原文版本库由`source_documents/repository.py`和`versioning.py`实现。`SourceDocumentRepository`（持有`object_root: Path`）对外提供`store_capture()`与`get_original()`持久化接口，创建并检索只增不改的快照对象`DocumentVersion`（包含派生属性`version_id`、`document_id`、`content_sha256`与`version_number`）；每份`DocumentVersion`以强组合（`1`对`0..*`）拥有对应的清洗表示`CleanRepresentation`（绑定`id`、`cleaner_version`与`representation_sha256`）及段落坐标`PassageAnchor`（绑定`version_id`、`block_index`与`start_offset`/`end_offset`），构成只增不改的原文对象树。
 
@@ -509,7 +509,7 @@ Table: 表3-2　同一份资料支持的三种查询
 
 图3-8　核心SQLite数据模型ER与索引
 
-以一条关系边为例，证据事件和网址都允许为空。查到边只能证明系统保存了这层联系；读者要回到出处，还须检查该行是否留下可定位的证据。批注则多一道核对：服务要把保存时的版本和正文指纹与现版比较，才能决定这段文字继续高亮，还是进入旧版待复核集合。如下表所示，我们将两条查找路径及各自依赖的约束列在一起。
+以一条关系边为例，证据事件和网址都允许为空。查到边只能证明系统保存了这层联系；读者要回到出处，还须检查该行是否留下可定位的证据。批注则多一道核对：服务要把保存时的版本和正文指纹与现版比较，才能决定这段文字继续高亮，还是进入旧版待复核集合。如表3-3所示，我们将两条查找路径及各自依赖的约束列在一起。
 
 Table: 表3-3　核心SQLite数据表结构与约束设计
 
@@ -550,11 +550,13 @@ Table: 表3-4　核心表关键字段与类型定义
 
 抽象的数据流与表结构究竟怎样承载真实世界里的跨领域线索？把第1章2026年11月英伟达股价波动的真实材料（黄仁勋离任与复职公告、Nebius新泽西机房延期股东信、CoreWeave利息费用财报）沿着系统四个处理阶段逐列展开，就能清楚看见每一步抽象操作对应的记录结构，如图3-9所示（其中的版本号和关系边为案例示意）。
 
+四个阶段可以用同一案例贯穿。采集阶段分别取得离任公告、股东信与财报，保留各自的网址和指纹；D1阶段另行归档复职公告，不覆盖离任公告。同一篇原文日后修订，才在该文档名下追加版本。阅读与图谱阶段，批注以UTF-16坐标绑定示例版本，已核实的人事变动和仍待审阅的机房交付假设分别表达。
+
 ![图3-9　抽象数据流与英伟达案例落库对照](design-media/team-dataflow-concrete.png)
 
 图3-9　抽象数据流与英伟达案例落库对照
 
-四个阶段可以用同一案例贯穿。采集阶段分别取得离任公告、股东信与财报，保留各自的网址和指纹；D1阶段另行归档复职公告，不覆盖离任公告。同一篇原文日后修订，才在该文档名下追加版本。阅读与图谱阶段，批注以UTF-16坐标绑定示例版本，已核实的人事变动和仍待审阅的机房交付假设分别表达。研究阶段，D2先记录人事初判，再追加结合利率和交付条件的修订。撤去一条证据时，读者可沿引文检查哪些推断也需撤回。
+研究阶段，D2先记录人事初判，再追加结合利率和交付条件的修订。撤去一条证据时，读者可沿引文检查哪些推断也需撤回。
 
 ### 3.2.4　Library实体档案与局部关系图可视化设计
 
@@ -979,23 +981,20 @@ Table: 表6-1　项目团队成员分工与协作职责
 
 ## 附录A　核心边界关键代码节选
 
-以下四段关键代码节选自本仓库核心边界实现，保留了完整的版本校验、选区核对与安全拦截分支；为适配A4版心宽度，个别较长的SQL调用、条件表达式与列表推导按原有语义做了分行排印（第四段依次节选同一文件中的目录隔离检查与请求边界中间件，省略中间装配代码）。
-
-1. 同事务阅读位置版本检查（`app/src/getinfo/workbench/store.py`，`WorkbenchStore.set_state`）<sup>[39](#ref-39)</sup>。写事务开始后先读出当前版本；只有包含滚动位置`position`时才强制比对版本一致，不符则拒绝写入，避免旧页延迟上报污染新版，同时不影响收藏与已读状态。
+1. 阅读位置只写回原版本（`WorkbenchStore.set_state`）
 
 ```python
 with self.connection() as conn:
     conn.execute("BEGIN IMMEDIATE")
-    row = conn.execute(
-        "SELECT version_id FROM wb_items WHERE id=?", (event_id,)
-    ).fetchone()
+    row = conn.execute("SELECT version_id FROM wb_items WHERE id=?",
+                       (event_id,)).fetchone()
     if row is None:
         raise KeyError(event_id)
     if "position" in patch and patch.get("versionId") != row[0]:
         raise ValueError("reading position version mismatch")
 ```
 
-2. UTF-16码元批注选区校验与双阶段版本锁（`app/src/getinfo/workbench/store.py`，`WorkbenchStore.create_annotation`）。服务端按浏览器`Range`语义将段落编码为`utf-16-le`切片解码，拒绝越界、拆分代理对及摘录失配，并在写事务内再次核对当前版本未变。
+2. UTF-16选区与写入版本双重核对（`WorkbenchStore.create_annotation`）
 
 ```python
 utf16 = block.encode("utf-16-le")
@@ -1010,65 +1009,63 @@ if selected != payload["quoteText"]:
 now = utc_now()
 with self.connection() as conn:
     conn.execute("BEGIN IMMEDIATE")
-    current = conn.execute(
-        "SELECT version_id FROM wb_items WHERE id=?", (event_id,)
-    ).fetchone()
+    current = conn.execute("SELECT version_id FROM wb_items WHERE id=?",
+                           (event_id,)).fetchone()
     if not current or current[0] != item["versionId"]:
         raise ValueError("annotation version changed during save")
 ```
 
-3. 双文唯一段落摘录与请求幂等检查（`app/src/getinfo/workbench/reading_note_tool.py`，`create_note`）。按`request_id`查重：同选材幂等返回原文档，换选材返409；新请求须先校验两份显式选中的不同版本，再显式标记`modelUsed=False`落库。
+3. 按请求号复用同一份资料笺（`reading_note_tool.create_note`）
 
 ```python
 with stream.store.connection() as db:
     db.execute("BEGIN IMMEDIATE")
     existing = db.execute(
         "SELECT document FROM wb_stream_note WHERE request_id=?",
-        (str(request.requestId),),
-    ).fetchone()
+        (str(request.requestId),)).fetchone()
     if existing:
         note = json.loads(existing[0])
-        if [
-            (e["itemId"], e["versionId"]) for e in note["excerpts"]
-        ] != [(r.itemId, r.versionId) for r in refs]:
+        if ([(e["itemId"], e["versionId"]) for e in note["excerpts"]]
+                != [(r.itemId, r.versionId) for r in refs]):
             raise HTTPException(
-                409, "Request ID already used for a different selection"
-            )
+                409, "Request ID already used for a different selection")
         return note
 ```
 
-4. 课程离线版私有目录保护与能力拦截（`demo/src/course_preview.py`，`create_course_app`）。启动期拒绝指向私有主应用目录，运行期对API的POST请求仅放行批注创建；阅读状态仍可通过PATCH更新。以下两段分属目录初始化与路由中间件，省略中间代码。
+4. 私有目录隔离与课程接口访问限制（`course_preview.create_course_app`）
 
 ```python
 private_root = (Path.home() / ".local/share/getinformation").resolve()
 if root.is_relative_to(private_root):
     raise ValueError(
-        "Course state must stay outside the private product runtime"
-    )
+        "Course state must stay outside the private product runtime")
 
 @app.middleware("http")
 async def course_boundary(request, call_next):
     path = request.url.path.rstrip("/")
     allowed_annotation = bool(
-        re.fullmatch(r"/api/v1/workbench/events/[^/]+/annotations", path)
-    )
-    if (request.method == "POST"
-            and path.startswith("/api/")
+        re.fullmatch(r"/api/v1/workbench/events/[^/]+/annotations", path))
+    if (request.method == "POST" and path.startswith("/api/")
             and not allowed_annotation):
         return JSONResponse(
-            {"error": {
-                "code": "course_capability_disabled",
-                "message": "Course preview: live acquisition and "
-                           "native execution are disabled.",
-            }},
-            status_code=403,
-        )
+            {"error": {"code": "course_capability_disabled",
+                       "message": "Course preview: live acquisition and "
+                                  "native execution are disabled."}},
+            status_code=403)
     return await call_next(request)
 ```
 
+前两段节选自 `app/src/getinfo/workbench/store.py`<sup>[39](#ref-39)</sup>。阅读位置可能在滚动后延迟送达。第一段在写事务内读取当前版本，仅对带 `position` 的更新核对版本，因此旧页面不能改写新版本的位置，单独更新收藏或已读状态仍然有效。
+
+第二段先按浏览器 `Range` 的 UTF-16 码元坐标切出原句。下标越界、拆开代理对或者选区文字与引文不符都会中止保存。通过这一步后，服务还要在写事务内再次读取版本，防止核对完原句、尚未写入时来源发生变化。
+
+第三段来自同目录的 `reading_note_tool.py`。工具先按 `request_id` 查找既有资料笺，相同选材可取回原记录，更换选材则返回 HTTP 409。新请求另行核对两份显式选中的不同版本，生成资料笺时写入 `modelUsed=False`。
+
+第四段依次节选 `demo/src/course_preview.py` 的目录检查与中间件，略去两者之间的装配代码。服务拒绝在主应用私有目录初始化状态；运行时只允许向批注接口提交 POST 请求，阅读状态仍可通过 PATCH 更新。
+
 ## 附录B　图像来源与许可说明
 
-《图1-1　英伟达股价异动与多方归因链（2026年11月）》、《图3-9　抽象数据流与英伟达案例落库对照》取材于第1章注明日期与出处的行情、人事公告和公司材料。两图所用黄仁勋肖像摄于2024年，摄影Peter Dasilva，© European Union，取自Wikimedia Commons<sup>[40](#ref-40)</sup>。按CC BY 4.0许可裁切、缩放<sup>[41](#ref-41)</sup>。数据呈现与案例落库路径由团队绘制。
+《图1-1　英伟达股价异动与多方归因链（2026年11月）》、《图3-9　抽象数据流与英伟达案例落库对照》取材于第1章注明日期与出处的行情、人事公告和公司材料。两图所用黄仁勋肖像摄于2024年，摄影Peter Dasilva，© European Union，取自Wikimedia Commons<sup>[40](#ref-40)</sup>。依CC BY 4.0裁切、缩放<sup>[41](#ref-41)</sup>。数据呈现与案例落库路径由团队绘制。
 
 《图1-4　双层信息飞轮：随访如何改写旧判断》中的乳腺影像裁自Salim等论文原图2a，按CC BY 4.0许可裁切、缩放<sup>[41](#ref-41)</sup>。统计示意依据论文公开结果重绘。《图1-5　Palantir官方架构：对象连接数据与行动》采用Palantir官方Ontology分层原图，保留图内标记，版权归原权利人<sup>[64](#ref-64)</sup>。《图2-12　注意力机制计算吞吐率基准对比》取自Dao论文图4(a)的矢量原图<sup>[26](#ref-26)</sup>。五项图例排成两行，露出1k序列的柱顶数值。实验代码与BSD三条款许可见原仓库<sup>[42](#ref-42)</sup><sup>[43](#ref-43)</sup>。
 

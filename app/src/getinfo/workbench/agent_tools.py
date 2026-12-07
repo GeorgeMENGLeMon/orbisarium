@@ -1,6 +1,6 @@
 """Controlled Agent Tool Registry, Pre-Execution Harness & Fail-Closed Budget Ledger.
 
-Directly implements the Kernel / Harness separation described in Report §3.3 (Fig 3-9),
+Directly implements the Kernel / Harness separation described in Report §3.3 (Fig 3-11),
 §3.4.1 (fail-closed single-row budget ledger), and §3.5 (version-bound tool receipts):
   - Every tool call passes through deterministic whitelist & exact-version checks.
   - Paid external calls pass through a single-row SQLite fail-closed budget ledger
