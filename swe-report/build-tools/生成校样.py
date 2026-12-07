@@ -109,6 +109,8 @@ def figcap(p):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.keep_with_next = False
     p.paragraph_format.keep_together = True
+    for r in p.runs:
+        face(r, HEI, 12, True)
 
 
 doc = Document(TEMPLATE)
@@ -222,10 +224,10 @@ for level in (1,2,3):
     s.paragraph_format.line_spacing=Pt(22) if args.team_wps else 1.5
     if args.team_wps:
         spacing(s._element.get_or_add_pPr())
-for name,east,pt in [("Course Caption",HEI,12),("Course Table",SONG,10.5)]:
+for name,east,pt,is_bold in [("Course Caption",HEI,12,True),("Course Table",SONG,10.5,False)]:
     s=get_style(name)
     s.base_style=normal
-    face(s,east,pt)
+    face(s,east,pt,is_bold)
     f=s.paragraph_format
     f.first_line_indent=Pt(0)
     f.space_before=Pt(4)
@@ -237,7 +239,7 @@ if args.team_wps:
     # Preserve the task sheet as supplied by the school, not an editorial preface.
     template=Document(TEMPLATE)
     for i in range(32,43):
-        content=template.paragraphs[i].text
+        content=template.paragraphs[i].text.replace("掌软件工程","掌握软件工程")
         if i in (32,36):
             heading=doc.add_paragraph()
             heading.paragraph_format.space_before=Pt(8)
@@ -485,6 +487,16 @@ def merge_numbering(target, imported):
 def column_widths(table):
     """Fit the 14.6 cm grid to identifier length and average cell content in each column."""
     data=[[c.text for c in row.cells] for row in table.rows]
+    # Targeted widths for key 3-column tables to prevent single-character orphan wraps.
+    fixed_3col = {
+        "用例编号与名称": (4.45, 5.95, 4.20),
+        "需求编号与类别": (4.45, 5.65, 4.50),
+        "模块域": (2.75, 5.45, 6.40),
+        "所属核心表": (3.65, 6.45, 4.50),
+        "谁交给谁": (4.15, 5.40, 5.05),
+    }
+    if len(data[0])==3 and data[0][0].strip() in fixed_3col:
+        return [Cm(x) for x in fixed_3col[data[0][0].strip()]]
     weights=[]
     for column in zip(*data):
         longest=max((len(t) for text in column for t in re.findall(r"[A-Za-z0-9_./:{}-]+",text)),default=0)
@@ -501,6 +513,7 @@ def column_widths(table):
 def linux_print_copy(source, target):
     """Use installed, named CJK faces in the temporary PDF input only."""
     fonts={"SimSun":"Noto Serif CJK SC","宋体":"Noto Serif CJK SC",
+           "华文中宋":"Noto Serif CJK SC","STZhongsong":"Noto Serif CJK SC",
            "SimHei":"Noto Sans CJK SC","黑体":"Noto Sans CJK SC",
            "Times New Roman":"Liberation Serif","Consolas":"Liberation Mono"}
     with zipfile.ZipFile(source) as src, zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as dst:
@@ -885,7 +898,19 @@ for rs in doc._element.xpath('//w:rPr/w:rStyle[@w:val="VerbatimChar"]'):
     set_prop(rp,"sz",val=21)
     set_prop(rp,"szCs",val=21)
     set_prop(rp,"color",val="1E293B")
+# Clear Normal's 24pt first-line indent from headers so every page header sits truly centered.
+for st in doc.styles:
+    if st.type == WD_STYLE_TYPE.PARAGRAPH and (st.style_id == "8" or st.name.lower() == "header"):
+        st.paragraph_format.first_line_indent = Pt(0)
+        st.paragraph_format.left_indent = Pt(0)
+        st.paragraph_format.right_indent = Pt(0)
+        st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
 for i,sec in enumerate(doc.sections):
+    for hp in sec.header.paragraphs:
+        hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        hp.paragraph_format.first_line_indent = Pt(0)
+        hp.paragraph_format.left_indent = Pt(0)
+        hp.paragraph_format.right_indent = Pt(0)
     sec.footer.is_linked_to_previous=False
     foot=sec.footer
     for node in list(foot._element): foot._element.remove(node)
