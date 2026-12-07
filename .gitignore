@@ -29,9 +29,3 @@ auth.json
 ._*
 *.swp
 ~$*.docx
-
-# Local-only assembled submission bundles (keep checklist README)
-submission/*
-!submission/README.md
-!submission/build_submission.py
-!submission/guides/

@@ -1,71 +1,40 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-07**。交付分支为 `cloud/20261207-course-submission-final`，报告正式封面日期为 **2026年12月6日**。
+> 最后更新：**2026-12-07**（课程交付完成，主仓全面回归 Orbisarium 产品研发）。
 
-## 1. 当前首要目标与硬截止时间
+## 1. 当前阶段与里程碑
 
-- **当前第一优先级**：完成华中科技大学《软件工程》课程最终交付（详见 [swe-report/delivery-and-grading.md](swe-report/delivery-and-grading.md)）：
-  - **纸质版**：每组 1 份，**双面打印**，各班学委收齐后于 **2026-12-07 15:00 前**送至新大楼 3042（去之前先给老师发信息）。
-  - **电子版**：组长于 **2026-12-07 前**发到老师邮箱（注意核实原通知邮箱，转贴中 `盲se_2014@sina.com` 首字疑为复制错误），打包内容为：**电子报告（Word/PDF）+ 能基本正常运行的系统代码（推荐 `demo/` 与根目录 `orbi-run`）+ 简明安装运行说明**，文件夹按「选题名称+组长姓名」命名。
-- **交完作业后的下一步**：对公开仓库（GitHub + Gitee）中的报告封面进行脱敏，然后回到主工程 `app/` 继续推进研究闭环。
+- **已完成（冻结归档）**：华中科技大学《软件工程》（2026）课程项目交付已全部完成。
+  - GitHub 冻结交课标签：**`swe-2026-submission`**（基于终版 `5e4b3be`，公开报告封面学号已脱敏）；
+  - Gitee 课程归档仓（`hust-software-engineering-2026`）：已同步冻结于 **`be0991c`**（0 密钥、封面脱敏，评阅期保持不动）；
+  - 本机未脱敏完整个人原档：保存于 `~/Resources/hust-software-engineering/final-submission-2026/`。
+- **当前主线（回归产品本身）**：`main` 已移除课程专属目录（`swe-report/`、`demo/`、`submission/`、`MANIFEST.json`），聚焦 `app/` 主工程与 `Orbisarium.md` 的真实个人研究闭环演进。
 
-## 2. 团队项目报告各章进度（`swe-report/Orbisarium团队项目报告.md`）
+## 2. 当前产品工程基线（`app/`）
 
-| 章节 | 当前状态 | 说明与待办 |
-| --- | --- | --- |
-| **第 1 章　项目背景与计划** | **已定稿（8 图、2 表）** | `§1.1` 保留 Skills/Harness/Loop 开篇与 2026 年 11 月英伟达案例；`§1.6` 消除 `表1-1`/`图1-8` 连排并补足收束段。 |
-| **第 2 章　需求分析与使用体验** | **已精修（13 图、4 表）** | 含品牌时间轴（图2-7）、端云托管流（图2-8）、最新阅读与分屏 Ion 实屏（图2-9、2-10）及研究飞轮（图2-11）；已去除免责腔并转为自然「我们」口吻。 |
-| **第 3 章　系统设计** | **已精修（18 图、8 表）** | 设置实屏为图3-3；会话校验、前缀结构、预算预占与边缘检索均配独立矢量图；去除行内标签式括号与冗余重复句。 |
-| **第 4 章　核心实现与验证** | **已精修（6 图、5 表）** | 消除审计日志残留腔，`§4.4` 与 `图4-6` 统一为 `Apple M2 本机环境` + `2026年12月6日` 核心套件回归（18 / 93 / 70）。 |
-| **第 5 章　用户验收与反馈** | **已精修（1 图、1 表）** | `图5-1` 为两轮独立试用与撤证方案；重写 `§5.4` 为温润有力的团队总结。 |
-| **第 6 章　团队分工与体会** | **已精修（0 图、1 表）** | **§6.1 表 6-1** 按王博文、蒙志侨、李思远、李嘉排序；**§6.2 体会** 改为真实自然的学生团队口吻。 |
-| **附录　关键实现与图像来源** | **已完成（4 代码卡、74 参考资料）** | `附录B` 逐字对齐 46 幅插图（含品牌 Icon 许可登记），正文 0 加粗、0 蓝链、74/74 引用闭环。 |
+- **前端（`app/webui/`）**：React 19 + TypeScript + Vite，统一阅读工作台与预编译便携阅读流（`app/src/getinfo/workbench/demo_webui/reading-stream.html`），包含多标签原文阅读、UTF-16 版本绑定批注、分屏 Ion（多模型/离线双模式）、一跳可拖动局部实体关系图（`EntityGraphCanvas`）与设置页（换版 V1→V2 演示、五维价值分层与预算状态）。
+- **后端（`app/src/getinfo/`）**：FastAPI + SQLite 三轴存储模型、同源会话鉴权中间件、UTF-16 锚点校验、双文幂等摘录（`modelUsed=false`）、Kernel 五维评分（`kernel_scoring.py`）、受控工具白名单与失败关闭单行预算账本（`agent_tools.py` / `reading_agent_budget.py`）、可选可插拔 `OpenAIAgentsApiRuntime`。
+- **一键自检入口**：`./orbi-run --check`（零密钥离线可运行；本机配置 `app/.env.local` 后自动启用可选 OpenAI Agents API）。
 
-## 3. 最近一次云端合流与精修记录（`main`）
+## 3. 下一阶段产品研发重点（候选项）
 
-1. 已合入 PR #19 全部两轮成果（4 处真实后端 Bug 修复 + 回归测试、15 幅新增/重绘高分图、全部 67 个单行图表题、0 节尾图表、0 连排图表、自动页码目录、Word 原生浅色代码卡）；
-2. 已完成第 2–6 章及附录 A/B 的**全文人味行文精修**（清理过程残留词与机械公文腔，自然融入「我们 / 我们团队」主体感，重绘同步 `图4-6`）；
-3. 已将封面默认日期、校样日期、`图4-6` 与正文实测日期全面统一为 **`2026年12月6日`**，并重新生成与校验最新 `Orbisarium团队项目报告.docx` 与 `.pdf`。
+1. **真实个人资料库与持续采集闭环**：从公开演示样本进一步过渡到日常个人关注源（RSS / 官网公告 / arXiv / GitHub）的稳定抓取、去重、换版追踪与增量观察流。
+2. **跨文研究与判断修订工作流（D1/D2 完整闭环）**：在真实多源案例上打通“保存开放问题 → 新材料到达对照旧问题 → 受控 Ion 核查反例 → 人工审阅修订研究笺并保留旧判断依据链”。
+3. **局部关系图与实体档案深化**：完善多渠道身份归并、缺失渠道显式标注（`missingChannels`）、可审核的 `Candidate` / `Hypothesis` 边流转与跨跳探索。
+4. **独立用户试用与真实场景压测**：基于真实的日常研究任务验证阅读连续性、信息分层唤醒效果与大资料库下的 SQLite / FTS5 查询性能。
 
-## 4. 终审与交课收口
-
-交付分支 `cloud/20261207-course-submission-final` 以 `main@681b258` 为基线，纳入 PR #21 的 Windows UTF-8 启动修复。正式稿共 91 页，67 个单行题注、91 个页眉、40 个目录条目及 74 条参考资料均已核验。[全 91 页逐页视觉终审结论表](swe-report/全91页逐页视觉终审结论表.md)
+## 4. 常用开发命令
 
 ```bash
-python swe-report/build-tools/生成校样.py --source swe-report/Orbisarium团队项目报告.md --team-wps --date 2026年12月6日 --outdir proof --preview-pdf
-python swe-report/build-tools/检查图表编排.py --source swe-report/Orbisarium团队项目报告.md --pdf proof/Orbisarium团队项目报告.pdf --docx proof/Orbisarium团队项目报告.docx --team-print
-python swe-report/build-tools/检查PDF版面.py proof/Orbisarium团队项目报告.pdf --gap-cm 5.5 --strict
-python3 submission/build_submission.py /tmp/orbisarium-delivery
-```
+# 启动便携阅读台（或自检）
+./orbi-run
+./orbi-run --check
 
-邮件包在独立空目录解压后完成两套应用的冷启动验收。主阅读台的六条浏览器路线通过，独立课程版的收藏和批注可跨重启恢复，受限 POST 返回 403。两套后端分别通过 93 和 91 项。完整包及独立打印件由上述打包命令生成。[交付清单和构建说明](submission/README.md)
+# 运行主工程核心后端测试
+app/.venv/bin/python -m pytest app/tests/test_agent_runtime.py app/tests/test_reading_graph_entities.py
 
-打印使用已核对的 PDF。封面单面、背面留白，从 PDF 第 2 页起长边双面。邮件收件地址请组长对照教师原始通知确认。
-
-## 5. 当前统一 `main` 测试与报告基线
-
-- `demo/` 核心后端 2 组：**18 passed**（完整套件 91 passed）
-- `app/` 报告核心 6 组后端（含 `test_agent_runtime.py`、`test_reading_graph_entities.py`）：**93 passed**
-- `app/webui` 阅读流核心 3 组 Vitest：**70 passed**，`tsc --noEmit` 0 错
-- `./orbi-run --check`：`OK | ui=reading-stream | items=7 | graphNodes=11 | libraryCandidates=2`
-- 报告指标：**46 幅图 + 21 张表 + 74 条参考资料**；0 节尾图表、0 连排图表、0 两行图表题、0 正文加粗、0 目录页码错位。
-
-## 6. 双仓同步命令速查（本机）
-
-```bash
-# 1. 拉取并合并云端分支（见第 4 节第 1 步）
-git fetch origin
-   git switch cloud/20261207-course-submission-final
-   git pull --ff-only origin cloud/20261207-course-submission-final
-
-# 2. 推送 GitHub main
-git push origin main
-
-# 3. 将干净工作树无私史同步到 Gitee main
-git checkout gitee-main
-git read-tree --reset -u main
-git commit -m "sync: update clean workspace from main"
-git push gitee gitee-main:main
-git checkout main
+# 前端构建与测试（修改 app/webui 后需同步更新预编译 reading-stream.html）
+npm --prefix app/webui run typecheck
+npm --prefix app/webui test
 ```
