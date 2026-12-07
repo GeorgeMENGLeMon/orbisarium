@@ -11,11 +11,57 @@ export type FocusedBlock = { start: number; end: number } & (
   | { kind: "diagram"; label: string; tree: FocusedDiagramNode }
   | { kind: "textFigure"; captionLine: number }
 );
+export type WorkspaceInfo = {
+  mode: "workspace" | "demo";
+  sourceRoot?: string;
+  overlayRoot?: string;
+  readOnlySource: boolean;
+  totalItems: number;
+  publicItems: number;
+  privateItems: number;
+  sourceAtlasCount: number;
+  sourceAtlasNotesCount: number;
+  presetCount: number;
+};
+export type WorkspacePreset = {
+  id: string;
+  name: string;
+  url: string;
+  enabled: boolean;
+  kind: string;
+  lastReceipt?: {
+    preset_id: string;
+    status: string;
+    checked_at: string;
+    fetched_count: number;
+    skipped_count: number;
+    error_message: string | null;
+  } | null;
+};
+export type WorkspaceRefreshReceipt = {
+  status: "updated" | "unchanged" | "error";
+  checkedAt: string;
+  fetchedCount: number;
+  skippedExistingCount: number;
+  failedCount: number;
+  newItemIds: string[];
+  results: {
+    presetId: string;
+    name: string;
+    status: string;
+    fetched: number;
+    skippedExisting: number;
+    error: string | null;
+  }[];
+};
 export type StreamItem = {
   id: string; versionId: string; kind: "original" | "paper" | "report" | "idea";
   publisher: string; title: string; url: string | null; publishedAt: string | null;
   author: string | null; avatarUrl: string | null; versionLabel?: string;
   sourceOrganizationId?: string;
+  privacyScope?: "public" | "private";
+  origin?: string;
+  sectionsLoaded?: boolean;
   publisherPresentation?: {heroUrl?:string; heroAlt?:string; snapshotUrl?:string};
   focusedMedia?: { versionId: string; sections: Record<string, FocusedBlock[]> };
   sections: {id:string; heading:string; body:string}[]; citations: StreamCitation[];
@@ -118,6 +164,7 @@ export type StreamData = {
   agentModels?: AgentModelOption[];
   defaultAgentModel?: string;
   kernelScores?: KernelScoreReport;
+  workspace?: WorkspaceInfo;
   items: StreamItem[]; state: StreamState;
   graph: {nodes:{id:string; label:string; kind:string; entityType?:"organization"; url?:string; avatarUrl?:string|null}[]; edges:{source:string; target:string; kind:string; label:string; citation:StreamCitation | null}[]};
 };
@@ -127,8 +174,22 @@ export type StreamAction = {
 export async function getStream():Promise<StreamData> {
   return await workbenchApi.detail("workbench/reading-stream") as unknown as StreamData;
 }
-export async function getEntityGraph(): Promise<EntityGraphPayload> {
-  return await workbenchApi.detail("workbench/reading-stream/entity-graph") as unknown as EntityGraphPayload;
+export async function getStreamItem(itemId: string, versionId?: string): Promise<StreamItem> {
+  const qs = versionId ? `?version=${encodeURIComponent(versionId)}` : "";
+  return await workbenchApi.detail(`workbench/reading-stream/items/${encodeURIComponent(itemId)}${qs}`) as unknown as StreamItem;
+}
+export async function getEntityGraph(center?: string): Promise<EntityGraphPayload> {
+  const qs = center ? `?center=${encodeURIComponent(center)}` : "";
+  return await workbenchApi.detail(`workbench/reading-stream/entity-graph${qs}`) as unknown as EntityGraphPayload;
+}
+export async function getWorkspacePresets(): Promise<{ presets: WorkspacePreset[] }> {
+  return await workbenchApi.detail("workbench/reading-stream/sources/presets") as unknown as { presets: WorkspacePreset[] };
+}
+export function refreshWorkspaceSources(presetId?: string, maxArticles = 3): Promise<WorkspaceRefreshReceipt> {
+  return workbenchCommand("/reading-stream/sources/refresh", "POST", {
+    presetId: presetId || null,
+    maxArticles,
+  });
 }
 export async function getToolCatalog(): Promise<ToolCatalogPayload> {
   return await workbenchApi.detail("workbench/reading-stream/tools/catalog") as unknown as ToolCatalogPayload;
@@ -147,6 +208,12 @@ export type LibraryProfile = {
   id: string; name: string; kind: "person" | "organization";
   channels: LibraryChannel[]; activity: LibraryActivity[]; origin: "observatory" | "manual"; checkedOn: string | null;
   refreshFeedUrl?: string;
+  status?: string;
+  autoCapture?: string;
+  why?: string | null;
+  topics?: string[];
+  atlasKind?: string | null;
+  linkedNoteItemId?: string | null;
 };
 export type LibraryRefresh = { status: "updated" | "unchanged"; checkedAt: string; newUrls: string[]; profile: LibraryProfile };
 export type LibraryCatalog = { profiles: LibraryProfile[]; candidates: LibraryProfile[]; replay?: boolean };

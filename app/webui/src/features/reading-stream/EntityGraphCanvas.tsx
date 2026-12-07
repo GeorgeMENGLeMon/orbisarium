@@ -46,9 +46,9 @@ export default function EntityGraphCanvas({initialCenterId, items, profileIds, o
   useEffect(() => {
     let current = true;
     setFailure(false);
-    getEntityGraph().then(data => { if (current) setPayload(data); }, () => { if (current) setFailure(true); });
+    (initialCenterId ? getEntityGraph(initialCenterId) : getEntityGraph()).then(data => { if (current) setPayload(data); }, () => { if (current) setFailure(true); });
     return () => {current = false;};
-  }, [attempt]);
+  }, [attempt, initialCenterId]);
 
   const byId = useMemo(() => new Map(payload?.nodes.map(node => [node.id, node])), [payload]);
   const center = byId.has(centerId) ? centerId : (payload?.defaultCenterId && byId.has(payload.defaultCenterId)

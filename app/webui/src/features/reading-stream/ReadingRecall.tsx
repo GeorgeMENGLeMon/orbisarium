@@ -400,7 +400,9 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
       }
     } catch (error) {
       if (token.signal.aborted) return;
-      if (mode === "openai" && error instanceof Error && "status" in error && (error.status === 503 || error.status === 502)) {
+      if (mode === "openai" && error instanceof Error && "status" in error && error.status === 403 && error.message === "private_source_external_blocked") {
+        setResult({kind:"error",text:"当前材料属于本地私有恢复记录（仅本地），已按隐私边界拦截外发至外部模型 API。可切回 Local 本地模式继续检索或查看目录。"});
+      } else if (mode === "openai" && error instanceof Error && "status" in error && (error.status === 503 || error.status === 502)) {
         if (error.message === "reading_agent_disabled") setAgentDisabled(true);
         else {
           const reasons: Record<string,string> = {

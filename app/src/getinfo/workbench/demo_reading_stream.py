@@ -1172,12 +1172,27 @@ def _record_ion_run(
 
 def _install_portable_agents_api_tools(
     app,
-    stream: PortableReadingStream,
+    stream: Any,
     harness: AgentToolHarness,
     prefix: str,
     runtime: OpenAIAgentsApiRuntime | None,
 ) -> None:
     """Wire Reading Stream's 4 Ion AI endpoints through AgentToolHarness + OpenAIAgentsApiRuntime."""
+
+    def _private_block_response(*items_to_check: dict[str, Any] | None) -> JSONResponse | None:
+        for candidate in items_to_check:
+            if candidate and candidate.get("privacyScope") == "private":
+                return JSONResponse(
+                    {
+                        "detail": "private_source_external_blocked",
+                        "message": (
+                            "当前材料属于本地私有恢复记录（privacy_scope=private），"
+                            "已按隐私边界阻止外发至外部模型 API；仍可离线阅读、划词批注与本地检索。"
+                        ),
+                    },
+                    status_code=403,
+                )
+        return None
 
     def invoke_model(
         *,
@@ -1207,6 +1222,8 @@ def _install_portable_agents_api_tools(
         if runtime is None:
             return JSONResponse({"detail": "reading_agent_disabled"}, status_code=503)
         item = stream.exact_item(request.active) if request.active else None
+        if blocked := _private_block_response(item):
+            return blocked
         candidates: dict[str, ReadingExample] = {}
         document_kind = None
         trace: list[dict[str, Any]] = []
@@ -1362,6 +1379,8 @@ def _install_portable_agents_api_tools(
         if runtime is None:
             return JSONResponse({"detail": "reading_agent_disabled"}, status_code=503)
         item = stream.exact_item(request.active)
+        if blocked := _private_block_response(item):
+            return blocked
         if item["kind"] not in {"original", "paper"}:
             return DemoArticleAnswer(
                 status="insufficient_evidence",
@@ -1487,6 +1506,8 @@ def _install_portable_agents_api_tools(
         (edge,) = edges
         report = stream.by_id[edge["source"]]
         paper = stream.by_id[edge["target"]]
+        if blocked := _private_block_response(report, paper):
+            return blocked
         if report["kind"] != "original" or paper["kind"] != "paper":
             return DemoSynthesisResult(
                 status="no_link",

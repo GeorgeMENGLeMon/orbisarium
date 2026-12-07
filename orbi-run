@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Orbisarium 一键命令行启动入口（macOS / Linux）
-# 用法：./orbi-run [--port 5260] [--proxy http://127.0.0.1:7892] [--no-browser] [--check]
+# 默认自动挂载只读个人工作库（~/.local/share/getinformation/lean-v01/state）+ 旁路状态（~/.local/share/orbisarium/overlay）
+# 用法：./orbi-run [--demo] [--workspace PATH] [--overlay PATH] [--port 5260] [--proxy http://127.0.0.1:7892] [--no-browser] [--check]
 set -euo pipefail
 
 # 解析符号链接，定位仓库根目录（无论从哪个目录执行 orbi-run 都能找到 app/）

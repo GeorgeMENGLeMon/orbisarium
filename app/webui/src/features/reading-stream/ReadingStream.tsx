@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight, Bookmark, BookOpen, ChevronLeft, FileText, GraduationCap, House, Library, Lightbulb, ListTree, Newspaper, PanelLeftClose, PanelLeftOpen, PanelsTopLeft, Settings, Star, X } from "lucide-react";
+import { ArrowUpRight, Bookmark, BookOpen, ChevronLeft, FileText, GraduationCap, House, Library, Lightbulb, ListTree, Lock, Newspaper, PanelLeftClose, PanelLeftOpen, PanelsTopLeft, Search, Settings, Star, X } from "lucide-react";
 import StreamViews, {kindNames, scopeNames, type StreamKind, type StreamScope} from "./StreamViews";
 import { FocusedMedia } from "./FocusedMedia";
 import { EditorialEditor } from "./EditorialEditor";
 import { StreamHighlights } from "./StreamHighlights";
 import { publicSourceUrl, publicationDay } from "../reader/sourceMarkupPolicy";
-import { act, getStream, type ReadingStreamPageRef, type StreamAction, type StreamData, type StreamItem } from "./client";
+import { act, getStream, getStreamItem, type ReadingStreamPageRef, type StreamAction, type StreamData, type StreamItem } from "./client";
 import StreamInspector from "./StreamInspector";
 import StreamLibrary from "./StreamLibrary";
 import { ColleagueMark } from "./ColleagueMark";
@@ -154,6 +154,10 @@ export default function ReadingStream() {
   const [view, setView] = useState<"list" | "reader">(() => fromUrl().id ? "reader" : "list");
   const [filter, setFilter] = useState<StreamScope>("all");
   const [kindFilter, setKindFilter] = useState<StreamKind>("all");
+  const [listQuery, setListQuery] = useState("");
+  const [showPrivate, setShowPrivate] = useState(true);
+  const [loadingBodyId, setLoadingBodyId] = useState<string | null>(null);
+  const loadingItems = useRef(new Set<string>());
   const [tab, setTab] = useState<Tab | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsTrigger = useRef<HTMLButtonElement>(null);
@@ -214,7 +218,22 @@ export default function ReadingStream() {
       try {
         const next = await getStream();
         if (alive && seq === request && revision.current === rev) {
-          setData(next);
+          setData(prev => {
+            if (!prev) return next;
+            const loadedByKey = new Map(
+              prev.items
+                .filter(i => i.sectionsLoaded !== false && i.sections.length > 0)
+                .map(i => [`${i.id}::${i.versionId}`, i.sections]),
+            );
+            return {
+              ...next,
+              items: next.items.map(i => {
+                if (i.sectionsLoaded !== false) return i;
+                const cached = loadedByKey.get(`${i.id}::${i.versionId}`);
+                return cached ? { ...i, sections: cached, sectionsLoaded: true } : i;
+              }),
+            };
+          });
           setSelectedModel(prev => prev ?? next.defaultAgentModel);
           setTarget(prev => {
             if (!prev.id) return { id: next.items.find(i => next.state.revealedIds.includes(i.id))?.id || "" };
@@ -251,7 +270,35 @@ export default function ReadingStream() {
   const onAction = useCallback(async (action: StreamAction) => { await mutate(action); }, [mutate]);
   const send = (action: StreamAction) => { void mutate(action).catch(() => {}); };
 
+  const ensureItemLoaded = useCallback(async (itemId: string, versionId?: string) => {
+    const key = `${itemId}::${versionId ?? ""}`;
+    if (loadingItems.current.has(key)) return;
+    loadingItems.current.add(key);
+    setLoadingBodyId(itemId);
+    try {
+      const full = await getStreamItem(itemId, versionId);
+      setData(prev => prev ? {
+        ...prev,
+        items: prev.items.map(existing =>
+          existing.id === full.id && existing.versionId === full.versionId
+            ? { ...existing, sections: full.sections, citations: full.citations, sectionsLoaded: true }
+            : existing,
+        ),
+      } : prev);
+    } catch {
+      setError("无法载入该版本正文，请重试。");
+    } finally {
+      loadingItems.current.delete(key);
+      setLoadingBodyId(current => current === itemId ? null : current);
+    }
+  }, []);
+
   const item = data?.items.find(i => i.id === target.id && (!target.version || i.versionId === target.version));
+  useEffect(() => {
+    if (item && item.sectionsLoaded === false) {
+      void ensureItemLoaded(item.id, item.versionId);
+    }
+  }, [item, ensureItemLoaded]);
   const active = item && {itemId:item.id,versionId:item.versionId,title:item.title};
   const activeKey = active ? versionKey(active) : "";
   useLayoutEffect(() => {setSourceStage(0);},[activeKey]);
@@ -290,9 +337,10 @@ export default function ReadingStream() {
   const otherOpen = pages.filter(ref => versionKey(ref) !== activeKey);
   const navigate = (id: string, section?: string, version?: string, quote?: string, recalled = false) => {
     const dest = data?.items.find(i => i.id === id && (!version || i.versionId === version));
-    if (!dest || (section && !dest.sections.some(s => s.id === section))) {
+    if (!dest || (section && dest.sectionsLoaded !== false && !dest.sections.some(s => s.id === section))) {
       setError("未找到对应版本或段落。"); return false;
     }
+    if (dest.sectionsLoaded === false) void ensureItemLoaded(dest.id, dest.versionId);
     setLibraryOpen(false);
     if (reader.current && activeKey && !listOnly && !publishedLayout) positions.current.set(activeKey,reader.current.scrollTop);
     const url = new URL(window.location.href);
@@ -391,10 +439,14 @@ export default function ReadingStream() {
       .catch(() => { lastRead.current = ""; });
   }, [item, data, narrow, view, mutate, target.recalled]);
 
+  const isWorkspace = data?.workspace?.mode === "workspace";
+  const listTerms = listQuery.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const revealed = data?.items.filter(i => data.state.revealedIds.includes(i.id)) ?? [];
   const pending = data?.items.filter(i => !data.state.revealedIds.includes(i.id)) ?? [];
   const list = (filter === "saved" ? data?.items.filter(i => data.state.savedIds.includes(i.id)) ?? [] : revealed)
     .filter(i => (filter !== "unread" || !data!.state.readIds.includes(i.id)) && (kindFilter === "all" || i.kind === kindFilter))
+    .filter(i => !isWorkspace || showPrivate || i.privacyScope !== "private")
+    .filter(i => !listTerms.length || listTerms.every(t => `${i.title} ${i.publisher} ${i.author ?? ""}`.toLocaleLowerCase().includes(t)))
     .sort((a,b) => {
       const at = publishedTime(a), bt = publishedTime(b);
       return at === bt ? 0 : bt > at ? 1 : -1;
@@ -492,6 +544,19 @@ export default function ReadingStream() {
       <header className="rs-head rs-feed-head">{listOnly && <BrandMark/>}
         <StreamViews scope={filter} kind={kindFilter} onChange={openList} title={kindFilter === "all" ? (filter === "all" ? "动态" : scopeNames[filter]) : kindNames[kindFilter]}/>
         {!narrow && <Tool label="收起动态" onClick={()=>{setListMotion(true);setListCollapsed(true);}}><PanelLeftClose/></Tool>}</header>
+      {isWorkspace && <div className="rs-list-filter" data-testid="workspace-list-filter">
+        <label className="rs-list-search"><Search size={14} aria-hidden="true" />
+          <input type="search" value={listQuery} onChange={e => setListQuery(e.target.value)}
+            aria-label="筛选个人资料库文章" placeholder={`筛选 ${data?.workspace?.totalItems ?? list.length} 篇标题或来源…`} />
+        </label>
+        <div className="rs-list-filter-bar">
+          <span>显示 {list.length} 篇 · 只读投影</span>
+          {(data?.workspace?.privateItems ?? 0) > 0 && <button type="button" className="rs-list-filter-toggle"
+            aria-pressed={showPrivate} onClick={() => setShowPrivate(v => !v)}>
+            <Lock size={11} aria-hidden="true" />含仅本地 ({data?.workspace?.privateItems})
+          </button>}
+        </div>
+      </div>}
       <ArrivalList pending={filter === "all" && kindFilter === "all" ? pending : null} busy={busy} onReveal={() => mutate({type:"reveal"})}>
         {list.map(i => {
           const day = publicationDay(i.publishedAt);
@@ -503,7 +568,7 @@ export default function ReadingStream() {
                 {!data?.state.readIds.includes(i.id) && <span role="img" className="rs-unread" aria-label="未读" />}</span>
               <span className="rs-row-text"><span className="rs-row-meta"><span className="rs-publisher">{i.publisher}</span>
                 {day ? <time dateTime={i.publishedAt!} title={day}>{day}</time> : <span>日期未提供</span>}</span>
-                <strong>{i.title}</strong><Kind item={i} /></span>
+                <strong>{i.title}</strong><span className="rs-kind-row"><Kind item={i} />{i.privacyScope === "private" && <span className="rs-private-badge"><Lock size={11} aria-hidden="true" />仅本地</span>}</span></span>
             </button>
             <div className="rs-row-end">
               <button className="rs-tool rs-row-bookmark" data-testid={`stream-favorite-${i.id}`} type="button"
@@ -547,7 +612,8 @@ export default function ReadingStream() {
           <div className="rs-title"><h1>{item.title}</h1></div>
           {sheet && activeReply && tab !== "agent" && <ReadingReply opened={activeReply} profile={profile} onJump={navigate}/>}
           <div className="rs-metadata">{item.author && <span>{item.author}</span>}
-            {item.versionLabel && <span>{item.versionLabel}</span>}</div>
+            {item.versionLabel && <span>{item.versionLabel}</span>}
+            {item.privacyScope === "private" && <span className="rs-private-badge" data-testid="reader-private-badge"><Lock size={11} aria-hidden="true" />仅本地 · 禁止外发模型</span>}</div>
           <div ref={sourceDate} className="rs-sticky-date">
             {item.publishedAt ? <time dateTime={item.publishedAt} title={item.publishedAt}>{publicationDay(item.publishedAt) || item.publishedAt}</time> : <span>日期未提供</span>}
           </div>
@@ -556,7 +622,9 @@ export default function ReadingStream() {
           {!item.focusedMedia && item.publisherPresentation?.heroUrl === "/api/v1/workbench/reading-stream/asset/" + encodeURIComponent(item.versionId) &&
             <img className="rs-source-cover" src={item.publisherPresentation.heroUrl} alt={item.publisherPresentation.heroAlt || ""} referrerPolicy="no-referrer"/>}
           <EditorialEditor item={item} publishedSection={target.section} renderSectionAction={sectionBookmark}><StreamHighlights item={item}>
-          <div className="rs-body">{item.sections.map((s, index) => {
+          <div className="rs-body">{item.sectionsLoaded === false && !item.sections.length
+            ? <p className="rs-empty" role="status">{loadingBodyId === item.id ? "正在按精确版本载入正文…" : "正在准备正文…"}</p>
+            : item.sections.map((s, index) => {
             const opening = index === 0 && (s === openingTitle || ((item.kind === "original" || item.kind === "paper") && /^(开篇|正文)$/.test(s.heading)));
             const quote = target.section === s.id && target.version === item.versionId ? target.quote : undefined;
             const highlight = quote && s.body.includes(quote) && s.body.indexOf(quote) === s.body.lastIndexOf(quote) ? quote : undefined;
@@ -608,6 +676,7 @@ export default function ReadingStream() {
     {settingsOpen && <StreamSettings opener={settingsTrigger} theme={theme} hand={data?.state.hand} disabled={!data}
       fontSize={fontSize} onFontSize={changeScale}
       kernelScores={data?.kernelScores}
+      workspace={data?.workspace}
       onStreamRefreshed={() => setAttempt(n => n + 1)}
       onTheme={value => {setTheme(value); localStorage.setItem(themeKey,value);}}
       onHand={value => send({type:"hand",value})} onClose={() => setSettingsOpen(false)} />}

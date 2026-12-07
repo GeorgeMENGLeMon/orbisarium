@@ -21,11 +21,12 @@ function SourceLink({url, label, accessibleName}: {url: string; label: string; a
 
 function focusOnMount(element: HTMLElement | null) { element?.focus(); }
 
-export default function StreamLibraryProfile({profile, editing, replay, graphAvatar, onEdit, onRefresh}: {
+export default function StreamLibraryProfile({profile, editing, replay, graphAvatar, onOpenNote, onEdit, onRefresh}: {
   profile: LibraryProfile;
   editing: boolean;
   replay: boolean;
   graphAvatar?: ReactNode;
+  onOpenNote?: (itemId: string) => unknown;
   onEdit: (request: () => Promise<LibraryProfile>) => Promise<void>;
   onRefresh: (profile: LibraryProfile) => void;
 }) {
@@ -74,6 +75,9 @@ export default function StreamLibraryProfile({profile, editing, replay, graphAva
     }
   }
 
+  const isLilian = profile.id === "person_lilian_weng";
+  const feedLabel = isLilian ? "Lil'Log RSS" : `${profile.name} RSS`;
+
   async function refresh() {
     setPending("refresh");
     setRefreshError("");
@@ -83,7 +87,7 @@ export default function StreamLibraryProfile({profile, editing, replay, graphAva
       setReceipt(result);
     } catch (error) {
       setRefreshError(error instanceof RequestError && (error.status === 502 || error.status === 409) ? error.message
-        : "Could not check Lil'Log RSS. Saved activity is unchanged.");
+        : `Could not check ${feedLabel}. Saved activity is unchanged.`);
     } finally {
       setPending(null);
     }
@@ -104,6 +108,22 @@ export default function StreamLibraryProfile({profile, editing, replay, graphAva
 
   return <div className="rs-library-profile-content">
     <div className="rs-library-profile-records">
+    {(profile.why || profile.linkedNoteItemId || profile.autoCapture === "unverified" || (profile.topics?.length ?? 0) > 0) && (
+      <section className="rs-library-section rs-library-atlas-summary" aria-label="Source Atlas summary">
+        {profile.why && <p className="rs-library-meta">{profile.why}</p>}
+        <div className="rs-library-meta">
+          {profile.status && <span>Status: {profile.status}</span>}
+          {profile.autoCapture && <span>Auto-capture: {profile.autoCapture}</span>}
+          {(profile.topics?.length ?? 0) > 0 && <span>Topics: {profile.topics!.join(", ")}</span>}
+        </div>
+        {profile.linkedNoteItemId && onOpenNote && <div className="rs-library-actions">
+          <button type="button" className="rs-library-action" data-testid="open-atlas-note"
+            onClick={() => onOpenNote(profile.linkedNoteItemId!)}>
+            <BookOpen size={15} aria-hidden="true" />阅读 Source Atlas 深研档案
+          </button>
+        </div>}
+      </section>
+    )}
     <section className="rs-library-section" aria-labelledby={group + "channels"}>
       <div className="rs-library-section-bar">
         <h4 id={group + "channels"}>Channels</h4>
@@ -167,13 +187,13 @@ export default function StreamLibraryProfile({profile, editing, replay, graphAva
             aria-label="Reset replay" title="Reset replay" aria-disabled={locked || adding}
             onClick={() => {if (!locked && !adding) void resetReplay();}}><RotateCcw size={16} aria-hidden="true"/></button>}
           <button type="button" className="rs-library-action"
-            aria-label="Refresh Lil'Log RSS" title={profile.refreshFeedUrl} aria-disabled={locked || adding}
+            aria-label={`Refresh ${feedLabel}`} title={profile.refreshFeedUrl} aria-disabled={locked || adding}
             onClick={() => {if (!locked && !adding) void refresh();}}><RotateCw size={16} aria-hidden="true"/>Refresh RSS</button>
         </div>}
       </div>
       {refreshError ? <p role="alert" className="rs-library-error">{refreshError}</p>
         : (pending || receipt) && <p role="status" className="rs-library-meta">
-          {pending === "reset" ? "Resetting replay..." : pending === "refresh" ? "Checking Lil'Log RSS..."
+          {pending === "reset" ? "Resetting replay..." : pending === "refresh" ? `Checking ${feedLabel}...`
             : receipt?.status === "unchanged" ? "No new posts."
             : `${fresh.size} new ${fresh.size === 1 ? "post" : "posts"}.`}
         </p>}

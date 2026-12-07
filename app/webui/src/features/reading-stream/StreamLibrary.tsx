@@ -56,6 +56,8 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
   const [catalog, setCatalog] = useState<LibraryCatalog | "loading" | "failed">("loading");
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [addMode, setAddMode] = useState<"choose" | "manual" | null>(null);
+  const [candidateQuery, setCandidateQuery] = useState("");
+  const [candidateFilter, setCandidateFilter] = useState<"all" | "deep_reviewed" | "notes">("all");
   const [savingProfile, setSavingProfile] = useState(false);
   const [addError, setAddError] = useState("");
   const [editingChannel, setEditingChannel] = useState(false);
@@ -271,18 +273,46 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
               <p className="rs-library-empty" role="alert">Could not load profiles.</p>
               <button type="button" className="rs-library-action" onClick={retryCatalog}><RotateCw size={16} aria-hidden="true"/>Retry loading profiles</button>
             </> : <section className="rs-library-section" aria-labelledby={group + "candidates"}>
-              <h4 id={group + "candidates"}>Observatory candidates</h4>
-              {candidates.length ? <ul className="rs-library-entities rs-library-candidates">
-                {candidates.map(candidate => <li key={candidate.id}>
-                  <button type="button" className="rs-library-entity" aria-label={candidate.name} disabled={savingProfile}
-                    onClick={() => void saveProfile({candidateId: candidate.id})}>
-                    <EntityAvatar kind={candidate.kind} url={reviewedPortraits.get(candidate.id) ?? null}/>
-                    <span className="rs-library-entity-text"><strong>{candidate.name}</strong>
-                      <span className="rs-library-meta">{entityLabels[candidate.kind]}</span></span>
-                    <Plus size={16} aria-hidden="true"/>
-                  </button>
-                </li>)}
-              </ul> : <p className="rs-library-empty">No Observatory candidates to add.</p>}
+              <h4 id={group + "candidates"}>Observatory candidates <span className="rs-library-count">{candidates.length}</span></h4>
+              {candidates.length > 6 && <div className="rs-library-candidate-tools">
+                <label className="rs-library-search rs-library-candidate-search">
+                  <Search size={15} aria-hidden="true" />
+                  <input type="search" value={candidateQuery} onChange={e => setCandidateQuery(e.target.value)}
+                    aria-label="Filter Observatory candidates" placeholder="Search Source Atlas objects, topics…" />
+                </label>
+                <div className="rs-library-candidate-pills" role="group" aria-label="Candidate filter">
+                  {([["all", "All"], ["deep_reviewed", "Deep reviewed"], ["notes", "With notes"]] as const).map(([key, text]) => (
+                    <button key={key} type="button" aria-pressed={candidateFilter === key} onClick={() => setCandidateFilter(key)}>{text}</button>
+                  ))}
+                </div>
+              </div>}
+              {(() => {
+                const cTerms = candidateQuery.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+                const filteredCandidates = candidates.filter(c => {
+                  if (candidateFilter === "deep_reviewed" && c.status !== "deep_reviewed") return false;
+                  if (candidateFilter === "notes" && !c.linkedNoteItemId) return false;
+                  if (!cTerms.length) return true;
+                  const hay = `${c.name} ${c.id} ${c.why ?? ""} ${(c.topics ?? []).join(" ")}`.toLocaleLowerCase();
+                  return cTerms.every(t => hay.includes(t));
+                });
+                return filteredCandidates.length ? <ul className="rs-library-entities rs-library-candidates">
+                  {filteredCandidates.slice(0, 80).map(candidate => <li key={candidate.id}>
+                    <button type="button" className="rs-library-entity" aria-label={candidate.name} disabled={savingProfile}
+                      onClick={() => void saveProfile({candidateId: candidate.id})}>
+                      <EntityAvatar kind={candidate.kind} url={reviewedPortraits.get(candidate.id) ?? null}/>
+                      <span className="rs-library-entity-text"><strong>{candidate.name}</strong>
+                        <span className="rs-library-meta">
+                          <span>{entityLabels[candidate.kind]}</span>
+                          {candidate.status === "deep_reviewed" && <span>Deep reviewed</span>}
+                          {candidate.linkedNoteItemId && <span>Dossier note</span>}
+                        </span>
+                        {candidate.why && <small>{candidate.why}</small>}
+                      </span>
+                      <Plus size={16} aria-hidden="true"/>
+                    </button>
+                  </li>)}
+                </ul> : <p className="rs-library-empty">{candidates.length ? "No matching Observatory candidates." : "No Observatory candidates to add."}</p>;
+              })()}
             </section>}
           <div className="rs-library-actions">
             {typeof catalog !== "string" && <button type="button" className="rs-library-action" disabled={savingProfile}
@@ -306,6 +336,7 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
         </header>
         <StreamLibraryProfile profile={activeEntity.profile} editing={editingChannel} replay={replay}
           graphAvatar={activeEntity.avatar && <EntityAvatar kind={activeEntity.kind} url={activeEntity.avatar}/>}
+          onOpenNote={noteId => onOpen(noteId)}
           onEdit={editChannel} onRefresh={updateProfile}/>
       </section>}
       {!addMode && selected && <section className="rs-library-details" id={group + "details"} aria-label="Entity details" key={selected.id}>

@@ -104,7 +104,13 @@
   overflow: hidden;
 }
 .rs-library-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.rs-library-candidates { max-width: 440px; border-block: 1px solid var(--rs-fine); }
+.rs-library-candidates { max-width: 520px; max-height: 460px; overflow: auto; border-block: 1px solid var(--rs-fine); }
+.rs-library-candidate-tools { display: grid; gap: 8px; max-width: 520px; margin-bottom: 10px; }
+.rs-library-candidate-search { margin: 0; }
+.rs-library-candidate-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs-library-candidate-pills button { padding: 3px 10px; border: 1px solid var(--rs-line); border-radius: 999px; background: transparent; font-size: 12px; color: var(--rs-sub); }
+.rs-library-candidate-pills button[aria-pressed="true"] { background: var(--rs-active); color: var(--rs-ink); border-color: var(--rs-ink); }
+.rs-library-atlas-summary { padding: 12px 14px; border: 1px solid var(--rs-fine); border-radius: 8px; background: var(--rs-soft); }
 .rs-library-candidates .rs-library-entity { align-items: center; }
 .rs-library-candidates .rs-library-entity > svg { flex: none; margin-inline-start: auto; color: var(--rs-sub); }
 .rs-library-form { display: grid; gap: 12px; max-width: 440px; }
