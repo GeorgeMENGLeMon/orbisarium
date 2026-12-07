@@ -540,7 +540,11 @@ def _build_portable_catalog(store: WorkbenchStore) -> tuple[list[dict[str, Any]]
     local_logo_dir = workspace_path() / "logos"
     for key, svg_bytes in PORTABLE_SVG_LOGOS.items():
         local_png = local_logo_dir / f"{key}.png"
-        if local_png.is_file() and not local_png.is_symlink():
+        try:
+            has_local_png = local_png.is_file() and not local_png.is_symlink()
+        except OSError:
+            has_local_png = False
+        if has_local_png:
             logos[key] = local_png
         else:
             logos[key] = ("image/svg+xml", svg_bytes)

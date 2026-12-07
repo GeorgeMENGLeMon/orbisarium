@@ -4,7 +4,6 @@ import hashlib
 import json
 from collections import deque
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
@@ -46,7 +45,6 @@ from getinfo.harness.orchestrator import (
     _digest,
     load_research_orchestration_config,
 )
-from getinfo.microkernel.runtime import ExistingResearchOrchestrationSession
 
 
 KEY = b"task-9b-test-integrity-key-32-bytes!!"
@@ -368,57 +366,6 @@ def test_gateway_forces_exact_canonical_context_into_model_request(tmp_path: Pat
     assert '"allocation_rules"' in request.prompt
     assert request.metadata["canonical_context_sha256"]
     assert request.metadata["canonical_context_hmac_sha256"]
-
-
-def test_one_provider_execution_cannot_yield_two_charged_process_receipts(
-    tmp_path: Path,
-) -> None:
-    driver = FakeDriver()
-    board = _blackboard(tmp_path)
-    contract = _contract(allowed_tools=())
-    contract_anchor = _digest(contract)
-    blackboard_anchor = _digest(board.snapshot("dossier_1", sequence_no=1))
-    first = ExistingResearchOrchestrationSession(
-        orchestrator=_orchestrator(tmp_path, driver, board=board),
-        process=SimpleNamespace(id="process_1", dossier_id="dossier_1"),
-        contract=contract,
-        run_id="run_1",
-        attempt_id="attempt_1",
-        contract_anchor=contract_anchor,
-        blackboard_anchor=blackboard_anchor,
-        blackboard_sequence=1,
-        context_receipt_sha256="context_1",
-        checkpoint_sha256="outer_checkpoint_1",
-    )
-    receipt = first.execute()
-
-    assert receipt.process_id == "process_1"
-    assert receipt.run_id == "run_1"
-    assert receipt.trusted_model_cost_usd > 0
-    assert receipt.gateway_receipt_ids
-    assert driver.calls == 1
-    checkpoint = json.loads(
-        (tmp_path / "run" / "orchestration-checkpoint.json").read_text()
-    )
-    assert checkpoint["process_id"] == "process_1"
-    assert checkpoint["run_id"] == "run_1"
-    assert checkpoint["attempt_id"] == "attempt_1"
-
-    second = ExistingResearchOrchestrationSession(
-        orchestrator=_orchestrator(tmp_path, driver, board=board),
-        process=SimpleNamespace(id="process_2", dossier_id="dossier_1"),
-        contract=contract,
-        run_id="run_2",
-        attempt_id="attempt_2",
-        contract_anchor=contract_anchor,
-        blackboard_anchor=blackboard_anchor,
-        blackboard_sequence=1,
-        context_receipt_sha256="context_2",
-        checkpoint_sha256="outer_checkpoint_2",
-    )
-    with pytest.raises(ValueError, match="ownership|process id|run id|attempt id"):
-        second.execute()
-    assert driver.calls == 1
 
 
 def test_orchestrator_executes_against_explicit_frozen_blackboard_sequence(

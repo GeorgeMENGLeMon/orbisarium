@@ -18,8 +18,6 @@ REQUIRED_CONTRACTS = {
 }
 
 REQUIRED_SCRIPTS = {
-    "scripts.run_contract": "scripts/run_contract.py",
-    "scripts.run_webui": "scripts/run_webui.py",
     "scripts.bootstrap_local_postgres": "scripts/bootstrap_local_postgres.py",
     "scripts.backup_runtime": "scripts/backup_runtime.py",
     "scripts.restore_runtime": "scripts/restore_runtime.py",
