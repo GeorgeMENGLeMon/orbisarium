@@ -20,7 +20,7 @@ Figma node, monitoring configuration or model routing was changed.
 
 | Source | Exact identity / result |
 |---|---|
-| Make repository | [Historical source](https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype/tree/3fa2d6a69906bacbe331e616407b04198f38743e) |
+| Original source | Early Figma Make prototype; retired and no longer available as a GitHub checkout. |
 | Make revision | `3fa2d6a69906bacbe331e616407b04198f38743e`, `Add files from Figma Make`, committed `2026-10-08T16:12:57Z` |
 | Uploaded ZIP | `High-fidelity prototype plan.zip`; SHA-256 `bda131752c113a08995699c9edaa99021a4d20471366f9e899221fb059ec621c` |
 | Archive validation | CRC passed; 59 files, 679,593 uncompressed bytes; no unsafe paths or symlinks |
@@ -28,10 +28,9 @@ Figma node, monitoring configuration or model routing was changed.
 | Frozen DTO | Export `src/contracts/ui-read-model-v0.1.ts` is byte-identical to [production contract](../contracts/ui-read-model-v0.1.ts) |
 | Portable packet | Export JSON is byte-identical to [frozen packet](ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json); SHA-256 `ae71276697c6126e7cdf2e2e19ec650576dbc6e3e10382227d6429a55ccf0489` |
 
-The detached Git checkout remains pristine under
-`artifacts/reference-sources/figma-make-20261009/repository/`. Dependency install
-and build happened only in the extracted sibling `export/`. Both are ignored;
-the Make remote is read-only for this workflow.
+During the original recovery, the detached checkout was kept unmodified.
+Dependencies were installed and the build ran only in the extracted sibling
+`export/`. Neither directory was tracked in Orbisarium.
 
 Inspection covered application components, hooks, reducer, both data adapters,
 legacy demo module, CSS, frozen contract/structured packet, dependency lock,
@@ -237,12 +236,11 @@ Local historical preview: <http://127.0.0.1:5176/>. Static export only, loopback
 no backend or production data connection. Its lifecycle is recorded in
 `artifacts/runs/2026-10-09/make-engineering-handoff/make-preview.json`.
 
-Reproduce recovery from the pinned Make checkout in a separate local directory:
+The retired repository is no longer a checkout source. To replay the historical
+checks, use an independently retained copy of the export that matches the ZIP
+checksum above. From the extracted export directory, run:
 
 ```sh
-git clone https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype.git /tmp/getinfo-make-reference
-git -C /tmp/getinfo-make-reference checkout --detach 3fa2d6a69906bacbe331e616407b04198f38743e
-cd /tmp/getinfo-make-reference
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm exec tsc --noEmit
 pnpm run build
