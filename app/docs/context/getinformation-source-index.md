@@ -165,12 +165,12 @@ Interactive UX laboratory between Figma Design and production WebUI.
 
 Current verified status on 2026-10-09:
 
-- The uploaded Make export and [Make repository revision 3fa2d6a](https://github.com/GeorgeMENGLeMon/my-information-research-figma-prototype/tree/3fa2d6a69906bacbe331e616407b04198f38743e) match across all 59 files.
+- In the 2026-10-09 recovery, the uploaded Make export matched the early Figma Make prototype at revision `3fa2d6a` across all 59 files. The prototype repository is retired.
 - React implementation now exists; it is no longer a blank scaffold.
 - Grounded portable packet/DTOs are identical to the frozen production fixtures/contracts.
 - Isolated install, typecheck, build and desktop interaction recovery passed; four-width review found outstanding responsive/state defects.
 - Hosted Make preview was not independently replayed; ZIP/Git parity and local screenshots are the verified scope.
-- The Make recovery checkpoint did not replace/connect production WebUI. The subsequent Library integration above now uses real read APIs with an explicit prepared GROUNDED namespace. The Make historical source remains read-only; no synthetic demo facts were imported into the live database.
+- The Make recovery checkpoint did not replace/connect production WebUI. The subsequent Library integration above now uses real read APIs with an explicit prepared GROUNDED namespace. The Make source is historical and was not connected to production; no synthetic demo facts were imported into the live database.
 
 See the [engineering handoff](figma-make-engineering-handoff-v0.1.md) before
 implementation. The older planning note below is preserved, not current status.
