@@ -1,6 +1,6 @@
 # Orbisarium 项目参考书
 
-**理解愿景、研究方法、需求、系统设计、实现、使用与演进的唯一完整阅读入口。** 原文件名保留以兼容既有链接；它不再是一份需要与另一套“总交接”拼读的摘要。
+**工程参考书。** [产品主文档](../../../Orbisarium.md)维护愿景、需求与设计。[工程现状](#book-current-state)和[接手协议](#takeover)负责实现依据与验证范围。根目录[交接摘要](../../../HANDOFF.md)用于查找里程碑和当前工作入口。
 
 Orbisarium 希望让一个人持续关注世界，理解变化之间的联系，主动调查未知，并把认识保留到下一次研究。AI／CS 是第一轮重点，不是多领域愿景的边界。App 是人的阅读与控制入口，Agent 是研究参与者，长期资料与研究状态属于系统而非某段聊天。
 
@@ -124,6 +124,26 @@ flowchart LR
 ### 0.4 当前能力、依据与距离愿景的缺口
 
 <!-- book:current-state:start -->
+**2026-12-10 · 工程接手。** 本次按公开仓库 [`main` 的文档与目录快照](https://github.com/GeorgeMENGLeMon/orbisarium/tree/96f9a07155ef96e13c91c23bbb1b6028a753812c) 核对入口，未重新运行应用、联网采集或调用模型。继续已有任务时，以对应 PR 的实际分支和提交为准。
+
+按[上次交接](../../../HANDOFF.md)的记录，便携阅读台支持版本绑定批注、局部关系图和本地双文摘录。摘录不会调用模型。隔离样例中的跨文试验仍需在日常研究场景中独立验收，持续采集和自动调查也不能从这些记录推断为已启用。
+
+| 现在要做什么 | 从哪里开始 | 需要分清的边界 |
+| --- | --- | --- |
+| 试用阅读工作台 | [仓库首页](../../../README.md) · 根目录 `./orbi-run --check` | 启动器允许无模型密钥自检。首次安装依赖可能需要网络。 |
+| 开发与验证 | [应用说明](../../README.md) · [应用约定](../../AGENTS.md) · [接手协议](getinformation-chat-handoff.md#takeover) | Python 工程和 `webui/` 都在 `app/` 内。真实公开阅读的 `--collection` 模式会尝试联网。 |
+| 核对交付范围 | [里程碑交接](../../../HANDOFF.md) · [历史验收记录](getinformation-chat-handoff.md#historical-checkpoints) | 公开的 GitHub 主仓继续产品研发，Gitee 课程仓已冻结。GI-F32 和 DG-05 保留课程交付时的约定，历史交付版本见 `swe-2026-submission` 标签。 |
+
+[根目录约定](../../../AGENTS.md)与当前任务界定执行范围。分开记录已实现、已验证和待用户验收的内容。运行数据和凭据保留在本地。
+<!-- book:current-state:end -->
+
+<a id="historical-checkpoints"></a>
+
+<details>
+<summary>历史验收与阶段记录（截至 2026-12-06）</summary>
+
+以下保留各次核对时的原文。旧仓库可见性、课程同步进度、原型快捷命令和试验分支均按记录日期解读。最新的协作与归档入口见[根目录交接](../../../HANDOFF.md)。
+
 **2026-12-06 阅读台交互（隔离 Demo）。** Library 图谱支持拖动节点、平移缩放和右侧实体详情。新增 Codex、人工变更审批、恢复信号核验、Azure Cobalt 200 与 Workspace Models 五个实体及五条有出处的关系，点引文可回到保存版本的原句。桌面打开 Ion 时正文与聊天默认均分。输入框支持文件、文件夹、网页摘录和 Drive 本机同步文本，支持 `@` 提及资料及 `/` 选择操作。模型菜单读取运行时配置与演示预算账本，附加的本机文本只在浏览器中查阅。
 
 **2026-12-06 Ion 连续对话（隔离 Demo）：**输入框可直接开启 OpenAI 对话。已用真实付费请求在 Idea 页连续提问两轮，验证同版本上下文、编辑假设标签、引用回跳，以及切换标签后保留本次对话。普通提问不再被默认当成找文章。未接入日常工作库。
@@ -179,11 +199,12 @@ flowchart LR
 **接下来最有价值的一步：**在另行确认执行范围与预算后，把已可读的真实材料接到现有研究服务，完成一次“发现值得查的问题 → 取证与反证 → 保存有条件判断 → 用户审阅 → 新证据后复查”的真实纵向闭环。参考书不自动启动这条任务；当前的材料、权限、未决门和复现路径分别见后文。
 
 **保持关闭：**新的持续监控、定时任务、模型调用、GPU／云部署、私有材料外发、自动正式事实写入和 main 合并。本书讨论能力不授予执行权限；原有明确批准按其精确范围核对。
-<!-- book:current-state:end -->
+
+</details>
 
 ### 0.5 一份总书与其他资料的关系
 
-本书是完整产品与工程知识的母本。`current-progress.md` 和 `getinformation-system-map.md` 是从本书生成的短视图，便于快速查看，不单独维护另一套状态或架构；交接能力直接属于 §17，不再另写一份需要读者拼接的当前总交接。项目首页保留短介绍与启动入口，详细含义回到本书。
+本书维护工程状态、验证依据与接手步骤。`current-progress.md` 和 `getinformation-system-map.md` 由本书生成。长期产品方向回到[产品主文档](../../../Orbisarium.md)，具体任务状态随 PR 交接。
 
 专题文件仍有价值：它们承载某一章的深入设计、具体版本的实验／验收或来源目录。新增专题必须说明对应本书哪一章，以及是现行解释、实现依据、候选还是历史记录。涉及稳定语义的修正先协调本书与准确契约；涉及实际行为则核对源码。旧报告不能仅因名字有 Latest 就覆盖后来决定。
 
@@ -2025,7 +2046,7 @@ flowchart TB
 
 ### 13.1 执行前条件
 
-1. 有私有仓库读取权限，并明确 checkout ref。当前文档分支和功能证据见 §0.4；先前 `6065fdc`／`codex/project-master-spec-v01` 是历史阅读基线，不再作为唯一启动版本。不要默认 main 已包含 feature branch 的实现。
+1. 先核对目标分支和提交，再对照[交接摘要](../../../HANDOFF.md)与[应用参考书 §0.4](getinformation-chat-handoff.md#book-current-state)。不要把本机研究资料或账号配置提交到公开仓库。
 2. 先执行 `git status --short --branch`，识别已有修改。不要 reset／clean／覆盖其他人的 venv、数据或工作树；新环境使用全新目录。
 3. Python 项目要求 `>=3.11`；前端 engines 为 `^22.12.0 || >=24.0.0`。锁定前端用现有 package-lock；Python 安装约束来自 pyproject。旧 production lock 与精简依赖的差异需复核，不能声称所有依赖已得到完全相同的跨平台复现。
 4. 本地阅读不需要 VPS、PostgreSQL、GPU、模型 key 或 Codex 登录。依赖下载本身可能需要网络；业务离线测试不等于依赖安装不需要网络。
@@ -2033,7 +2054,7 @@ flowchart TB
 
 ### 13.2 安装开发依赖与基础验证
 
-在新 checkout 根目录执行；已有同名 venv 时改用新的名字，不覆盖它：
+从仓库根目录进入 `app/` 后执行本节的开发命令。已有同名虚拟环境时使用新的名字，保留原环境。
 
 ```bash
 python3 -m venv .venv
@@ -2051,7 +2072,7 @@ npm --prefix webui run check
 
 #### 13.3.1 首选：有界初始化的真实公开阅读模式
 
-下面路径与仓库首页 Quick Start 对应，使用当前已经存在的 `--collection` 参数。它不是必须先配置 Agent 的演示，也不会注册持续监控。请使用全新、可识别的公开数据目录，勿指向私人工作台。
+从 `app/` 进入[公开阅读模式](../../README.md)，首次初始化会进行有界联网采集。仅试用便携阅读台时，直接按[仓库首页](../../../README.md)操作。请使用全新、可识别的公开数据目录，勿指向私人工作台。
 
 ```bash
 python3 -m venv .venv
@@ -2087,7 +2108,9 @@ export GETINFO_REPRO_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/getinfo-repro.XXXXXX")"
 
 #### 13.3.3 只展示 UI：中英文原型与终端快捷命令
 
-需要演示原型时，使用基于 Make 的双语静态副本，不启动后端。来源版本为 `3fa2d6a69906bacbe331e616407b04198f38743e`，原始导出／构建保持不变；双语代码位于 [`prototypes/make-bilingual`](../../prototypes/make-bilingual/README.md)，复用现有 UI 契约与同一安全资料包，不复制另一份事实库。示例搜索／关系／阅读交互不等于生产事实，保存操作也不具有真实工作台的持久化保证。原型与 §13.3.1 的真实阅读工作台是两个不同入口，不把示例灌入个人 Library。
+> **历史原型。** 本节命令依赖当前主分支已不再包含的 `prototypes/make-bilingual/`。试用现有应用请从[仓库首页](../../../README.md)开始。
+
+需要演示原型时，使用基于 Make 的双语静态副本，不启动后端。来源版本为 `3fa2d6a69906bacbe331e616407b04198f38743e`，原始导出／构建保持不变；双语代码当时位于 `prototypes/make-bilingual`，复用现有 UI 契约与同一安全资料包，不复制另一份事实库。示例搜索／关系／阅读交互不等于生产事实，保存操作也不具有真实工作台的持久化保证。原型与 §13.3.1 的真实阅读工作台是两个不同入口，不把示例灌入个人 Library。
 
 在当前 Mac，新开终端后运行：
 
@@ -2125,11 +2148,13 @@ pnpm --dir prototypes/make-bilingual run build
 python3 scripts/preview_prototype.py
 ```
 
-需要 Python 3.11+、Node 22.18+、pnpm；依赖安装可能需要网络。语言覆盖与来源关系见[双语原型说明](../../prototypes/make-bilingual/README.md)和[原始恢复记录](figma-make-engineering-handoff-v0.1.md#builds-preview-and-validation)。本轮没有调整面板尺寸或重设计 Approved Figma；原型的窄屏限制、英文 Stream 搜索框被挤窄等既有问题单独保留，不把语言化写成这些问题已经解决。外链字体离线可用性和最新 Figma 逐像素一致性仍未认证。
+需要 Python 3.11+、Node 22.18+、pnpm；依赖安装可能需要网络。语言覆盖见旧原型说明，导出版本和预览环境可查[原始恢复记录](figma-make-engineering-handoff-v0.1.md#builds-preview-and-validation)。本轮没有调整面板尺寸或重设计 Approved Figma；原型的窄屏限制、英文 Stream 搜索框被挤窄等既有问题单独保留，不把语言化写成这些问题已经解决。外链字体离线可用性和最新 Figma 逐像素一致性仍未认证。
 
 <a id="local-research-workpad"></a>
 
 #### 13.3.4 显式本地资料模式：阅读、手动研究笺与继续研究
+
+> **历史原型。** 本节命令依赖当前主分支已不再包含的 `prototypes/make-bilingual/`。试用现有应用请从[仓库首页](../../../README.md)开始。
 
 本轮用户选择先完成真实本地资料闭环，不调用模型。它沿用头像小工作窗与面板语言，将已有本地文章、出处和版本接到手动研究笺：**选择材料 → 搜索与查证 → 写下自己的问题／判断 → 明确保存 → Reader 重开 → 修订或补充另一份材料。**不自动总结、不生成发现、不把手动笔记晋级成领域事实，也不替换 `webui/` 或批准新的 Figma 生产基线。
 
@@ -2143,7 +2168,7 @@ flowchart LR
     F --> C
 ```
 
-**本机启动：**新终端运行 `orbi-proto`，或沿用显式命令 `orbi-workpad`；已有终端先 `source ~/.zshrc`。默认网址 `http://127.0.0.1:5186/?mode=local`，端口占用时打印实际地址，不停止未知服务。保持最初启动服务的终端打开，Ctrl+C 停止。`orbi-proto --demo` 才是 §13.3.3 的静态演示，不与真实笔记混用；已有 5176 静态服务保留，不自动停止或重定向。可移植命令与完整边界见[本地切片说明](../../prototypes/make-bilingual/README.md#run-the-local-slice)。
+**本机启动：**新终端运行 `orbi-proto`，或沿用显式命令 `orbi-workpad`；已有终端先 `source ~/.zshrc`。默认网址 `http://127.0.0.1:5186/?mode=local`，端口占用时打印实际地址，不停止未知服务。保持最初启动服务的终端打开，Ctrl+C 停止。`orbi-proto --demo` 才是 §13.3.3 的静态演示，不与真实笔记混用；已有 5176 静态服务保留，不自动停止或重定向。当时的本地切片说明位于旧原型的 `prototypes/make-bilingual/README.md`。
 
 ```bash
 pnpm --dir prototypes/make-bilingual install --frozen-lockfile --ignore-scripts
@@ -2318,6 +2343,8 @@ flowchart TB
 
 ### 15.3 GitHub、Gitee 与聊天的分工
 
+> **课程阶段记录。** 下图保留当时的协作设计。按[现行约定](../../../AGENTS.md)，GitHub 公开主仓负责产品研发，Gitee 保留冻结的课程归档。无需继续执行旧的同步流程。
+
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Noto Sans CJK SC, PingFang SC, sans-serif","fontSize":"15px","primaryColor":"#eef4f6","primaryTextColor":"#24343c","primaryBorderColor":"#637b87","lineColor":"#637b87","secondaryColor":"#f3f5f4","tertiaryColor":"#ffffff"}}}%%
 flowchart LR
@@ -2437,7 +2464,7 @@ flowchart TB
 
 ### 17.2 逐项检查
 
-1. **确认身份：**读取 AGENTS 与本书 §0—§3（§0.4 已含当前状态）；记录仓库、实际 ref、基线与任务范围，不默认 main 最新。
+1. 先读[根目录约定](../../../AGENTS.md)与[交接摘要](../../../HANDOFF.md)。应用任务再核对[应用约定](../../AGENTS.md)与[工程现状](getinformation-chat-handoff.md#book-current-state)。记录实际分支、基线提交和任务范围。
 2. **保护现场：**列出 dirty／untracked、现有 worktree 和资料边界；不把别人的改动放入提交，不删除证据或旧库。本轮已知测试草稿和 egg-info 不是已批准新功能。
 3. **定位需求：**任务对应哪些 GI-F／GI-N、哪个阶段、哪些接口／测试？如只是文档工作，不运行模型、采集、调度或数据迁移。
 4. **查权限与门槛：**缺密钥、原文、身份依据、运行授权或产品决定时明确报告 DG 编号；不能用公开搜索猜私人资料或换低质量样例凑成功。
@@ -2445,7 +2472,7 @@ flowchart TB
 6. **实现最小改变：**复用服务、DTO、版本与身份 ID；先验证失败场景再改行为；UI 先核对应 Figma，不为便利重开架构。
 7. **分层验收：**单元／接口／浏览器／真实来源／真实模型／用户价值分别报告；研究结果的作者陈述、历史解释、未复现实验和 synthetic 测试分别标注。
 8. **安全交付：**检查明确的暂存白名单、秘密与私人内容；提交 coherent 改动到 feature branch，按仓库规则推送并核对远端 SHA／文件；需要时 Draft PR，不自动 merge main。
-9. **更新同一母本：**状态改本书 §0.4，稳定解释改对应章节并协调准确契约；运行 `scripts/sync_reference_book.py` 生成速览，原始回执留其位置；不不断创建并列总报告，不自动向其他聊天发消息。
+9. 工程状态变化时更新[应用参考书 §0.4](getinformation-chat-handoff.md#book-current-state)。从仓库根目录运行 `python3 app/scripts/sync_reference_book.py`，再运行 `python3 app/scripts/sync_reference_book.py --check`。详细回执留在原处，任务进展随 PR 交接。
 
 ### 17.3 接手完成的最小交付
 
@@ -2512,7 +2539,7 @@ flowchart TB
 
 ### 18.4 本书本身怎样维护与检查
 
-修改正文后，在仓库根目录执行以下文档检查。它们不启动 App、模型、采集或数据库迁移。
+以下文档检查从 `app/` 目录执行。完整性单测还需能读取测试中指定的历史 Git 修订。仅检查派生视图时可直接使用第二条命令。
 
 ```bash
 python3 scripts/sync_reference_book.py

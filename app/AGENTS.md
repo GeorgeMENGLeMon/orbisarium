@@ -1,8 +1,12 @@
-# GetInformation Codex Agent Instructions
+# Orbisarium application · Agent instructions
+
+Read the [repository agreement](../AGENTS.md) and [milestone handoff](../HANDOFF.md) first.
+Paths and commands below are relative to `app/`. For WebUI work, also read
+[webui/AGENTS.md](webui/AGENTS.md). The Python package still uses `getinfo`.
 
 ## Operating Model
 
-- GetInformation is an independent, agent-native research workbench. Codex is its
+- Orbisarium is an independent, agent-native research workbench. Codex is its
   first replaceable investigator runtime, not the owner of its knowledge/state.
 - Agents choose investigation steps and tools within an explicit task. Deterministic
   Python enforces authorization, budgets, storage, provenance and quality gates.
@@ -42,8 +46,10 @@ integrity, stored analysis, explicit uncertainty and approval boundaries still a
   expansion triggers. Use the policy in `docs/architecture/private-source-web-clipper-and-person-graph.md`:
   capture expanded originals locally, export to StudyOS dropzone, and create verified
   multi-channel person/source tasks instead of treating private feed text as public fact.
-- For report-writing tasks, use `.codex/skills/getinfo-analysis-first-writer/SKILL.md`
-  and the architecture guide in `docs/architecture/analysis-first-render-harness.md`.
+- For legacy reports, read the [architecture guide](docs/architecture/analysis-first-render-harness.md).
+  The old workspace supplied `.codex/skills/getinfo-analysis-first-writer/SKILL.md`.
+  This repository does not include it. If it is missing, report that gap and leave
+  any steps that depend on its instructions pending. Do not guess those steps.
 - Older Adaptive Intelligence Graph V2 material is historical design context;
   current frozen research-intelligence/UI contracts take precedence.
 
@@ -53,11 +59,12 @@ integrity, stored analysis, explicit uncertainty and approval boundaries still a
 
 For substantial Work tasks:
 
-- Inspect git status, current worktree, upstream and main ancestry before editing; read the canonical reference book `docs/context/getinformation-chat-handoff.md#book-current-state` for the dated implementation baseline; `current-progress.md` is its generated short view. Do not assume `main` is current.
+- Before editing, check Git status, the worktree and upstream. Resolve the PR base and head (or intended target and task branch) to commits and run `git merge-base --is-ancestor <base-sha> <head-sha>` to check whether the head contains the target tip. If they have diverged, inspect the merge base and confirm the intended baseline before continuing.
+- Read the [engineering baseline](docs/context/getinformation-chat-handoff.md#book-current-state) and [takeover protocol](docs/context/getinformation-chat-handoff.md#takeover). Check dated claims against the requested revision.
 - Use the appropriate feature branch and preserve unrelated/user changes. Branch from the verified implementation baseline, not an outdated `main`.
 - Run relevant tests and review an explicit staging allowlist for secrets, private data, databases, caches and downloaded bodies before committing coherent verified changes.
 - Push at meaningful milestones and task completion, without force-pushing. Avoid unnecessary commits for trivial changes.
-- Update the canonical book current-state section when status changes, then run `python scripts/sync_reference_book.py` and check the generated progress/map views; link detailed reports instead of duplicating them. Its verified SHA identifies the tested implementation checkpoint; subsequent documentation commits are visible in the branch/PR head.
+- When the engineering baseline changes, update §0.4 of the reference book. From `app/`, run `python3 scripts/sync_reference_book.py` followed by `python3 scripts/sync_reference_book.py --check`. Review the generated progress and system map. Record the tested revision separately from the PR head. Keep task details on the PR.
 - Create or update a PR when appropriate; keep incomplete features Draft. Report the exact remote branch, commit SHA and PR URL.
 - Verify the remote ref and intended files after pushing before claiming GitHub synchronization. If access/push fails, report the local checkpoint and blocker honestly.
 - Never automatically merge into `main`, change repository visibility, or publish sensitive/local-only artifacts. Private-repository access must be separately available to the receiving ChatGPT conversation; include an explicit branch/ref in the handoff.
@@ -67,7 +74,7 @@ For substantial Work tasks:
 - Historical precedent: [attempts and lessons](docs/history/getinformation-attempts-and-lessons.md) is HISTORICAL / NON-NORMATIVE / NOT CURRENT AUTHORITY. Consult only relevant sections for precedent, failure investigation or deliberate comparison; do not make it mandatory default reading or inject the whole document into Agent context. Current requirements, active code, approved contracts and current decisions take precedence; reassess an old idea before reuse.
 
 - For GetInformation product-design, Figma, Figma Make, or long-running WebUI continuation work, read `docs/context/getinformation-chat-handoff.md` before proposing changes.
-- Treat `docs/context/getinformation-chat-handoff.md` as the canonical complete project reference book, not a separate handoff or a blanket verbatim transcript. Preserve its explicitly protected Chat passages; historical source appendices do not authorize execution. Follow its linked Figma/architecture authority docs for the actual approved state.
+- Use [Orbisarium.md](../Orbisarium.md) for product scope and the [engineering reference book](docs/context/getinformation-chat-handoff.md#master-start) for implementation and evidence. Preserve protected Chat passages. Historical appendices do not authorize execution. Follow the linked Figma and architecture specifications for approved decisions.
 - When a meaningful design/Make/implementation checkpoint is approved, refresh the reference book and source index so a new chat can resume without reconstructing the discussion from memory.
 
 ## Document Writing and Visuals
