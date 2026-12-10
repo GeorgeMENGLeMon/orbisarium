@@ -9,7 +9,8 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 | 关注对象 | 唯一真源路径 | 说明 |
 | --- | --- | --- |
 | 产品愿景与总规格 | [Orbisarium.md](Orbisarium.md) | 完整愿景、多信息融合案例、需求边界、系统架构与演进路线。 |
-| 主工程代码与进度 | [app/](app/) · [app/docs/context/current-progress.md](app/docs/context/current-progress.md) | 统一阅读工作台、公开阅读模式、阅读流、局部关系图、Kernel 价值分层与受控 Agent / Ion 运行时。 |
+| 工程现状与验证依据 | [工程参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state) · [进度速览](app/docs/context/current-progress.md#current-state) | 用实际分支和代码核对实现。修改 §0.4 后在根目录运行 `python3 app/scripts/sync_reference_book.py`，再以 `--check` 验证。速览由脚本生成。 |
+| 本次接力 | [HANDOFF.md](HANDOFF.md) · [工程接手协议](app/docs/context/getinformation-chat-handoff.md#takeover) | 里程碑和接手入口留在 HANDOFF。任务的实际分支、基线、变更、验证与下一步写在对应 PR 中。 |
 | 跨平台启动入口 | [orbi-run](orbi-run) · `启动 Orbisarium.command` / `.bat` | 本机一键启动与自检入口（`./orbi-run --check`）。 |
 | 可视化与绘图规范 | [docs/visual-authoring/SKILL.md](docs/visual-authoring/SKILL.md) | 绘制或修改架构图/机制图前先读。 |
 
@@ -36,7 +37,7 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 
 - **适合在 Cloud 做的事**：前后端功能迭代、算法与数据层演进、补齐 `pytest` / `vitest` / `tsc` 自动化测试、文档更新与架构演进，优先开独立分支（`cloud/YYYYMMDD-<topic>`）提 PR。
 - **适合在本机 Mac 做的事**：连接本地私有 `.env.local` 做真实 OpenAI Agents API 端到端联调、本机浏览器视觉验收、`./orbi-run` 真机启动验证与合并发布。
-- **防冲突纪律**：
-  1. 本机收工前提交并推送最新改动至 `origin/main`，更新 [HANDOFF.md](HANDOFF.md)；
-  2. Cloud 接手时优先开独立分支提 PR，并在结束时同步更新 [HANDOFF.md](HANDOFF.md)；
-  3. 回到本机继续前，先执行 `git fetch origin && git pull --ff-only origin main`。
+- **本机与 Cloud 沿同一条任务分支交接。**
+  1. 用 `git status --short --branch`、`git worktree list`、`git rev-parse HEAD` 核对工作区、上游和提交。交接已有任务时，对照 PR 的目标分支和最新提交，保留其他人的工作。
+  2. 在确认过的基线上开独立分支，或继续指定的任务分支。仅提交任务内的文件，推送后核对远端 SHA，用 PR 交接已验证和待验证的内容。里程碑变更时才更新根目录交接摘要。
+  3. 换设备后可先 `git fetch origin`，确认目标分支和工作区再接手。更新本地 `main` 时，先核对已处于干净的 `main` 且能快进。不要在任务分支盲拉 `main`，不要自动合并或强推。

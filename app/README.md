@@ -1,7 +1,6 @@
 # Orbisarium
 
-完整愿景与设计见 [Orbisarium 主文档](Orbisarium.md)；当前实现、原型和课程交付见
-[交付入口](deliverables/README.md)。
+完整愿景与设计见 [Orbisarium 主文档](../Orbisarium.md)。日常使用从[仓库首页](../README.md)的 `./orbi-run` 开始。接手开发时先读[根目录交接](../HANDOFF.md)、[应用约定](AGENTS.md)和[工程现状](docs/context/getinformation-chat-handoff.md#book-current-state)。
 
 ## Make Possibility Visible.
 
@@ -59,7 +58,7 @@
 
 ### Quick Start：真实公开资料阅读版
 
-使用本分支的干净 checkout、Python 3.11+（推荐 3.12）及 Node 22.12+ 的 22.x 或 24+。不需要模型密钥、Codex 登录、PostgreSQL 或云主机。在仓库根目录运行：
+使用干净的 checkout、Python 3.11+（推荐 3.12）及 Node 22.12+ 的 22.x 或 24+。不需要模型密钥、Codex 登录、PostgreSQL 或云主机。先从仓库根目录进入 `app/`，本页后续开发命令均在该目录运行。
 
 ```bash
 python3 -m venv .venv
@@ -73,7 +72,7 @@ npm --prefix webui run build
 
 ### 最新隔离阅读 Demo
 
-上面的公开阅读版和本地隔离 Demo 是不同入口。后者包含阅读流、Library 和 Ion 的原型；先完成上面的 Python 和 Node 依赖安装，并安装 [Pandoc](https://pandoc.org/installing.html)。在仓库根目录运行：
+上面的公开阅读版和本地隔离 Demo 是不同入口。后者包含阅读流、Library 和 Ion 的原型。先完成上面的 Python 和 Node 依赖安装，并安装 [Pandoc](https://pandoc.org/installing.html)。在 `app/` 下运行以下命令。
 
 ```bash
 .venv/bin/python scripts/prepare_stream_demo.py
@@ -90,7 +89,7 @@ npm --prefix webui run build
 | --- | --- |
 | 现在能做什么、还缺什么、下一步是什么？ | [当前进度](docs/context/current-progress.md#current-state) |
 | 需求、模块、数据流和 Agent 怎样连接？ | [系统地图](docs/context/getinformation-system-map.md#current-map) |
-| 完整愿景、需求与系统设计？ | [Orbisarium](Orbisarium.md) · [实现与接手记录](docs/context/getinformation-chat-handoff.md#master-start) |
+| 完整愿景、需求与系统设计？ | [Orbisarium](../Orbisarium.md) · [实现与接手记录](docs/context/getinformation-chat-handoff.md#master-start) |
 | 怎样安装和使用现有工作台？ | [Lean 本地运行说明](docs/context/lean-core-v0.1.md#reproduce) · [阅读与操作指南](webui/README.md) |
 
 **当前定位：本地阅读与查证工作台，加上有限验证的研究能力；尚不是稳定的全自动研究系统。**
@@ -99,7 +98,7 @@ npm --prefix webui run build
 
 ## 主文档与工程记录
 
-- **[Orbisarium](Orbisarium.md)** 是项目愿景、需求和系统设计的主文档。
+- **[Orbisarium](../Orbisarium.md)** 是项目愿景、需求和系统设计的主文档。
 - **当前进度与系统速览**及[实现与接手记录](docs/context/getinformation-chat-handoff.md#master-start)保留工程事实和各项验收的具体依据；原型状态以相应日期的记录为准。
 - **首页**保留介绍和 Quick Start；专题文件是书中对应章节的展开，来源与历史证据继续保留。
 
@@ -113,8 +112,7 @@ npm --prefix webui run build
 - 查研究材料：[研究参考库](docs/research/README.md) · [人物与 Lab 来源地图](docs/research/source-atlas/README.md)。它们不是产品进度表。
 - 查过去尝试：[历史经验](docs/history/getinformation-attempts-and-lessons.md)。仅按问题查阅，不作为默认开发指令或 Agent 全文上下文。
 
-主工程以私有 GitHub 为主；Gitee 已有独立合成阅读版。课程分支只接收审查通过的公开核心、预设和测试，默认仍离线。
-课程报告、团队分工由课程工作区维护，不自动改写产品范围。私有研究、数据库、密钥与原始轨迹不随源码同步。
+公开的 GitHub 主仓库维护产品代码和文档。[课程交付](../HANDOFF.md)已冻结在 `swe-2026-submission` 标签与 Gitee 课程归档。私有研究、数据库、密钥与原始轨迹留在本机。
 
 <details>
 <summary>历史参考：2026-10-16 首页与运行说明原文</summary>

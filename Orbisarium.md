@@ -1,6 +1,6 @@
 # Orbisarium
 
-> 当前实现和验收以[最新状态记录](docs/context/getinformation-chat-handoff.md#book-current-state)为准。
+> 产品愿景与需求见本文。工程现状见[应用参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state)，继续任务先核对[交接摘要](HANDOFF.md)和对应 PR 的提交。
 
 <a id="orbisarium-项目参考书"></a>
 
@@ -14,7 +14,7 @@
 
 有些联系，你不会主动去搜。几个月前你因为设备受限放下了一项尝试；今天，另一个领域的人也许恰好改变了那个限制。Orbisarium 想做的，是在你还没想到该把两件事放在一起时，就带来那份材料，说明哪一处值得重看、两个场景又有哪些不同。它既可以带回别人的好想法，也可以提出自己的问题。这个问题不必与你的项目有关，你也不必马上回答；下次有了新材料，你还能回来辨认，究竟是什么改变了你的看法。这是愿景，不表示今天的工作台已经能持续自主调查。
 
-[当前能力](#book-current-state) · [本地试用](#try-local) · [工程接手](#takeover)
+[当前能力](app/docs/context/getinformation-chat-handoff.md#book-current-state) · [本地试用](README.md) · [工程接手](app/docs/context/getinformation-chat-handoff.md#takeover)
 
 <a id="全书导读"></a>
 <a id="1-产品用户与范围"></a>
@@ -240,6 +240,8 @@ Jev-like 仅指受相关类型化决策思路启发的可替换动作选择实�
 这些方向不授权新增本轮 API、调度或模型调用。若未来接入 GPU，最低交接项包括任务 ID、源代码 commit、数据版本／许可、命令、环境、算力／时间／费用上限、结果文件哈希和人工解释；没有回执时只记“计划／未运行”。
 
 <a id="inquiry-behavior"></a>
+
+[图 RB-03 研究连续性](app/docs/context/figures/reference-book/research-loops.png) · [矢量图](app/docs/context/figures/reference-book/research-loops.svg)
 
 ### 11.5 将主动研究落实为可检查的行为
 
@@ -686,7 +688,7 @@ flowchart TB
 
 **对象、渠道、材料和版本各自有明确职责。** 对象回答关注谁或什么，渠道回答信息从哪里来，材料承载具体内容，版本固定某次保存的内容。一个机构可以有博客、开发文档、代码和视频渠道，多个渠道可以共同描述一项发布。归并发布动态时，各份材料的署名、用途、时间与独立性仍可查看。
 
-普通网页按渠道或材料保存，需要独立身份与生命周期的研究对象才进入实体组织。现有 [Source／Channel／Profile 基础](src/getinfo/sources/models.py)提供部分结构，公开采集预设与完整对象来源关系的运行整合仍待验证。
+普通网页按渠道或材料保存，需要独立身份与生命周期的研究对象才进入实体组织。现有 [Source／Channel／Profile 基础](app/src/getinfo/sources/models.py)提供部分结构，公开采集预设与完整对象来源关系的运行整合仍待验证。
 
 | 用户任务 | 补充规约与验收边界 | 对应需求 |
 | --- | --- | --- |
@@ -790,7 +792,7 @@ flowchart TB
     COL["受限采集传输"] --> MAT
 ```
 
-**图 GI-D02｜现有逻辑模块依赖。** 普通导入也可直接经过 Workbench 入库，不强制先走调查桥。研究查询与工作台查询有不同入口；不能把此图解释成所有数据已合成同一事实投影或共用同一个 SQLite root。当前读取命名空间与可配置存储范围另见 [AF-01](docs/architecture/reading-architecture.md#runtime-boundaries)。
+**图 GI-D02｜现有逻辑模块依赖。** 普通导入也可直接经过 Workbench 入库，不强制先走调查桥。研究查询与工作台查询有不同入口；不能把此图解释成所有数据已合成同一事实投影或共用同一个 SQLite root。当前读取命名空间与可配置存储范围另见 [AF-01](app/docs/architecture/reading-architecture.md#runtime-boundaries)。
 
 系统更接近模块化单体加隔离 Worker。依赖方向是 UI／工具调用应用能力，应用通过既有存储操作资料；模型供应商类型不应进入领域契约。API 和 AI 工具不互相调用来模拟业务层，Agent 也不直接执行 SQL、私有文件读取或任意终端。
 <!-- book:architecture-map:end -->
@@ -799,15 +801,15 @@ flowchart TB
 
 | 模块 | 路径 | 责任与接续原则 |
 | --- | --- | --- |
-| 产品界面 | [App](webui/src/app/App.tsx)、[研究 Library](webui/src/features/library/ResearchLibraryWorkspace.tsx) | 保留已批准的 pane、交互和真实数据状态，不整体导入 Make 演示。 |
-| Workbench API／状态 | [app.py](src/getinfo/workbench/app.py)、[store.py](src/getinfo/workbench/store.py)、[jobs.py](src/getinfo/workbench/jobs.py) | 阅读、批注、来源、任务、持久化与重试。 |
-| 共享研究业务 | [research.py](src/getinfo/application/research.py)、[contracts.py](src/getinfo/application/contracts.py) | 读取、草稿、提案和准确内容审批；不新建平行业务。 |
-| 研究读取与历史 | [read.py](src/getinfo/research_slice/read.py)、[service.py](src/getinfo/research_slice/service.py)、[journal.py](src/getinfo/research_slice/journal.py) | 冻结 DTO、时间事实、修订、问题与线程适配。 |
-| 工具／模型边界 | [ResearchTools](src/getinfo/ai_tools/research.py)、[SDK](src/getinfo/ai_tools/sdk_agent.py)、[CPA](src/getinfo/ai_tools/cpa_runtime.py) | 固定工具目录、参数校验、审计、预算、模型协议与错误。 |
-| 调查 | [管理](src/getinfo/discovery/investigations.py)、[材料](src/getinfo/discovery/materials.py)、[Runner](src/getinfo/discovery/runner.py)、[Session](src/getinfo/discovery/sessions.py) | 持久目标、来源、引用、草稿、取消和受控接续。 |
-| 来源版本 | [repository.py](src/getinfo/source_documents/repository.py)、[versioning.py](src/getinfo/source_documents/versioning.py) | 原件、表示、锚点、哈希、权限与可读状态。 |
-| 采集 | [Workbench ingest](src/getinfo/workbench/ingest.py)、[network](src/getinfo/workbench/network.py)、[Collector 专题](docs/context/openai-source-expansion-v0.2.md) | 公共传输、正文质量、渠道适配、覆盖与来源身份。 |
-| 安装与演进 | [core.py](src/getinfo/core.py)、[安装器](scripts/install_lean_core.py)、[迁移](src/getinfo/storage/migration_runner.py) | 安装后读取／交接、静态资源及 SQL 包装，不启用旧实验路由。 |
+| 产品界面 | [App](app/webui/src/app/App.tsx)、[研究 Library](app/webui/src/features/library/ResearchLibraryWorkspace.tsx) | 保留已批准的 pane、交互和真实数据状态，不整体导入 Make 演示。 |
+| Workbench API／状态 | [app.py](app/src/getinfo/workbench/app.py)、[store.py](app/src/getinfo/workbench/store.py)、[jobs.py](app/src/getinfo/workbench/jobs.py) | 阅读、批注、来源、任务、持久化与重试。 |
+| 共享研究业务 | [research.py](app/src/getinfo/application/research.py)、[contracts.py](app/src/getinfo/application/contracts.py) | 读取、草稿、提案和准确内容审批；不新建平行业务。 |
+| 研究读取与历史 | [read.py](app/src/getinfo/research_slice/read.py)、[service.py](app/src/getinfo/research_slice/service.py)、[journal.py](app/src/getinfo/research_slice/journal.py) | 冻结 DTO、时间事实、修订、问题与线程适配。 |
+| 工具／模型边界 | [ResearchTools](app/src/getinfo/ai_tools/research.py)、[SDK](app/src/getinfo/ai_tools/sdk_agent.py)、[CPA](app/src/getinfo/ai_tools/cpa_runtime.py) | 固定工具目录、参数校验、审计、预算、模型协议与错误。 |
+| 调查 | [管理](app/src/getinfo/discovery/investigations.py)、[材料](app/src/getinfo/discovery/materials.py)、[Runner](app/src/getinfo/discovery/runner.py)、[Session](app/src/getinfo/discovery/sessions.py) | 持久目标、来源、引用、草稿、取消和受控接续。 |
+| 来源版本 | [repository.py](app/src/getinfo/source_documents/repository.py)、[versioning.py](app/src/getinfo/source_documents/versioning.py) | 原件、表示、锚点、哈希、权限与可读状态。 |
+| 采集 | [Workbench ingest](app/src/getinfo/workbench/ingest.py)、[network](app/src/getinfo/workbench/network.py)、[Collector 专题](app/docs/context/openai-source-expansion-v0.2.md) | 公共传输、正文质量、渠道适配、覆盖与来源身份。 |
+| 安装与演进 | [core.py](app/src/getinfo/core.py)、[安装器](app/scripts/install_lean_core.py)、[迁移](app/src/getinfo/storage/migration_runner.py) | 安装后读取／交接、静态资源及 SQL 包装，不启用旧实验路由。 |
 
 旧 Azure、专家链和实验模块仍在代码库，部分用于兼容回归，不属于默认架构。不能按目录名一概删除；也不能因它们存在就把它们加入新的基本依赖。
 
@@ -815,9 +817,9 @@ flowchart TB
 
 **2026-11-12 文档检查点，不增加产品能力。**正式 Reader 已有当前工作区公开文章的研究投影；Library 的显式 prepared dataset 仍可来自另一 root。两者共用 DTO 不代表身份、来源或证据已自动合并。SQLite 记录与原件文件共同构成存储，Local Graph 是读取视图而不是图数据库；Agent 执行不属于这条只读路径。
 
-![AF-01 正式阅读工作台的调用边界与存储范围](docs/architecture/figures/reading/system-boundaries.svg)
+![AF-01 正式阅读工作台的调用边界与存储范围](app/docs/architecture/figures/reading/system-boundaries.svg)
 
-**AF-01｜Current Implementation。**这是调用／读取依赖而非部署图，响应省略；写入继续受独立权限控制。[完整文字、版本／证据图、跨视图时序、获取失败与恢复、Figure Inventory 和更新触发条件](docs/architecture/reading-architecture.md)是本章的实现展开。[可编辑源](docs/architecture/figures/reading/model.cjs)复用现有图稿风格；保留本书既有 DFD、ERD 与状态图，不把未来 Agent Reading Note 或 Evidence Graph 绘成已实现能力。
+**AF-01｜Current Implementation。**这是调用／读取依赖而非部署图，响应省略；写入继续受独立权限控制。[完整文字、版本／证据图、跨视图时序、获取失败与恢复、Figure Inventory 和更新触发条件](app/docs/architecture/reading-architecture.md)是本章的实现展开。[可编辑源](app/docs/architecture/figures/reading/model.cjs)复用现有图稿风格；保留本书既有 DFD、ERD 与状态图，不把未来 Agent Reading Note 或 Evidence Graph 绘成已实现能力。
 
 <a id="dataflow"></a>
 
@@ -918,7 +920,7 @@ flowchart TB
 | --- | --- | --- |
 | `ObjectRef {id, kind}` | 稳定且有类型的对象引用 | 按 ID／身份依据，不按显示名称合并。 |
 | Source／channel／role | 信息入口、平台、所有者与用途 | 官方、本人与外部解读分开；目录是发现证据，不是独立佐证。 |
-| Document／DocumentVersion | 文档身份与某次捕获版本 | 同文档内容哈希唯一；保存捕获、权限与权利依据。[版本模型](src/getinfo/source_documents/versioning.py) |
+| Document／DocumentVersion | 文档身份与某次捕获版本 | 同文档内容哈希唯一；保存捕获、权限与权利依据。[版本模型](app/src/getinfo/source_documents/versioning.py) |
 | CleanRepresentation | 某版本的清洗／解析表示 | 原版本 ID、cleaner version、表示哈希；改解析器不能悄悄重定向旧坐标。 |
 | PassageAnchor／EvidenceReference | 片段定位与它的证据用途 | 版本、表示、范围、引文、用途和限制；外链证据不能伪装成已保存版本。 |
 | Assertion／TemporalFactView | 主谓宾或值、限定词、时间与修订 | 主张不是人物字符串字段；保留 correction／retraction／supersession 及前项。 |
@@ -978,13 +980,13 @@ erDiagram
 ```
 
 **图 GI-D07｜现有 SQL 子集。** 只画已声明的关键外键；`wb_items.document_id/version_id` 在工作台表中由服务关联，不在此伪造数据库 FK。字段省略不等于可删除。
-依据：[migration 0003](src/getinfo/storage/migrations/0003_source_universe_v2.sql)、[Workbench schema](src/getinfo/workbench/store.py)。
+依据：[migration 0003](app/src/getinfo/storage/migrations/0003_source_universe_v2.sql)、[Workbench schema](app/src/getinfo/workbench/store.py)。
 
 研究 journal 复用 `research_dossiers`／`dossier_events`，不是把每个 read model 各建一张表。`Journal` 的追加、稳定键和修订适配不能扩大为“所有 SQL 表都不可变”的保证。原始对象位于文件存储，不保存在 Git；SQLite online backup 与对象完整性须一起验证。
 
 **公开阅读模式的实际补充：**`--collection` 在同一工作区的 Workbench SQLite 内创建 `reading_sources`、`reading_runs` 和 `reading_entries`，分别保存预设开关／发现健康、一次有界采集的状态，以及按 `(source,url)` 保存的发现条目。`reading_runs.state` 是序列化的运行对象，不是领域事实。只有通过正文质量检查并实际保存的材料才取得 `eventId`／`versionId`，经现有 `WorkspaceResearch.save_material` 进入来源文档、版本与 `wb_items`；只有摘要、元数据或访问失败的记录仍可保存在发现条目中，不能假装有正文版本。
 
-这不是第二套 canonical 知识库：资料原件与批注继续复用已有存储，`reading_*` 管采集过程及其投影。采集视图可按 URL 合并显示来源，但不因此合并人物、确认任职或自动建立独立佐证。依据：[Collection](src/getinfo/workbench/collection.py)、[资料保存适配](src/getinfo/discovery/workspace.py)。
+这不是第二套 canonical 知识库：资料原件与批注继续复用已有存储，`reading_*` 管采集过程及其投影。采集视图可按 URL 合并显示来源，但不因此合并人物、确认任职或自动建立独立佐证。依据：[Collection](app/src/getinfo/workbench/collection.py)、[资料保存适配](app/src/getinfo/discovery/workspace.py)。
 
 #### 5.3 时间、空值与坐标
 
@@ -1009,7 +1011,7 @@ erDiagram
 | 正式记录与派生视图 | 离线切片 `Journal` 复用 `research_dossiers`／`dossier_events`，按类型与稳定键追加；快照、搜索和邻域由服务读取 | 不是另建一套每视图一表的真相库；追加式 journal 不表示全系统每张表都不可变或完整事件溯源。 |
 | 阅读状态与个人记忆 | Workbench 保存收藏、已读、位置及版本绑定批注；个人 Memory 的来源、作用范围、冲突与撤销已列为目标 | 阅读行为不是用户正式研究目标，笔记不是外部事实；ChatGPT Memory 导入和通用记忆管理尚未完成。 |
 
-核对入口：[版本与片段](src/getinfo/source_documents/versioning.py)、[journal](src/getinfo/research_slice/journal.py)、[主张时间／修订适配](src/getinfo/research_slice/assertions.py)、[快照与研究读取](src/getinfo/research_slice/read.py)、[调查保存与接续](src/getinfo/discovery/investigations.py)、[Workbench 表](src/getinfo/workbench/store.py)、[冻结读取类型](docs/contracts/ui-read-model-v0.1.ts)。这里只检查结构与源码，没有读取用户私人正文、创建数据库或执行调查。
+核对入口：[版本与片段](app/src/getinfo/source_documents/versioning.py)、[journal](app/src/getinfo/research_slice/journal.py)、[主张时间／修订适配](app/src/getinfo/research_slice/assertions.py)、[快照与研究读取](app/src/getinfo/research_slice/read.py)、[调查保存与接续](app/src/getinfo/discovery/investigations.py)、[Workbench 表](app/src/getinfo/workbench/store.py)、[冻结读取类型](app/docs/contracts/ui-read-model-v0.1.ts)。这里只检查结构与源码，没有读取用户私人正文、创建数据库或执行调查。
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Noto Sans CJK SC, PingFang SC, sans-serif","fontSize":"15px","primaryColor":"#eef4f6","primaryTextColor":"#24343c","primaryBorderColor":"#637b87","lineColor":"#637b87","secondaryColor":"#f3f5f4","tertiaryColor":"#ffffff"}}}%%
@@ -1093,7 +1095,7 @@ Agent 的来源扩展按已授权主机、路径、页数、请求和时间预�
 调查路由还包括 `GET /investigations/capabilities`，`POST /investigations`，`GET /investigations/{run_id}`，`POST .../cancel`，`GET .../materials/{version_id}` 和 `GET .../handoff`。
 `POST /research-proposals/{id}/decision` 接收 `decision=approve\|reject` 与 `reviewHash`。**当前 Lean 执行未启用时，启动、取消、审批等执行命令会按门槛拒绝，不能假装按钮即授权。**
 
-依据：[Workbench API](src/getinfo/workbench/app.py)、[调查路由](src/getinfo/discovery/routes.py)。
+依据：[Workbench API](app/src/getinfo/workbench/app.py)、[调查路由](app/src/getinfo/discovery/routes.py)。
 
 **公开阅读模式补充，勿只查 `/jobs`：**启用 `--collection` 后还有以下现有路由。普通导入与调查任务仍走原有存储；采集轮次与预设健康由 `/collection` 读取。`POST /refresh` 在该模式内转交 `Collection.start`，不再创建普通 refresh job；因此 `/jobs` 和 `/sources` 不能代替这次采集的运行状态和预设健康。
 
@@ -1104,7 +1106,7 @@ Agent 的来源扩展按已授权主机、路径、页数、请求和时间预�
 | `POST /collection/cancel` | 设置取消请求，返回 `cancelRequested`；不是响应瞬间就证明 worker 已结束。 |
 | `POST /collection/presets/{key}` | `{enabled: boolean}` 改本地预设开关；不注册持续监测或变更身份事实。 |
 
-这些写接口使用既有本机会话保护；公开采集仍受公共网络、robots、请求预算和正文质量约束。依据：[现有 Collection 路由](src/getinfo/workbench/collection.py)、[App 模式接线](src/getinfo/workbench/app.py)。
+这些写接口使用既有本机会话保护；公开采集仍受公共网络、robots、请求预算和正文质量约束。依据：[现有 Collection 路由](app/src/getinfo/workbench/collection.py)、[App 模式接线](app/src/getinfo/workbench/app.py)。
 
 #### 6.3 Research Read 路由与 DTO
 
@@ -1122,11 +1124,11 @@ Agent 的来源扩展按已授权主机、路径、页数、请求和时间预�
 响应头带 `x-research-dataset` 与 `x-read-contract: ui-read.v0.1`。前端必须校验数据集和契约，不能将 synthetic 与 grounded 资源合并，不能把旧固定 `asOf` 当成现在。
 参数错误、缺对象、未配置、权限拒绝和内部失败需保留类别。Research 的错误封装含 code／message／request ID；部分 Workbench 错误只提供 message，这是现有差异，不是已经统一的错误 SDK。
 
-依据：[Read API](src/getinfo/api/routes/research.py)、[前端客户端](webui/src/api/research.ts)、[冻结 DTO](docs/contracts/ui-read-model-v0.1.ts)。
+依据：[Read API](app/src/getinfo/api/routes/research.py)、[前端客户端](app/webui/src/api/research.ts)、[冻结 DTO](app/docs/contracts/ui-read-model-v0.1.ts)。
 
 #### 6.4 工具参数与提供者无关
 
-例如 `search_library` 的工具参数是 `{"query":"ReAct","intent":"library","limit":20}`，不是要求模型返回一个包含 SQL 的字符串。分析与提案使用 [AnalysisInput／ProposalDraft](src/getinfo/application/contracts.py)，包括对象、证据、完整来源指针及理由；提案再按类别要求 answerCriteria／sourceUrl／falsification 等。
+例如 `search_library` 的工具参数是 `{"query":"ReAct","intent":"library","limit":20}`，不是要求模型返回一个包含 SQL 的字符串。分析与提案使用 [AnalysisInput／ProposalDraft](app/src/getinfo/application/contracts.py)，包括对象、证据、完整来源指针及理由；提案再按类别要求 answerCriteria／sourceUrl／falsification 等。
 
 | 类型 | 已有约束 | 不应推导 |
 | --- | --- | --- |
@@ -1193,9 +1195,9 @@ stateDiagram-v2
 
 **图 GI-D09｜既有 Workbench job 状态示意，不包含公开采集轮次。** 此路径的真实值是 `queued/running/success/partial/failed/interrupted`；图中的重试箭头跨任务 ID，不抹去原失败。现有 `update_job` 不是对所有状态迁移都有 SQL 强制约束的状态机，后续补强不能倒写成已有保证。
 
-队列按 dedup key 复用相同活动任务，worker／server 各有锁；重启把未完成任务标成 interrupted，不自动重新抓取。调查额外限制同一时间只有一个活动任务。依据：[任务实现](src/getinfo/workbench/jobs.py)、[任务存储](src/getinfo/workbench/store.py)。
+队列按 dedup key 复用相同活动任务，worker／server 各有锁；重启把未完成任务标成 interrupted，不自动重新抓取。调查额外限制同一时间只有一个活动任务。依据：[任务实现](app/src/getinfo/workbench/jobs.py)、[任务存储](app/src/getinfo/workbench/store.py)。
 
-**`--collection` 的另一条现行路径：**采集轮次创建时直接为 `running`，完成后为 `success`、`partial`、`failed` 或 `cancelled`；应用重启发现上次仍为 running 时记为 `interrupted`，要求手动 Refresh，不自动重放。单轮串行处理启用来源，重复 Start 复用活动轮次。来源发现成功但正文部分失败应为 partial；取消请求可能要等当前受限网络操作返回后才结束，已保存文章和批注保留。这里不把 `cancelled` 改写为旧 job 的 interrupted，也不据两套过程记录推导新领域状态机。依据：[Collection.start／run／startup](src/getinfo/workbench/collection.py)。
+**`--collection` 的另一条现行路径：**采集轮次创建时直接为 `running`，完成后为 `success`、`partial`、`failed` 或 `cancelled`；应用重启发现上次仍为 running 时记为 `interrupted`，要求手动 Refresh，不自动重放。单轮串行处理启用来源，重复 Start 复用活动轮次。来源发现成功但正文部分失败应为 partial；取消请求可能要等当前受限网络操作返回后才结束，已保存文章和批注保留。这里不把 `cancelled` 改写为旧 job 的 interrupted，也不据两套过程记录推导新领域状态机。依据：[Collection.start／run／startup](app/src/getinfo/workbench/collection.py)。
 
 #### 7.3 观察、核验与事实修订
 
@@ -1240,7 +1242,7 @@ sequenceDiagram
 
 **图 GI-D11｜审批消息顺序。** ApprovalAuthority 由宿主持有，模型拿不到 grant。正式状态批准不能与活动调查并发破坏一致性；保留来源／研究联系候选也不等于正式关系或激活订阅。
 
-现有 proposal 本身可继续保留 `pending_approval`，审阅／提交结果另记 `discovery_decision`／`app_commit`；不要把业务示意图当成同一行状态原地改成 approved。依据：[ApprovalAuthority](src/getinfo/application/permissions.py)、[应用提交](src/getinfo/application/research.py)、[调查审阅](src/getinfo/discovery/investigations.py)。
+现有 proposal 本身可继续保留 `pending_approval`，审阅／提交结果另记 `discovery_decision`／`app_commit`；不要把业务示意图当成同一行状态原地改成 approved。依据：[ApprovalAuthority](app/src/getinfo/application/permissions.py)、[应用提交](app/src/getinfo/application/research.py)、[调查审阅](app/src/getinfo/discovery/investigations.py)。
 
 #### 7.5 批注与版本一致性
 
@@ -1279,7 +1281,7 @@ flowchart LR
 
 **图 GI-D13｜信息结构，不是新布局。** 选择条目、检查证据和打开档案不能无故替换整个工作台或丢失阅读位置。窄屏用列表／详情切换，辅助面板不遮挡当前阅读。
 
-视觉依据是 [Approved Figma](docs/architecture/figma-visual-source-of-truth.md)：`07 — Approved Visual Spec`，Stream `70:7`，Library `70:123`，规则 `70:242`。概念层保留紧凑 rail、时间线、Reader 与辅助 Context；精确宽度、字体、间距和动作依批准节点，不由本文件另设一套主题。
+视觉依据是 [Approved Figma](app/docs/architecture/figma-visual-source-of-truth.md)：`07 — Approved Visual Spec`，Stream `70:7`，Library `70:123`，规则 `70:242`。概念层保留紧凑 rail、时间线、Reader 与辅助 Context；精确宽度、字体、间距和动作依批准节点，不由本文件另设一套主题。
 
 | 交互 | 实施要求／当前差异 |
 | --- | --- |
@@ -1291,7 +1293,7 @@ flowchart LR
 | 双语与主题 | 英文 UI 是当前约定；原文／个人笔记保留语言。逐模块译文、主题选择和 Q&A 折叠是需接入的目标，不从旧 HTML 报告直接推定已实现。 |
 | Reader 内容 | 事实背景先于评论；来源组件、原文精读、图片／视频附件、机制、前置学习与评论分层。原文全文与模型回答的展示受实际取得范围约束。 |
 
-旧 Make repository／ZIP 是固定视觉与交互参考，不是生产依赖，不把示例人物关系、相对时间、实验数字或错误状态导入真实库。变化先核对 Figma 与 [UI 行为约定](docs/architecture/ui-backend-contract-v0.2.md)，再以真实接口实现，不整体覆盖 WebUI。
+旧 Make repository／ZIP 是固定视觉与交互参考，不是生产依赖，不把示例人物关系、相对时间、实验数字或错误状态导入真实库。变化先核对 Figma 与 [UI 行为约定](app/docs/architecture/ui-backend-contract-v0.2.md)，再以真实接口实现，不整体覆盖 WebUI。
 
 <a id="reader-uix-quality"></a>
 
@@ -1301,7 +1303,7 @@ flowchart LR
 | --- | --- |
 | **Adopted · 验收原则** | Reader 是正文的主表面；Stream 负责找资料，Context／Evidence／Graph 负责辅助查证。返回优先保留原文身份、版本、阅读位置和可用焦点。原文、证据、未读、核验和 AI 分析不能互相推定。批准的 Figma 仍约束正式 WebUI。 |
 | **Adopted · 内容安全** | 正文遵循本地主题，不执行来源 HTML，不让来源 CSS／颜色覆盖界面，不自动请求外站图片或嵌入内容。保留安全的段落、标题、引用、代码、表格、图注与链接；只在展示层略去开头与页面标题精确相同的 H1，不改正文或版本。长链接允许折行；宽代码、表格和公式独立滚动。文本与图示都要在两种主题下复核。 |
-| **Validated in Prototype · 主题** | [共享候选色板](webui/src/styles/reader-preview-tokens.css) 区分画布、导航、阅读面、覆盖层、分隔、悬停／选中、正文／辅助文字、链接／焦点。深色以中性灰为主，浅色以白色正文、浅灰导航区分层级；强调色只用于链接和交互。Graph 预览默认跟随系统并可手动覆盖，Arrival Adaptive 跟随系统；未接入 ChatGPT Appearance。 |
+| **Validated in Prototype · 主题** | [共享候选色板](app/webui/src/styles/reader-preview-tokens.css) 区分画布、导航、阅读面、覆盖层、分隔、悬停／选中、正文／辅助文字、链接／焦点。深色以中性灰为主，浅色以白色正文、浅灰导航区分层级；强调色只用于链接和交互。Graph 预览默认跟随系统并可手动覆盖，Arrival Adaptive 跟随系统；未接入 ChatGPT Appearance。 |
 | **Validated in Prototype · 布局** | 600–900px 不让常驻 Stream 把正文挤成窄栏；显式开文，返回列表恢复条目及焦点。320／390px 同一规则，1024px 和宽屏仍可并排。断点是预览数值，不是按设备型号分档，也不替代 Figma 设计。正文最大约 42rem，标题使用少量按区间设置的字号，来源、日期和原文链接可换行；不从正文猜作者。 |
 | **Validated in Prototype · 真实数据** | 在 Chrome 的 320、390、600、700、800、900、1024、1440px 两种主题，用同一篇保存的 Google Research 长文对照。700px 正文可用宽度 306→652px，标题 5→2 行。文章 A 与 B 可经 Stream 往返到 A 原版本和 650px 阅读位置；10 篇本地公开文章均无已记录关系，未通过真实跨文章 Graph 路径。ReAct 单独验证了对象、关系、Evidence 及固定 arXiv v3 出处；后者不是本地全文，也不是独立性能验证。 |
 | **Proposed · 正式接入** | 先把安全渲染样例、颜色对比、长内容溢出和导航回跳变成共享测试，再核准正式主题与断点。随后在有可核验的两篇真实资料关系时，验证 Graph → Inspector → Source Version → 原文。两步通过后才评估组件复用；不把预览的快照或导航状态写成正式库事实。 |
@@ -1317,13 +1319,13 @@ flowchart LR
 | **Validated in Prototype · 连续性** | compact 共用既有列表↔正文语义，不新建各尺寸状态模型。首次从直达文章返回列表时显示选中项；已浏览列表则保留原位置。16 组深浅主题往返中 Reader A→B→A 恢复误差 0px、列表锚点误差 0px；滚动整数舍入下首次显示误差≤1px。Graph 开关及手动主题切换保留当前版本与 650px 位置。Article body、证据、来源、未读和分析均不写入；真实跨文章图仍未验收。 |
 | **Proposed · 后续共享** | 优先固定少量主题／正文／往返视觉回归，再评估共享安全渲染和版本锚点；Agent Note 可共享排版但不能继承原文证据状态。动态工作区按可用空间和用户意图分配，不因新信息自动抢占 Reader。此处不批准正式 WebUI 改版，不引入全产品状态框架。 |
 
-本轮 [预览启动与复验入口](docs/context/records/reader-uix-graph/README.md)、[完整测量和资源指纹](docs/context/figures/theme-fidelity/after/metrics.json)、[700px 修改前](docs/context/figures/theme-fidelity/before/700-dark.png)、[修改后](docs/context/figures/theme-fidelity/after/700-dark.png)、[浅色](docs/context/figures/theme-fidelity/after/700-light.png)。这些是本机保留的隔离预览证据，不随文档链接自动获得仓库发布。旧 `5211` 与 Arrival 已服务的构建未在本轮替换；共享 token 的源码更新只在之后重建相应预览时生效。
+本轮 [预览启动与复验入口](app/docs/context/records/reader-uix-graph/README.md)、[完整测量和资源指纹](app/docs/context/figures/theme-fidelity/after/metrics.json)、[700px 修改前](app/docs/context/figures/theme-fidelity/before/700-dark.png)、[修改后](app/docs/context/figures/theme-fidelity/after/700-dark.png)、[浅色](app/docs/context/figures/theme-fidelity/after/700-light.png)。这些是本机保留的隔离预览证据，不随文档链接自动获得仓库发布。旧 `5211` 与 Arrival 已服务的构建未在本轮替换；共享 token 的源码更新只在之后重建相应预览时生效。
 
 **正式界面对照。** 现有 Workbench 的 700px 本地实例已采用列表／详情切换，1440px 则保留时间线；本轮两栏挤压复现于预览，不应把修复重复移植到正式布局。正式正文使用带版本绑定批注的 Markdown 渲染；后续若共享安全渲染，必须先验证现有语义块标识和选区坐标不会因展示层变化而错绑。
 
 **后续依赖。** P0 是找到一对真实版本化、可查证的关联资料，并用共享质量检查锁住阅读和返回。P1 是统一安全正文原语及文章／版本／块位置语义，不先合并各工作区；版本变了只在锚点可复核时尝试匹配，否则回到新版本开头并可打开旧版。P2 才让 Graph 与 Agent 共用只读上下文引用，再做 Original／AI Reading Note 切换、多来源综合及更细粒度的信息密度；AI 笺引用准确版本，不修改原文或借用原文的核验状态。
 
-**2026-11-12 状态更新：Integrated in WebUI / Backend Connected。**用户本轮明确批准把已验证的阅读交互接入正式代码，范围和已执行验收见[集成记录](docs/architecture/integrated-reading-v0.1.md)。不再把安全渲染、阅读连续性、中性主题和按需局部图仅归类为原型；真实来源仍在隔离副本中验收，跨文章正向关系、Agent Note 和 User Workflow Accepted 仍未完成。此前原型记录保留为演变依据，不冒充今日能力或新增 Figma 批准稿。
+**2026-11-12 状态更新：Integrated in WebUI / Backend Connected。**用户本轮明确批准把已验证的阅读交互接入正式代码，范围和已执行验收见[集成记录](app/docs/architecture/integrated-reading-v0.1.md)。不再把安全渲染、阅读连续性、中性主题和按需局部图仅归类为原型；真实来源仍在隔离副本中验收，跨文章正向关系、Agent Note 和 User Workflow Accepted 仍未完成。此前原型记录保留为演变依据，不冒充今日能力或新增 Figma 批准稿。
 
 #### 8.1 多领域大图与关注视图：需求候选
 
@@ -1410,7 +1412,7 @@ flowchart TB
 | Seminar／演讲／播客／视频 | 官方活动、嘉宾页、feed 与可访问元数据 | 活动、讲者、组织者分开；URL 定位不等于下载、转录或观看完成。 |
 | 招聘／招生／比赛 | 官方岗位、课题组和活动入口 | 日期、资格、地区、开放／关闭状态及未知项；社交热度不作真实性依据。 |
 
-OpenAI 多渠道与三位／四位研究者的限定试点、近期官网回填及 X 探测结果是有日期记录。当前文章 403、S2 429、robots 或身份 GAP 的最后记录见 [Collector V0.2](docs/context/openai-source-expansion-v0.2.md)；本次不重新请求，也不据旧错误宣称今天仍不可访问。
+OpenAI 多渠道与三位／四位研究者的限定试点、近期官网回填及 X 探测结果是有日期记录。当前文章 403、S2 429、robots 或身份 GAP 的最后记录见 [Collector V0.2](app/docs/context/openai-source-expansion-v0.2.md)；本次不重新请求，也不据旧错误宣称今天仍不可访问。
 
 #### 9.2 发现与身份晋级
 
@@ -1435,7 +1437,7 @@ flowchart TB
 
 Coverage 必须分别报告：发现、元数据、全文、实体绑定、出处质量、新鲜度与失败／受限。分母是本次计划尝试或目标来源集合；未尝试、无权限、失败与“没有新动态”分别统计。首次发现旧论文的捕获日期不能替代发表日期，“今日”若使用需按 Asia/Shanghai 自然日与可靠发布时间判断。
 
-持续追踪还需要来源级幂等、租约／退避、条件请求、失败冷却和所有者登记。旧分支中的 dispatcher 实现只是可复用材料，先核代码与测试，不因表存在就宣称当前 scheduler 已启用。开启前读 [Automation Registry](docs/operations/automation-registry.md)，避免一个职责由多个触发器重复负责。
+持续追踪还需要来源级幂等、租约／退避、条件请求、失败冷却和所有者登记。旧分支中的 dispatcher 实现只是可复用材料，先核代码与测试，不因表存在就宣称当前 scheduler 已启用。开启前读 [Automation Registry](app/docs/operations/automation-registry.md)，避免一个职责由多个触发器重复负责。
 
 #### 9.4 真实阅读模式怎样表达“有信息，但不一定有全文”
 
@@ -1449,7 +1451,7 @@ Coverage 必须分别报告：发现、元数据、全文、实体绑定、出�
 | `BLOCKED` | 访问受 robots、登录／挑战或明确拒绝等限制。 | 研究对象不活跃，或可以换未经允许的通道绕过。 |
 | `FAILED` | 本次传输、解析或对应检查没有完成，保留原因。 | 来源没有新消息，或已有正确正文应被清空。 |
 
-同一条目上次已存全文、本次却失败时，现有代码保留可读版本，并记录 `lastAttemptQuality`／`lastAttemptReason`，不能让旧正文伪装成本次刷新成功。作者、发表时间与更新时间另按实际依据呈现；首次抓取时间不是发表时间，发现条目也不是人物身份确认。原文有 GitHub 链接只说明可进一步检查代码，不自动证明重要性或复现成功。依据：[Collection.record／persist_entry](src/getinfo/workbench/collection.py)、[正文质量检查](src/getinfo/workbench/ingest.py)、[既有公开阅读验收](docs/operations/public-preset-discovery.md)。
+同一条目上次已存全文、本次却失败时，现有代码保留可读版本，并记录 `lastAttemptQuality`／`lastAttemptReason`，不能让旧正文伪装成本次刷新成功。作者、发表时间与更新时间另按实际依据呈现；首次抓取时间不是发表时间，发现条目也不是人物身份确认。原文有 GitHub 链接只说明可进一步检查代码，不自动证明重要性或复现成功。依据：[Collection.record／persist_entry](app/src/getinfo/workbench/collection.py)、[正文质量检查](app/src/getinfo/workbench/ingest.py)、[既有公开阅读验收](app/docs/operations/public-preset-discovery.md)。
 
 <a id="agent-runtime"></a>
 
@@ -1506,7 +1508,7 @@ CPA 的 Responses 路由和 Sol／Luna 工具能力有历史记录，也有请�
 
 模型接入与执行器接入分别验收。直接调用模型 API 时，产品运行层负责工具往返、错误、预算和结果保存；接入 OpenCode 等完整执行器时，需要配置其实际支持的工具协议、工作区、批准和接续机制。SDK、CLI 或 MCP 的选择取决于已确认的接口与版本，首次安装、能力探测和获准真实循环共同构成接入证据。
 
-来源：[Agent-native 试点](docs/context/agent-native-discovery-v0.1.md)、[CPA 历史验收](docs/context/model-tool-acceptance-v0.1/cpa-responses-update.md)、[Application／SDK 基础](docs/context/application-tool-foundation-v0.1/README.md)。这些不是 2026-10-30 新认证或可用性探测。
+来源：[Agent-native 试点](app/docs/context/agent-native-discovery-v0.1.md)、[CPA 历史验收](app/docs/context/model-tool-acceptance-v0.1/cpa-responses-update.md)、[Application／SDK 基础](app/docs/context/application-tool-foundation-v0.1/README.md)。这些不是 2026-10-30 新认证或可用性探测。
 
 #### 10.4 Continue 与可替换会话
 
@@ -1560,7 +1562,7 @@ flowchart TB
 
 用户希望 Agent 能充分发挥实际 Codex／Claude 等原生能力，而不是永久限于几次模型调用和报告模板。应分别研究搜索、文件／代码、命令与分析、Skills／MCP、子任务、上下文管理、接续、浏览器协作与审阅支持；对具体 runtime 逐项列实际可用、需配置、受限或不支持，不能承诺每个产品界面／插件能力完全等价。
 
-当前 [worker](src/getinfo/discovery/worker.py) 明确禁止 file／terminal／patch 工具，[现行安全要求](AGENTS.md)不允许任意 shell／SQL 或自动正式写入。新愿景没有解除这些规则。未来若确认代码／分析工作区，须设计与资料库分离的授权目录、工具／网络范围、资源和时间预算、可见进度、取消、成果导入和审批。对应用自身的代码修改、凭据、发布与正式事实，不能由普通调查任务自行升级权限。
+当前 [worker](app/src/getinfo/discovery/worker.py) 明确禁止 file／terminal／patch 工具，[现行安全要求](AGENTS.md)不允许任意 shell／SQL 或自动正式写入。新愿景没有解除这些规则。未来若确认代码／分析工作区，须设计与资料库分离的授权目录、工具／网络范围、资源和时间预算、可见进度、取消、成果导入和审批。对应用自身的代码修改、凭据、发布与正式事实，不能由普通调查任务自行升级权限。
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Noto Sans CJK SC, PingFang SC, sans-serif","fontSize":"15px","primaryColor":"#eef4f6","primaryTextColor":"#24343c","primaryBorderColor":"#637b87","lineColor":"#637b87","secondaryColor":"#f3f5f4","tertiaryColor":"#ffffff"}}}%%
@@ -1621,11 +1623,17 @@ flowchart TB
 
 ## 五、今天能用什么，怎样继续
 
-没有模型密钥，也可以用本地工作台阅读已经取得的正文、批注并回到来源。先看下面的能力表决定要试哪条路径；要直接操作，可跳到[干净工作区的公开阅读步骤](#try-local)。已有调查记录可读，和今天获准启动一轮调查，是两件不同的事。
+从[仓库首页](README.md)启动工作台。确需联网读取公开来源时，按[应用开发说明](app/README.md)操作。
 
-### 0.4 当前能力、依据与距离愿景的缺口
+### 0.4 工程现状与历史依据
 
-<!-- book:current-state:start -->
+[应用参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state) 维护工程现状并生成[进度速览](app/docs/context/current-progress.md#current-state)。本章保留早期阅读与研究能力的验证依据。旧记录中的[图内字体规范](app/docs/architecture/reading-architecture.md#figure-typography)与[阅读台集成说明](app/docs/architecture/integrated-reading-v0.1.md)可从这里查阅。
+
+<details>
+<summary>历史能力表与验收记录（截至 2026-11-16）</summary>
+
+以下保留当时的分支、原型与课程发布记录。当前仓库和课程归档的分工见[交接摘要](HANDOFF.md)。
+
 **截至 2026-11-06 的文档核对：已有可运行的本地阅读与查证工作台，研究服务和 Agent 调查完成过有限验证；尚不是稳定、独立、持续运行的完整世界研究系统。** 本轮核对了现有入口、公开预设配置和代码边界，没有重新运行真实站点或模型。
 
 | 能力 | 已有依据／可以怎样使用 | 尚未完成或不能据此推断 |
@@ -1667,7 +1675,8 @@ flowchart TB
 **接下来最有价值的一步：**在另行确认执行范围与预算后，把已可读的真实材料接到现有研究服务，完成一次“发现值得查的问题 → 取证与反证 → 保存有条件判断 → 用户审阅 → 新证据后复查”的真实纵向闭环。参考书不自动启动这条任务；当前的材料、权限、未决门和复现路径分别见后文。
 
 **保持关闭：**新的持续监控、定时任务、模型调用、GPU／云部署、私有材料外发、自动正式事实写入和 main 合并。本书讨论能力不授予执行权限；原有明确批准按其精确范围核对。
-<!-- book:current-state:end -->
+
+</details>
 
 <a id="reproduce"></a>
 
@@ -1675,7 +1684,7 @@ flowchart TB
 
 #### 13.1 执行前条件
 
-1. 有私有仓库读取权限，并明确 checkout ref。当前文档分支和功能证据见 §0.4；先前 `6065fdc`／`codex/project-master-spec-v01` 是历史阅读基线，不再作为唯一启动版本。不要默认 main 已包含 feature branch 的实现。
+1. 先核对目标分支和提交，再对照[交接摘要](HANDOFF.md)与[应用参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state)。不要把本机研究资料或账号配置提交到公开仓库。
 2. 先执行 `git status --short --branch`，识别已有修改。不要 reset／clean／覆盖其他人的 venv、数据或工作树；新环境使用全新目录。
 3. Python 项目要求 `>=3.11`；前端 engines 为 `^22.12.0 || >=24.0.0`。锁定前端用现有 package-lock；Python 安装约束来自 pyproject。旧 production lock 与精简依赖的差异需复核，不能声称所有依赖已得到完全相同的跨平台复现。
 4. 本地阅读不需要 VPS、PostgreSQL、GPU、模型 key 或 Codex 登录。依赖下载本身可能需要网络；业务离线测试不等于依赖安装不需要网络。
@@ -1683,7 +1692,7 @@ flowchart TB
 
 #### 13.2 安装开发依赖与基础验证
 
-在新 checkout 根目录执行；已有同名 venv 时改用新的名字，不覆盖它：
+从仓库根目录进入 `app/` 后执行本节的开发命令。已有同名虚拟环境时使用新的名字，保留原环境。
 
 ```bash
 python3 -m venv .venv
@@ -1695,7 +1704,7 @@ npm --prefix webui run check
 
 预期：限定后端测试成功；TypeScript、前端测试与 build 成功。它们使用测试目录和受控输入，不证明真实站点或模型现在可用。若某个测试需要另一个隔离 SDK 环境，不能把 skip 算作那项能力通过。
 
-依据：[pyproject](pyproject.toml)、[前端 package](webui/package.json)、[测试隔离](tests/conftest.py)。SDK／MCP 环境独立参考 [Agents SDK 基础](docs/context/application-tool-foundation-v0.1/README.md)与[隔离 Codex requirements](requirements-codex-discovery.txt)，本步骤不安装或启动原生执行器。
+依据：[pyproject](app/pyproject.toml)、[前端 package](app/webui/package.json)、[测试隔离](app/tests/conftest.py)。SDK／MCP 环境独立参考 [Agents SDK 基础](app/docs/context/application-tool-foundation-v0.1/README.md)与[隔离 Codex requirements](app/requirements-codex-discovery.txt)，本步骤不安装或启动原生执行器。
 
 #### 13.3 新数据目录启动真实工作台
 
@@ -1703,7 +1712,7 @@ npm --prefix webui run check
 
 ##### 13.3.1 首选：有界初始化的真实公开阅读模式
 
-下面路径与仓库首页 Quick Start 对应，使用当前已经存在的 `--collection` 参数。它不是必须先配置 Agent 的演示，也不会注册持续监控。请使用全新、可识别的公开数据目录，勿指向私人工作台。
+从 `app/` 进入[公开阅读模式](app/README.md)，首次初始化会进行有界联网采集。仅试用便携阅读台时，直接按[仓库首页](README.md)操作。请使用全新、可识别的公开数据目录，勿指向私人工作台。
 
 ```bash
 python3 -m venv .venv
@@ -1717,7 +1726,7 @@ npm --prefix webui run build
 
 公开预设来自 `src/getinfo/workbench/public-presets.json`，目前为 12 项：arXiv 的 cs.AI／cs.LG／cs.CL／cs.DC／cs.PF，Google Research Blog、Google DeepMind Blog、OpenAI News、OpenAI Developer Blog、OpenAI API Changelog、Hashgraph Blog、Lilian Weng: Lil'Log。名称与渠道存在不保证每次全文成功。首次每项最多 25 条发现、3 篇 HTML 正文尝试，近 14 天或待核日期有单独处理，默认顶层请求预算 80（包含 robots）；用 `ORBISARIUM_REQUEST_BUDGET=20` 可收紧。来源失败、正文不足与无新增分别查看 Sources 和条目状态。
 
-端口占用就选择其他未占用端口，不结束未知服务。缺静态资源先完成 build。Reader 不执行原站脚本，原站链接由普通浏览器打开，不是已实现的内置登录浏览器。默认使用 DNS 固定和已配置代理；`GETINFO_COLLECTION_PROXY_DNS=1` 只适用于已信任的回环 HTTPS 代理和固定公开出版主机，不应为任意 URL 或绕过拒绝而启用。详见 [公开来源操作依据](docs/operations/public-preset-discovery.md)。本轮没有执行上述联网命令。
+端口占用就选择其他未占用端口，不结束未知服务。缺静态资源先完成 build。Reader 不执行原站脚本，原站链接由普通浏览器打开，不是已实现的内置登录浏览器。默认使用 DNS 固定和已配置代理；`GETINFO_COLLECTION_PROXY_DNS=1` 只适用于已信任的回环 HTTPS 代理和固定公开出版主机，不应为任意 URL 或绕过拒绝而启用。详见 [公开来源操作依据](app/docs/operations/public-preset-discovery.md)。本轮没有执行上述联网命令。
 
 ##### 13.3.2 按需：空库、目录与旧读取路径
 
@@ -1739,7 +1748,9 @@ export GETINFO_REPRO_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/getinfo-repro.XXXXXX")"
 
 ##### 13.3.3 只展示 UI：中英文原型与终端快捷命令
 
-需要演示原型时，使用基于 Make 的双语静态副本，不启动后端。来源版本为 `3fa2d6a69906bacbe331e616407b04198f38743e`，原始导出／构建保持不变；双语代码位于 [`prototypes/make-bilingual`](prototypes/make-bilingual/README.md)，复用现有 UI 契约与同一安全资料包，不复制另一份事实库。示例搜索／关系／阅读交互不等于生产事实，保存操作也不具有真实工作台的持久化保证。原型与 §13.3.1 的真实阅读工作台是两个不同入口，不把示例灌入个人 Library。
+> **历史原型。** 本节命令依赖当前主分支已不再包含的 `prototypes/make-bilingual/`。试用现有应用请从[仓库首页](README.md)开始。
+
+需要演示原型时，使用基于 Make 的双语静态副本，不启动后端。来源版本为 `3fa2d6a69906bacbe331e616407b04198f38743e`，原始导出／构建保持不变；双语代码当时位于 `prototypes/make-bilingual`，复用现有 UI 契约与同一安全资料包，不复制另一份事实库。示例搜索／关系／阅读交互不等于生产事实，保存操作也不具有真实工作台的持久化保证。原型与 §13.3.1 的真实阅读工作台是两个不同入口，不把示例灌入个人 Library。
 
 在当前 Mac，新开终端后运行：
 
@@ -1765,7 +1776,7 @@ python3 scripts/preview_prototype.py --original
 python3 scripts/preview_prototype.py --no-browser --directory /path/to/prototype/dist
 ```
 
-快捷函数定义在 [orbisarium.zsh](scripts/orbisarium.zsh)，由本机 `~/.zshrc` 按需载入；它本身不启动服务。仓库不包含用户的 shell 配置。其他机器可在 shell 中 source 此文件，并通过 `ORBISARIUM_REPO` 指向自己的 checkout。启动器只需 Python 标准库，仅读指定的静态构建目录，禁止目录列表与指向目录外的符号链接；不挂载仓库根、数据库、备份或凭证。
+快捷函数定义在 [orbisarium.zsh](app/scripts/orbisarium.zsh)，由本机 `~/.zshrc` 按需载入；它本身不启动服务。仓库不包含用户的 shell 配置。其他机器可在 shell 中 source 此文件，并通过 `ORBISARIUM_REPO` 指向自己的 checkout。启动器只需 Python 标准库，仅读指定的静态构建目录，禁止目录列表与指向目录外的符号链接；不挂载仓库根、数据库、备份或凭证。
 
 双语构建位于忽略目录 `output/prototype-bilingual/dist`；启动器优先选它，未构建时才回到本机保留的原始构建 `artifacts/reference-sources/figma-make-20261009/export/dist`。两者都缺失时明确报错，不自动下载、安装或换成别的页面。新 checkout 使用以下命令构建双语版：
 
@@ -1777,11 +1788,13 @@ pnpm --dir prototypes/make-bilingual run build
 python3 scripts/preview_prototype.py
 ```
 
-需要 Python 3.11+、Node 22.18+、pnpm；依赖安装可能需要网络。语言覆盖与来源关系见[双语原型说明](prototypes/make-bilingual/README.md)和[原始恢复记录](docs/context/figma-make-engineering-handoff-v0.1.md#builds-preview-and-validation)。本轮没有调整面板尺寸或重设计 Approved Figma；原型的窄屏限制、英文 Stream 搜索框被挤窄等既有问题单独保留，不把语言化写成这些问题已经解决。外链字体离线可用性和最新 Figma 逐像素一致性仍未认证。
+需要 Python 3.11+、Node 22.18+、pnpm；依赖安装可能需要网络。语言覆盖见旧原型说明，导出版本和预览环境可查[原始恢复记录](app/docs/context/figma-make-engineering-handoff-v0.1.md#builds-preview-and-validation)。本轮没有调整面板尺寸或重设计 Approved Figma；原型的窄屏限制、英文 Stream 搜索框被挤窄等既有问题单独保留，不把语言化写成这些问题已经解决。外链字体离线可用性和最新 Figma 逐像素一致性仍未认证。
 
 <a id="local-research-workpad"></a>
 
 ##### 13.3.4 显式本地资料模式：阅读、手动研究笺与继续研究
+
+> **历史原型。** 本节命令依赖当前主分支已不再包含的 `prototypes/make-bilingual/`。试用现有应用请从[仓库首页](README.md)开始。
 
 本轮用户选择先完成真实本地资料闭环，不调用模型。它沿用头像小工作窗与面板语言，将已有本地文章、出处和版本接到手动研究笺：**选择材料 → 搜索与查证 → 写下自己的问题／判断 → 明确保存 → Reader 重开 → 修订或补充另一份材料。**不自动总结、不生成发现、不把手动笔记晋级成领域事实，也不替换 `webui/` 或批准新的 Figma 生产基线。
 
@@ -1795,7 +1808,7 @@ flowchart LR
     F --> C
 ```
 
-**本机启动：**新终端运行 `orbi-proto`，或沿用显式命令 `orbi-workpad`；已有终端先 `source ~/.zshrc`。默认网址 `http://127.0.0.1:5186/?mode=local`，端口占用时打印实际地址，不停止未知服务。保持最初启动服务的终端打开，Ctrl+C 停止。`orbi-proto --demo` 才是 §13.3.3 的静态演示，不与真实笔记混用；已有 5176 静态服务保留，不自动停止或重定向。可移植命令与完整边界见[本地切片说明](prototypes/make-bilingual/README.md#run-the-local-slice)。
+**本机启动：**新终端运行 `orbi-proto`，或沿用显式命令 `orbi-workpad`；已有终端先 `source ~/.zshrc`。默认网址 `http://127.0.0.1:5186/?mode=local`，端口占用时打印实际地址，不停止未知服务。保持最初启动服务的终端打开，Ctrl+C 停止。`orbi-proto --demo` 才是 §13.3.3 的静态演示，不与真实笔记混用；已有 5176 静态服务保留，不自动停止或重定向。当时的本地切片说明位于旧原型的 `prototypes/make-bilingual/README.md`。
 
 ```bash
 pnpm --dir prototypes/make-bilingual install --frozen-lockfile --ignore-scripts
@@ -1827,7 +1840,7 @@ python3 scripts/local_workpad.py --root /path/to/existing/workbench
 
 包的 GROUNDED／SYNTHETIC 两个命名空间严格分开。真实 ReAct 样例来自已审核的特定资料；虚构任职、协作者、假设与问题是显式 synthetic 案例，不能给真人补关系。完整正文因分发边界被省略，`bodyAvailability`／`body:null` 优先于原仓库的 available_locally 标签；不能尝试私有文件补齐。
 
-只读 API 独立样例也可用 [research_read_api.py](scripts/research_read_api.py)，但它不是新的产品主入口；需阅读其 profile 与 GET 范围，不能假定所有产品命令都已接通。
+只读 API 独立样例也可用 [research_read_api.py](app/scripts/research_read_api.py)，但它不是新的产品主入口；需阅读其 profile 与 GET 范围，不能假定所有产品命令都已接通。
 
 #### 13.5 无外部站点的完整阅读演练
 
@@ -1839,7 +1852,7 @@ npm --prefix webui run test:browser
 
 它会启动自己的 fixture 后端与 Vite，测试桌面、平板、紧凑和窄屏；结束后关闭自己启动的服务。当前配置需要本机 Chrome，首次环境可能缺浏览器，届时先报告依赖缺口，不改用私人浏览器档案。fixture UI 能完成导入／阅读，不是现场公共网站采集成功。
 
-依据：[浏览器服务器](tests/workbench_browser_server.py)、[Playwright 配置](webui/playwright.config.ts)。需要持久保存自己的数据时用真实工作台路径，而不是临时测试服务器；不要把 test fixture 运行目录复制成生产事实。
+依据：[浏览器服务器](app/tests/workbench_browser_server.py)、[Playwright 配置](app/webui/playwright.config.ts)。需要持久保存自己的数据时用真实工作台路径，而不是临时测试服务器；不要把 test fixture 运行目录复制成生产事实。
 
 #### 13.6 安装后脱离源码读取
 
@@ -1854,7 +1867,7 @@ npm --prefix webui run test:browser
 
 `--clone-from` 是另行显式允许的本机恢复选项，不是安装必需条件；不要默认复制用户库。未带数据的安装允许空阅读库，不能声称已恢复私人历史。`--with-worker` 只安装隔离依赖，也不启用执行。
 
-现有成果交接使用 `python -m getinfo.core handoff --root ... --run-id ...`，参数必须来自实际已保存 run；没有草稿就明确失败，不伪造一个 ID。安装、权限、SQL 资源、原文、批注和重启需分别核验。完整说明：[Lean Core](docs/context/lean-core-v0.1.md)。
+现有成果交接使用 `python -m getinfo.core handoff --root ... --run-id ...`，参数必须来自实际已保存 run；没有草稿就明确失败，不伪造一个 ID。安装、权限、SQL 资源、原文、批注和重启需分别核验。完整说明：[Lean Core](app/docs/context/lean-core-v0.1.md)。
 
 #### 13.7 真实网络、模型与原生接续的单独验收
 
@@ -1890,21 +1903,23 @@ flowchart TB
 
 第一期由观察工作线提供去重索引、原始出处与覆盖盲区；主线与用户比较“只看公告”和“加入其他视角”后的选择，再用同一批材料检验 Agent 的实际判断、Reader 的证据回跳。正式事实与订阅仍按原审批规则，不因为简报被采用而晋级。课程可以复用此例学习“需求 → 设计 → 验收”，但课程报告不是产品规格。
 
+下表 GI-F07 对应的[身份目录测试](app/tests/test_workbench_library.py)位于 `app/tests/`。
+
 | 需求 | 设计／实现 | 当前可运行验证入口 | 未被证明的内容 |
 | --- | --- | --- | --- |
-| GI-F02—F04／N01 | 获取、去重、版本与时间线 | [test_workbench_dogfood.py](tests/test_workbench_dogfood.py) | 外网全渠道当日成功。 |
-| GI-F05—F06／F11 | Reader、证据、批注与版本 | [test_workbench_reading_loop.py](tests/test_workbench_reading_loop.py) | 所有 PDF／视频完整解析。 |
+| GI-F02—F04／N01 | 获取、去重、版本与时间线 | [test_workbench_dogfood.py](app/tests/test_workbench_dogfood.py) | 外网全渠道当日成功。 |
+| GI-F05—F06／F11 | Reader、证据、批注与版本 | [test_workbench_reading_loop.py](app/tests/test_workbench_reading_loop.py) | 所有 PDF／视频完整解析。 |
 | GI-F07 | 身份目录、主题与作品投影 | [test_workbench_library.py](tests/test_workbench_library.py) | 自动确认所有人物／机构身份。 |
-| GI-F08—F10／F16 | 冻结读取、修订与问题关系 | [test_research_application.py](tests/test_research_application.py)、[fixture 验证](docs/context/ui-grounded-fixtures/model-v0.1/README.md) | 全量真实问题与关系已充足。 |
-| GI-F08／F09／N08 | UI 连接读取服务，未配置拒绝 | [test_workbench_research_bridge.py](tests/test_workbench_research_bridge.py) | 空部署自动得到全部原文。 |
-| GI-F12／F14／N02 | 持久任务、材料、引文、审计 | [test_discovery_investigations.py](tests/test_discovery_investigations.py)、[test_discovery_materials.py](tests/test_discovery_materials.py) | 每次模型调查都有价值。 |
-| GI-F15／N03 | 宿主审批、载荷绑定与权限 | [test_research_application.py](tests/test_research_application.py)、[test_discovery_api.py](tests/test_discovery_api.py) | 多人 RBAC 或无人批准正式写入。 |
-| GI-F17／N04 | 原生会话作用域与检查点 | [test_discovery_sessions.py](tests/test_discovery_sessions.py)、[test_discovery_runner.py](tests/test_discovery_runner.py) | 任意 provider 会话互通或本次 live resume。 |
-| GI-F02／N03 | 公共 IP、代理／DNS、响应边界 | [test_workbench_network.py](tests/test_workbench_network.py) | 绕过 robots／访问限制。 |
-| GI-F13／N08 | 工具循环、模型参数与结果校验 | [Application SDK 基础](docs/context/application-tool-foundation-v0.1/README.md)、[CPA 验收](docs/context/model-tool-acceptance-v0.1/README.md) | 测试模型通过等于当前 CPA 完整研究 PASS。 |
-| GI-F18—F19 | 来源身份与覆盖适配 | [Collector V0.2 依据](docs/context/openai-source-expansion-v0.2.md) | 持续调度或完整作者匹配。 |
+| GI-F08—F10／F16 | 冻结读取、修订与问题关系 | [test_research_application.py](app/tests/test_research_application.py)、[fixture 验证](app/docs/context/ui-grounded-fixtures/model-v0.1/README.md) | 全量真实问题与关系已充足。 |
+| GI-F08／F09／N08 | UI 连接读取服务，未配置拒绝 | [test_workbench_research_bridge.py](app/tests/test_workbench_research_bridge.py) | 空部署自动得到全部原文。 |
+| GI-F12／F14／N02 | 持久任务、材料、引文、审计 | [test_discovery_investigations.py](app/tests/test_discovery_investigations.py)、[test_discovery_materials.py](app/tests/test_discovery_materials.py) | 每次模型调查都有价值。 |
+| GI-F15／N03 | 宿主审批、载荷绑定与权限 | [test_research_application.py](app/tests/test_research_application.py)、[test_discovery_api.py](app/tests/test_discovery_api.py) | 多人 RBAC 或无人批准正式写入。 |
+| GI-F17／N04 | 原生会话作用域与检查点 | [test_discovery_sessions.py](app/tests/test_discovery_sessions.py)、[test_discovery_runner.py](app/tests/test_discovery_runner.py) | 任意 provider 会话互通或本次 live resume。 |
+| GI-F02／N03 | 公共 IP、代理／DNS、响应边界 | [test_workbench_network.py](app/tests/test_workbench_network.py) | 绕过 robots／访问限制。 |
+| GI-F13／N08 | 工具循环、模型参数与结果校验 | [Application SDK 基础](app/docs/context/application-tool-foundation-v0.1/README.md)、[CPA 验收](app/docs/context/model-tool-acceptance-v0.1/README.md) | 测试模型通过等于当前 CPA 完整研究 PASS。 |
+| GI-F18—F19 | 来源身份与覆盖适配 | [Collector V0.2 依据](app/docs/context/openai-source-expansion-v0.2.md) | 持续调度或完整作者匹配。 |
 | GI-F20—F31／F34 | 目标增强、机会与实验 | §11、§16 的独立验收任务 | 旧实验、旧 HTML 或供应商宣传不是新能力证明。 |
-| GI-F32—F33／N09 | 安装、源码交付、恢复与迁移 | [test_lean_core.py](tests/test_lean_core.py)、[运行包测试](tests/test_runtime_bundle.py) | 课程同步／新云部署已经完成。 |
+| GI-F32—F33／N09 | 安装、源码交付、恢复与迁移 | [test_lean_core.py](app/tests/test_lean_core.py)、[运行包测试](app/tests/test_runtime_bundle.py) | 课程同步／新云部署已经完成。 |
 | GI-F35—F40 | §1.4、§2.0、§8.1—8.2、§10.5—10.6、§11.1 的已确认目标与待细化需求 | 当前只检查文档、图示与来源；后续用获准场景和阅读样本定义验收 | 多领域完整覆盖、Memory 导入、原生能力扩展、内置浏览器和新报告质量均未由本轮交付。 |
 
 测试文件存在不等于其中所有场景已经实现或通过。已知工作区存在未提交的 `test_lean_core.py` 草稿；其实际内容需接手时核对，不将其当成已验证基线或纳入文档提交；产品结果须回到对应提交和验收记录确认。
@@ -1925,9 +1940,9 @@ flowchart TB
 
 最后，普通相关论文可以安静进入资料流；确实改变已关注问题或揭示值得核查的条件时才形成提醒／调查候选；证据不足则显示依据缺口。保存原文的确切版本、解释与未决问题，而不是把模型判断直接写成作者事实。日后论文修订或身份依据变化，应能回到原版本并修正关联。对应需求、版本、接口和审批分别见 §2、§5、§6、§7。
 
-![推荐、作者身份、研究相关性和提醒价值分别核对的过程](docs/context/figures/reference-book/scholar-route.png)
+![推荐、作者身份、研究相关性和提醒价值分别核对的过程](app/docs/context/figures/reference-book/scholar-route.png)
 
-**图 RB-02｜四项判断不能相互代替。** 图中路径是验收设计，不是已执行回执；身份不足、只有元数据或无重要发现均可成为诚实结果。[矢量图](docs/context/figures/reference-book/scholar-route.svg)。
+**图 RB-02｜四项判断不能相互代替。** 图中路径是验收设计，不是已执行回执；身份不足、只有元数据或无重要发现均可成为诚实结果。[矢量图](app/docs/context/figures/reference-book/scholar-route.svg)。
 
 ##### 案例二：一条普通公开文章怎样成为可长期阅读的资料
 
@@ -2052,7 +2067,7 @@ flowchart TB
 
 每次验证记录代码 commit／dirty 标记、数据类别与来源、命令、环境、结果和未执行项。确定性测试、浏览器 fixture、真实网络、真实模型、用户价值与研究复现分别列出；不把几个分开成功的片段拼成一次端到端 PASS。
 
-本文的文档、链接和 Mermaid 验证不重新证明产品能力。历史全量测试和旧 preview 端口只在 dated 报告或原交接中解释；本轮检查范围及最新实现状态回到 [Current Progress](docs/context/current-progress.md#current-state)。
+本文的文档、链接和 Mermaid 验证不重新证明产品能力。历史全量测试和旧 preview 端口只在 dated 报告或原交接中解释；本轮检查范围及最新实现状态回到 [Current Progress](app/docs/context/current-progress.md#current-state)。
 
 <a id="inquiry-acceptance"></a>
 
@@ -2127,6 +2142,8 @@ flowchart TB
 清理只对精确授权批次执行，不能将旧许可推广到新测试产物、唯一原文、私人研究或备份。本文不删除、移动或自动压缩任何历史数据。定时任务存在配置不等于启用；一个周期职责只有一个批准的所有者，跨机器与托管任务状态需要各自实际回执。
 
 #### 15.3 GitHub、Gitee 与聊天的分工
+
+> **课程阶段记录。** 下图保留当时的协作设计。按[现行约定](AGENTS.md)，GitHub 公开主仓负责产品研发，Gitee 保留冻结的课程归档。无需继续执行旧的同步流程。
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Noto Sans CJK SC, PingFang SC, sans-serif","fontSize":"15px","primaryColor":"#eef4f6","primaryTextColor":"#24343c","primaryBorderColor":"#637b87","lineColor":"#637b87","secondaryColor":"#f3f5f4","tertiaryColor":"#ffffff"}}}%%
@@ -2247,7 +2264,7 @@ flowchart TB
 
 #### 17.2 逐项检查
 
-1. **确认身份：**读取 AGENTS 与本书 §0—§3（§0.4 已含当前状态）；记录仓库、实际 ref、基线与任务范围，不默认 main 最新。
+1. 先读[根目录约定](AGENTS.md)与[交接摘要](HANDOFF.md)。应用任务再核对[应用约定](app/AGENTS.md)与[工程现状](app/docs/context/getinformation-chat-handoff.md#book-current-state)。记录实际分支、基线提交和任务范围。
 2. **保护现场：**列出 dirty／untracked、现有 worktree 和资料边界；不把别人的改动放入提交，不删除证据或旧库。本轮已知测试草稿和 egg-info 不是已批准新功能。
 3. **定位需求：**任务对应哪些 GI-F／GI-N、哪个阶段、哪些接口／测试？如只是文档工作，不运行模型、采集、调度或数据迁移。
 4. **查权限与门槛：**缺密钥、原文、身份依据、运行授权或产品决定时明确报告 DG 编号；不能用公开搜索猜私人资料或换低质量样例凑成功。
@@ -2255,7 +2272,7 @@ flowchart TB
 6. **实现最小改变：**复用服务、DTO、版本与身份 ID；先验证失败场景再改行为；UI 先核对应 Figma，不为便利重开架构。
 7. **分层验收：**单元／接口／浏览器／真实来源／真实模型／用户价值分别报告；研究结果的作者陈述、历史解释、未复现实验和 synthetic 测试分别标注。
 8. **安全交付：**检查明确的暂存白名单、秘密与私人内容；提交 coherent 改动到 feature branch，按仓库规则推送并核对远端 SHA／文件；需要时 Draft PR，不自动 merge main。
-9. **更新同一母本：**状态改本书 §0.4，稳定解释改对应章节并协调准确契约；运行 `scripts/sync_reference_book.py` 生成速览，原始回执留其位置；不不断创建并列总报告，不自动向其他聊天发消息。
+9. 工程状态变化时更新[应用参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state)。从仓库根目录运行 `python3 app/scripts/sync_reference_book.py`，再运行 `python3 app/scripts/sync_reference_book.py --check`。详细回执留在原处，任务进展随 PR 交接。
 
 #### 17.3 接手完成的最小交付
 
@@ -2280,7 +2297,7 @@ flowchart TB
 | 用户明确决策与安全要求 | 优先遵守；本文件不自动扩大执行权限。 |
 | [AGENTS.md](AGENTS.md)、现行代码和批准契约 | 决定实际行为与约束。冻结契约只在发现具体矛盾并获得批准后变更。 |
 | 本文 | 解释完整产品、设计、实施边界和复现路径；不是重写接口定义的地方。 |
-| 本书 [§0.4 当前能力](#book-current-state) | 统一维护有日期的能力、验证基线、限制与下一步；Current Progress 是同源生成的短视图。 |
+| [工程参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state) | 维护有日期的能力、验证基线和限制，自动生成进度速览。 |
 | 专题报告、原交接、历史经验 | 有日期的证据和推理，不能因出现 `Latest` 或“下一步”就覆盖后来决策。 |
 
 状态统一写为：**现有**（代码存在）、**有限验证**（只有特定样例／环境证明）、**目标**（需要交付）、**候选／实验**（需比较或决策）、**远期预留**（不阻塞核心）、**历史／停用**（不是默认任务）。代码存在、测试通过、模型完成、部署成功与研究结论成立分别记录。
@@ -2289,7 +2306,7 @@ flowchart TB
 
 <a id="02-阅读路线"></a>
 
-原 §0.2 的跨章节查找由[系统速览](docs/context/getinformation-system-map.md#current-map)承接。接手者可先核对[当前能力](#book-current-state)，再按[接手协议](#takeover)定位源码和验证。
+原 §0.2 的跨章节查找由[系统速览](app/docs/context/getinformation-system-map.md#current-map)承接。接手者可先核对[工程现状](app/docs/context/getinformation-chat-handoff.md#book-current-state)，再按[接手协议](app/docs/context/getinformation-chat-handoff.md#takeover)定位源码和验证。
 
 <details>
 <summary>术语速查</summary>
@@ -2321,7 +2338,7 @@ Figure 的职责是让读者更直观地看见结构、位置、联系、过程�
 | 连续步骤、状态或时间演变 | 纵向步骤、状态图、时序图或时间线，按语义选用 |
 | 机制、数学关系或实验结果 | 机制 Figure、公式图解、科学图表与必要原生数据表；区分示意和实测 |
 
-对于适合富文本的内容，先真实制作可编辑的卡片、图标、分栏、连接和步骤布局，不能以“把文字换成普通 Markdown 标题／表格”冒充已经还原了组件体验。可复用[本次组件化阅读稿](docs/context/records/2026-11-06-world-intelligence-architecture/reading.html)的做法与[图源／布局映射](docs/context/records/2026-11-06-world-intelligence-architecture/rich-layout.json)，但不把这一份文档的样式固定成所有文档的唯一模板。
+对于适合富文本的内容，先真实制作可编辑的卡片、图标、分栏、连接和步骤布局，不能以“把文字换成普通 Markdown 标题／表格”冒充已经还原了组件体验。可复用[本次组件化阅读稿](app/docs/context/records/2026-11-06-world-intelligence-architecture/reading.html)的做法与[图源／布局映射](app/docs/context/records/2026-11-06-world-intelligence-architecture/rich-layout.json)，但不把这一份文档的样式固定成所有文档的唯一模板。
 
 Markdown 的静态兼容层与组件原稿同时保留：只导出相关区域，不把整篇长文切成截图。合适的矢量图优先使用真实文字／形状的 SVG；复杂浏览器组件、字体或宿主兼容不足时采用清晰 PNG，必要时同时提供 SVG 与 PNG。不得把 PNG 包进 SVG 冒充矢量，也不把依赖 `foreignObject`、外链 CSS／字体／脚本的 HTML 封装声称为通用 SVG。
 
@@ -2354,15 +2371,15 @@ flowchart LR
 
 ### 0.5 一份总书与其他资料的关系
 
-本书是完整产品与工程知识的母本。`current-progress.md` 和 `getinformation-system-map.md` 是从本书生成的短视图，便于快速查看，不单独维护另一套状态或架构；交接能力直接属于 §17，不再另写一份需要读者拼接的当前总交接。项目首页保留短介绍与启动入口，详细含义回到本书。
+本文维护产品愿景、需求与设计。[应用参考书](app/docs/context/getinformation-chat-handoff.md#master-start)维护工程状态和验证依据，脚本从该文件生成进度与系统速览。[根目录交接](HANDOFF.md)只保留里程碑和接手入口。
 
 专题文件仍有价值：它们承载某一章的深入设计、具体版本的实验／验收或来源目录。新增专题必须说明对应本书哪一章，以及是现行解释、实现依据、候选还是历史记录。涉及稳定语义的修正先协调本书与准确契约；涉及实际行为则核对源码。旧报告不能仅因名字有 Latest 就覆盖后来决定。
 
 机器可执行的源码／类型、批准契约、AGENTS 安全规则和原始证据保留各自职责；总书解释它们，不把自己当成密钥、私有正文、可用账号或可执行工具的替代品。另一 Chat 读本书可理解整个项目；实际修改与复现仍要核查所引用的代码、依赖与授权，这不是要求另读一套产品叙事。
 
-![总书、专题展开、派生视图与核实依据的关系](docs/context/figures/reference-book/knowledge-map.png)
+![总书、专题展开、派生视图与核实依据的关系](app/docs/context/figures/reference-book/knowledge-map.png)
 
-**图 RB-01｜一个知识入口，多个读取视角。** 总书统筹完整解释；专题展开和速览均有章节归属；源码、契约、测试与证据提供可核对的依据。箭头表示文档依赖，不表示软件调用或权限传递。[矢量图与可编辑布局](docs/context/figures/reference-book/knowledge-map.svg) · [图源](docs/context/figures/reference-book/figures.json)。
+**图 RB-01｜一个知识入口，多个读取视角。** 总书统筹完整解释；专题展开和速览均有章节归属；源码、契约、测试与证据提供可核对的依据。箭头表示文档依赖，不表示软件调用或权限传递。[矢量图与可编辑布局](app/docs/context/figures/reference-book/knowledge-map.svg) · [图源](app/docs/context/figures/reference-book/figures.json)。
 
 <a id="product-name"></a>
 
@@ -2558,7 +2575,7 @@ Orbisarium 可以从一个小型研究阅读器开始；它真正希望建设的
 
 ### 1.7 完整架构讨论与可视化来源记录
 
-**2026-11-06，来源复原而非架构批准。** 用户要求完整还原本次提供的 Chat 回答、表格、代码树、公式及视觉部分，记录在[组件化阅读稿](docs/context/records/2026-11-06-world-intelligence-architecture/reading.html)与[完整 Markdown](docs/context/records/2026-11-06-world-intelligence-architecture/README.md)。该记录包含十四节及最终架构建议，并保留[逐字原始导出](docs/context/records/2026-11-06-world-intelligence-architecture/source.txt)、[九份视觉附件的映射与复原清单](docs/context/records/2026-11-06-world-intelligence-architecture/restoration.json)。主要阅读稿直接呈现图标、卡片、分栏、架构连接、纵向步骤、代码面板与可选中矢量图；Markdown 为完整语义备份，不将其简单排版等同于 Chat 组件。两种形式均不嵌入截图；五张不同原图保持原字节，仅作校对附件，四张重复附件各有映射。Mermaid 按原图节点与连线重建，不声称获得专有 Intelligence 组件或相同自动布局。
+**2026-11-06，来源复原而非架构批准。** 用户要求完整还原本次提供的 Chat 回答、表格、代码树、公式及视觉部分，记录在[组件化阅读稿](app/docs/context/records/2026-11-06-world-intelligence-architecture/reading.html)与[完整 Markdown](app/docs/context/records/2026-11-06-world-intelligence-architecture/README.md)。该记录包含十四节及最终架构建议，并保留[逐字原始导出](app/docs/context/records/2026-11-06-world-intelligence-architecture/source.txt)、[九份视觉附件的映射与复原清单](app/docs/context/records/2026-11-06-world-intelligence-architecture/restoration.json)。主要阅读稿直接呈现图标、卡片、分栏、架构连接、纵向步骤、代码面板与可选中矢量图；Markdown 为完整语义备份，不将其简单排版等同于 Chat 组件。两种形式均不嵌入截图；五张不同原图保持原字节，仅作校对附件，四张重复附件各有映射。Mermaid 按原图节点与连线重建，不声称获得专有 Intelligence 组件或相同自动布局。
 
 记录范围仅限实际提供的回答与附件，不宣称取得此前未提供的完整 Chat。原稿中的八模块、五项 Kernel 职责、目标目录、工具目录、运行时／云端选项和 S0—S5 路线是待评审建议，不会因存档替代现有三项长期职责、批准契约、Approved Figma 或当前实现状态。已有 §1.6 叙事和后续需求记录保持原位；正文中的“当前”“下一步”和外部技术说法按原稿语境阅读，不是本轮新核验。
 
@@ -2570,14 +2587,14 @@ Orbisarium 可以从一个小型研究阅读器开始；它真正希望建设的
 
 | 类别 | 固定入口 | 使用边界 |
 | --- | --- | --- |
-| 当前状态 | 本书 [§0.4](#book-current-state)，[Current Progress](docs/context/current-progress.md#current-state) 为派生视图 | 统一来源，区分验证日期、静态核对和文档日期。 |
-| 领域／搜索／监测 | [领域模型](docs/architecture/research-intelligence-model-v0.1.md)、[搜索](docs/architecture/search-semantics-v0.1.md)、[监测](docs/architecture/entity-monitoring-v0.1.md) | 保留语义；不能把冻结时的实现范围当今日部署状态。 |
-| UI 行为与读取 | [V0.2 行为](docs/architecture/ui-backend-contract-v0.2.md)、[UI 读取语义](docs/contracts/ui-read-model-v0.1.md)、[TypeScript](docs/contracts/ui-read-model-v0.1.ts) | 准确字段／版本以契约和适配为准，不在本手册复制第二份 schema。 |
-| 视觉与对照 | [Approved Figma](docs/architecture/figma-visual-source-of-truth.md)、[实现对照](docs/architecture/figma-workbench-alignment.md) | Figma 文件 `ZW3xEOqpb1UXUdXSzm0rwG`，批准页／节点见 §8；本轮未读取实时画布或改设计。 |
-| 文档／原文基础 | [版本模型](src/getinfo/source_documents/versioning.py)、[Repository](src/getinfo/source_documents/repository.py)、[schema](src/getinfo/storage/schema.sql) | 模型存在不保证每条历史记录都有全部字段或锚点。 |
-| 研究／运行 | [应用基础](docs/context/application-tool-foundation-v0.1/README.md)、[Agent 试点](docs/context/agent-native-discovery-v0.1.md)、[Lean](docs/context/lean-core-v0.1.md) | 确定性、历史 live 与当前执行配置分别判断。 |
-| 安全 fixture | [自包含包](docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/README.md)、[JSON](docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json) | Grounded／synthetic 分开，正文省略是显式分发边界。 |
-| 历史与恢复 | [历史经验](docs/history/getinformation-attempts-and-lessons.md)、[恢复阅读](docs/context/recovered-reading-v0.1.md)、[来源索引](docs/context/getinformation-source-index.md) | 按相关问题查阅，非默认完整上下文。 |
+| 当前状态 | [应用参考书 §0.4](app/docs/context/getinformation-chat-handoff.md#book-current-state) 与[生成的进度速览](app/docs/context/current-progress.md#current-state) | 区分验证日期、静态核对和文档日期。 |
+| 领域／搜索／监测 | [领域模型](app/docs/architecture/research-intelligence-model-v0.1.md)、[搜索](app/docs/architecture/search-semantics-v0.1.md)、[监测](app/docs/architecture/entity-monitoring-v0.1.md) | 保留语义；不能把冻结时的实现范围当今日部署状态。 |
+| UI 行为与读取 | [V0.2 行为](app/docs/architecture/ui-backend-contract-v0.2.md)、[UI 读取语义](app/docs/contracts/ui-read-model-v0.1.md)、[TypeScript](app/docs/contracts/ui-read-model-v0.1.ts) | 准确字段／版本以契约和适配为准，不在本手册复制第二份 schema。 |
+| 视觉与对照 | [Approved Figma](app/docs/architecture/figma-visual-source-of-truth.md)、[实现对照](app/docs/architecture/figma-workbench-alignment.md) | Figma 文件 `ZW3xEOqpb1UXUdXSzm0rwG`，批准页／节点见 §8；本轮未读取实时画布或改设计。 |
+| 文档／原文基础 | [版本模型](app/src/getinfo/source_documents/versioning.py)、[Repository](app/src/getinfo/source_documents/repository.py)、[schema](app/src/getinfo/storage/schema.sql) | 模型存在不保证每条历史记录都有全部字段或锚点。 |
+| 研究／运行 | [应用基础](app/docs/context/application-tool-foundation-v0.1/README.md)、[Agent 试点](app/docs/context/agent-native-discovery-v0.1.md)、[Lean](app/docs/context/lean-core-v0.1.md) | 确定性、历史 live 与当前执行配置分别判断。 |
+| 安全 fixture | [自包含包](app/docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/README.md)、[JSON](app/docs/context/ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json) | Grounded／synthetic 分开，正文省略是显式分发边界。 |
+| 历史与恢复 | [历史经验](app/docs/history/getinformation-attempts-and-lessons.md)、[恢复阅读](app/docs/context/recovered-reading-v0.1.md)、[来源索引](app/docs/context/getinformation-source-index.md) | 按相关问题查阅，非默认完整上下文。 |
 
 **本机恢复索引（2026-11-11，UIX Side Chat）**：本文件同一工作区的私有归档入口为 `../../../_private-backups/orbisarium-uix-side-chat-2026-11-11-01a1c4c8/handoff.md`（从本文件所在目录解析，归档目录在仓库外）。先读交接，再按需打开同目录的 `conversation.md` 与 `artifacts.md`。该归档包含 Local Graph 原始讨论、验收与 5206/5209/5210 边界，仅本机可读，不是正式集成或新的产品状态；不要随仓库发布。
 
@@ -2614,20 +2631,20 @@ Orbisarium 可以从一个小型研究阅读器开始；它真正希望建设的
 
 | 总书主题 | 深入资料／依据 | 角色 |
 | --- | --- | --- |
-| 产品与核心思想 | 本书 §1、§11、附篇 A；[原始架构讨论](docs/context/records/2026-11-06-world-intelligence-architecture/README.md) | 完整核心表述在书内；原文和组件稿用于校对，不另维护一套产品定义。 |
+| 产品与核心思想 | 本书 §1、§11、附篇 A；[原始架构讨论](app/docs/context/records/2026-11-06-world-intelligence-architecture/README.md) | 完整核心表述在书内；原文和组件稿用于校对，不另维护一套产品定义。 |
 | 领域、搜索与监测 | `docs/architecture/research-intelligence-model-v0.1.md`、`search-semantics-v0.1.md`、`entity-monitoring-v0.1.md` | §5—§7 的精确定义依据；冻结类型和机器约束不由书稿改写。 |
 | 应用／工具／运行 | `application-tool-foundation-v0.1/`、`agent-native-discovery-v0.1.md`、`model-tool-acceptance-v0.1/` | §6、§10、§14 的实现或有日期验收依据，不是新的今日运行结论。 |
 | 采集与来源覆盖 | `openai-source-expansion-v0.2.md`、`docs/operations/public-preset-discovery.md`、`docs/research/source-atlas/` | §2、§9、§13 的适配、覆盖与目录展开；来源目录不是成功采集回执。 |
 | 体验与契约 | `docs/architecture/figma-visual-source-of-truth.md`、`ui-backend-contract-v0.2.md`、`docs/contracts/ui-read-model-v0.1.*` | §8 的批准设计与读取边界，不因文档图重绘自动改 App。 |
 | 安装、恢复与安全 | `lean-core-v0.1.md`、`recovered-reading-v0.1.md`、`docs/operations/automation-registry.md` | §12—§15 的详细操作／历史证据，私人数据留保护位置。 |
 | 研究方法参考 | `docs/research/README.md`、`sources.md` 及专题 Markdown | §11 的相关论文／项目导读；外部研究材料不是项目现状。 |
-| 旧尝试与交接 | `docs/history/getinformation-attempts-and-lessons.md`、[原始历史交接](docs/context/getinformation-original-handoff.md)、[状态原记录](docs/context/getinformation-progress-history.md)、[地图原记录](docs/context/getinformation-system-map-history.md) | 可追查的历史，不自动进入新 Agent 默认上下文或当前待办。 |
+| 旧尝试与交接 | `docs/history/getinformation-attempts-and-lessons.md`、[原始历史交接](app/docs/context/getinformation-original-handoff.md)、[状态原记录](app/docs/context/getinformation-progress-history.md)、[地图原记录](app/docs/context/getinformation-system-map-history.md) | 可追查的历史，不自动进入新 Agent 默认上下文或当前待办。 |
 
-后续只维护这一份总书的完整解释；短视图由 `python scripts/sync_reference_book.py` 更新，用 `--check` 检查是否与母本一致。更新专题时同时检查本表的章节归属、状态与交叉引用；需要新契约或新产品决定时，不能只改书稿便宣称已批准。
+维护派生视图时只修改[应用参考书](app/docs/context/getinformation-chat-handoff.md#book-current-state)中的对应区段。更新专题时核查章节归属、状态与交叉引用。
 
 #### 18.4 本书本身怎样维护与检查
 
-修改正文后，在仓库根目录执行以下文档检查。它们不启动 App、模型、采集或数据库迁移。
+以下文档检查从 `app/` 目录执行。完整性单测还需能读取测试中指定的历史 Git 修订。仅检查派生视图时可直接使用第二条命令。
 
 ```bash
 python3 scripts/sync_reference_book.py
@@ -2639,7 +2656,7 @@ node --test tests/reference_figures.test.cjs
 
 检查覆盖保护段落、原始架构全文、既有需求与 Mermaid、历史原文保留、派生视图和三张图的原生 SVG／PNG 对应。现有保护基线是本次编排前的 Git 修订；以后确需修改保护内容时，先核用户决定，再有依据地更新相应保护检查，不为让测试绿而直接删掉。
 
-三张补充图的语义、文字、布局与连线保存在 [figures.json](docs/context/figures/reference-book/figures.json)。运行 `node scripts/export_reference_figures.cjs` 从图源生成真实文字／形状 SVG；依赖既有前端测试工具和本机 Chrome 时，可加 `--png` 生成 2× PNG。SVG 不嵌专有字体、外链样式或脚本；字体回退、Markdown 宿主和实际导出仍需目视检查，不能仅以生成成功宣布视觉合格。Lucide 图标的来源与 ISC 许可路径在图源中保留。
+三张补充图的语义、文字、布局与连线保存在 [figures.json](app/docs/context/figures/reference-book/figures.json)。运行 `node scripts/export_reference_figures.cjs` 从图源生成真实文字／形状 SVG；依赖既有前端测试工具和本机 Chrome 时，可加 `--png` 生成 2× PNG。SVG 不嵌专有字体、外链样式或脚本；字体回退、Markdown 宿主和实际导出仍需目视检查，不能仅以生成成功宣布视觉合格。Lucide 图标的来源与 ISC 许可路径在图源中保留。
 
 **三张图的当前表达（2026-11-07）**
 
@@ -2661,8 +2678,10 @@ node --test tests/reference_figures.test.cjs
 
 <a id="historical-handoff-2026-10-16"></a>
 
-原 2026-10-16 总交接已逐字保留在[原始交接历史记录](docs/context/getinformation-original-handoff.md)，不在现行章节内重复注入其 Latest、旧端口或下一步。原有测试、证据和来源没有删除。
+原 2026-10-16 总交接已逐字保留在[原始交接历史记录](app/docs/context/getinformation-original-handoff.md)，不在现行章节内重复注入其 Latest、旧端口或下一步。原有测试、证据和来源没有删除。
 
+
+附篇 A 的[原始记录](app/docs/context/records/2026-11-06-world-intelligence-architecture/README.md)与[组件化阅读版](app/docs/context/records/2026-11-06-world-intelligence-architecture/reading.html)保存在应用文档中，可直接查看[核心数据关系图](app/docs/context/records/2026-11-06-world-intelligence-architecture/assets/core-data-relations.png)和[图源](app/docs/context/records/2026-11-06-world-intelligence-architecture/core-data-relations.mmd)。
 
 <a id="protected-chat-design"></a>
 
