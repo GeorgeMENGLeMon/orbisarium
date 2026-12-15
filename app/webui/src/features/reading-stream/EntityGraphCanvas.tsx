@@ -15,7 +15,30 @@ type Props = {
 };
 
 const epistemicLabels: Record<EntityGraphEdge["epistemic"], string> = {
-  supported: "Source-backed", semantic: "Reported link", candidate: "Candidate", hypothesis: "Hypothesis",
+  supported: "Source-backed",
+  inference: "Inference / Contrast",
+  semantic: "Reported link",
+  candidate: "Candidate",
+  hypothesis: "Hypothesis",
+};
+const relationTypeLabels: Record<string, string> = {
+  thematic_contrast: "主题对照（非合作）",
+  talk_host: "讲座主持人（非共同作者）",
+  homonym_distinction: "同名消歧（非同一人）",
+  official_source: "官方归属 / 一手来源",
+  source_lineage: "来源分工对照",
+  co_author: "共同署名",
+};
+const captureStatusLabels: Record<string, string> = {
+  unverified: "抓取未验证",
+  rss_verified: "RSS/Atom 已测通",
+  rate_limited: "限流 / 拒绝抓取",
+  manual_only: "仅人工核阅",
+};
+const verificationStatusLabels: Record<string, string> = {
+  verified_identity: "身份已核对",
+  unverified: "身份未核验",
+  snapshot_only: "仅历史截面",
 };
 const kindLabels: Record<string, string> = {
   person: "Person", organization: "Organization", original: "Original article", paper: "Paper",
@@ -54,7 +77,7 @@ export default function EntityGraphCanvas({initialCenterId, items, profileIds, o
   const center = byId.has(centerId) ? centerId : (payload?.defaultCenterId && byId.has(payload.defaultCenterId)
     ? payload.defaultCenterId : payload?.nodes[0]?.id ?? "");
   const eligible = useMemo(() => (payload?.edges ?? []).filter(e => byId.has(e.source) && byId.has(e.target) &&
-    (exploratory || (e.epistemic !== "candidate" && e.epistemic !== "hypothesis")) &&
+    (exploratory || (e.epistemic !== "candidate" && e.epistemic !== "hypothesis" && e.epistemic !== "inference")) &&
     (perspective === "all" || e.perspectives.includes(perspective))), [payload, byId, exploratory, perspective]);
   const neighborhood = useMemo(() => {
     const ids = new Set(center ? [center] : []);
@@ -108,12 +131,20 @@ export default function EntityGraphCanvas({initialCenterId, items, profileIds, o
     <aside className="eg-inspector" aria-label="Graph details" ref={inspector}>
       {edge ? <article className="eg-card" key={edge.id}>
         <header className="eg-identity"><span className="eg-emblem"><Network size={22}/></span>
-          <small>{epistemicLabels[edge.epistemic]}</small><h3>{edge.label}</h3></header>
+          <small>{epistemicLabels[edge.epistemic]}{edge.relationType ? ` · ${relationTypeLabels[edge.relationType] ?? edge.relationType}` : ""}</small>
+          <h3>{edge.label}</h3></header>
+        {(edge.relationType || edge.checkedOn || edge.isCollaboration === false) && <dl className="eg-facts">
+          {edge.relationType && <div><dt>Relation</dt><dd><code>{edge.relationType}</code></dd></div>}
+          <div><dt>Epistemic</dt><dd>{edge.epistemic === "inference" ? "推断 / 主题对照（非已证合作）" : epistemicLabels[edge.epistemic]}</dd></div>
+          {edge.checkedOn && <div><dt>Checked</dt><dd>{edge.checkedOn}</dd></div>}
+        </dl>}
         <div className="eg-route">
           {[["From", edge.source], ["To", edge.target]].map(([label, id]) => <div key={label}><small>{label}</small>
             <button type="button" onClick={() => followNode(id)}>{nameFor(id)}<ChevronRight size={14}/></button></div>)}
         </div>
         {edge.note && <p className="eg-sub">{edge.note}</p>}
+        {edge.sourceUrl && <section className="eg-section"><h4>Source reference</h4>
+          <SourceLink url={edge.sourceUrl}/></section>}
         {edge.citation && <section className="eg-section"><h4>Evidence</h4>
           <blockquote>{edge.citation.quote}</blockquote>
           <small className="eg-source-key">{edge.citation.versionId} · {edge.citation.sectionId}</small>
@@ -153,8 +184,14 @@ export default function EntityGraphCanvas({initialCenterId, items, profileIds, o
               <BookOpen size={14}/>{c.label}</button>
           </div>)}</section>}
         {!!node.channels?.length && <section className="eg-section"><h4>Sources</h4><ul className="eg-sources">
-          {node.channels.map((ch, i) => <li key={ch.id ?? i}><small>{ch.kind}</small>
-            <SourceLink url={ch.url}/>{ch.evidenceUrl && ch.evidenceUrl !== ch.url && <SourceLink url={ch.evidenceUrl} label="Ownership evidence"/>}</li>)}
+          {node.channels.map((ch, i) => <li key={ch.id ?? i}><small>{ch.sourceRoleLabel ?? ch.kind}</small>
+            <SourceLink url={ch.url}/>
+            {(ch.captureStatus || ch.verificationStatus) && <small className="eg-channel-axes">
+              {ch.captureStatus ? captureStatusLabels[ch.captureStatus] ?? ch.captureStatus : ""}
+              {ch.captureStatus && ch.verificationStatus ? " · " : ""}
+              {ch.verificationStatus ? verificationStatusLabels[ch.verificationStatus] ?? ch.verificationStatus : ""}
+            </small>}
+            {ch.evidenceUrl && ch.evidenceUrl !== ch.url && <SourceLink url={ch.evidenceUrl} label="Ownership evidence"/>}</li>)}
         </ul></section>}
         {!!node.activity?.length && <section className="eg-section"><h4>Recent activity</h4><ul className="eg-sources">
           {node.activity.map((a, i) => <li key={i}><small>{a.publishedAt}</small><SourceLink url={a.url} label={a.title}/></li>)}

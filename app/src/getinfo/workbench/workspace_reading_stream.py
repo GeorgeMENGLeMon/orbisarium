@@ -53,6 +53,21 @@ from getinfo.workbench.demo_reading_stream import (
 )
 from getinfo.workbench.ingest import Article, capture as capture_article, public_asset_url, published_date
 from getinfo.workbench.kernel_scoring import score_stream_items
+from getinfo.workbench.observatory import (
+    CURATED_DOSSIERS,
+    OBSERVATORY_RELATIONS,
+    enrich_profile_with_observatory,
+)
+from getinfo.workbench.observatory_routes import (
+    OBSERVATORY_OVERLAY_SCHEMA,
+    apply_channel_meta,
+    install_observatory_routes,
+    load_all_custom_dossiers,
+    load_all_reading_progress,
+    load_channel_meta,
+    load_custom_dossier,
+    load_reading_progress,
+)
 from getinfo.workbench.presets import discover as discover_preset, load_presets
 from getinfo.workbench.reading_library import (
     CHANNEL_PATH,
@@ -701,6 +716,8 @@ def _build_unified_library_catalog(
             topics=row.get("topics") if isinstance(row.get("topics"), list) else [],
             atlas_kind=row.get("kind"),
         )
+        if row.get("open_questions") and not entry.get("openQuestionsText"):
+            entry["openQuestionsText"] = str(row["open_questions"])
         id_url = row.get("identity_url")
         if id_url:
             append_channel(
@@ -782,7 +799,7 @@ def _build_unified_library_catalog(
                     evidence_url=ent["url"],
                 )
 
-    # 5. Attach the 9 rescued Source-Atlas deep researcher notes & ensure all 9 subjects exist
+    # 5. Attach the 11 Source-Atlas deep researcher notes & ensure all curated Observatory subjects exist
     for pid, meta in note_meta_by_profile.items():
         entry = ensure_profile(
             pid,
@@ -801,6 +818,22 @@ def _build_unified_library_catalog(
                 url=url,
                 evidence_url=url,
             )
+
+    # 5b. Ensure every curated Observatory dossier subject (e.g. Julian Shun for talk_host) is present
+    for pid, dossier in CURATED_DOSSIERS.items():
+        entry = ensure_profile(
+            pid,
+            name=dossier["name"],
+            kind=dossier["kind"],
+            origin="observatory",
+            checked_on=dossier["checkedOn"],
+            status=dossier["status"],
+            auto_capture=dossier["autoCapture"],
+            why=dossier["why"],
+            topics=dossier["topics"],
+        )
+        if dossier.get("noteItemId") and not entry.get("linkedNoteItemId") and pid in note_meta_by_profile:
+            entry["linkedNoteItemId"] = dossier["noteItemId"]
 
     # 6. Attach verified manual RSS feed URLs from public-presets.json where applicable
     for pid, feed_url in PRESET_FEED_BY_PROFILE.items():
@@ -837,6 +870,7 @@ class WorkspaceReadingStream:
         with self.store.connection() as c:
             c.executescript(OVERLAY_HIGHLIGHTS_SCHEMA)
             c.executescript(LIBRARY_SCHEMA)
+            c.executescript(OBSERVATORY_OVERLAY_SCHEMA)
             c.execute(
                 "CREATE TABLE IF NOT EXISTS wb_stream_view (id INTEGER PRIMARY KEY CHECK(id=1), state TEXT NOT NULL)"
             )
@@ -1187,16 +1221,34 @@ class WorkspaceReadingStream:
         profiles: list[dict[str, Any]] = []
         saved_ids: set[str] = set()
         with self.store.connection() as c:
+            all_progress = load_all_reading_progress(c)
+            all_custom = load_all_custom_dossiers(c)
             rows = c.execute("SELECT id, name, kind FROM wb_stream_library_profiles ORDER BY rowid").fetchall()
             for row in rows:
                 pid = row["id"]
                 saved_ids.add(pid)
-                profiles.append(self._materialize_profile(c, pid, fallback_row=dict(row), followed=True))
+                profiles.append(
+                    self._materialize_profile(
+                        c,
+                        pid,
+                        fallback_row=dict(row),
+                        followed=True,
+                        progress_override=all_progress.get(pid),
+                        custom_dossier_override=all_custom.get(pid),
+                    )
+                )
 
         candidates: list[dict[str, Any]] = []
         for pid, entry in self.library_catalog.items():
             if pid not in saved_ids:
-                candidates.append({**entry, "followed": False})
+                candidates.append(
+                    enrich_profile_with_observatory(
+                        {**entry, "followed": False},
+                        profiles_by_id=self.library_catalog,
+                        reading_progress=all_progress.get(pid),
+                        custom_dossier=all_custom.get(pid),
+                    )
+                )
         # Put deep_reviewed and linked-note entries ahead of bare candidates
         candidates.sort(
             key=lambda p: (
@@ -1207,6 +1259,25 @@ class WorkspaceReadingStream:
         )
         return {"profiles": profiles, "candidates": candidates}
 
+    def materialize_profile_any(self, profile_id: str) -> dict[str, Any]:
+        """Materialize either a followed overlay profile or a catalog candidate with live progress."""
+        with self.store.connection() as c:
+            rec = c.execute(
+                "SELECT id, name, kind FROM wb_stream_library_profiles WHERE id=?",
+                (profile_id,),
+            ).fetchone()
+            if rec is not None:
+                return self._materialize_profile(c, profile_id, fallback_row=dict(rec), followed=True)
+            entry = self.library_catalog.get(profile_id)
+            if entry is None:
+                raise HTTPException(404, "Library object not found.")
+            return enrich_profile_with_observatory(
+                {**entry, "followed": False},
+                profiles_by_id=self.library_catalog,
+                reading_progress=load_reading_progress(c, profile_id),
+                custom_dossier=load_custom_dossier(c, profile_id),
+            )
+
     def _materialize_profile(
         self,
         c: sqlite3.Connection,
@@ -1214,6 +1285,8 @@ class WorkspaceReadingStream:
         *,
         fallback_row: dict[str, Any] | None = None,
         followed: bool = True,
+        progress_override: dict[str, bool] | None = None,
+        custom_dossier_override: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         row = fallback_row
         if row is None:
@@ -1221,13 +1294,17 @@ class WorkspaceReadingStream:
             if rec is None:
                 raise HTTPException(404, "Library object not found.")
             row = dict(rec)
-        extra_channels = [
-            dict(r, evidenceUrl=None)
-            for r in c.execute(
-                "SELECT id, kind, url FROM wb_stream_library_channels WHERE profile_id=? ORDER BY rowid",
-                (profile_id,),
-            )
-        ]
+        channel_meta = load_channel_meta(c, profile_id)
+        extra_channels = apply_channel_meta(
+            [
+                dict(r, evidenceUrl=None)
+                for r in c.execute(
+                    "SELECT id, kind, url FROM wb_stream_library_channels WHERE profile_id=? ORDER BY rowid",
+                    (profile_id,),
+                )
+            ],
+            channel_meta,
+        )
         feed_activity = [
             json.loads(r[0])
             for r in c.execute(
@@ -1235,6 +1312,12 @@ class WorkspaceReadingStream:
                 (profile_id,),
             )
         ]
+        progress = progress_override if progress_override is not None else load_reading_progress(c, profile_id)
+        custom_dossier = (
+            custom_dossier_override
+            if custom_dossier_override is not None
+            else load_custom_dossier(c, profile_id)
+        )
         preset = self.library_catalog.get(profile_id)
         if preset:
             channels = [*preset["channels"], *extra_channels]
@@ -1255,24 +1338,43 @@ class WorkspaceReadingStream:
             }
             if refresh_feed:
                 result["refreshFeedUrl"] = refresh_feed
-            return result
+            return enrich_profile_with_observatory(
+                result,
+                profiles_by_id=self.library_catalog,
+                reading_progress=progress,
+                custom_dossier=custom_dossier,
+            )
 
-        refresh_feed = next((ch["url"] for ch in extra_channels if ch.get("kind") == "rss"), None)
+        refresh_feed = next(
+            (
+                ch["url"]
+                for ch in extra_channels
+                if ch.get("kind") == "rss" and ch.get("captureStatus") == "rss_verified"
+            ),
+            next((ch["url"] for ch in extra_channels if ch.get("kind") == "rss"), None),
+        )
         result = {
             "id": row["id"],
             "name": row["name"],
             "kind": row["kind"],
-            "origin": "manual",
-            "checkedOn": None,
-            "status": "candidate",
-            "autoCapture": "manual_rss_verified" if refresh_feed else "unverified",
+            "origin": (custom_dossier or {}).get("origin") or "manual",
+            "checkedOn": (custom_dossier or {}).get("checkedOn"),
+            "status": (custom_dossier or {}).get("status") or "candidate",
+            "autoCapture": (custom_dossier or {}).get("autoCapture") or "unverified",
+            "why": (custom_dossier or {}).get("why"),
+            "topics": (custom_dossier or {}).get("topics") or [],
             "channels": extra_channels,
             "activity": sorted(feed_activity, key=lambda e: str(e.get("publishedAt") or ""), reverse=True),
             "followed": followed,
         }
         if refresh_feed:
             result["refreshFeedUrl"] = refresh_feed
-        return result
+        return enrich_profile_with_observatory(
+            result,
+            profiles_by_id=self.library_catalog,
+            reading_progress=progress,
+            custom_dossier=custom_dossier,
+        )
 
     def score_items_cached(self) -> dict[str, Any]:
         with self.store.connection() as c:
@@ -1301,6 +1403,7 @@ class WorkspaceReadingStream:
         """Build a bounded, honest entity & watched-object graph over real personal workspace data."""
         lib = self.read_library_snapshot()
         followed_profiles = lib["profiles"]
+        enriched_by_id = {p["id"]: p for p in [*lib["profiles"], *lib["candidates"]]}
         scores_report = self.score_items_cached()
         score_by_id = {row["itemId"]: row for row in scores_report["items"]}
 
@@ -1314,17 +1417,21 @@ class WorkspaceReadingStream:
             target: str,
             *,
             kind: str,
-            epistemic: Literal["supported", "semantic", "candidate", "hypothesis"],
+            epistemic: Literal["supported", "inference", "semantic", "candidate", "hypothesis"],
             perspectives: list[str],
             label: str,
             note: str,
             citation: dict[str, Any] | None = None,
+            relation_type: str | None = None,
+            source_url: str | None = None,
+            checked_on: str | None = None,
+            is_collaboration: bool | None = None,
         ) -> None:
-            key = (source, target, kind)
+            key = (source, target, relation_type or kind)
             if key in seen_edges or source == target:
                 return
             seen_edges.add(key)
-            edges.append({
+            edge_obj: dict[str, Any] = {
                 "id": eid,
                 "source": source,
                 "target": target,
@@ -1334,7 +1441,16 @@ class WorkspaceReadingStream:
                 "label": label,
                 "note": note,
                 "citation": citation,
-            })
+            }
+            if relation_type is not None:
+                edge_obj["relationType"] = relation_type
+            if source_url is not None:
+                edge_obj["sourceUrl"] = source_url
+            if checked_on is not None:
+                edge_obj["checkedOn"] = checked_on
+            if is_collaboration is not None:
+                edge_obj["isCollaboration"] = is_collaboration
+            edges.append(edge_obj)
 
         def add_item_node(item: dict[str, Any]) -> None:
             nid = item["id"]
@@ -1388,16 +1504,49 @@ class WorkspaceReadingStream:
                 "missingChannels": missing,
             }
 
-        # 1. Include all followed Library profiles + any profile linked to the 9 source-atlas dossiers
+        # 1. Include all followed Library profiles + all curated Observatory dossier subjects
         featured_profiles: dict[str, dict[str, Any]] = {p["id"]: p for p in followed_profiles}
-        for pid in self.note_meta_by_profile:
-            if pid not in featured_profiles and pid in self.library_catalog:
-                featured_profiles[pid] = {**self.library_catalog[pid], "followed": False}
-        if center and center not in featured_profiles and center in self.library_catalog:
-            featured_profiles[center] = {**self.library_catalog[center], "followed": False}
+        for pid in (*self.note_meta_by_profile.keys(), *CURATED_DOSSIERS.keys()):
+            if pid not in featured_profiles and pid in enriched_by_id:
+                featured_profiles[pid] = enriched_by_id[pid]
+        if center and center not in featured_profiles and center in enriched_by_id:
+            featured_profiles[center] = enriched_by_id[center]
 
         for prof in featured_profiles.values():
             add_profile_node(prof)
+
+        # 1b. Explainable Observatory cross-object relationships (thematic_contrast, talk_host, homonym_distinction, source_lineage)
+        for rel in OBSERVATORY_RELATIONS:
+            src_id, tgt_id = rel["source"], rel["target"]
+            if src_id in nodes and tgt_id in nodes:
+                note_item = self.by_id.get(rel.get("noteItemId") or "")
+                citation = None
+                if note_item and note_item.get("sections"):
+                    first_sec = note_item["sections"][0]
+                    quote = (first_sec["body"].splitlines()[0][:140] if first_sec.get("body") else "").strip()
+                    if quote:
+                        citation = {
+                            "itemId": note_item["id"],
+                            "versionId": note_item["versionId"],
+                            "sectionId": first_sec["id"],
+                            "quote": quote,
+                            "label": note_item["title"],
+                        }
+                add_edge(
+                    rel["id"],
+                    src_id,
+                    tgt_id,
+                    kind=rel["relationType"],
+                    epistemic=rel["epistemic"],
+                    perspectives=list(rel["perspectives"]),
+                    label=rel["label"],
+                    note=rel["note"],
+                    citation=citation,
+                    relation_type=rel["relationType"],
+                    source_url=rel["sourceUrl"],
+                    checked_on=rel["checkedOn"],
+                    is_collaboration=rel["isCollaboration"],
+                )
 
         # 2. Grounded event_entities links from lean-v01 read-only DB (e.g. Anthropic articles -> org_anthropic)
         for idx, ee in enumerate(self.snapshot.event_entities):
@@ -1406,8 +1555,8 @@ class WorkspaceReadingStream:
             if not item:
                 continue
             if eid not in nodes:
-                if eid in self.library_catalog:
-                    add_profile_node({**self.library_catalog[eid], "followed": False})
+                if eid in enriched_by_id:
+                    add_profile_node(enriched_by_id[eid])
                 elif eid in self.snapshot.entities:
                     ent = self.snapshot.entities[eid]
                     nodes[eid] = {
@@ -1431,6 +1580,9 @@ class WorkspaceReadingStream:
                     label="官方来源归属",
                     note=f"依据本地数据库 event_entities（role={ee.get('role') or 'source'}）与精确版本 {item['versionId']}。",
                     citation=None,
+                    relation_type="official_source",
+                    source_url=item.get("url"),
+                    checked_on=item.get("publishedAt"),
                 )
 
         # 3. Curated Source-Atlas deep notes (supported links: profile -> atlas-note-*)
@@ -1461,6 +1613,9 @@ class WorkspaceReadingStream:
                     label="Source Atlas 深研档案",
                     note=f"来自仓库人工核查档案（核查日 {meta['checkedOn']}），点击可回到原文版本。",
                     citation=citation,
+                    relation_type="official_source",
+                    source_url=meta["urls"][0] if meta["urls"] else None,
+                    checked_on=meta["checkedOn"],
                 )
 
         # 4. Top publishers & their saved articles (plus any requested center item's publisher)
@@ -2006,6 +2161,13 @@ def install_workspace_reading_stream(
         feed_fetcher=feed_fetcher,
         preset_discoverer=preset_discoverer,
         article_fetcher=article_fetcher,
+    )
+    install_observatory_routes(
+        app,
+        stream.store,
+        PREFIX,
+        get_catalog=stream.read_library_snapshot,
+        materialize_profile=stream.materialize_profile_any,
     )
     _install_portable_agents_api_tools(app, stream, harness, PREFIX, external_runtime)
 

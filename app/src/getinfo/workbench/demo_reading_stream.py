@@ -29,7 +29,7 @@ import secrets
 from typing import Any, Literal
 from uuid import UUID, uuid4
 
-from fastapi import HTTPException, Request
+from fastapi import HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -49,6 +49,19 @@ from getinfo.workbench.agent_tools import (
 from getinfo.workbench.editorial_editor import SaveCopy
 from getinfo.workbench.ingest import Article
 from getinfo.workbench.kernel_scoring import score_stream_items
+from getinfo.workbench.observatory import (
+    CURATED_DOSSIERS,
+    OBSERVATORY_RELATIONS,
+    enrich_profile_with_observatory,
+)
+from getinfo.workbench.observatory_routes import (
+    OBSERVATORY_OVERLAY_SCHEMA,
+    apply_channel_meta,
+    install_observatory_routes,
+    load_all_custom_dossiers,
+    load_all_reading_progress,
+    load_channel_meta,
+)
 from getinfo.workbench.reading_graph_entities import edition_entity_graph
 from getinfo.workbench.reading_library import PRESET_PATH as LIBRARY_PRESET_PATH
 from getinfo.workbench.reading_library import install_routes as install_library_routes
@@ -669,11 +682,38 @@ class PortableReadingStream:
 
 
 def _read_library_snapshot(store: WorkbenchStore) -> dict[str, Any]:
-    """Read both saved SQLite Library profiles and observatory presets."""
+    """Read both saved SQLite Library profiles and enriched Observatory dossiers/presets."""
     presets = {row["id"]: row for row in json.loads(LIBRARY_PRESET_PATH.read_text(encoding="utf-8"))}
+    for pid, dossier in CURATED_DOSSIERS.items():
+        if pid not in presets:
+            presets[pid] = {
+                "id": pid,
+                "name": dossier["name"],
+                "kind": dossier["kind"],
+                "origin": "observatory",
+                "checkedOn": dossier["checkedOn"],
+                "status": dossier["status"],
+                "autoCapture": dossier["autoCapture"],
+                "why": dossier["why"],
+                "topics": list(dossier["topics"]),
+                "channels": [],
+                "activity": [],
+            }
+        else:
+            presets[pid] = {
+                **presets[pid],
+                "status": dossier["status"],
+                "autoCapture": dossier["autoCapture"],
+                "why": dossier["why"],
+                "topics": list(dossier["topics"]),
+            }
+
     profiles: list[dict[str, Any]] = []
     saved_ids: set[str] = set()
     with store.connection() as c:
+        c.executescript(OBSERVATORY_OVERLAY_SCHEMA)
+        all_progress = load_all_reading_progress(c)
+        all_custom = load_all_custom_dossiers(c)
         table_exists = c.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='wb_stream_library_profiles'"
         ).fetchone()
@@ -681,32 +721,57 @@ def _read_library_snapshot(store: WorkbenchStore) -> dict[str, Any]:
             for row in c.execute("SELECT id, name, kind FROM wb_stream_library_profiles ORDER BY rowid"):
                 pid = row["id"]
                 saved_ids.add(pid)
-                extra_channels = [
-                    dict(r, evidenceUrl=None)
-                    for r in c.execute(
-                        "SELECT id, kind, url FROM wb_stream_library_channels WHERE profile_id=? ORDER BY rowid",
-                        (pid,),
-                    )
-                ]
+                extra_channels = apply_channel_meta(
+                    [
+                        dict(r, evidenceUrl=None)
+                        for r in c.execute(
+                            "SELECT id, kind, url FROM wb_stream_library_channels WHERE profile_id=? ORDER BY rowid",
+                            (pid,),
+                        )
+                    ],
+                    load_channel_meta(c, pid),
+                )
                 preset = presets.get(pid)
+                custom_dossier = all_custom.get(pid)
                 if preset:
-                    profiles.append({**preset, "channels": [*preset["channels"], *extra_channels], "followed": True})
+                    base = {**preset, "channels": [*preset["channels"], *extra_channels], "followed": True}
                 else:
-                    profiles.append({
+                    base = {
                         "id": pid,
                         "name": row["name"],
                         "kind": row["kind"],
-                        "origin": "manual",
-                        "checkedOn": None,
+                        "origin": (custom_dossier or {}).get("origin") or "manual",
+                        "checkedOn": (custom_dossier or {}).get("checkedOn"),
+                        "status": (custom_dossier or {}).get("status") or "candidate",
+                        "autoCapture": (custom_dossier or {}).get("autoCapture") or "unverified",
+                        "why": (custom_dossier or {}).get("why"),
+                        "topics": (custom_dossier or {}).get("topics") or [],
                         "channels": extra_channels,
                         "activity": [],
                         "followed": True,
-                    })
-    candidates = [{**v, "followed": False} for k, v in presets.items() if k not in saved_ids]
+                    }
+                profiles.append(
+                    enrich_profile_with_observatory(
+                        base,
+                        profiles_by_id=presets,
+                        reading_progress=all_progress.get(pid),
+                        custom_dossier=custom_dossier,
+                    )
+                )
+    candidates = [
+        enrich_profile_with_observatory(
+            {**v, "followed": False},
+            profiles_by_id=presets,
+            reading_progress=all_progress.get(k),
+            custom_dossier=all_custom.get(k),
+        )
+        for k, v in presets.items()
+        if k not in saved_ids
+    ]
     return {"profiles": profiles, "candidates": candidates}
 
 
-def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]:
+def _build_entity_graph_payload(stream: PortableReadingStream, *, center: str | None = None) -> dict[str, Any]:
     """Build the unified Entity & Watched-Object Graph projection (Report §3.2.4)."""
     lib = _read_library_snapshot(stream.store)
     all_profiles = [*lib["profiles"], *lib["candidates"]]
@@ -800,7 +865,7 @@ def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]
     nodes.update(topic_nodes)
     edges.extend(topic_edges)
 
-    # 3. Watched Library people & organizations (Lilian Weng, Steph Ango, + user-added)
+    # 3. Watched Library people & organizations + curated Observatory dossiers
     openai_pub = publisher_id_by_name.get("OpenAI Developers")
     openai_item = next((i for i in stream.items if i["publisher"] == "OpenAI Developers"), None)
     idea_item = stream.by_id.get("editorial-idea")
@@ -813,6 +878,8 @@ def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]
         followed = bool(prof.get("followed"))
         missing = []
         kinds_present = {ch.get("kind") for ch in channels}
+        if prof.get("autoCapture", "unverified") == "unverified":
+            missing.append("自动采集状态：unverified（需逐项核验公开 RSS/API 与 robots）")
         if "github" not in kinds_present:
             missing.append("GitHub 仓库渠道未核验")
         if "scholar" not in kinds_present and prof.get("kind") == "person":
@@ -821,7 +888,7 @@ def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]
             "id": pid,
             "label": prof["name"],
             "kind": prof.get("kind", "person"),
-            "subtitle": f"{'已关注对象' if followed else '候选关注对象'} · {len(channels)} 个已核验渠道",
+            "subtitle": f"{'已关注对象' if followed else 'Observatory 档案'} · {len(channels)} 个渠道",
             "watched": followed,
             "origin": prof.get("origin"),
             "checkedOn": prof.get("checkedOn"),
@@ -868,7 +935,7 @@ def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]
                     "note": "Steph Ango 公开随笔强调长周期个人文件工具的可掌控性，与编辑假设中“复用证据索引而非旧结论”的本地工作台约束呼应；属候选关联。",
                     "citation": None,
                 })
-        elif openai_item:
+        elif pid not in CURATED_DOSSIERS and openai_item:
             edges.append({
                 "id": f"e_watch_manual_{pid}",
                 "source": pid,
@@ -881,7 +948,30 @@ def _build_entity_graph_payload(stream: PortableReadingStream) -> dict[str, Any]
                 "citation": None,
             })
 
-    default_center = openai_pub or (stream.items[0]["id"] if stream.items else "")
+    # 4. Explainable Observatory cross-object relationships
+    for rel in OBSERVATORY_RELATIONS:
+        if rel["source"] in nodes and rel["target"] in nodes:
+            edges.append({
+                "id": rel["id"],
+                "source": rel["source"],
+                "target": rel["target"],
+                "kind": rel["relationType"],
+                "relationType": rel["relationType"],
+                "epistemic": rel["epistemic"],
+                "perspectives": list(rel["perspectives"]),
+                "label": rel["label"],
+                "note": rel["note"],
+                "sourceUrl": rel["sourceUrl"],
+                "checkedOn": rel["checkedOn"],
+                "isCollaboration": rel["isCollaboration"],
+                "citation": None,
+            })
+
+    default_center = (
+        center
+        if center and center in nodes
+        else openai_pub or (stream.items[0]["id"] if stream.items else "")
+    )
     return {
         "contractVersion": "orbisarium-entity-graph.v1",
         "defaultCenterId": default_center,
@@ -1721,7 +1811,22 @@ def install_portable_reading_stream(
     _install_portable_notes(app, stream, PREFIX)
     _install_portable_editorial(app, stream, PREFIX)
     _install_portable_highlights(app, stream, PREFIX)
-    install_library_routes(app, store, PREFIX, rss_replay=False)
+    install_library_routes(app, store, PREFIX, rss_replay=False, include_observatory_dossiers=True)
+
+    def _materialize_demo_profile(profile_id: str) -> dict[str, Any]:
+        snap = _read_library_snapshot(store)
+        for p in (*snap["profiles"], *snap["candidates"]):
+            if p["id"] == profile_id:
+                return p
+        raise HTTPException(404, "Library object not found.")
+
+    install_observatory_routes(
+        app,
+        store,
+        PREFIX,
+        get_catalog=lambda: _read_library_snapshot(store),
+        materialize_profile=_materialize_demo_profile,
+    )
     _install_portable_agents_api_tools(app, stream, harness, PREFIX, external_runtime)
 
     @app.get(PREFIX)
@@ -1745,8 +1850,8 @@ def install_portable_reading_stream(
         }
 
     @app.get(PREFIX + "/entity-graph")
-    def entity_graph():
-        return _build_entity_graph_payload(stream)
+    def entity_graph(center: str | None = Query(default=None)):
+        return _build_entity_graph_payload(stream, center=center)
 
     @app.get(PREFIX + "/tools/catalog")
     def tools_catalog():

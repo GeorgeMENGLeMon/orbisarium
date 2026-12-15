@@ -116,7 +116,17 @@ export type EntityGraphNode = {
   citations?: StreamCitation[];
   origin?: string | null;
   checkedOn?: string | null;
-  channels?: { id?: string; kind: string; url: string; evidenceUrl?: string | null }[];
+  channels?: {
+    id?: string;
+    kind: string;
+    url: string;
+    evidenceUrl?: string | null;
+    sourceRole?: string;
+    sourceRoleLabel?: string;
+    captureStatus?: LibraryCaptureStatus;
+    verificationStatus?: LibraryVerificationStatus;
+    note?: string | null;
+  }[];
   activity?: { title: string; url: string; publishedAt: string }[];
   missingChannels?: string[];
   kernelScore?: number | null;
@@ -128,10 +138,14 @@ export type EntityGraphEdge = {
   source: string;
   target: string;
   kind: string;
-  epistemic: "supported" | "semantic" | "candidate" | "hypothesis";
+  relationType?: string;
+  epistemic: "supported" | "inference" | "semantic" | "candidate" | "hypothesis";
   perspectives: string[];
   label: string;
   note?: string;
+  sourceUrl?: string | null;
+  checkedOn?: string | null;
+  isCollaboration?: boolean;
   citation: StreamCitation | null;
 };
 export type EntityGraphPayload = {
@@ -202,7 +216,80 @@ export function act(action:StreamAction):Promise<{state:StreamState}> {
 }
 
 export type LibraryChannelKind = "website" | "blog" | "x" | "scholar" | "github" | "rss" | "other";
-export type LibraryChannel = { id: string; kind: LibraryChannelKind; url: string; evidenceUrl: string | null };
+export type LibraryCaptureStatus = "unverified" | "rss_verified" | "rate_limited" | "manual_only";
+export type LibraryVerificationStatus = "verified_identity" | "unverified" | "snapshot_only";
+export type LibraryChannel = {
+  id: string;
+  kind: LibraryChannelKind;
+  url: string;
+  evidenceUrl: string | null;
+  sourceRole?: string;
+  sourceRoleLabel?: string;
+  captureStatus?: LibraryCaptureStatus;
+  verificationStatus?: LibraryVerificationStatus;
+  checkedOn?: string | null;
+  note?: string | null;
+  dedupCanonicalUrl?: string | null;
+  dedupCanonicalDomain?: string | null;
+};
+export type LibraryDossierAffiliation = {
+  institution: string;
+  role: string;
+  status: "current_reported" | "historical" | "parallel_unconfirmed" | string;
+  sourceUrl: string;
+  asOfDate?: string | null;
+  checkedOn?: string | null;
+  note?: string | null;
+};
+export type LibraryDossierReadingStep = {
+  id: string;
+  order: number;
+  title: string;
+  url: string | null;
+  why: string;
+  scopeNote?: string | null;
+  completed: boolean;
+};
+export type LibraryDossierRelation = {
+  id: string;
+  otherProfileId: string;
+  otherName: string;
+  direction: "outbound" | "inbound" | "bidirectional";
+  relationType: string;
+  epistemic: "supported" | "inference";
+  label: string;
+  note: string;
+  sourceUrl: string | null;
+  checkedOn: string | null;
+  isCollaboration?: boolean;
+};
+export type LibraryDossier = {
+  aliases: string[];
+  scholarId?: string | null;
+  checkedOn?: string | null;
+  identityBoundary?: string;
+  disambiguation?: string | null;
+  distinguishedFrom: { profileId: string; name: string; reason: string }[];
+  affiliations: LibraryDossierAffiliation[];
+  citationSnapshot?: {
+    capturedOn: string;
+    sourceUrl: string;
+    status: string;
+    note: string;
+    entries: { title: string; citations: number; note: string }[];
+  } | null;
+  researchThreads: {
+    period: string;
+    title: string;
+    summary: string;
+    links: { label: string; url: string }[];
+  }[];
+  readingOrder: LibraryDossierReadingStep[];
+  openQuestions: string[];
+  watchSignals: string[];
+  relations: LibraryDossierRelation[];
+  sourceAtlasFile?: string | null;
+};
 export type LibraryActivity = { title: string; url: string; publishedAt: string; channelId: string; sourceUrl: string; discoveredAt?: string };
 export type LibraryProfile = {
   id: string; name: string; kind: "person" | "organization";
@@ -214,6 +301,7 @@ export type LibraryProfile = {
   topics?: string[];
   atlasKind?: string | null;
   linkedNoteItemId?: string | null;
+  dossier?: LibraryDossier | null;
 };
 export type LibraryRefresh = { status: "updated" | "unchanged"; checkedAt: string; newUrls: string[]; profile: LibraryProfile };
 export type LibraryCatalog = { profiles: LibraryProfile[]; candidates: LibraryProfile[]; replay?: boolean };
