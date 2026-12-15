@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-15**（Cloud 分支 `cloud/20261215-observatory-library-v1` 完成 Observatory + Living Library v1 闭环并提交 PR，待本机真机视觉与多日真人验收）。
+> 最后更新：**2026-12-15**（完成 Observatory + Living Library v1 闭环 PR #24，并在 `cloud/20261215-docs-optimization` 完成全仓文档深度整理、历史归档归类与开发手册补齐）。
 
 ## 1. 当前阶段与里程碑
 
@@ -20,11 +20,11 @@
     - 导出脱敏纯公开工作库元数据快照 [local-public-snapshot.json](app/docs/research/observatory/local-public-snapshot.json)（140 实体、70 公开信源、10 条 `event_entities`、123 条公开文章元数据与指纹；严格排除全部 28 条 `private` 恢复记录、第三方全文正文、SQLite 二进制与任何密钥/本机路径），供 Cloud 无本机数据库即可推进 Observatory + Library 研发。
   - **隐私外发硬拦截**：`privacy_scope="private"` 条目在界面标记「仅本地」，离线检索/阅读/批注可用，但外部 OpenAI API 调用在预算账本前硬返回 HTTP `403`（`private_source_external_blocked`）。
   - **受控手动刷新**：支持在 Library 档案与 Settings 中手动触发公开 RSS / `public-presets.json` 刷新（无后台定时任务），去重后写入旁路 overlay。
-- **Step 2 · Observatory + Living Library v1 闭环（分支 `cloud/20261215-observatory-library-v1`，基于 `feat/real-workspace-reading-stream` `6ea57a0`，已提 PR 待审，未合并 `main`）**：
+- **Step 2 · Observatory + Living Library v1 闭环（分支 `cloud/20261215-observatory-library-v1`，PR #24，基于 `feat/real-workspace-reading-stream` `6ea57a0`，未合并 `main`）**：
   - **已实现**：
     - **后端领域模型与旁路 API**：新增 [observatory.py](app/src/getinfo/workbench/observatory.py) 与 [observatory_routes.py](app/src/getinfo/workbench/observatory_routes.py)，接入 [workspace_reading_stream.py](app/src/getinfo/workbench/workspace_reading_stream.py)、[reading_library.py](app/src/getinfo/workbench/reading_library.py) 与 [demo_reading_stream.py](app/src/getinfo/workbench/demo_reading_stream.py)。完整实现 4 项核心语义：同名消歧（`Shunyu Yao` 独立返回姚顺宇 `alfredyao` 与姚顺雨 `ysymyth`）、可解释跨对象关系（`thematic_contrast` 标为 `inference` 非合作、`talk_host` 禁止标成共同作者、`homonym_distinction`、`official_source`、`source_lineage`，每条边携带出处与核查日）、渠道三态分离（`sourceRole` / `captureStatus` / `verificationStatus` + 旧域名/双斜杠 URL 去重规范化，覆盖 Gabriel Wu、Yann LeCun 离 X 迁移与 Google Scholar 限流不填假引用数），以及第一期观察简报结构化读模型（E1–E6 去重、`eventDate`/`photoCapturedDate`/`publishedDate`/`verifiedDate` 拆分、Decider v2 不继承 v1 降本数据、四类主张证据标签、覆盖盲区，并将“5 个公开 PR 观察模式对照”显式锁定为 `not_executed`「未执行」）。
     - **旁路 Overlay 持久化与只读隔离**：新增 `wb_library_reading_progress`、`wb_observatory_dossiers`、`wb_observatory_channel_meta` 三张旁路表，不修改 D1 只读原库或既有 `wb_stream_library_*` 表结构；支持 `/observatory/drafts` 离线确定性建档草案（`modelUsed=false`，默认未勾选任何候选渠道）与 `/observatory/drafts/commit` 人工审阅确认硬门槛（未勾选 `humanReviewed=true` 返回 HTTP `422`）。
-    - **前端 Living Library Dossier + Observatory UI**：升级 [StreamLibraryProfile.tsx](app/webui/src/features/reading-stream/StreamLibraryProfile.tsx)、[StreamLibrary.tsx](app/webui/src/features/reading-stream/StreamLibrary.tsx)、[EntityGraphCanvas.tsx](app/webui/src/features/reading-stream/EntityGraphCanvas.tsx) 与 [ReadingStream.tsx](app/webui/src/features/reading-stream/ReadingStream.tsx)，新增 [observatoryClient.ts](app/webui/src/features/reading-stream/observatoryClient.ts)、[ObservatoryDraftPanel.tsx](app/webui/src/features/reading-stream/ObservatoryDraftPanel.tsx) 与 [ObservatoryBriefView.tsx](app/webui/src/features/reading-stream/ObservatoryBriefView.tsx)，并重编 [demo_webui/reading-stream.html](app/src/getinfo/workbench/demo_webui/reading-stream.html) 及对应静态产物（`reading-stream-F9Qv72yS.js` / `reading-stream-leXWHDYv.css`）。
+    - **前端 Living Library Dossier + Observatory UI**：升级 [StreamLibraryProfile.tsx](app/webui/src/features/reading-stream/StreamLibraryProfile.tsx)、[StreamLibrary.tsx](app/webui/src/features/reading-stream/StreamLibrary.tsx)、[EntityGraphCanvas.tsx](app/webui/src/features/reading-stream/EntityGraphCanvas.tsx) 与 [ReadingStream.tsx](app/webui/src/features/reading-stream/ReadingStream.tsx)，新增 [observatoryClient.ts](app/webui/src/features/reading-stream/observatoryClient.ts)、[ObservatoryDraftPanel.tsx](app/webui/src/features/reading-stream/ObservatoryDraftPanel.tsx) 与 [ObservatoryBriefView.tsx](app/webui/src/features/reading-stream/ObservatoryBriefView.tsx)，并重编 [demo_webui/reading-stream.html](app/src/getinfo/workbench/demo_webui/reading-stream.html) 及对应静态产物。
   - **自动化实测（云端 Linux 沙箱，零外网、零密钥）**：
     - 后端 `pytest`（[test_observatory_library.py](app/tests/test_observatory_library.py) 含 4 组确定性验收 Fixture + 工作区/Demo 集成、以及 `test_workspace_reading_stream.py`、`test_agent_runtime.py`、`test_reading_graph_entities.py`、`test_reading_stream_demo.py`）：**45 passed**（零失败）；
     - 前端 `npm --prefix app/webui run typecheck`：**0 错误**；
@@ -36,6 +36,11 @@
     - 连接本机私有 `.env.local` 做真实 OpenAI Agents API 端到端联调（验证 `privacy_scope="private"` 真机 HTTP `403` 拦截与公开文章跨文引用）；
     - 第一期观察简报中建议的「**5 个公开 PR 观察模式对照**」明确保持 **`not_executed`（未执行）**，留待后续独立复现实验；
     - 真实日常多日连续阅读、跨文判断修订工作流与大资料库长期增量刷新效果尚未完成多日真人验收。
+- **Step 2.5 · 文档深度整理与历史归档归类（分支 `cloud/20261215-docs-optimization`，基于 `cloud/20261215-observatory-library-v1`）**：
+  - 重写并统一根 [README.md](README.md)、[app/README.md](app/README.md)、[app/webui/README.md](app/webui/README.md) 与三层 `AGENTS.md`（[AGENTS.md](AGENTS.md)、[app/AGENTS.md](app/AGENTS.md)、[app/webui/AGENTS.md](app/webui/AGENTS.md)）；
+  - 新增一页式开发手册 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、文档分层导航 [app/docs/README.md](app/docs/README.md) 与前端一键静态打包命令 `npm --prefix app/webui run build:reading-stream`（[build-reading-stream.mjs](app/webui/scripts/build-reading-stream.mjs)）；
+  - 修复 [Orbisarium.md](Orbisarium.md) 中 156 处 `app/` 迁移路径与 3 处已退役原型链接（本地断链归零）；修复 `app/README.md` 断链使 `test_source_atlas.py` 全通过；
+  - 通过 `git mv` 将 28 份过期 Azure/VPS 运维文档、5 份 Make 提示词、14 份 2026 Plans/Specs、3 份 Goals 与旧版静态 UI 预览目录统一归档至 [app/docs/archive/](app/docs/archive/README.md)，并保留全部受代码、测试及受保护参考书引用的路径。
 
 ## 2. 当前产品工程基线（`app/`）
 
@@ -52,17 +57,23 @@
 
 ## 4. 常用开发命令
 
+完整开发手册与验证矩阵见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+
 ```bash
 # 启动个人工作台（默认真实工作库只读投影；加 --demo 切回 7 篇演示）
 ./orbi-run
 ./orbi-run --check
 ./orbi-run --demo --check
 
-# 运行主工程核心后端测试
-cd app && PYTHONPATH=src:.:.venv/lib/python3.12/site-packages /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m pytest \
-  tests/test_observatory_library.py tests/test_workspace_reading_stream.py tests/test_agent_runtime.py tests/test_reading_graph_entities.py tests/test_reading_stream_demo.py
+# 运行主工程核心后端与文档测试
+app/.venv/bin/python -m pytest -v \
+  app/tests/test_observatory_library.py app/tests/test_workspace_reading_stream.py \
+  app/tests/test_agent_runtime.py app/tests/test_reading_graph_entities.py \
+  app/tests/test_reading_stream_demo.py app/tests/test_architecture_figures.py \
+  app/tests/test_source_atlas.py
 
-# 前端构建与测试（修改 app/webui 后需同步更新预编译 reading-stream.html）
+# 前端校验、测试与预编译阅读台静态包
 npm --prefix app/webui run typecheck
 npm --prefix app/webui test
+npm --prefix app/webui run build:reading-stream
 ```
