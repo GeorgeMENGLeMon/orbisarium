@@ -102,8 +102,10 @@ PROTECTED_PERSONAL_DIR = Path.home() / ".local/share/getinformation"
 
 INLINE_SECTIONS_LIMIT = 15
 
-# The 9 curated researcher/source deep notes rescued in app/docs/research/source-atlas/
+# The 11 curated researcher/source deep notes in app/docs/research/source-atlas/
 SOURCE_ATLAS_NOTES: tuple[tuple[str, str, str, Literal["person", "organization"]], ...] = (
+    ("song-han.md", "atlas_person_song_han", "Song Han", "person"),
+    ("yang-gao.md", "person_yang_gao", "Yang Gao (高阳)", "person"),
     ("dayi-fan.md", "person_dayi_fan", "Dayi Fan", "person"),
     ("fai-seminar.md", "lab_fai_seminar", "FAI Seminar", "organization"),
     ("frontiers-and-ahead-of-ai.md", "org_frontiers_ahead_of_ai", "Frontiers & Ahead of AI", "organization"),

@@ -1,7 +1,7 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-07**（完成 Step 0 轻量瘦身清障与 Step 1 真实个人工作库只读投影接通）。
+> 最后更新：**2026-12-15**（导入 Observatory 完整交接包、补齐韩松/高阳档案与脱敏公开工作库快照，就绪转入 Cloud 开发）。
 
 ## 1. 当前阶段与里程碑
 
@@ -12,8 +12,12 @@
 - **Step 0（轻量瘦身清障，分支 `chore/slim-dead-packages-20261207`，兜底标签 `pre-slim-20261207`）**：
   - 清理 GitHub `origin` 上 6 条已 100% 合入 `main` 的课程期 `cloud/20261206-*` / `20261207-*` 远程分支；
   - 移除 `app/src/getinfo/` 中 14 个零耦合历史实验死包（58 文件 / 37,613 行）、36 个废弃测试文件及 10 个失效脚本（共精简 79,759 行）；保留 `dossiers`、`harness`、`intelligence`、`investigation`、`paper_atlas`。
-- **Step 1（接通真实个人工作库，分支 `feat/real-workspace-reading-stream`）**：
-  - 新增 [workspace_reading_stream.py](app/src/getinfo/workbench/workspace_reading_stream.py)，实现 **D1 只读投影 + D2 独立旁路存储**：默认以 SQLite `mode=ro` 挂载 `~/.local/share/getinformation/lean-v01/state`（151 篇真实归档：123 公开 + 28 仅本地私有）并合并 `app/docs/research/source-atlas/`（100 机读对象 + 9 篇抢救深研笔记），所有批注、收藏、书签、关注与手动刷新增量均落盘至 `~/.local/share/orbisarium/overlay/`，原库字节级零修改。
+- **Step 1 + Observatory Cloud 交接准备（分支 `feat/real-workspace-reading-stream`）**：
+  - 新增 [workspace_reading_stream.py](app/src/getinfo/workbench/workspace_reading_stream.py)，实现 **D1 只读投影 + D2 独立旁路存储**：默认以 SQLite `mode=ro` 挂载 `~/.local/share/getinformation/lean-v01/state`（151 篇真实归档：123 公开 + 28 仅本地私有）并合并 `app/docs/research/source-atlas/`（100 机读对象 + **11 篇人物/机构深研档案**），所有批注、收藏、书签、关注与手动刷新增量均落盘至 `~/.local/share/orbisarium/overlay/`，原库字节级零修改。
+  - **Observatory + Library Cloud 交接包（[app/docs/research/observatory/README.md](app/docs/research/observatory/README.md)）**：
+    - 完整导入 [handoff-2026-12-02.md](app/docs/research/observatory/handoff-2026-12-02.md)（2026-08-04 至 2026-12-02 共 11 轮 Observatory 研究与 5 项开发验收方向）；
+    - 补齐 [song-han.md](app/docs/research/source-atlas/song-han.md)、[yang-gao.md](app/docs/research/source-atlas/yang-gao.md) 及独立样本 [issue-01-2026-11-23.md](app/docs/research/observatory/issue-01-2026-11-23.md)；
+    - 导出脱敏纯公开工作库元数据快照 [local-public-snapshot.json](app/docs/research/observatory/local-public-snapshot.json)（140 实体、70 公开信源、10 条 `event_entities`、123 条公开文章元数据与指纹；严格排除全部 28 条 `private` 恢复记录、第三方全文正文、SQLite 二进制与任何密钥/本机路径），供 Cloud 无本机数据库即可推进 Observatory + Library 研发。
   - **隐私外发硬拦截**：`privacy_scope="private"` 条目在界面标记「仅本地」，离线检索/阅读/批注可用，但外部 OpenAI API 调用在预算账本前硬返回 HTTP `403`（`private_source_external_blocked`）。
   - **受控手动刷新**：支持在 Library 档案与 Settings 中手动触发公开 RSS / `public-presets.json` 刷新（无后台定时任务），去重后写入旁路 overlay。
   - **待独立日常试用验收**：真实日常多日连续阅读、跨文判断修订工作流与大资料库长期增量刷新效果尚未完成多日真人验收。

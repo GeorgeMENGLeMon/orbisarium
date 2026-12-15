@@ -141,7 +141,7 @@ def test_readonly_projection_never_mutates_source_db_and_enforces_409(tmp_path: 
         assert stream_data["workspace"]["readOnlySource"] is True
         assert stream_data["workspace"]["privateItems"] == 1
         assert stream_data["workspace"]["sourceAtlasCount"] == 100
-        assert stream_data["workspace"]["sourceAtlasNotesCount"] == 9
+        assert stream_data["workspace"]["sourceAtlasNotesCount"] == 11
         assert stream_data["assistedSearchAvailable"] is False
         assert stream_data["defaultAgentModel"] == "local"
 
@@ -150,6 +150,8 @@ def test_readonly_projection_never_mutates_source_db_and_enforces_409(tmp_path: 
         assert ids["privateId"] in by_id
         assert by_id[ids["privateId"]]["privacyScope"] == "private"
         assert "atlas-note-steph-ango" in by_id
+        assert "atlas-note-song-han" in by_id
+        assert "atlas-note-yang-gao" in by_id
 
         # 2. Item detail endpoint enforces exact version check (409 on mismatch)
         ok_item = client.get(f"{PREFIX}/items/{ids['publicId']}", params={"version": ids["publicVersionId"]})
@@ -233,6 +235,8 @@ def test_readonly_projection_never_mutates_source_db_and_enforces_409(tmp_path: 
         all_profiles = {p["id"]: p for p in [*lib["profiles"], *lib["candidates"]]}
         assert len(all_profiles) >= 100
         assert all_profiles["person_steph_ango"]["linkedNoteItemId"] == "atlas-note-steph-ango"
+        assert all_profiles["atlas_person_song_han"]["linkedNoteItemId"] == "atlas-note-song-han"
+        assert all_profiles["person_yang_gao"]["linkedNoteItemId"] == "atlas-note-yang-gao"
         assert all_profiles["atlas_person_tri_dao"]["autoCapture"] == "unverified"
 
         # 6. Entity graph includes grounded event_entities + Source Atlas note edges + missingChannels
