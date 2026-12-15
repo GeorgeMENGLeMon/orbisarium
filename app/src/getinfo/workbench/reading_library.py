@@ -154,14 +154,51 @@ def replay_edition(activity):
     return [baseline], ET.tostring(rss, encoding="utf-8")
 
 
-def install_routes(app, store, prefix, *, rss_replay=False):
+def install_routes(app, store, prefix, *, rss_replay=False, include_observatory_dossiers=False):
     candidates = {row["id"]: row for row in json.loads(PRESET_PATH.read_text(encoding="utf-8"))}
+    if include_observatory_dossiers:
+        from getinfo.workbench.observatory import CURATED_DOSSIERS, enrich_profile_with_observatory
+        from getinfo.workbench.observatory_routes import (
+            OBSERVATORY_OVERLAY_SCHEMA,
+            apply_channel_meta,
+            load_all_custom_dossiers,
+            load_all_reading_progress,
+            load_channel_meta,
+            load_custom_dossier,
+            load_reading_progress,
+        )
+
+        for pid, dossier in CURATED_DOSSIERS.items():
+            if pid not in candidates:
+                candidates[pid] = {
+                    "id": pid,
+                    "name": dossier["name"],
+                    "kind": dossier["kind"],
+                    "origin": "observatory",
+                    "checkedOn": dossier["checkedOn"],
+                    "status": dossier["status"],
+                    "autoCapture": dossier["autoCapture"],
+                    "why": dossier["why"],
+                    "topics": list(dossier["topics"]),
+                    "channels": [],
+                    "activity": [],
+                }
+            else:
+                candidates[pid] = {
+                    **candidates[pid],
+                    "status": dossier["status"],
+                    "autoCapture": dossier["autoCapture"],
+                    "why": dossier["why"],
+                    "topics": list(dossier["topics"]),
+                }
     if rss_replay:
         lilian = candidates[FEED_PROFILE]
         lilian["activity"], replay_payload = replay_edition(lilian["activity"])
     refresh_lock = Lock()
     with store.connection() as c:
         c.executescript(SCHEMA)
+        if include_observatory_dossiers:
+            c.executescript(OBSERVATORY_OVERLAY_SCHEMA)
         if rss_replay:
             c.execute("""CREATE TABLE IF NOT EXISTS wb_stream_library_replay (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -179,6 +216,8 @@ def install_routes(app, store, prefix, *, rss_replay=False):
         channels = [dict(record, evidenceUrl=None) for record in c.execute(
             "SELECT id, kind, url FROM wb_stream_library_channels WHERE profile_id=? ORDER BY rowid", (profile_id,)
         )]
+        if include_observatory_dossiers:
+            channels = apply_channel_meta(channels, load_channel_meta(c, profile_id))
         if preset:
             result = {**preset, "channels": [*preset["channels"], *channels]}
             if profile_id == FEED_PROFILE:
@@ -188,17 +227,54 @@ def install_routes(app, store, prefix, *, rss_replay=False):
                     [*preset["activity"], *(json.loads(entry[0]) for entry in entries)],
                     key=lambda entry: entry["publishedAt"], reverse=True)
                 result["refreshFeedUrl"] = FEED_URL
+            if include_observatory_dossiers:
+                return enrich_profile_with_observatory(
+                    result,
+                    profiles_by_id=candidates,
+                    reading_progress=load_reading_progress(c, profile_id),
+                    custom_dossier=load_custom_dossier(c, profile_id),
+                )
             return result
-        return dict(row, channels=channels, activity=[], origin="manual", checkedOn=None)
+        base = dict(row, channels=channels, activity=[], origin="manual", checkedOn=None)
+        if include_observatory_dossiers:
+            custom_dossier = load_custom_dossier(c, profile_id)
+            if custom_dossier:
+                base["origin"] = custom_dossier.get("origin") or "observatory"
+                base["checkedOn"] = custom_dossier.get("checkedOn")
+                base["status"] = custom_dossier.get("status") or "candidate"
+                base["autoCapture"] = custom_dossier.get("autoCapture") or "unverified"
+                base["why"] = custom_dossier.get("why")
+                base["topics"] = custom_dossier.get("topics") or []
+            return enrich_profile_with_observatory(
+                base,
+                profiles_by_id=candidates,
+                reading_progress=load_reading_progress(c, profile_id),
+                custom_dossier=custom_dossier,
+            )
+        return base
 
     @app.get(prefix + PROFILES_PATH)
     def catalog():
         with store.connection() as c:
             c.execute("BEGIN")
             ids = [row["id"] for row in c.execute("SELECT id FROM wb_stream_library_profiles ORDER BY rowid")]
+            if include_observatory_dossiers:
+                all_progress = load_all_reading_progress(c)
+                all_custom = load_all_custom_dossiers(c)
+                cand_list = [
+                    enrich_profile_with_observatory(
+                        dict(value, refreshFeedUrl=FEED_URL) if key == FEED_PROFILE else value,
+                        profiles_by_id=candidates,
+                        reading_progress=all_progress.get(key),
+                        custom_dossier=all_custom.get(key),
+                    )
+                    for key, value in candidates.items() if key not in ids
+                ]
+            else:
+                cand_list = [dict(value, refreshFeedUrl=FEED_URL) if key == FEED_PROFILE else value
+                             for key, value in candidates.items() if key not in ids]
             return {"profiles": [profile(c, profile_id) for profile_id in ids],
-                    "candidates": [dict(value, refreshFeedUrl=FEED_URL) if key == FEED_PROFILE else value
-                                   for key, value in candidates.items() if key not in ids],
+                    "candidates": cand_list,
                     **({"replay": True} if rss_replay else {})}
 
     @app.post(prefix + PROFILES_PATH)

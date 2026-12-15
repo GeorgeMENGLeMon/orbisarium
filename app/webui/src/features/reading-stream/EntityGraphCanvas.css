@@ -29,8 +29,9 @@
 .eg-edge-hit, .eg-edge-stroke { vector-effect: non-scaling-stroke; }
 .eg-edge-hit { stroke: transparent; stroke-width: 13px; }
 .eg-edge-stroke { stroke: color-mix(in srgb, var(--rs-sub) 45%, var(--rs-page)); stroke-width: 1.1px; pointer-events: none; }
-.eg-edge[data-kind=candidate] .eg-edge-stroke, .eg-edge[data-kind=hypothesis] .eg-edge-stroke { stroke-dasharray: 4 5; }
+.eg-edge[data-kind=candidate] .eg-edge-stroke, .eg-edge[data-kind=hypothesis] .eg-edge-stroke, .eg-edge[data-kind=inference] .eg-edge-stroke { stroke-dasharray: 4 5; }
 .eg-edge[data-lit=true] .eg-edge-stroke { stroke: var(--rs-blue); stroke-width: 1.5px; }
+.eg-channel-axes { display: block; margin-top: 2px; color: var(--rs-sub); font-size: 11px; }
 .eg-node { cursor: grab; --eg-color: var(--rs-sub); }
 .eg-node[data-kind=person] { --eg-color: #a884c4; }
 .eg-node[data-kind=organization] { --eg-color: #699e9d; }

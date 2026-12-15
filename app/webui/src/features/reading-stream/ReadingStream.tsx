@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight, Bookmark, BookOpen, ChevronLeft, FileText, GraduationCap, House, Library, Lightbulb, ListTree, Lock, Newspaper, PanelLeftClose, PanelLeftOpen, PanelsTopLeft, Search, Settings, Star, X } from "lucide-react";
+import { ArrowUpRight, Bookmark, BookOpen, ChevronLeft, Compass, FileText, GraduationCap, House, Library, Lightbulb, ListTree, Lock, Newspaper, PanelLeftClose, PanelLeftOpen, PanelsTopLeft, Search, Settings, Star, X } from "lucide-react";
 import StreamViews, {kindNames, scopeNames, type StreamKind, type StreamScope} from "./StreamViews";
 import { FocusedMedia } from "./FocusedMedia";
 import { EditorialEditor } from "./EditorialEditor";
@@ -126,9 +126,14 @@ export default function ReadingStream() {
   const [feedCollapsed,setFeedCollapsed] = useState(false);
   const [ionFeedCollapsed,setIonFeedCollapsed] = useState(true);
   const [listMotion,setListMotion] = useState(false);
-  const [libraryOpen,setLibraryOpen] = useState(() => new URLSearchParams(location.search).get("view") === "library");
+  const [libraryOpen,setLibraryOpen] = useState(() => {
+    const viewParam = new URLSearchParams(location.search).get("view");
+    return viewParam === "library" || viewParam === "observatory";
+  });
   const [libraryProfileId,setLibraryProfileId] = useState<string>();
-  const [libraryViewMode,setLibraryViewMode] = useState<"directory" | "graph">("directory");
+  const [libraryViewMode,setLibraryViewMode] = useState<"directory" | "graph" | "brief">(() =>
+    new URLSearchParams(location.search).get("view") === "observatory" ? "brief" : "directory",
+  );
   const [libraryGraphCenterId,setLibraryGraphCenterId] = useState<string>();
   const changeScale = useCallback((value:number) => {
     setFontSize(value); localStorage.setItem(fontKey,String(value));
@@ -485,7 +490,28 @@ export default function ReadingStream() {
   const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {openList("all");}}><House /></Tool>;
   const dockColleague = <Tool label="Ion · 研究同事" pressed={tab==="agent"} testid="stream-agent" disabled={!item}
     shortcut="Meta+k Control+k" onClick={()=>togglePanel("agent")}><ColleagueMark/></Tool>;
-  const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen} onClick={()=>{setLibraryProfileId(undefined);setLibraryViewMode("directory");setLibraryGraphCenterId(undefined);setLibraryOpen(v=>!v);setTab(null);}}><Library/></Tool>;
+  const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen && libraryViewMode !== "brief"} onClick={()=>{
+    if (libraryOpen && libraryViewMode !== "brief") {
+      setLibraryOpen(false);
+    } else {
+      setLibraryProfileId(undefined);
+      setLibraryViewMode("directory");
+      setLibraryGraphCenterId(undefined);
+      setLibraryOpen(true);
+      setTab(null);
+    }
+  }}><Library/></Tool>;
+  const observatoryButton = <Tool label="Observatory 观察简报" testid="nav-observatory" pressed={libraryOpen && libraryViewMode === "brief"} onClick={()=>{
+    if (libraryOpen && libraryViewMode === "brief") {
+      setLibraryOpen(false);
+    } else {
+      setLibraryProfileId(undefined);
+      setLibraryGraphCenterId(undefined);
+      setLibraryViewMode("brief");
+      setLibraryOpen(true);
+      setTab(null);
+    }
+  }}><Compass/></Tool>;
   const settingsButton = <button key="settings" ref={settingsTrigger} type="button" className="rs-tool" aria-label="设置" title="设置"
     aria-haspopup="dialog" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings /></button>;
   const panel = tab && item && data ? <StreamInspector tab={tab} item={item} data={data} otherOpen={otherOpen} libraryOnly={listOnly}
@@ -532,8 +558,9 @@ export default function ReadingStream() {
       {!narrow && <div className="rs-rail-switch">{home}
         <Tool label="我的收藏" testid="nav-saved" pressed={filter === "saved"} onClick={() => openList("saved")}><Bookmark /></Tool>
         {libraryButton}
+        {observatoryButton}
       </div>}
-      {(listOnly || (narrow && libraryOpen)) && <div className="rs-mobile-switch">{home}{dockColleague}{libraryButton}</div>}
+      {(listOnly || (narrow && libraryOpen)) && <div className="rs-mobile-switch">{home}{dockColleague}{libraryButton}{observatoryButton}</div>}
       <div className="rs-rail-end">
         {!mobileReader && settingsButton}
       </div>
