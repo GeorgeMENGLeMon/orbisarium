@@ -10,6 +10,7 @@
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
+    "build:reading-stream": "npm run typecheck && node scripts/build-reading-stream.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run --maxWorkers=1",
     "test:watch": "vitest",

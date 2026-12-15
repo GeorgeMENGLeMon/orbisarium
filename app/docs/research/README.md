@@ -69,7 +69,7 @@
 5. 系统变得更大不是进步的证据。更好的判断、少掉的重复工作和可靠的可复用结果，才是。
 6. 任何“自进化”建议都不自动获得修改生产系统、扩大权限或增加开销的授权。
 
-“这项功能已经做好了吗”应回到[恢复与验证记录](../operations/recovery-validation-20260909.md)检查。这份参考库不会用设计笔记替代验收证据，也不会更新模型可用性或账单状态。
+“这项功能已经做好了吗”应回到[恢复与验证记录](../archive/cloud-vps-ops/recovery-validation-20260909.md)（历史归档）及根 [HANDOFF.md](../../../HANDOFF.md) 检查。这份参考库不会用设计笔记替代验收证据，也不会更新模型可用性或账单状态。
 
 ## Resume
 
@@ -88,7 +88,7 @@
 
 - [旧 AutoResearch 方法论地图](autoresearch-methodology-map-2026-06-16.md)：保留当时的探索；其中将很多模块实验化的建议，不是现在每条研究任务的强制流程。
 - [旧实验框架实施计划](domain-autoresearch-framework-implementation-plan.md)与[Golden Dossier 基准](golden-dossier-benchmark.md)：历史设计及评估背景，不代表实验已全部完成。
-- [Dossier-first 设计](../superpowers/specs/2026-07-10-dossier-first-private-research-os-design.md)：保留“长期档案为核心、日报为增量视图”的产品来源。
+- [Dossier-first 设计](../archive/superpowers-2026/specs/2026-07-10-dossier-first-private-research-os-design.md)：保留“长期档案为核心、日报为增量视图”的产品来源。
 - [方法来源注册表](../../config/actual-research-methodology-registry.yaml)与[旧界面参考集](../architecture/webui-reference-pack.md)：运行配置和历史参考保持不变；这套文档是人读的解释层，不是第二份运行配置。
 
 新增资料时，先在索引确认是否已有同一作品；论文、项目说明和代码可关联，但不要把不同作者的复现当作原作者实现。再更新最相关专题，用一句话说明“它改变了什么理解”。不要为每次更新复制整套带日期的文件。

@@ -1,9 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const root = "/Users/mengqingliu/Project/GetInformation/getinformation-codex";
-const previewsRoot = path.join(root, "docs/ui-previews-v2");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const previewsRoot = path.join(root, "docs/archive/ui-previews-v2");
 const outRoot = path.join(root, "artifacts/ui-previews-v2");
 const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
@@ -55,7 +56,7 @@ const gallery = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UI Preview Gallery v2</title>
-  <link rel="stylesheet" href="../../docs/ui-previews-v2/obsidian-fonts.css">
+  <link rel="stylesheet" href="../../docs/archive/ui-previews-v2/obsidian-fonts.css">
   <style>
     body { margin:0; background:#f3f4f6; color:#111827; font-size:14px; line-height:1.45; }
     .wrap { max-width:1280px; margin:0 auto; padding:24px; }
