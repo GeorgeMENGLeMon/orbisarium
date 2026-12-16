@@ -10,7 +10,6 @@
 | --- | --- |
 | [Orbisarium.md](Orbisarium.md) | 产品主文档（完整愿景、多信息融合案例、需求边界、系统架构与实施路线）。 |
 | [app/](app/) | 主工程源码：统一阅读工作台（React + TypeScript + FastAPI + SQLite）、公开阅读模式、版本绑定批注、局部关系图、Kernel 价值分层与受控 Agent / Ion 运行时。详细入口见 [app/README.md](app/README.md) 与 [app/docs/context/current-progress.md](app/docs/context/current-progress.md)。 |
-| [docs/visual-authoring/](docs/visual-authoring/) | 架构图与技术可视化共用的 `visual-authoring` 规范、色板与图标资源。 |
 | `orbi-run` / `启动 Orbisarium.command` / `启动 Orbisarium.bat` | 跨平台一键启动入口（macOS / Linux / Windows）。 |
 
 ## 快速启动
@@ -52,8 +51,3 @@ app/.venv/bin/python -m pytest app/tests/test_agent_runtime.py app/tests/test_re
 npm --prefix app/webui run typecheck
 npm --prefix app/webui test
 ```
-
-## 课程归档与历史快照
-
-- **华中科技大学《软件工程》（2026）结课归档**：完整课程项目报告（封面已脱敏）、独立离线课程演示版 `demo/` 与交付脚本已冻结在 Git 标签 [`swe-2026-submission`](https://github.com/GeorgeMENGLeMon/orbisarium/tree/swe-2026-submission)，并同步冻结于 Gitee 课程归档仓：[hust-software-engineering-2026](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026)。
-- **早期历史分支**：2026-12-06 之前的开发历史归档于 `legacy/archive-20261206` 与 `legacy/main-before-20261206`。

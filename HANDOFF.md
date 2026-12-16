@@ -1,15 +1,11 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-07**（课程交付完成，主仓全面回归 Orbisarium 产品研发）。
+> 最后更新：**2026-12-16**（精简根目录并聚焦 Orbisarium 产品开发文档）。
 
 ## 1. 当前阶段与里程碑
 
-- **已完成（冻结归档）**：华中科技大学《软件工程》（2026）课程项目交付已全部完成。
-  - GitHub 冻结交课标签：**`swe-2026-submission`**（基于终版 `5e4b3be`，公开报告封面学号已脱敏）；
-  - Gitee 课程归档仓（`hust-software-engineering-2026`）：已同步冻结于 **`be0991c`**（0 密钥、封面脱敏，评阅期保持不动）；
-  - 本机未脱敏完整个人原档：保存于 `~/Resources/hust-software-engineering/final-submission-2026/`。
-- **当前主线（回归产品本身）**：`main` 已移除课程专属目录（`swe-report/`、`demo/`、`submission/`、`MANIFEST.json`），聚焦 `app/` 主工程与 `Orbisarium.md` 的真实个人研究闭环演进。
+- **当前主线（产品开发）**：`main` 仅维护 `app/` 主工程、[Orbisarium.md](Orbisarium.md) 产品规格与跨平台启动脚本，聚焦 Orbisarium 真实个人研究闭环的持续演进（进行中的真实工作库只读投影与 Observatory / Living Library 迭代位于对应功能分支与 PR）。
 
 ## 2. 当前产品工程基线（`app/`）
 

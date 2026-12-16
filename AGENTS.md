@@ -11,7 +11,6 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 | 产品愿景与总规格 | [Orbisarium.md](Orbisarium.md) | 完整愿景、多信息融合案例、需求边界、系统架构与演进路线。 |
 | 主工程代码与进度 | [app/](app/) · [app/docs/context/current-progress.md](app/docs/context/current-progress.md) | 统一阅读工作台、公开阅读模式、阅读流、局部关系图、Kernel 价值分层与受控 Agent / Ion 运行时。 |
 | 跨平台启动入口 | [orbi-run](orbi-run) · `启动 Orbisarium.command` / `.bat` | 本机一键启动与自检入口（`./orbi-run --check`）。 |
-| 可视化与绘图规范 | [docs/visual-authoring/SKILL.md](docs/visual-authoring/SKILL.md) | 绘制或修改架构图/机制图前先读。 |
 
 ## 2. 工程诚实性与状态边界
 
@@ -28,9 +27,8 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 ## 3. 安全与仓库边界
 
 - **严禁提交**：`.env`、`.env.local`、`.env.*.local`、`auth.json`、私钥、数据库（`*.sqlite` / `*.db`）、`.runtime/`、`output/`、`artifacts/`、`node_modules/`、`.venv/`。
-- **远端职责分离**：
-  - **GitHub (`origin`)**：`https://github.com/GeorgeMENGLeMon/orbisarium.git` — **唯一日常产品主开发仓**（`main` 仅维护产品代码与文档；软工交课快照冻结在标签 `swe-2026-submission`，更早历史归档于 `legacy/archive-20261206` 与 `legacy/main-before-20261206`）。
-  - **Gitee (`gitee`)**：`git@gitee.com:zhinengruanjiangongcheng/hust-software-engineering-2026.git` — **已冻结的课程归档仓**（停留在封面脱敏、0 密钥的最终交课状态供课程评阅期访问，日常产品研发**不再**推送至 Gitee）。
+- **仓库定位**：
+  - **GitHub (`origin`)**：`https://github.com/GeorgeMENGLeMon/orbisarium.git` — **唯一日常产品主开发仓**（`main` 仅维护 Orbisarium 产品代码与开发文档；2026-12-06 之前的早期历史归档于 `legacy/archive-20261206` 与 `legacy/main-before-20261206`）。
 
 ## 4. 本机 ↔ Cloud 异步接力协议
 
