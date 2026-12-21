@@ -91,4 +91,4 @@ npm --prefix app/webui run build:reading-stream
 2. **四类状态严格分离**：文档、PR 描述和界面文案始终区分「目标设计 / 已实现 / 自动化实测 / 待独立用户验收」，不编造实测结果，不将 `not_executed` 标为已执行。
 3. **无后台定时 & 无静默订阅**：不启用后台轮询定时器，不自动订阅未审核候选渠道；建档提交必须经过 `humanReviewed=true`。
 4. **前端回归契约**：保持 `StreamLibrary.test.tsx` 的焦点顺序、英文无障碍地标（`Close Library`、`Add`、`Channels`、`Indexed activity`、`Relationship graph`）与“禁用 `follow`/`subscribe` 按钮文案”断言；新扩展接口放在 `observatoryClient.ts`。
-5. **仓库与远端纪律**：严禁提交 `.env*`、`*.sqlite`、`auth.json`、`artifacts/`、`.runtime/`、`.venv/`、`node_modules/`；只推 `origin`（GitHub），绝不触碰已冻结的 `gitee`、`swe-2026-submission` 或 `legacy/*`；云端任务开独立 `cloud/YYYYMMDD-*` 分支提 PR，不自动合并 `main`。
+5. **仓库与远端纪律**：严禁提交 `.env*`、`*.sqlite`、`auth.json`、`artifacts/`、`.runtime/`、`.venv/`、`node_modules/`；仅推送 GitHub `origin`，云端任务开独立 `cloud/YYYYMMDD-*` 分支提 PR，绝不自动合并或强推 `main`。

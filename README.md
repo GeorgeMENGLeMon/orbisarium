@@ -13,10 +13,9 @@
 | 目录 / 文件 | 说明 |
 | --- | --- |
 | [Orbisarium.md](Orbisarium.md) | 产品主文档（完整愿景、多信息融合案例、需求边界、系统架构与实施路线）。 |
-| [HANDOFF.md](HANDOFF.md) | 当前跨设备研发进度、已实现/自动化实测/待本机验收清单。 |
+| [HANDOFF.md](HANDOFF.md) | 当前跨设备研发进度、已实现 / 自动化实测 / 待本机验收清单。 |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | 一页式开发手册：活跃源码地图、前后端运行/测试/打包命令与回归红线。 |
 | [app/](app/) | 主工程代码与研究语料：Reading Stream 工作台（React 19 + TypeScript + FastAPI + SQLite）、只读个人工作库投影 + 旁路 overlay、Living Library 档案、Observatory 建档与观察简报、局部关系图、Kernel 评分与受控 Ion 运行时。详见 [app/README.md](app/README.md) 与 [app/docs/README.md](app/docs/README.md)。 |
-| [docs/visual-authoring/](docs/visual-authoring/) | 架构图与技术可视化共用的 `visual-authoring` 规范、色板与图标资源。 |
 | `orbi-run` / `启动 Orbisarium.command` / `启动 Orbisarium.bat` | 跨平台一键启动与健康自检入口（macOS / Linux / Windows）。 |
 
 ## 快速启动
@@ -62,15 +61,12 @@ app/.venv/bin/python -m pytest -v \
   app/tests/test_workspace_reading_stream.py \
   app/tests/test_agent_runtime.py \
   app/tests/test_reading_graph_entities.py \
-  app/tests/test_reading_stream_demo.py
+  app/tests/test_reading_stream_demo.py \
+  app/tests/test_architecture_figures.py \
+  app/tests/test_source_atlas.py
 
 # 前端类型检查、单测与预编译阅读台静态包
 npm --prefix app/webui run typecheck
 npm --prefix app/webui test
 npm --prefix app/webui run build:reading-stream
 ```
-
-## 课程归档与历史快照
-
-- **华中科技大学《软件工程》（2026）结课归档**：完整课程项目报告（封面已脱敏）、独立离线课程演示版 `demo/` 与交付脚本冻结在 Git 标签 [`swe-2026-submission`](https://github.com/GeorgeMENGLeMon/orbisarium/tree/swe-2026-submission)，并同步冻结于 Gitee 课程归档仓：[hust-software-engineering-2026](https://gitee.com/zhinengruanjiangongcheng/hust-software-engineering-2026)（日常产品研发不再推送 Gitee）。
-- **早期历史分支**：2026-12-06 之前的开发历史归档于 `legacy/archive-20261206` 与 `legacy/main-before-20261206`。

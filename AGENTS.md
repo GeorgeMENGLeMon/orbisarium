@@ -13,7 +13,6 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 | 开发速查与源码地图 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | 活跃代码结构、前后端运行/测试/打包命令与回归红线。 |
 | `app/` 文档与归档导航 | [app/docs/README.md](app/docs/README.md) | 清晰区分现行活跃文档、受保护参考书与只读历史归档（`app/docs/archive/` 严禁默认注入上下文）。 |
 | 跨平台启动入口 | [orbi-run](orbi-run) · `启动 Orbisarium.command` / `.bat` | 本机一键启动与自检入口（`./orbi-run --check` / `./orbi-run --demo --check`）。 |
-| 可视化与绘图规范 | [docs/visual-authoring/SKILL.md](docs/visual-authoring/SKILL.md) | 绘制或修改架构图/机制图前先读。 |
 
 ## 2. 工程诚实性与状态边界
 
@@ -33,15 +32,14 @@ Orbisarium 是独立的个人研究工作台：观察世界变化、跨领域核
 ## 3. 安全与仓库边界
 
 - **严禁提交**：`.env`、`.env.local`、`.env.*.local`、`auth.json`、私钥、数据库（`*.sqlite` / `*.db`）、`.runtime/`、`output/`、`artifacts/`、`node_modules/`、`.venv/`。
-- **远端职责分离**：
-  - **GitHub (`origin`)**：`https://github.com/GeorgeMENGLeMon/orbisarium.git` — **唯一日常产品主开发仓**（`main` 仅维护产品代码与文档；软工交课快照冻结在标签 `swe-2026-submission`，更早历史归档于 `legacy/archive-20261206` 与 `legacy/main-before-20261206`）。
-  - **Gitee (`gitee`)**：`git@gitee.com:zhinengruanjiangongcheng/hust-software-engineering-2026.git` — **已冻结的课程归档仓**（停留在封面脱敏、0 密钥的最终交课状态供课程评阅期访问，日常产品研发**不再**推送至 Gitee）。
+- **仓库定位**：
+  - **GitHub (`origin`)**：`https://github.com/GeorgeMENGLeMon/orbisarium.git` — **唯一日常产品主开发仓**（`main` 仅维护 Orbisarium 产品代码与开发文档；2026-12-06 之前的历史快照保留在只读标签 `archive/2026-12-06` 与 `archive/main-before-2026-12-06`）。
 
 ## 4. 本机 ↔ Cloud 异步接力协议
 
 - **适合在 Cloud 做的事**：前后端功能迭代、算法与数据层演进、补齐 `pytest` / `vitest` / `tsc` 自动化测试、文档整理与架构演进，优先开独立分支（`cloud/YYYYMMDD-<topic>`）提 PR。
 - **适合在本机 Mac 做的事**：连接本地私有 `.env.local` 做真实 OpenAI Agents API 端到端联调、挂载真实工作库做浏览器视觉与多日试用验收、`./orbi-run` 真机启动验证与合并发布。
 - **分支与防冲突纪律**：
-  1. 接手前先核对 `git status`、当前分支、远端未合并 PR 与正确基线分支（不要盲目在特性分支上直接拉取旧 `main`）；
+  1. 接手前先执行 `git fetch origin --prune --tags`，核对 `git status`、当前分支、远端未合并 PR 与正确基线分支（不要盲目在特性分支上直接拉取旧 `main`）；
   2. 本机收工前提交并推送最新改动至 `origin`，更新 [HANDOFF.md](HANDOFF.md)；
-  3. Cloud 接手时优先从指定基线切出独立分支提 PR（**不要自动合并 `main`**），并在结束时同步更新 [HANDOFF.md](HANDOFF.md)。
+  3. Cloud 接手时优先从指定基线切出独立分支提 PR（**绝不自动合并或强推 `main`**），并在结束时同步更新 [HANDOFF.md](HANDOFF.md)。

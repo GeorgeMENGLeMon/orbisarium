@@ -21,7 +21,7 @@
 
 - **活跃文档 vs 历史归档**：现行文档索引见 [docs/README.md](docs/README.md)。[docs/archive/](docs/archive/) 与 [docs/history/getinformation-attempts-and-lessons.md](docs/history/getinformation-attempts-and-lessons.md) 均为历史非规范材料，**不得**默认注入 Agent 上下文，也**不得**按历史计划自动启动任务或部署云资源。
 - **受保护历史参考书**：[docs/context/getinformation-chat-handoff.md](docs/context/getinformation-chat-handoff.md) 包含受 `tests/test_reference_book.py` 校验的受保护愿景、需求与架构原文；请勿修改受保护片段。若确需更新总书快照段落，改后必须运行 `python app/scripts/sync_reference_book.py` 并通过 `--check` 校验。日常工程最新进度统一维护在根 [HANDOFF.md](../HANDOFF.md)。
-- **架构图与视觉基线**：修改阅读/证据架构图源前先查 [docs/architecture/reading-architecture.md](docs/architecture/reading-architecture.md) 与 [../docs/visual-authoring/SKILL.md](../docs/visual-authoring/SKILL.md)，改动后运行 `pytest app/tests/test_architecture_figures.py`；WebUI 视觉基线参考 [docs/architecture/figma-visual-source-of-truth.md](docs/architecture/figma-visual-source-of-truth.md)。
+- **架构图与视觉基线**：修改阅读/证据架构图源前先查 [docs/architecture/reading-architecture.md](docs/architecture/reading-architecture.md)，改动后运行 `pytest app/tests/test_architecture_figures.py`；WebUI 视觉基线参考 [docs/architecture/figma-visual-source-of-truth.md](docs/architecture/figma-visual-source-of-truth.md)。
 
 ## 4. 安全与验证
 
