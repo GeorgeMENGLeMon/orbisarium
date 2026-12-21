@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight, Bookmark, BookOpen, ChevronLeft, Compass, FileText, GraduationCap, House, Library, Lightbulb, ListTree, Lock, Newspaper, PanelLeftClose, PanelLeftOpen, PanelsTopLeft, Search, Settings, Star, X } from "lucide-react";
+import { ArrowUpRight, Bookmark, BookOpen, ChevronLeft, Compass, FileText, GraduationCap, House, Library, Lightbulb, ListTree, Lock, Newspaper, PanelLeftClose, PanelLeftOpen, PanelsTopLeft, Rss, Search, Settings, Star, X } from "lucide-react";
 import StreamViews, {kindNames, scopeNames, type StreamKind, type StreamScope} from "./StreamViews";
 import { FocusedMedia } from "./FocusedMedia";
 import { EditorialEditor } from "./EditorialEditor";
@@ -8,6 +8,7 @@ import { publicSourceUrl, publicationDay } from "../reader/sourceMarkupPolicy";
 import { act, getStream, getStreamItem, type ReadingStreamPageRef, type StreamAction, type StreamData, type StreamItem } from "./client";
 import StreamInspector from "./StreamInspector";
 import StreamLibrary from "./StreamLibrary";
+import StreamSourcesView from "./StreamSourcesView";
 import { ColleagueMark } from "./ColleagueMark";
 import { ArrivalList } from "./ArrivalList";
 import StreamSettings, {type Appearance} from "./StreamSettings";
@@ -130,6 +131,7 @@ export default function ReadingStream() {
     const viewParam = new URLSearchParams(location.search).get("view");
     return viewParam === "library" || viewParam === "observatory";
   });
+  const [sourcesOpen,setSourcesOpen] = useState(() => new URLSearchParams(location.search).get("view") === "sources");
   const [libraryProfileId,setLibraryProfileId] = useState<string>();
   const [libraryViewMode,setLibraryViewMode] = useState<"directory" | "graph" | "brief">(() =>
     new URLSearchParams(location.search).get("view") === "observatory" ? "brief" : "directory",
@@ -457,7 +459,7 @@ export default function ReadingStream() {
       return at === bt ? 0 : bt > at ? 1 : -1;
     });
   function openList(next: StreamScope, kind:StreamKind = "all") {
-    setLibraryOpen(false); setFeedCollapsed(false);
+    setLibraryOpen(false); setSourcesOpen(false); setFeedCollapsed(false);
     setFilter(next); setKindFilter(kind); setView("list"); setTab(null);
     if (narrow && view==="reader") requestAnimationFrame(() => {
       const el = selectedRow.current ?? document.querySelector<HTMLElement>(".rs-arrival-list");
@@ -487,13 +489,14 @@ export default function ReadingStream() {
       <div className="rs-source-static-tools">{saveArticle("stream-source-save")}{layoutToggle}</div></div>
   </div>;
   const mobileReader = narrow && view === "reader";
-  const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {openList("all");}}><House /></Tool>;
+  const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && !sourcesOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {openList("all");}}><House /></Tool>;
   const dockColleague = <Tool label="Ion · 研究同事" pressed={tab==="agent"} testid="stream-agent" disabled={!item}
     shortcut="Meta+k Control+k" onClick={()=>togglePanel("agent")}><ColleagueMark/></Tool>;
   const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen && libraryViewMode !== "brief"} onClick={()=>{
     if (libraryOpen && libraryViewMode !== "brief") {
       setLibraryOpen(false);
     } else {
+      setSourcesOpen(false);
       setLibraryProfileId(undefined);
       setLibraryViewMode("directory");
       setLibraryGraphCenterId(undefined);
@@ -505,6 +508,7 @@ export default function ReadingStream() {
     if (libraryOpen && libraryViewMode === "brief") {
       setLibraryOpen(false);
     } else {
+      setSourcesOpen(false);
       setLibraryProfileId(undefined);
       setLibraryGraphCenterId(undefined);
       setLibraryViewMode("brief");
@@ -512,11 +516,21 @@ export default function ReadingStream() {
       setTab(null);
     }
   }}><Compass/></Tool>;
+  const sourcesButton = <Tool label="信源与剪藏" testid="nav-sources" pressed={sourcesOpen} onClick={()=>{
+    if (sourcesOpen) {
+      setSourcesOpen(false);
+    } else {
+      setLibraryOpen(false);
+      setSourcesOpen(true);
+      setTab(null);
+    }
+  }}><Rss/></Tool>;
   const settingsButton = <button key="settings" ref={settingsTrigger} type="button" className="rs-tool" aria-label="设置" title="设置"
     aria-haspopup="dialog" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings /></button>;
   const panel = tab && item && data ? <StreamInspector tab={tab} item={item} data={data} otherOpen={otherOpen} libraryOnly={listOnly}
     onAction={onAction} onJump={navigate} onClose={closePanel} noteDrafts={noteDrafts.current}
     onOpenEntityGraph={centerId => {
+      setSourcesOpen(false);
       setLibraryProfileId(undefined);
       setLibraryGraphCenterId(centerId);
       setLibraryViewMode("graph");
@@ -537,7 +551,7 @@ export default function ReadingStream() {
       synthesis={synthesis} onSynthesis={setSynthesis}
       conversation={conversation} onConversation={turn => setConversation(previous => [...previous.slice(-19),turn])}
       hasSynthesisLink={data.graph.edges.some(e => e.kind === "source_link" && (e.source === item.id || e.target === item.id))}
-      onOpenProfile={id => {setLibraryProfileId(id);setLibraryViewMode("directory");setLibraryGraphCenterId(undefined);setLibraryOpen(true);setTab(null);}}
+      onOpenProfile={id => {setSourcesOpen(false);setLibraryProfileId(id);setLibraryViewMode("directory");setLibraryGraphCenterId(undefined);setLibraryOpen(true);setTab(null);}}
       onClear={() => setReplies(prev => ({...prev,[queryScope]:undefined}))} choices={choices[queryScope]}
       onChoices={value => setChoices(prev => ({...prev,[queryScope]:value}))}
       onOpen={(ref,response) => {
@@ -550,17 +564,18 @@ export default function ReadingStream() {
   const colleaguePanel = tab === "agent" && panel ? <ColleagueWindow onClose={closePanel}>{rightHandle}{panel}</ColleagueWindow> : null;
   return <main className="rs-app" lang="zh-CN" data-testid="reading-stream" data-theme={theme}
     style={paneStyle}
-    data-list-collapsed={listCollapsed} data-list-motion={listMotion} data-library={libraryOpen}
+    data-list-collapsed={listCollapsed} data-list-motion={listMotion} data-library={libraryOpen || sourcesOpen}
     onTransitionEnd={event => {if (event.target === event.currentTarget && event.propertyName === "grid-template-columns") setListMotion(false);}}
     data-hand={data?.state.hand ?? "right"} data-view={view} data-agent={!!colleaguePanel} data-panel={!!panel && !sheet && tab !== "agent"}>
     <nav className="rs-rail" aria-label="阅读导航">
       {!narrow && <BrandMark/>}
       {!narrow && <div className="rs-rail-switch">{home}
-        <Tool label="我的收藏" testid="nav-saved" pressed={filter === "saved"} onClick={() => openList("saved")}><Bookmark /></Tool>
+        <Tool label="我的收藏" testid="nav-saved" pressed={filter === "saved" && !libraryOpen && !sourcesOpen} onClick={() => openList("saved")}><Bookmark /></Tool>
         {libraryButton}
         {observatoryButton}
+        {sourcesButton}
       </div>}
-      {(listOnly || (narrow && libraryOpen)) && <div className="rs-mobile-switch">{home}{dockColleague}{libraryButton}{observatoryButton}</div>}
+      {(listOnly || (narrow && (libraryOpen || sourcesOpen))) && <div className="rs-mobile-switch">{home}{dockColleague}{libraryButton}{observatoryButton}{sourcesButton}</div>}
       <div className="rs-rail-end">
         {!mobileReader && settingsButton}
       </div>
@@ -695,6 +710,25 @@ export default function ReadingStream() {
         setLibraryGraphCenterId(undefined);
         requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-testid="nav-library"]')?.focus({preventScroll:true}));
       }}/></div>}
+    {sourcesOpen && <div className="rs-library-host"><StreamSourcesView
+      onOpenEntity={entityId => {
+        setSourcesOpen(false);
+        setLibraryProfileId(entityId);
+        setLibraryViewMode("directory");
+        setLibraryGraphCenterId(undefined);
+        setLibraryOpen(true);
+      }}
+      onDraftPublicUrl={() => {
+        setSourcesOpen(false);
+        setLibraryProfileId(undefined);
+        setLibraryViewMode("directory");
+        setLibraryOpen(true);
+      }}
+      onClose={() => {
+        setSourcesOpen(false);
+        requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-testid="nav-sources"]')?.focus({preventScroll:true}));
+      }}
+    /></div>}
     {error && <div className="rs-alert" role="alert">{error}{!data && <button onClick={() => { setError(""); setAttempt(n => n+1); }}>重试</button>}
       <Tool label="关闭提示" onClick={() => setError("")}><X /></Tool></div>}
     {colleaguePanel}

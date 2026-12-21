@@ -238,7 +238,7 @@ def create_workbench_app(root: Path, *, start_worker=True, research_services=Non
     @app.get(prefix + "/session")
     def session(response: Response):
         response.set_cookie(
-            session_cookie, token, httponly=True, samesite="strict", path="/api/v1"
+            session_cookie, token, httponly=True, samesite="strict", path="/api"
         )
         return {"token": token}
 

@@ -30,6 +30,8 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
 
+from getinfo.collector_v2.adapters import HttpFetcher
+from getinfo.collector_v2.routes import install_collector_v2_routes
 from getinfo.workbench.agent_runtime import (
     AuthorizedSource,
     InvestigationService,
@@ -162,6 +164,7 @@ def create_workspace_app(
     feed_fetcher: Callable[[str], bytes] | None = None,
     preset_discoverer: Callable[[dict[str, Any], Any], list[dict[str, Any]]] | None = None,
     article_fetcher: Callable[..., Article] | None = None,
+    collector_v2_fetcher: HttpFetcher | None = None,
 ):
     """Create the personal-workspace Reading Stream app (read-only D1 source + writable D2 overlay)."""
     source_root = Path(source_root).expanduser().resolve()
@@ -206,6 +209,7 @@ def create_workspace_app(
         )
 
     install_investigation_routes(app, service, resolve_source)
+    install_collector_v2_routes(app, overlay_root, fetcher=collector_v2_fetcher)
     _mount_static_ui(app)
     return app
 
@@ -216,6 +220,7 @@ def create_demo_app(
     env_path: Path | None = None,
     proxy_url: str | None = None,
     external_runtime: OpenAIAgentsApiRuntime | None = None,
+    collector_v2_fetcher: HttpFetcher | None = None,
 ):
     state_root = Path(state_root).expanduser().resolve()
     app = create_workbench_app(state_root, start_worker=False)
@@ -263,6 +268,7 @@ def create_demo_app(
         )
 
     install_investigation_routes(app, service, resolve_source)
+    install_collector_v2_routes(app, state_root, fetcher=collector_v2_fetcher)
 
     @app.get("/api/v1/workbench/demo/events/{event_id}/blocks")
     def event_blocks(event_id: str):
