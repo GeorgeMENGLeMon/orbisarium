@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { Check, Cpu, Monitor, Moon, PanelLeft, PanelRight, RotateCcw, ShieldCheck, Sun, Wrench, X, type LucideIcon } from "lucide-react";
-import { getToolCatalog, runRevisionDemo, type KernelScoreReport, type RevisionDemoResult, type StreamState, type ToolCatalogPayload } from "./client";
+import { Check, Cpu, Database, Monitor, Moon, PanelLeft, PanelRight, RotateCcw, RotateCw, ShieldCheck, Sun, Wrench, X, type LucideIcon } from "lucide-react";
+import { getToolCatalog, getWorkspacePresets, refreshWorkspaceSources, runRevisionDemo, type KernelScoreReport, type RevisionDemoResult, type StreamState, type ToolCatalogPayload, type WorkspaceInfo, type WorkspacePreset, type WorkspaceRefreshReceipt } from "./client";
 import "./StreamSettings.css";
 
 export type Appearance = "system" | "light" | "dark";
@@ -33,12 +33,13 @@ function ThemePreview({theme}: {theme: Appearance}) {
   </span>;
 }
 
-export default function StreamSettings({opener, theme, hand, disabled, fontSize = 16, onFontSize, onTheme, onHand, onClose, kernelScores, onStreamRefreshed}: {
+export default function StreamSettings({opener, theme, hand, disabled, fontSize = 16, onFontSize, onTheme, onHand, onClose, kernelScores, workspace, onStreamRefreshed}: {
   opener: RefObject<HTMLButtonElement | null>;
   theme: Appearance; hand?: StreamState["hand"]; disabled: boolean;
   fontSize?: number; onFontSize?: (fontSize: number) => void;
   onTheme: (theme: Appearance) => void; onHand: (hand: StreamState["hand"]) => void; onClose: () => void;
   kernelScores?: KernelScoreReport;
+  workspace?: WorkspaceInfo;
   onStreamRefreshed?: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -48,8 +49,14 @@ export default function StreamSettings({opener, theme, hand, disabled, fontSize 
   const dismiss = useRef(onClose);
   dismiss.current = onClose;
   const hasKernelSection = Boolean(onStreamRefreshed);
+  const isWorkspace = workspace?.mode === "workspace";
   const [section, setSection] = useState<"appearance" | "kernel">("appearance");
   const [toolCatalog, setToolCatalog] = useState<ToolCatalogPayload | null>(null);
+  const [presets, setPresets] = useState<WorkspacePreset[]>([]);
+  const [selectedPreset, setSelectedPreset] = useState<string>("lilian-weng");
+  const [refreshBusy, setRefreshBusy] = useState(false);
+  const [refreshReceipt, setRefreshReceipt] = useState<WorkspaceRefreshReceipt | null>(null);
+  const [refreshError, setRefreshError] = useState("");
   const [revBusy, setRevBusy] = useState(false);
   const [revResult, setRevResult] = useState<RevisionDemoResult | null>(null);
   const [revError, setRevError] = useState("");
@@ -58,8 +65,32 @@ export default function StreamSettings({opener, theme, hand, disabled, fontSize 
     if (!hasKernelSection || section !== "kernel") return;
     let alive = true;
     getToolCatalog().then(data => { if (alive) setToolCatalog(data); }).catch(() => {});
+    if (isWorkspace) {
+      getWorkspacePresets().then(data => {
+        if (alive) {
+          setPresets(data.presets);
+          if (data.presets.length && !data.presets.some(p => p.id === selectedPreset)) {
+            setSelectedPreset(data.presets[0].id);
+          }
+        }
+      }).catch(() => {});
+    }
     return () => { alive = false; };
-  }, [hasKernelSection, section]);
+  }, [hasKernelSection, section, isWorkspace]);
+
+  async function triggerWorkspaceRefresh() {
+    setRefreshBusy(true);
+    setRefreshError("");
+    try {
+      const res = await refreshWorkspaceSources(selectedPreset === "__all__" ? undefined : selectedPreset, selectedPreset === "__all__" ? 2 : 3);
+      setRefreshReceipt(res);
+      if (res.fetchedCount > 0) onStreamRefreshed?.();
+    } catch {
+      setRefreshError("手动刷新公开信源失败，只读个人原库与旁路状态未受破坏。");
+    } finally {
+      setRefreshBusy(false);
+    }
+  }
 
   async function triggerRevision(action: "simulate" | "reset") {
     setRevBusy(true);
@@ -111,7 +142,7 @@ export default function StreamSettings({opener, theme, hand, disabled, fontSize 
             setSection("kernel");
             content.current?.scrollTo({top:0});
             content.current?.focus({preventScroll:true});
-          }}><Cpu size={18} aria-hidden="true"/><span>内核与演示</span></a>}
+          }}><Cpu size={18} aria-hidden="true"/><span>{isWorkspace ? "工作区与内核" : "内核与演示"}</span></a>}
       </nav>
     </aside>
     <button ref={closeButton} className="rs-pref-close" type="button" aria-label="关闭设置" title="关闭设置" onClick={closeToOpener}>
@@ -136,9 +167,29 @@ export default function StreamSettings({opener, theme, hand, disabled, fontSize 
           <Choices label="布局方向" options={hands} value={hand} disabled={disabled} onChange={onHand}/>
           <Choices label="界面大小" options={sizes} value={fontSize} disabled={!onFontSize} onChange={value => onFontSize?.(value)}/>
         </> : <>
-          <h3 id={`${id}-kernel-title`}>内核与演示工具</h3>
+          <h3 id={`${id}-kernel-title`}>{isWorkspace ? "工作区与内核" : "内核与演示工具"}</h3>
 
-          <div className="rs-pref-card">
+          {isWorkspace && workspace ? <div className="rs-pref-card" data-testid="workspace-status-card">
+            <div className="rs-pref-card-title"><Database size={16} /><strong>真实个人工作库（只读投影）与手动信源刷新</strong></div>
+            <p className="rs-pref-desc">只读原库：<code>{workspace.sourceRoot}</code>（SQLite <code>mode=ro</code>，零写入）<br/>旁路状态：<code>{workspace.overlayRoot}</code>（保存批注、收藏、关注与增量抓取）</p>
+            <p className="rs-pref-desc">当前规模：<strong>{workspace.totalItems} 篇</strong>（公开 {workspace.publicItems} · 仅本地私有 {workspace.privateItems}）· Source Atlas {workspace.sourceAtlasCount} 追踪对象 + {workspace.sourceAtlasNotesCount} 篇深研笔记</p>
+            <div className="rs-pref-btn-row">
+              <select aria-label="选择要手动刷新的公开信源" className="rs-pref-btn" value={selectedPreset} disabled={refreshBusy}
+                onChange={e => setSelectedPreset(e.target.value)}>
+                {presets.map(p => <option key={p.id} value={p.id}>{p.name} ({p.kind})</option>)}
+                <option value="__all__">全部启用预设（每个最多 2 篇）</option>
+              </select>
+              <button type="button" className="rs-pref-btn primary" data-testid="workspace-manual-refresh" disabled={refreshBusy}
+                onClick={() => void triggerWorkspaceRefresh()}>
+                <RotateCw size={14} aria-hidden="true" />{refreshBusy ? "正在手动刷新…" : "手动刷新公开信源"}
+              </button>
+            </div>
+            {refreshReceipt && <div className="rs-pref-receipt" role="status" data-testid="workspace-refresh-receipt">
+              <p><strong>刷新完成（{refreshReceipt.status}）</strong>：新增 {refreshReceipt.fetchedCount} 篇 · 跳过已有 {refreshReceipt.skippedExistingCount} 篇 · 失败 {refreshReceipt.failedCount} 条</p>
+              <p>核查时间：{refreshReceipt.checkedAt}（所有新全文均落入旁路 overlay，不改写只读原库）</p>
+            </div>}
+            {refreshError && <p role="alert">{refreshError}</p>}
+          </div> : <div className="rs-pref-card">
             <div className="rs-pref-card-title"><ShieldCheck size={16} /><strong>UC-07 来源换版（V1 → V2）与 409 版本锁演示</strong></div>
             <p className="rs-pref-desc">对 <em>Azure Cobalt 200</em> 条目注入顶部修订说明以生成新版本指纹，验证旧版批注自动归入 <code>stale</code> 待核对集合、旧版位置写入被 HTTP 409 拦截。</p>
             <div className="rs-pref-btn-row">
@@ -154,14 +205,14 @@ export default function StreamSettings({opener, theme, hand, disabled, fontSize 
               <p>版本变化：<code>{revResult.previousVersionId.slice(-12)}</code> → <code>{revResult.currentVersionId.slice(-12)}</code> · Active 批注：{revResult.activeAnnotations} · Stale 批注：{revResult.staleAnnotations} · 409 拦截验证：HTTP {revResult.staleGuardStatus}</p>
             </div>}
             {revError && <p role="alert">{revError}</p>}
-          </div>
+          </div>}
 
           {kernelScores && <div className="rs-pref-card">
             <div className="rs-pref-card-title"><Cpu size={16} /><strong>Kernel 五维概率价值打分与热/温/冷分层（报告 §3.3.2）</strong></div>
-            <p className="rs-pref-desc">Hot：{kernelScores.counts.hot} · Warm：{kernelScores.counts.warm} · Cold：{kernelScores.counts.cold}（阈值 Hot ≥ {kernelScores.thresholds.hot}，Cold &lt; {kernelScores.thresholds.cold}）</p>
+            <p className="rs-pref-desc">Hot：{kernelScores.counts.hot} · Warm：{kernelScores.counts.warm} · Cold：{kernelScores.counts.cold}（阈值 Hot ≥ {kernelScores.thresholds.hot}，Cold &lt; {kernelScores.thresholds.cold}{kernelScores.items.length > 20 ? ` · 下表展示前 20 / 共 ${kernelScores.items.length} 篇` : ""}）</p>
             <table className="rs-pref-table">
               <thead><tr><th>资料</th><th>P(V=1)</th><th>分层</th><th>一手 I</th><th>匹配 R</th><th>分歧 ΔH</th><th>桥接 C</th><th>衰减</th></tr></thead>
-              <tbody>{kernelScores.items.map(row => <tr key={row.itemId}>
+              <tbody>{kernelScores.items.slice(0, 20).map(row => <tr key={row.itemId}>
                 <td><strong>{row.title}</strong></td>
                 <td>{row.probability.toFixed(2)}</td>
                 <td><span className={`rs-tier-tag rs-tier-${row.tier}`}>{row.tier.toUpperCase()}</span></td>

@@ -1,9 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const root = "/Users/mengqingliu/Project/GetInformation/getinformation-codex";
-const previewsRoot = path.join(root, "docs/ui-previews");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const previewsRoot = path.join(root, "docs/archive/ui-previews");
 const outRoot = path.join(root, "artifacts/ui-previews");
 const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 

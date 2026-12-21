@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, Building2, Check, FileText, Network, Plus, Radio, RotateCw, Rss, Search, UserRound, X } from "lucide-react";
+import { ArrowUpRight, Building2, Check, Compass, FileText, Network, Plus, Radio, RotateCw, Rss, Search, Sparkles, UserRound, X } from "lucide-react";
 import { publicationDay } from "../reader/sourceMarkupPolicy";
 import { addLibraryProfile, getLibrary, type LibraryCatalog, type LibraryProfile, type StreamData, type StreamItem } from "./client";
 import EntityGraphCanvas from "./EntityGraphCanvas";
+import ObservatoryBriefView from "./ObservatoryBriefView";
+import ObservatoryDraftPanel from "./ObservatoryDraftPanel";
 import StreamLibraryProfile from "./StreamLibraryProfile";
 import lilianWengAvatar from "./lilian-weng-speaker.png";
 import "./StreamLibrary.css";
@@ -12,7 +14,7 @@ const reviewedPortraits = new Map([["person_lilian_weng", lilianWengAvatar]]);
 export type StreamLibraryProps = {
   data: StreamData;
   initialProfileId?: string;
-  initialViewMode?: "directory" | "graph";
+  initialViewMode?: "directory" | "graph" | "brief";
   initialGraphCenterId?: string;
   onOpen: (itemId: string, section?: string, version?: string, quote?: string) => unknown;
   onClose: () => void;
@@ -50,12 +52,14 @@ function EntityAvatar({kind, url}: {kind: EntityKind; url: string | null}) {
 
 export default function StreamLibrary({data, initialProfileId, initialViewMode = "directory", initialGraphCenterId, onOpen, onClose}: StreamLibraryProps) {
   const [query, setQuery] = useState("");
-  const [viewMode, setViewMode] = useState<"directory" | "graph">(initialViewMode);
+  const [viewMode, setViewMode] = useState<"directory" | "graph" | "brief">(initialViewMode);
   const [graphCenterId, setGraphCenterId] = useState<string | undefined>(initialGraphCenterId);
   const [selectedId, setSelectedId] = useState<string | null>(initialProfileId ? `profile:${initialProfileId}` : null);
   const [catalog, setCatalog] = useState<LibraryCatalog | "loading" | "failed">("loading");
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const [addMode, setAddMode] = useState<"choose" | "manual" | null>(null);
+  const [addMode, setAddMode] = useState<"choose" | "manual" | "draft" | null>(null);
+  const [candidateQuery, setCandidateQuery] = useState("");
+  const [candidateFilter, setCandidateFilter] = useState<"all" | "deep_reviewed" | "notes">("all");
   const [savingProfile, setSavingProfile] = useState(false);
   const [addError, setAddError] = useState("");
   const [editingChannel, setEditingChannel] = useState(false);
@@ -153,7 +157,7 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
   const visible = entities.filter(entity => {
     const identity = entity.type === "stream"
       ? `${entity.node.id} ${entity.url ?? ""}`
-      : `${entity.profile.id} ${entity.profile.channels.map(channel => channel.url).join(" ")}`;
+      : `${entity.profile.id} ${(entity.profile.dossier?.aliases ?? []).join(" ")} ${entity.profile.dossier?.scholarId ?? ""} ${entity.profile.channels.map(channel => channel.url).join(" ")}`;
     const text = `${entity.name} ${identity} ${entityLabels[entity.kind]}`.toLocaleLowerCase();
     return terms.every(term => text.includes(term));
   });
@@ -162,6 +166,27 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
   const entityIds = new Set(streamEntities.map(entity => entity.node.id));
   const label = (id: string) => nodes.get(id)?.label ?? items.get(id)?.title ?? id;
   const articleCount = (count: number) => `${count} ${count === 1 ? "article" : "articles"}`;
+
+  function jumpToProfile(profileId: string) {
+    const found = entities.find(entity => (entity.type === "profile" ? entity.profile.id : entity.node.id) === profileId);
+    if (found) {
+      focusSavedProfile.current = found.type === "profile";
+      setEditingChannel(false);
+      setQuery("");
+      setSelectedId(found.id);
+      setAddMode(null);
+      setViewMode("directory");
+      return;
+    }
+    const candidate = candidates.find(c => c.id === profileId);
+    if (candidate) {
+      setViewMode("directory");
+      setCandidateFilter("all");
+      setCandidateQuery(candidate.name);
+      setAddError("");
+      setAddMode("choose");
+    }
+  }
 
   return <section className="rs-library" data-view-mode={viewMode} lang="en" aria-labelledby={group + "title"} onKeyDown={event => {
     if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
@@ -183,6 +208,10 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
           setAddMode(null);
           setViewMode("graph");
         }}><Network size={14} aria-hidden="true" />关系图谱</button>
+        <button type="button" data-testid="library-brief-tab" aria-pressed={viewMode === "brief"} onClick={() => {
+          setAddMode(null);
+          setViewMode("brief");
+        }}><Compass size={14} aria-hidden="true" />观察简报</button>
       </div>
       <button ref={addButton} type="button" className="rs-library-action rs-library-header-add"
         aria-expanded={Boolean(addMode)} disabled={savingProfile} onClick={() => {
@@ -195,20 +224,14 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
     {replay && <div className="rs-library-replay"><Rss size={15} aria-hidden="true"/>
       <strong>RSS replay</strong><span>Historical posts · simulated failure</span>
     </div>}
-    {viewMode === "graph" ? <div className="rs-library-graph-stage">
+    {viewMode === "brief" ? <div className="rs-library-brief-stage">
+      <ObservatoryBriefView />
+    </div> : viewMode === "graph" ? <div className="rs-library-graph-stage">
       <EntityGraphCanvas
         initialCenterId={graphCenterId}
         items={data.items}
-        profileIds={new Set(entities.map(entity => entity.type === "profile" ? entity.profile.id : entity.node.id))}
-        onOpenProfile={id => {
-          const found = entities.find(entity => (entity.type === "profile" ? entity.profile.id : entity.node.id) === id);
-          if (!found) return;
-          focusSavedProfile.current = found.type === "profile";
-          setEditingChannel(false);
-          setQuery("");
-          setSelectedId(found.id);
-          setViewMode("directory");
-        }}
+        profileIds={new Set([...entities.map(entity => entity.type === "profile" ? entity.profile.id : entity.node.id), ...candidates.map(c => c.id)])}
+        onOpenProfile={jumpToProfile}
         onOpenArticle={(itemId, sectionId, versionId, quote) => { onOpen(itemId, sectionId, versionId, quote); }}
       />
     </div> : <div className="rs-library-body" data-adding={Boolean(addMode)} data-profile={activeEntity?.type === "profile"}>
@@ -250,7 +273,17 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
         <header className="rs-library-profile">
           <div><h3 id={group + "add-title"} ref={focusOnMount} tabIndex={-1}>Add profile</h3></div>
         </header>
-        {addMode === "manual" ? <form className="rs-library-form" onSubmit={event => {
+        {addMode === "draft" ? <ObservatoryDraftPanel
+          onCommitted={profile => {
+            updateProfile(profile);
+            focusSavedProfile.current = true;
+            setQuery("");
+            setSelectedId(`profile:${profile.id}`);
+            setAddMode(null);
+          }}
+          onOpenExisting={jumpToProfile}
+          onCancel={cancelAdd}
+        /> : addMode === "manual" ? <form className="rs-library-form" onSubmit={event => {
           event.preventDefault();
           const values = new FormData(event.currentTarget);
           const name = String(values.get("name") ?? "").trim();
@@ -271,20 +304,50 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
               <p className="rs-library-empty" role="alert">Could not load profiles.</p>
               <button type="button" className="rs-library-action" onClick={retryCatalog}><RotateCw size={16} aria-hidden="true"/>Retry loading profiles</button>
             </> : <section className="rs-library-section" aria-labelledby={group + "candidates"}>
-              <h4 id={group + "candidates"}>Observatory candidates</h4>
-              {candidates.length ? <ul className="rs-library-entities rs-library-candidates">
-                {candidates.map(candidate => <li key={candidate.id}>
-                  <button type="button" className="rs-library-entity" aria-label={candidate.name} disabled={savingProfile}
-                    onClick={() => void saveProfile({candidateId: candidate.id})}>
-                    <EntityAvatar kind={candidate.kind} url={reviewedPortraits.get(candidate.id) ?? null}/>
-                    <span className="rs-library-entity-text"><strong>{candidate.name}</strong>
-                      <span className="rs-library-meta">{entityLabels[candidate.kind]}</span></span>
-                    <Plus size={16} aria-hidden="true"/>
-                  </button>
-                </li>)}
-              </ul> : <p className="rs-library-empty">No Observatory candidates to add.</p>}
+              <h4 id={group + "candidates"}>Observatory candidates <span className="rs-library-count">{candidates.length}</span></h4>
+              {candidates.length > 6 && <div className="rs-library-candidate-tools">
+                <label className="rs-library-search rs-library-candidate-search">
+                  <Search size={15} aria-hidden="true" />
+                  <input type="search" value={candidateQuery} onChange={e => setCandidateQuery(e.target.value)}
+                    aria-label="Filter Observatory candidates" placeholder="Search Source Atlas objects, topics, Shunyu Yao…" />
+                </label>
+                <div className="rs-library-candidate-pills" role="group" aria-label="Candidate filter">
+                  {([["all", "All"], ["deep_reviewed", "Deep reviewed"], ["notes", "With notes"]] as const).map(([key, text]) => (
+                    <button key={key} type="button" aria-pressed={candidateFilter === key} onClick={() => setCandidateFilter(key)}>{text}</button>
+                  ))}
+                </div>
+              </div>}
+              {(() => {
+                const cTerms = candidateQuery.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+                const filteredCandidates = candidates.filter(c => {
+                  if (candidateFilter === "deep_reviewed" && c.status !== "deep_reviewed") return false;
+                  if (candidateFilter === "notes" && !c.linkedNoteItemId) return false;
+                  if (!cTerms.length) return true;
+                  const hay = `${c.name} ${c.id} ${(c.dossier?.aliases ?? []).join(" ")} ${c.dossier?.scholarId ?? ""} ${c.why ?? ""} ${(c.topics ?? []).join(" ")}`.toLocaleLowerCase();
+                  return cTerms.every(t => hay.includes(t));
+                });
+                return filteredCandidates.length ? <ul className="rs-library-entities rs-library-candidates">
+                  {filteredCandidates.slice(0, 80).map(candidate => <li key={candidate.id}>
+                    <button type="button" className="rs-library-entity" aria-label={candidate.name} disabled={savingProfile}
+                      onClick={() => void saveProfile({candidateId: candidate.id})}>
+                      <EntityAvatar kind={candidate.kind} url={reviewedPortraits.get(candidate.id) ?? null}/>
+                      <span className="rs-library-entity-text"><strong>{candidate.name}</strong>
+                        <span className="rs-library-meta">
+                          <span>{entityLabels[candidate.kind]}</span>
+                          {candidate.status === "deep_reviewed" && <span>Deep reviewed</span>}
+                          {candidate.linkedNoteItemId && <span>Dossier note</span>}
+                        </span>
+                        {candidate.why && <small>{candidate.why}</small>}
+                      </span>
+                      <Plus size={16} aria-hidden="true"/>
+                    </button>
+                  </li>)}
+                </ul> : <p className="rs-library-empty">{candidates.length ? "No matching Observatory candidates." : "No Observatory candidates to add."}</p>;
+              })()}
             </section>}
           <div className="rs-library-actions">
+            {typeof catalog !== "string" && <button type="button" className="rs-library-action" data-testid="open-observatory-draft" disabled={savingProfile}
+              onClick={() => {setAddError(""); setAddMode("draft");}}><Sparkles size={15} aria-hidden="true"/>+ Observatory 建档</button>}
             {typeof catalog !== "string" && <button type="button" className="rs-library-action" disabled={savingProfile}
               onClick={() => {setAddError(""); setAddMode("manual");}}><Plus size={16} aria-hidden="true"/>Add manually</button>}
             <button className="rs-library-action" type="button" onClick={cancelAdd} disabled={savingProfile}>Cancel</button>
@@ -306,6 +369,13 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
         </header>
         <StreamLibraryProfile profile={activeEntity.profile} editing={editingChannel} replay={replay}
           graphAvatar={activeEntity.avatar && <EntityAvatar kind={activeEntity.kind} url={activeEntity.avatar}/>}
+          onOpenNote={noteId => onOpen(noteId)}
+          onSelectProfile={jumpToProfile}
+          onOpenInGraph={centerId => {
+            setGraphCenterId(centerId);
+            setAddMode(null);
+            setViewMode("graph");
+          }}
           onEdit={editChannel} onRefresh={updateProfile}/>
       </section>}
       {!addMode && selected && <section className="rs-library-details" id={group + "details"} aria-label="Entity details" key={selected.id}>

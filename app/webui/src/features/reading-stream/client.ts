@@ -11,11 +11,57 @@ export type FocusedBlock = { start: number; end: number } & (
   | { kind: "diagram"; label: string; tree: FocusedDiagramNode }
   | { kind: "textFigure"; captionLine: number }
 );
+export type WorkspaceInfo = {
+  mode: "workspace" | "demo";
+  sourceRoot?: string;
+  overlayRoot?: string;
+  readOnlySource: boolean;
+  totalItems: number;
+  publicItems: number;
+  privateItems: number;
+  sourceAtlasCount: number;
+  sourceAtlasNotesCount: number;
+  presetCount: number;
+};
+export type WorkspacePreset = {
+  id: string;
+  name: string;
+  url: string;
+  enabled: boolean;
+  kind: string;
+  lastReceipt?: {
+    preset_id: string;
+    status: string;
+    checked_at: string;
+    fetched_count: number;
+    skipped_count: number;
+    error_message: string | null;
+  } | null;
+};
+export type WorkspaceRefreshReceipt = {
+  status: "updated" | "unchanged" | "error";
+  checkedAt: string;
+  fetchedCount: number;
+  skippedExistingCount: number;
+  failedCount: number;
+  newItemIds: string[];
+  results: {
+    presetId: string;
+    name: string;
+    status: string;
+    fetched: number;
+    skippedExisting: number;
+    error: string | null;
+  }[];
+};
 export type StreamItem = {
   id: string; versionId: string; kind: "original" | "paper" | "report" | "idea";
   publisher: string; title: string; url: string | null; publishedAt: string | null;
   author: string | null; avatarUrl: string | null; versionLabel?: string;
   sourceOrganizationId?: string;
+  privacyScope?: "public" | "private";
+  origin?: string;
+  sectionsLoaded?: boolean;
   publisherPresentation?: {heroUrl?:string; heroAlt?:string; snapshotUrl?:string};
   focusedMedia?: { versionId: string; sections: Record<string, FocusedBlock[]> };
   sections: {id:string; heading:string; body:string}[]; citations: StreamCitation[];
@@ -70,7 +116,17 @@ export type EntityGraphNode = {
   citations?: StreamCitation[];
   origin?: string | null;
   checkedOn?: string | null;
-  channels?: { id?: string; kind: string; url: string; evidenceUrl?: string | null }[];
+  channels?: {
+    id?: string;
+    kind: string;
+    url: string;
+    evidenceUrl?: string | null;
+    sourceRole?: string;
+    sourceRoleLabel?: string;
+    captureStatus?: LibraryCaptureStatus;
+    verificationStatus?: LibraryVerificationStatus;
+    note?: string | null;
+  }[];
   activity?: { title: string; url: string; publishedAt: string }[];
   missingChannels?: string[];
   kernelScore?: number | null;
@@ -82,10 +138,14 @@ export type EntityGraphEdge = {
   source: string;
   target: string;
   kind: string;
-  epistemic: "supported" | "semantic" | "candidate" | "hypothesis";
+  relationType?: string;
+  epistemic: "supported" | "inference" | "semantic" | "candidate" | "hypothesis";
   perspectives: string[];
   label: string;
   note?: string;
+  sourceUrl?: string | null;
+  checkedOn?: string | null;
+  isCollaboration?: boolean;
   citation: StreamCitation | null;
 };
 export type EntityGraphPayload = {
@@ -118,6 +178,7 @@ export type StreamData = {
   agentModels?: AgentModelOption[];
   defaultAgentModel?: string;
   kernelScores?: KernelScoreReport;
+  workspace?: WorkspaceInfo;
   items: StreamItem[]; state: StreamState;
   graph: {nodes:{id:string; label:string; kind:string; entityType?:"organization"; url?:string; avatarUrl?:string|null}[]; edges:{source:string; target:string; kind:string; label:string; citation:StreamCitation | null}[]};
 };
@@ -127,8 +188,22 @@ export type StreamAction = {
 export async function getStream():Promise<StreamData> {
   return await workbenchApi.detail("workbench/reading-stream") as unknown as StreamData;
 }
-export async function getEntityGraph(): Promise<EntityGraphPayload> {
-  return await workbenchApi.detail("workbench/reading-stream/entity-graph") as unknown as EntityGraphPayload;
+export async function getStreamItem(itemId: string, versionId?: string): Promise<StreamItem> {
+  const qs = versionId ? `?version=${encodeURIComponent(versionId)}` : "";
+  return await workbenchApi.detail(`workbench/reading-stream/items/${encodeURIComponent(itemId)}${qs}`) as unknown as StreamItem;
+}
+export async function getEntityGraph(center?: string): Promise<EntityGraphPayload> {
+  const qs = center ? `?center=${encodeURIComponent(center)}` : "";
+  return await workbenchApi.detail(`workbench/reading-stream/entity-graph${qs}`) as unknown as EntityGraphPayload;
+}
+export async function getWorkspacePresets(): Promise<{ presets: WorkspacePreset[] }> {
+  return await workbenchApi.detail("workbench/reading-stream/sources/presets") as unknown as { presets: WorkspacePreset[] };
+}
+export function refreshWorkspaceSources(presetId?: string, maxArticles = 3): Promise<WorkspaceRefreshReceipt> {
+  return workbenchCommand("/reading-stream/sources/refresh", "POST", {
+    presetId: presetId || null,
+    maxArticles,
+  });
 }
 export async function getToolCatalog(): Promise<ToolCatalogPayload> {
   return await workbenchApi.detail("workbench/reading-stream/tools/catalog") as unknown as ToolCatalogPayload;
@@ -141,12 +216,92 @@ export function act(action:StreamAction):Promise<{state:StreamState}> {
 }
 
 export type LibraryChannelKind = "website" | "blog" | "x" | "scholar" | "github" | "rss" | "other";
-export type LibraryChannel = { id: string; kind: LibraryChannelKind; url: string; evidenceUrl: string | null };
+export type LibraryCaptureStatus = "unverified" | "rss_verified" | "rate_limited" | "manual_only";
+export type LibraryVerificationStatus = "verified_identity" | "unverified" | "snapshot_only";
+export type LibraryChannel = {
+  id: string;
+  kind: LibraryChannelKind;
+  url: string;
+  evidenceUrl: string | null;
+  sourceRole?: string;
+  sourceRoleLabel?: string;
+  captureStatus?: LibraryCaptureStatus;
+  verificationStatus?: LibraryVerificationStatus;
+  checkedOn?: string | null;
+  note?: string | null;
+  dedupCanonicalUrl?: string | null;
+  dedupCanonicalDomain?: string | null;
+};
+export type LibraryDossierAffiliation = {
+  institution: string;
+  role: string;
+  status: "current_reported" | "historical" | "parallel_unconfirmed" | string;
+  sourceUrl: string;
+  asOfDate?: string | null;
+  checkedOn?: string | null;
+  note?: string | null;
+};
+export type LibraryDossierReadingStep = {
+  id: string;
+  order: number;
+  title: string;
+  url: string | null;
+  why: string;
+  scopeNote?: string | null;
+  completed: boolean;
+};
+export type LibraryDossierRelation = {
+  id: string;
+  otherProfileId: string;
+  otherName: string;
+  direction: "outbound" | "inbound" | "bidirectional";
+  relationType: string;
+  epistemic: "supported" | "inference";
+  label: string;
+  note: string;
+  sourceUrl: string | null;
+  checkedOn: string | null;
+  isCollaboration?: boolean;
+};
+export type LibraryDossier = {
+  aliases: string[];
+  scholarId?: string | null;
+  checkedOn?: string | null;
+  identityBoundary?: string;
+  disambiguation?: string | null;
+  distinguishedFrom: { profileId: string; name: string; reason: string }[];
+  affiliations: LibraryDossierAffiliation[];
+  citationSnapshot?: {
+    capturedOn: string;
+    sourceUrl: string;
+    status: string;
+    note: string;
+    entries: { title: string; citations: number; note: string }[];
+  } | null;
+  researchThreads: {
+    period: string;
+    title: string;
+    summary: string;
+    links: { label: string; url: string }[];
+  }[];
+  readingOrder: LibraryDossierReadingStep[];
+  openQuestions: string[];
+  watchSignals: string[];
+  relations: LibraryDossierRelation[];
+  sourceAtlasFile?: string | null;
+};
 export type LibraryActivity = { title: string; url: string; publishedAt: string; channelId: string; sourceUrl: string; discoveredAt?: string };
 export type LibraryProfile = {
   id: string; name: string; kind: "person" | "organization";
   channels: LibraryChannel[]; activity: LibraryActivity[]; origin: "observatory" | "manual"; checkedOn: string | null;
   refreshFeedUrl?: string;
+  status?: string;
+  autoCapture?: string;
+  why?: string | null;
+  topics?: string[];
+  atlasKind?: string | null;
+  linkedNoteItemId?: string | null;
+  dossier?: LibraryDossier | null;
 };
 export type LibraryRefresh = { status: "updated" | "unchanged"; checkedAt: string; newUrls: string[]; profile: LibraryProfile };
 export type LibraryCatalog = { profiles: LibraryProfile[]; candidates: LibraryProfile[]; replay?: boolean };

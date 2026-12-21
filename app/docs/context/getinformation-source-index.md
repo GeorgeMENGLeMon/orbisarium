@@ -8,11 +8,11 @@ Status: active source catalogue; subordinate to the [complete Orbisarium referen
 
 2026-11-06 local prototype entry sync: `orbi-proto` defaults to the existing manual local workpad; `--demo` and `--original` explicitly retain static demos. [Startup and separation](getinformation-chat-handoff.md#local-research-workpad). Same built UI, no automatic data sync/import, models or collection.
 
-2026-11-06 manual local workpad: [reference book §13.3.4](getinformation-chat-handoff.md#local-research-workpad), [operation/limits](../../prototypes/make-bilingual/README.md#run-the-local-slice), [note service](../../src/getinfo/workbench/research_notes.py). Explicit local data mode, private manual notes/revisions and pinned source renderings; not AI analysis or canonical promotion. Source snapshot and private acceptance records stay local; no collection/model/scheduler started.
+2026-11-06 manual local workpad: [reference book §13.3.4](getinformation-chat-handoff.md#local-research-workpad), archived local-slice prototype notes (`prototypes/make-bilingual/`, retired), [note service](../../src/getinfo/workbench/research_notes.py). Explicit local data mode, private manual notes/revisions and pinned source renderings; not AI analysis or canonical promotion. Source snapshot and private acceptance records stay local; no collection/model/scheduler started.
 
-2026-11-06 Research Partner prototype: [reference book](getinformation-chat-handoff.md#prototype-preview), [interaction notes and checks](../../prototypes/make-bilingual/README.md#research-partner-interaction). User-approved avatar-anchored work window, contextual local task drafts, source references and explicit demo review. No chat sidebar, model execution, canonical writes or production/Figma adoption.
+2026-11-06 Research Partner prototype: [reference book](getinformation-chat-handoff.md#prototype-preview), archived Research Partner prototype notes (`prototypes/make-bilingual/`, retired). User-approved avatar-anchored work window, contextual local task drafts, source references and explicit demo review. No chat sidebar, model execution, canonical writes or production/Figma adoption.
 
-2026-11-06 bilingual prototype: [canonical book entry](getinformation-chat-handoff.md#prototype-preview), [implementation and build instructions](../../prototypes/make-bilingual/README.md). UI-only English/Chinese switch, isolated locale preference and shared canonical fixture/contract; original source quotations and recovered Make snapshot unchanged. Not production localization or a new visual baseline.
+2026-11-06 bilingual prototype: [canonical book entry](getinformation-chat-handoff.md#prototype-preview), archived bilingual prototype build notes (`prototypes/make-bilingual/`, retired). UI-only English/Chinese switch, isolated locale preference and shared canonical fixture/contract; original source quotations and recovered Make snapshot unchanged. Not production localization or a new visual baseline.
 
 2026-11-06 prototype shortcut: [reference book §13.3.3](getinformation-chat-handoff.md#prototype-preview), [static preview launcher](../../scripts/preview_prototype.py) and [zsh function](../../scripts/orbisarium.zsh). Opens the retained Make demo without backend/database/model access; not a new product capability. Local shell configuration and recovered build remain excluded from Git.
 
@@ -57,15 +57,15 @@ Real-input requirements checkpoint, 2026-11-02: [Scholar Related Research / pers
 - [Lean Core: installed runtime, measured footprint, real reading and safe handoff](lean-core-v0.1.md)
 - [Product decision evolution and engineering playbooks](legacy-recovery/architecture-decisions.md)
 - [Approved disposable-test exception, exact batch and approval boundary](../operations/disposable-test-retention-v0.1.md)
-- [Approved cleanup execution: actual reclaim, partial failure/reconciliation, preserved data](../operations/disposable-test-execution-v0.1.md)
+- [Approved cleanup execution: actual reclaim, partial failure/reconciliation, preserved data](../archive/cloud-vps-ops/disposable-test-execution-v0.1.md)
 - [Agent-native discovery: local setup, runtime gate, shared sources, approvals and actual acceptance](agent-native-discovery-v0.1.md)
 - [Automation Registry: execution owners, retired trigger, paused heartbeat and controlled continuation](../operations/automation-registry.md)
 - [Project master specification and handoff: requirements, diagrams, interfaces, reproduction, acceptance and takeover](getinformation-chat-handoff.md#master-start)
 - [Complete vision and narrative: possibility, human discovery, mission and product grounding](getinformation-chat-handoff.md#vision-narrative) · [full narrative](getinformation-chat-handoff.md#vision-full-story) · [working language](getinformation-chat-handoff.md#vision-working-language). Documentation reference, not a product release or verified competitor comparison.
 - [Full supplied architecture Chat record in native rich text](records/2026-11-06-world-intelligence-architecture/README.md) · [master handoff routing and authority boundary](getinformation-chat-handoff.md#architecture-chat-record). Original material and proposed structure are preserved without executing the embedded plans.
 - [Updated vision and requirements-analysis starting point](getinformation-chat-handoff.md#world-entrance) · [scenario and scope questions](getinformation-chat-handoff.md#requirements-analysis-start) · [embedded research browser](getinformation-chat-handoff.md#embedded-browser) · [personal Memory](getinformation-chat-handoff.md#personal-memory) · [native-agent target](getinformation-chat-handoff.md#native-agent-target). Target requirements, not delivered capability or runtime authorization.
-- [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../operations/storage-and-legacy-recovery-v0.1.md)
-- [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../operations/test-output-cleanup-readiness-v0.2.md)
+- [Storage and legacy recovery: actual capacity, recovery/cleanup gates, Azure costs and offline policy](../archive/cloud-vps-ops/storage-and-legacy-recovery-v0.1.md)
+- [T1-T6 cleanup readiness: exact file scopes, regenerated tests, protected remainder and approval](../archive/cloud-vps-ops/test-output-cleanup-readiness-v0.2.md)
 - [Recovered research: source-bound mechanisms and private readable packet locations](legacy-recovery/research-sample-v0.2.md)
 - [Public-reference research sample index](legacy-recovery/research-sample-v0.2.json)
 - [Legacy Knowledge Index: compact guides, public record provenance and private-data limits](legacy-recovery/README.md)
@@ -74,7 +74,7 @@ Real-input requirements checkpoint, 2026-11-02: [Scholar Related Research / pers
 
 ## Current architecture review and grounded data
 
-- [Approved bounded discovery implementation scope](../superpowers/plans/2026-10-15-agent-native-discovery-v01.md)
+- [Approved bounded discovery implementation scope](../archive/superpowers-2026/plans/2026-10-15-agent-native-discovery-v01.md)
 - [Isolated Codex worker requirements](../../requirements-codex-discovery.txt)
 - [Shared-source investigation services](../../src/getinfo/discovery/investigations.py)
 
@@ -93,17 +93,17 @@ Real-input requirements checkpoint, 2026-11-02: [Scholar Related Research / pers
 - [Reproducible recovered-export browser probe](../../webui/scripts/verify-make-recovery.mjs)
 - [Latest bounded CPA final-generation recovery and limits](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.md)
 - [Sanitized recovery receipt and actual final answer](model-tool-acceptance-v0.1/cpa-final-generation-diagnostic.json)
-- [Make: approved read-only journey and minimal AI interaction plan](prompts/figma-make-read-research-bridge-v0.1.md)
+- [Make: approved read-only journey and minimal AI interaction plan](../archive/figma-make-prompts/figma-make-read-research-bridge-v0.1.md)
 - [Current CPA model routing, Responses migration and live limitations](model-tool-acceptance-v0.1/cpa-responses-update.md)
 - [Sanitized current CPA update receipt](model-tool-acceptance-v0.1/cpa-responses-update.json)
 - [Historical CPA v8 Sol/Luna Chat Completions recheck](model-tool-acceptance-v0.1/cpa-v8-recheck.md)
 - [Original real model tool-calling acceptance](model-tool-acceptance-v0.1/README.md)
 - [Application service, read API, safe tools and SDK offline trace](application-tool-foundation-v0.1/README.md)
-- [Application foundation execution ledger](../superpowers/plans/2026-10-06-application-tool-foundation.md)
+- [Application foundation execution ledger](../archive/superpowers-2026/plans/2026-10-06-application-tool-foundation.md)
 - [Portable UI export: packet, coverage and replay](ui-grounded-fixtures/model-v0.1/design-handoff/README.md)
 - [Self-contained GROUNDED / SYNTHETIC design packet](ui-grounded-fixtures/model-v0.1/design-handoff/design-handoff.json)
 - [Minimal backend slice: implementation, local runner and read models](research-read-slice-v0.1/README.md)
-- [Scoped implementation plan](../superpowers/plans/2026-10-06-research-slice.md)
+- [Scoped implementation plan](../archive/superpowers-2026/plans/2026-10-06-research-slice.md)
 - [Research Intelligence Model V0.1](../architecture/research-intelligence-model-v0.1.md)
 - [Search semantics V0.1](../architecture/search-semantics-v0.1.md)
 - [Entity monitoring V0.1](../architecture/entity-monitoring-v0.1.md)
