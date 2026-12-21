@@ -1,36 +1,37 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-21**（`cloud/20261221-main-consolidation` 完成整条 `slim + real-workspace + Observatory/Library v1 + docs-optimization` 堆叠链与 `origin/main` `645efcb` 的纯净产品主干对齐，准备合回 `main`）。
+> 最后更新：**2026-12-21**（完成 PR #26 主干整合准备，并在 `cloud/20261221-step1-schema-collector-v2` 完成 Step 1：清洁 4 层 SQLite Schema + Collector V2 + 本地私有剪藏 + Stream/Sources 前端契约并进）。
 
 ## 1. 当前阶段与里程碑
 
 - **当前主线定位（纯产品开发）**：`main`（`645efcb`）已清理为纯净的 Orbisarium 产品主干（仅保留 `app/`、[Orbisarium.md](Orbisarium.md)、[README.md](README.md)、[AGENTS.md](AGENTS.md)、[HANDOFF.md](HANDOFF.md)、[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) 与跨平台启动入口 `orbi-run*` / `启动 Orbisarium.*`）。
 - **Step 0 · 轻量瘦身清障（`chore/slim-dead-packages-20261207` `64b2544`，兜底标签 `pre-slim-20261207`）**：
   - 移除 `app/src/getinfo/` 中 14 个零耦合历史实验死包（58 文件 / 37,613 行）、36 个废弃测试文件及 10 个失效脚本（共精简 79,759 行）；保留 `dossiers`、`harness`、`intelligence`、`investigation`、`paper_atlas`。
-- **Step 1 · 真实工作库只读投影 + Observatory 交接包（`feat/real-workspace-reading-stream` `6ea57a0`）**：
+- **Step 1（基线）· 真实工作库只读投影 + Observatory 交接包（`feat/real-workspace-reading-stream` `6ea57a0`）**：
   - 新增 [workspace_reading_stream.py](app/src/getinfo/workbench/workspace_reading_stream.py)，实现 **D1 只读投影 + D2 独立旁路存储**：默认以 SQLite `mode=ro` 挂载 `~/.local/share/getinformation/lean-v01/state` 并合并 `app/docs/research/source-atlas/`（100 机读对象 + **11 篇人物/机构深研档案**），所有批注、收藏、书签、关注与手动刷新增量均落盘至 `~/.local/share/orbisarium/overlay/`，原库字节级零修改。
   - **Observatory + Library 交接包（[app/docs/research/observatory/README.md](app/docs/research/observatory/README.md)）**：导入 [handoff-2026-12-02.md](app/docs/research/observatory/handoff-2026-12-02.md)、补齐 [song-han.md](app/docs/research/source-atlas/song-han.md) / [yang-gao.md](app/docs/research/source-atlas/yang-gao.md) 及第一期固定样本 [issue-01-2026-11-23.md](app/docs/research/observatory/issue-01-2026-11-23.md)，并导出脱敏纯公开工作库元数据快照 [local-public-snapshot.json](app/docs/research/observatory/local-public-snapshot.json)（140 实体、70 公开信源、123 公开文章元数据与指纹；零私密正文/SQLite/密钥）。
   - **隐私外发硬拦截**：`privacy_scope="private"` 条目在界面标记「仅本地」，离线检索/阅读/批注可用，但外部模型调用在预算账本前硬返回 HTTP `403`（`private_source_external_blocked`）。
   - **受控手动刷新**：支持在 Library 档案与 Settings 中手动触发公开 RSS / `public-presets.json` 刷新（无后台定时任务），去重后写入旁路 overlay。
 - **Step 2 · Observatory + Living Library v1 闭环（`cloud/20261215-observatory-library-v1` `4fa88f2`）**：
+  - 实现 4 组确定性验收 Fixture、Living Library Dossier（同名消歧 / 三态渠道 / 可勾选阅读进度持久化）、Observatory 离线建档草案（`humanReviewed=true` 硬门槛）与第一期观察简报视图（5-PR 对照保持 `not_executed`）。
+- **Step 2.5 · 文档深度整理与主干整合准备（`cloud/20261221-main-consolidation` `f1a045c`，PR #26 指向 `main`）**：
+  - 将整条堆叠链对齐至纯净 `origin/main`（`645efcb`），新增 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) 与 `build:reading-stream` 脚本，归档 73 份历史文档至 [app/docs/archive/](app/docs/archive/README.md)，本地链接与残留均清零。
+- **V2 Step 1 · 清洁 4 层 SQLite Schema + Collector V2 + Stream/Sources 前端契约（`cloud/20261221-step1-schema-collector-v2`，基于 `f1a045c`，已提 PR，未自动合并 `main`）**：
   - **已实现**：
-    - 后端领域模型与旁路 API（[observatory.py](app/src/getinfo/workbench/observatory.py)、[observatory_routes.py](app/src/getinfo/workbench/observatory_routes.py)）：同名消歧（`Shunyu Yao` 独立返回姚顺宇 `alfredyao` 与姚顺雨 `ysymyth`）、可解释跨对象关系（`thematic_contrast` 标为 `inference` 非合作、`talk_host` 禁止标成共同作者、`homonym_distinction`、`official_source`、`source_lineage`）、渠道三态分离（`sourceRole` / `captureStatus` / `verificationStatus` + URL 规范化去重）、第一期观察简报读模型（E1–E6 去重、三日期拆分、Decider v2 不继承 v1 指标、四类证据标签、覆盖盲区，并将“5 个公开 PR 观察模式对照”锁定为 `not_executed`「未执行」）。
-    - 旁路 Overlay 表（`wb_library_reading_progress`、`wb_observatory_dossiers`、`wb_observatory_channel_meta`）：支持离线建档草案（`modelUsed=false`，默认未勾选候选渠道）与人工审阅确认硬门槛（未勾选 `humanReviewed=true` 返回 HTTP `422`）。
-    - 前端 Living Library Dossier + Observatory UI（[StreamLibraryProfile.tsx](app/webui/src/features/reading-stream/StreamLibraryProfile.tsx)、[ObservatoryDraftPanel.tsx](app/webui/src/features/reading-stream/ObservatoryDraftPanel.tsx)、[ObservatoryBriefView.tsx](app/webui/src/features/reading-stream/ObservatoryBriefView.tsx)、[EntityGraphCanvas.tsx](app/webui/src/features/reading-stream/EntityGraphCanvas.tsx)）与预编译静态包 [demo_webui/reading-stream.html](app/src/getinfo/workbench/demo_webui/reading-stream.html)。
-- **Step 2.5 · 文档深度整理与历史归档归类（`cloud/20261215-docs-optimization` `db2e46f`）**：
-  - 重写并统一根 [README.md](README.md)、[app/README.md](app/README.md)、[app/webui/README.md](app/webui/README.md) 与三层 `AGENTS.md`；新增一页式开发手册 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、文档分层导航 [app/docs/README.md](app/docs/README.md) 与一键打包脚本 `npm --prefix app/webui run build:reading-stream`（[build-reading-stream.mjs](app/webui/scripts/build-reading-stream.mjs)）；修复 [Orbisarium.md](Orbisarium.md) 全部本地迁移断链；通过 `git mv` 将 73 份历史运维/Make 提示词/2026 Plans & Specs/Goals/旧静态预览归档至 [app/docs/archive/](app/docs/archive/README.md)。
-- **主干整合准备（`cloud/20261221-main-consolidation`，指向 `main` 的合并 PR，未自动合并 `main`）**：
-  - **已实现**：将上述完整堆叠链与 `origin/main`（`645efcb`）对齐合并，严格保持纯净产品主干口径（清除已移除的根目录旧捆绑资源与非产品口径残留），保留 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) 与最新产品能力。
-  - **自动化实测（云端 Linux 沙箱，零外网、零密钥，本分支实跑）**：
-    - 后端核心 + 文档/图源 `pytest`（`test_observatory_library.py`、`test_workspace_reading_stream.py`、`test_agent_runtime.py`、`test_reading_graph_entities.py`、`test_reading_stream_demo.py`、`test_source_atlas.py`、`test_architecture_figures.py`）+ `sync_reference_book.py --check`：**56 passed**（41.78s，参考书派生视图 `in sync`）；
-    - 前端 `npm --prefix app/webui run typecheck`（**0 错误**）、`npm --prefix app/webui test`（**35 个测试文件 / 288 项单测全通过**）与 `npm --prefix app/webui run build:reading-stream`（**Vite 2.06s 通过**）；
-    - 启动器自检 `./orbi-run --demo --check`（**`OK`**，`items=7 | graphNodes=29 | libraryCandidates=13`）、18 份核心/索引文档本地链接审计（**0 断链**）、11 份现行文档残留扫描（**0 残留**）与 1,373 追踪文件禁传项扫描（**0 禁传**）。
+    - **清洁 4 层独立 SQLite Schema（WAL + CAS + FTS5）**：新增 [collector_v2/schema.py](app/src/getinfo/collector_v2/schema.py)、[normalize.py](app/src/getinfo/collector_v2/normalize.py) 与 [store.py](app/src/getinfo/collector_v2/store.py)，落盘于独立 `$OVERLAY_ROOT/orbisarium_v2.sqlite` + `$OVERLAY_ROOT/blobs/sha256/...`，完整建表 4 层 13 表 + `documents_fts`（D1 不可变原文/换版/UTF-16 锚点 409 锁/媒体块、Entity & Graph、Kernel 特征快照/Trust/反馈账本、D2 Agent 运行/提案/判断），保持只读旧个人库字节级零修改。
+    - **Collector V2 合规适配器与本地私有剪藏**：新增 [adapters/](app/src/getinfo/collector_v2/adapters/__init__.py)（RSS/Atom + 条件请求 `ETag`/`304`、arXiv `v1→v2` 换版、GitHub Releases Atom/JSON、OpenAlex 候选合著边与待审 `proposals`）、[clipper.py](app/src/getinfo/collector_v2/clipper.py)（`/api/ingest/clip` 强制 `privacy_scope="private"`，抽取公开外链与已知实体提及，不绕反爬/不存凭据）、[contracts.py](app/src/getinfo/collector_v2/contracts.py)、[service.py](app/src/getinfo/collector_v2/service.py) 与 [routes.py](app/src/getinfo/collector_v2/routes.py)，并接入 [demo_launcher.py](app/src/getinfo/workbench/demo_launcher.py)（会话 Cookie 作用域同步调整至 `/api` 使 `/api/ingest/clip` 完整继承同源 CSRF 保护）。
+    - **前端 Stream / Sources / Clip 契约并进**：新增独立契约客户端 [collectorV2Client.ts](app/webui/src/features/reading-stream/collectorV2Client.ts)、脱敏夹具 [step1StreamSourcesFixture.json](app/webui/src/features/reading-stream/fixtures/step1StreamSourcesFixture.json)、[StreamSourcesView.tsx](app/webui/src/features/reading-stream/StreamSourcesView.tsx)（三态信源矩阵、手动刷新与 `V1→V2` 换版回执、4 轨道筛选、FTS5 检索、boost/mute 反馈计数）与 [LocalClipModal.tsx](app/webui/src/features/reading-stream/LocalClipModal.tsx)，接入 [ReadingStream.tsx](app/webui/src/features/reading-stream/ReadingStream.tsx)（`nav-sources` / `?view=sources`）并重编预编译静态包 `demo_webui/reading-stream.html`。
+  - **自动化实测（云端 Linux 沙箱 · 零外网 / 零密钥）**：
+    - 后端 9 组 `pytest`（新增 [test_collector_v2.py](app/tests/test_collector_v2.py) 5 项测试 + `test_observatory_library.py`、`test_workspace_reading_stream.py`、`test_agent_runtime.py`、`test_reading_graph_entities.py`、`test_reading_stream_demo.py`、`test_source_atlas.py`、`test_architecture_figures.py`、`test_forecast_reader_handoff.py`）：**94 passed**（78.74s）；
+    - 前端 `npm --prefix app/webui run typecheck`：**0 错误**；
+    - 前端 `npm --prefix app/webui test`（含新增 [CollectorV2Sources.test.tsx](app/webui/src/features/reading-stream/CollectorV2Sources.test.tsx) 4 项单测）：**36 个测试文件 / 292 项单测全通过**（139.34s）；
+    - 前端预编译重编 `npm --prefix app/webui run build:reading-stream`（Vite 3.72s，产物 `reading-stream-Ckxzge7Z.js` / `reading-stream-CWPGG0tn.css`）与 `./orbi-run --demo --check`（**`OK`**）。
   - **待本机真机与真人验收（未在云端执行，严禁标记已完成）**：
-    - 在本机 Mac 连接真实个人工作库（`~/.local/share/getinformation/lean-v01/state`）执行 `./orbi-run` 真实浏览器视觉排版、交互手感与暗/亮色主题验收；
-    - 连接本机私有 `.env.local` 做真实 OpenAI Agents API 端到端联调（验证 `privacy_scope="private"` 真机 HTTP `403` 拦截与公开文章跨文引用）；
-    - 第一期观察简报中建议的「**5 个公开 PR 观察模式对照**」明确保持 **`not_executed`（未执行）**，留待后续独立复现实验；
-    - 真实日常多日连续阅读、跨文判断修订工作流与大资料库长期增量刷新效果尚未完成多日真人验收。
+    - 在本机 Mac 连接真实个人工作库（`~/.local/share/getinformation/lean-v01/state`）执行 `./orbi-run` 真实浏览器视觉排版、交互手感与暗/亮色主题验收（含新增「信源与剪藏」控制台与本地剪藏抽屉）；
+    - 本机真实联网下手动触发 RSS / arXiv / GitHub Releases / OpenAlex 公开拉取与私有 `.env.local` 真实 OpenAI Agents API 端到端联调；
+    - 第一期观察简报中建议的「**5 个公开 PR 观察模式对照**」继续保持 **`not_executed`（未执行）**；
+    - 下一阶段 Kernel V2（实体级 PPR TrustRank + 负种子阻尼 + 4 轨道正式配额）、Discovery 候选队列与统一 `AgentRunner` Worker 仍属目标设计，待 Step 2/3 分期实现。
 
 ## 2. 当前产品工程基线（`app/`）
 

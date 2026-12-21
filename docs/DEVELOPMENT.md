@@ -36,18 +36,20 @@ npm --prefix app/webui ci
 | [demo_reading_stream.py](../app/src/getinfo/workbench/demo_reading_stream.py) · [reading_library.py](../app/src/getinfo/workbench/reading_library.py) | 7 篇隔离演示阅读流、可重置 RSS 回放与局部实体图谱载荷生成。 |
 | [reading_stream_agent.py](../app/src/getinfo/workbench/reading_stream_agent.py) · [agent_runtime.py](../app/src/getinfo/workbench/agent_runtime.py) | 受控工具白名单、失败关闭预算账本、本地确定性双文摘录与可选 `OpenAIAgentsApiRuntime`。 |
 | [store.py](../app/src/getinfo/workbench/store.py) | 不可变原文版本库、UTF-16 锚点校验与 HTTP 409 版本锁。 |
+| [collector_v2/](../app/src/getinfo/collector_v2/) | Step 1 清洁 4 层独立 SQLite Schema（WAL + CAS 正文块 + FTS5）、RSS/Atom/arXiv/GitHub Releases/OpenAlex 适配器、本地私有剪藏 `/api/ingest/clip` 与 V2 API 路由。 |
 
 ### 前端（`app/webui/src/features/reading-stream/`）
 
 | 模块 | 职责 |
 | --- | --- |
-| [ReadingStream.tsx](../app/webui/src/features/reading-stream/ReadingStream.tsx) | 阅读台主视图、条目列表与「仅本地」隐私标识、侧栏导航（含观察简报入口）与 `?view=observatory`。 |
+| [ReadingStream.tsx](../app/webui/src/features/reading-stream/ReadingStream.tsx) | 阅读台主视图、条目列表与「仅本地」隐私标识、侧栏导航（含 Library / 观察简报 / 信源与剪藏入口）与 URL 路由参数（`?view=observatory|sources`）。 |
 | [StreamLibrary.tsx](../app/webui/src/features/reading-stream/StreamLibrary.tsx) | Library 实体检索（含别名 / Scholar ID）、`档案列表 / 关系图谱 / 观察简报` 三视图切换与建档入口。 |
 | [StreamLibraryProfile.tsx](../app/webui/src/features/reading-stream/StreamLibraryProfile.tsx) | Living Library 深研档案：同名消歧与互跳、来源+核查日机构记录、研究主线、可勾选推荐阅读顺序、历史 Scholar 截面、渠道三态芯片与跨对象关系。 |
 | [ObservatoryDraftPanel.tsx](../app/webui/src/features/reading-stream/ObservatoryDraftPanel.tsx) | `+ Observatory 建档`（离线草案 → 消歧/已有档案提示 → 候选渠道勾选 → 人工审阅确认写入 overlay）。 |
 | [ObservatoryBriefView.tsx](../app/webui/src/features/reading-stream/ObservatoryBriefView.tsx) | 第一期观察简报视图（E1–E6 去重、三日期拆分、四类证据标签、`not_executed` 5-PR 对照、覆盖盲区）。 |
+| [StreamSourcesView.tsx](../app/webui/src/features/reading-stream/StreamSourcesView.tsx) · [LocalClipModal.tsx](../app/webui/src/features/reading-stream/LocalClipModal.tsx) | Collector V2 信源三态矩阵（`verified / unverified / blocked`）、按需手动刷新与 `V1→V2` 换版回执、4 轨道筛选、FTS5 本地检索、boost/mute 反馈计数与本地私有剪藏抽屉。 |
 | [EntityGraphCanvas.tsx](../app/webui/src/features/reading-stream/EntityGraphCanvas.tsx) · [EntityGraphViewport.tsx](../app/webui/src/features/reading-stream/EntityGraphViewport.tsx) | 可拖拽实体图谱、探索性/推断边过滤（`supported` vs `inference`）与节点/边检查器。 |
-| [client.ts](../app/webui/src/features/reading-stream/client.ts) · [observatoryClient.ts](../app/webui/src/features/reading-stream/observatoryClient.ts) | 基础 API 客户端与 Observatory 扩展 API 客户端（保持拆分为既有测试 Mock 留出隔离边界）。 |
+| [client.ts](../app/webui/src/features/reading-stream/client.ts) · [observatoryClient.ts](../app/webui/src/features/reading-stream/observatoryClient.ts) · [collectorV2Client.ts](../app/webui/src/features/reading-stream/collectorV2Client.ts) | 基础 API、Observatory 扩展 API 与 Collector V2 契约客户端（拆分隔离，保护既有单测 Mock）。 |
 
 ### 核心研究语料与固定夹具（`app/docs/research/`）
 
@@ -76,10 +78,10 @@ npm --prefix app/webui run build:reading-stream
 
 | 维度 | 命令 | 覆盖范围 |
 | --- | --- | --- |
-| 后端核心测试 | `app/.venv/bin/python -m pytest -v app/tests/test_observatory_library.py app/tests/test_workspace_reading_stream.py app/tests/test_agent_runtime.py app/tests/test_reading_graph_entities.py app/tests/test_reading_stream_demo.py` | 4 组 Observatory 确定性夹具、D1 只读隔离、403 隐私拦截、409 版本锁、Agent 预算账本与图谱契约 |
+| 后端核心测试 | `app/.venv/bin/python -m pytest -v app/tests/test_collector_v2.py app/tests/test_observatory_library.py app/tests/test_workspace_reading_stream.py app/tests/test_agent_runtime.py app/tests/test_reading_graph_entities.py app/tests/test_reading_stream_demo.py` | 清洁 4 层 V2 Schema + Collector V2 + 剪藏、4 组 Observatory 夹具、D1 只读隔离、403 隐私拦截、409 版本锁、Agent 预算账本与图谱契约 |
 | 文档与图源检查 | `app/.venv/bin/python app/scripts/sync_reference_book.py --check && app/.venv/bin/python -m pytest -v app/tests/test_architecture_figures.py app/tests/test_source_atlas.py` | 参考书派生视图同步、架构图源一致性、`app/README.md` 与 Source Atlas 本地断链 |
 | 前端类型检查 | `npm --prefix app/webui run typecheck` | 全量 TypeScript 静态检查 |
-| 前端单测 | `npm --prefix app/webui test` | 全量 Vitest（含 `StreamLibrary`、`ReadingStream`、`EntityGraphCanvas`、`ObservatoryLibrary` 等） |
+| 前端单测 | `npm --prefix app/webui test` | 全量 Vitest（含 `StreamLibrary`、`ReadingStream`、`EntityGraphCanvas`、`ObservatoryLibrary`、`CollectorV2Sources` 等） |
 | 静态包重编 | `npm --prefix app/webui run build:reading-stream` | 清理旧哈希并生成最新 `app/src/getinfo/workbench/demo_webui/reading-stream.html` 及 `assets/` |
 | 启动器自检 | `./orbi-run --demo --check`（本机有真实库时另跑 `./orbi-run --check`） | 端到端启动、静态包托管与核心 API 冒烟 |
 
