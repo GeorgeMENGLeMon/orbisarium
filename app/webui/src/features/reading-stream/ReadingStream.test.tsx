@@ -151,17 +151,17 @@ describe("独立阅读流", () => {
     }
     const dock = within(screen.getByTestId("stream-actions")).getAllByRole("button");
     expect(dock.map(button => button.dataset.testid)).toEqual(["stream-save","stream-agent","stream-outline"]);
-    const colleague = screen.getByRole("button",{name:"Ion · 研究同事"});
+    const colleague = screen.getByRole("button",{name:"Geo · 研究同事"});
     expect(colleague).toBe(dock[1]);
     expect(colleague.querySelector(".rs-colleague-mark circle")).not.toBeNull();
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     fireEvent.click(colleague);
-    expect(screen.getByRole("dialog",{name:"Ion 工作窗"})).toBeVisible();
+    expect(screen.getByRole("dialog",{name:"Geo 工作窗"})).toBeVisible();
     fireEvent.pointerDown(screen.getByTestId("stream-arrivals"));
     expect(colleague).toHaveAttribute("aria-pressed","true");
     fireEvent.pointerDown(screen.getByTestId("stream-reader"));
     expect(colleague).toHaveAttribute("aria-pressed","true");
-    expect(screen.getByRole("dialog",{name:"Ion 工作窗"})).toBeVisible();
+    expect(screen.getByRole("dialog",{name:"Geo 工作窗"})).toBeVisible();
     fireEvent.click(colleague);
     expect(colleague).toHaveAttribute("aria-pressed","false");
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();

@@ -1,7 +1,13 @@
 # Orbisarium 跨设备接力状态（HANDOFF）
 
 > 本文件随每次重要里程碑滚动更新，供本机工作台与云端 Agent 随时无损接手。
-> 最后更新：**2026-12-21**（完成 PR #26 主干整合准备，并在 `cloud/20261221-step1-schema-collector-v2` 完成 Step 1：清洁 4 层 SQLite Schema + Collector V2 + 本地私有剪藏 + Stream/Sources 前端契约并进）。
+> 上一阶段：**2026-12-21**（完成 PR #26 主干整合准备，并在 `cloud/20261221-step1-schema-collector-v2` 完成 Step 1：清洁 4 层 SQLite Schema + Collector V2 + 本地私有剪藏 + Stream/Sources 前端契约并进）。
+
+## 2026-12-22 · Geo 观察台
+
+基于 Step 1 的 `209cc81`。新增 [Geo 采集与接入说明](docs/GEO.md)，只读个人 Radar 投影、公开源版本快照、岗位历史、研究证据笺与人工判断修订。交互助手更名 Geo，保留旧模型配置 ID。仅交付产品代码，不携带个人数据。
+
+云端已用实际公开源和独立临时库试跑。浏览器通过选择四条材料、保存待审证据笺。后端 57 项和前端 292 项通过，已完成 typecheck、静态构建、demo 自检。真实付费模型未调用，待密钥接入与独立用户验收。跨日连续性和招聘变化仍待积累。
 
 ## 1. 当前阶段与里程碑
 

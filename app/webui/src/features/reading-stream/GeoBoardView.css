@@ -1,0 +1,14 @@
+.geo-board {max-width:960px;margin:auto auto 42px;display:grid;gap:14px;min-width:0}
+.geo-board header,.geo-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.geo-board header {justify-content:space-between}
+.geo-board h2 {margin:3px 0;font-size:24px}
+.geo-board small {color:var(--rs-sub);font-size:12px}
+.geo-board p {white-space:pre-wrap;line-height:1.7}
+.geo-board button,.geo-board input,.geo-board textarea {border:1px solid var(--rs-line);background:var(--rs-page);padding:8px 11px;border-radius:7px;color:var(--rs-ink);font:inherit;max-width:100%}
+.geo-board button[aria-pressed=true],.geo-board button:hover:enabled {color:var(--rs-blue);border-color:currentColor}
+.geo-board input,.geo-board textarea {width:100%;margin-top:6px}
+.geo-board textarea {min-height:82px}
+.geo-board summary {cursor:pointer;font-weight:550;line-height:1.7}
+.geo-board article {padding:10px 0;border-top:1px solid var(--rs-fine)}
+.geo-board article button {padding:3px 8px;font-size:12px;margin-top:6px}
+.geo-compose {display:grid;gap:10px;padding:16px;border:1px solid var(--rs-line);border-radius:10px;background:color-mix(in srgb,var(--rs-blue) 4%,var(--rs-page))}

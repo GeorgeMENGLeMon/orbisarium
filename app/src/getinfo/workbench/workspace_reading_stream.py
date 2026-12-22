@@ -7,7 +7,7 @@ Architectural invariants:
 2. Separate writable overlay (`overlay_root`, default `~/.local/share/orbisarium/overlay`):
    stores all interactive reading state (read/saved/bookmarks/notes, UTF-16 passage
    highlights, followed Source-Atlas profiles & channels, manual RSS refresh deltas,
-   Ion audit logs, and fail-closed budget ledger), keyed by exact `(itemId, versionId, bodyHash)`.
+   Geo audit logs, and fail-closed budget ledger), keyed by exact `(itemId, versionId, bodyHash)`.
 3. Privacy boundary: items with `privacyScope="private"` (such as local
    `historical_recovery` records) remain 100% readable, searchable, and annotatable offline,
    while external paid model calls are hard-blocked (HTTP 403) before touching budget or network.

@@ -377,7 +377,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
         onDraft(""); return;
       }
       if (wantsChat && /[?？]$|^(?:你好|嗨|hi\b|hello\b|你怎么看|你觉得|为什么|那么|那)/iu.test(query)) {
-        setResult({kind:"message",text: hasModelCatalog ? "当前选为 Local 本地模式。点击左下角模型按钮切换 Ion Agent 即可开始对话。" : "当前是本地检索。开启 OpenAI 对话后，Ion 可以接着当前内容与你聊。"}); return;
+        setResult({kind:"message",text: hasModelCatalog ? "当前选为 Local 本地模式。点击左下角模型按钮切换 Geo Agent 即可开始对话。" : "当前是本地检索。开启 OpenAI 对话后，Geo 可以接着当前内容与你聊。"}); return;
       }
       const date = localDay(new Date());
       const {search:response, intent} = mode !== "local"
@@ -441,7 +441,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
           <details><summary>匹配依据与版本</summary>{hit.reason && <p>{hit.reason}</p>}<code>{hit.versionId}</code></details></li>)}</ul>
       </div>;
   return <div className="colleague-recall">
-    <section className="ion-transcript" data-testid="ion-transcript" aria-label="与 Ion 的对话" tabIndex={0} ref={transcript}>
+    <section className="ion-transcript" data-testid="ion-transcript" aria-label="与 Geo 的对话" tabIndex={0} ref={transcript}>
       <div className="ion-transcript-inner">
         {turns.map((turn,index) => {
           const newest = index === turns.length - 1 && !phase;
@@ -490,7 +490,7 @@ export default function ReadingRecall({draft, onDraft, input, opened, onClear, c
         {phase && <div className="ion-turn" ref={newestTurn}>
           <p className="recall-question">{phase.question}</p>
           <p className="ion-update" data-testid="stream-recall-response" role="status">
-            {phase.kind === "conversation" ? "Ion 正在回复…" : phase.kind === "synthesis" ? "正在对照两份原文…"
+            {phase.kind === "conversation" ? "Geo 正在回复…" : phase.kind === "synthesis" ? "正在对照两份原文…"
               : phase.kind === "open" ? "正在打开这个版本…" : phase.kind === "article" ? "正在查看当前版本…" : "正在查找…"}
           </p>
         </div>}

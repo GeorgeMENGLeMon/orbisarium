@@ -11,7 +11,7 @@ export default function IonWorkspace({scope, title, source, dialogue, tools, onC
   const toolsId = useId();
   const body = useRef<HTMLDivElement>(null);
   const showingTools = !!tools && toolsOpen;
-  const sizeLabel = expanded ? "缩回 Ion" : "展开 Ion";
+  const sizeLabel = expanded ? "缩回 Geo" : "展开 Geo";
   useLayoutEffect(() => setExpanded(false), [scope]);
   useEffect(() => {
     if (!showingTools) return;
@@ -28,7 +28,7 @@ export default function IonWorkspace({scope, title, source, dialogue, tools, onC
 
   return <div className="stream-inspect ion-workspace" data-expanded={expanded}>
     <header className="ion-header">
-      <h2 className="ion-identity" aria-label={`Ion · ${title}`}>
+      <h2 className="ion-identity" aria-label={`Geo · ${title}`}>
         <ColleagueMark/><span title={title}>{title}</span>
       </h2>
       <div className="ion-header-actions">

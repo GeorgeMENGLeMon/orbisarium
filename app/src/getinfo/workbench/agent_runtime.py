@@ -321,7 +321,7 @@ AGENT_MODEL_PROFILES: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "ion-fast",
-        "label": "Ion · Fast",
+        "label": "Geo · Fast",
         "badge": "gpt-6-luna",
         "mode": "openai",
         "model": "gpt-6-luna",
@@ -330,7 +330,7 @@ AGENT_MODEL_PROFILES: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "ion-sol",
-        "label": "Ion · Sol",
+        "label": "Geo · Sol",
         "badge": "gpt-6.2-sol",
         "mode": "openai",
         "model": "gpt-6.2-sol",
@@ -339,7 +339,7 @@ AGENT_MODEL_PROFILES: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "ion-astra",
-        "label": "Ion · Astra",
+        "label": "Geo · Astra",
         "badge": "gpt-6.2-astra",
         "mode": "openai",
         "model": "gpt-6.2-astra",
@@ -663,7 +663,7 @@ class InvestigationService:
         if allow_external:
             if self.external_runtime is None:
                 raise RuntimeError("External OpenAI Agents API runtime is not configured; uncheck external authorization to use local excerpt mode")
-            # Same durable reservation as the portable Ion routes (same Workbench DB).
+            # Same durable reservation as the portable Geo routes (same Workbench DB).
             budget = FailClosedBudgetGuard(self.db_path)
             budget.reserve()
             output = self.external_runtime.run_investigation(question.strip(), sources)

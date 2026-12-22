@@ -254,7 +254,7 @@
   .rs-app button:is([aria-pressed=true],[aria-selected=true]), .rs-views-pop { outline:1px solid Highlight; }
 }
 
-/* Ion owns a side pane; the article is never squeezed into a bottom half-pane. */
+/* Geo owns a side pane; the article is never squeezed into a bottom half-pane. */
 @media (min-width:901px) {
   .rs-app[data-agent=true] {
     grid-template-columns:56px var(--rs-list-width,280px) minmax(0,1fr) var(--rs-right-width,340px);

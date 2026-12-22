@@ -755,7 +755,7 @@ it("uses the configured model list and reads the real demo budget only when aske
   render(<ReadingRecall draft="" input={{current:null}} onDraft={vi.fn()} profile="brief" onProfile={vi.fn()}
     onClear={vi.fn()} onChoices={vi.fn()} onOpen={vi.fn()} onJump={vi.fn()} selectedModel="offline" onSelectedModel={select}
     agentModels={[{id:"offline",label:"Local",badge:"本机",mode:"local",model:null,available:true,description:"离线"},
-      {id:"remote",label:"Ion · Sol",badge:"示例",mode:"openai",model:"example",available:true,description:"公开摘录"}]}/>);
+      {id:"remote",label:"Geo · Sol",badge:"示例",mode:"openai",model:"example",available:true,description:"公开摘录"}]}/>);
   const model = screen.getByTestId("ion-model-trigger");
   fireEvent.click(model);
   fireEvent.keyDown(screen.getByRole("dialog",{name:"选择 Agent 模型"}),{key:"Escape"});
