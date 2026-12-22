@@ -12,3 +12,10 @@
 .geo-board article {padding:10px 0;border-top:1px solid var(--rs-fine)}
 .geo-board article button {padding:3px 8px;font-size:12px;margin-top:6px}
 .geo-compose {display:grid;gap:10px;padding:16px;border:1px solid var(--rs-line);border-radius:10px;background:color-mix(in srgb,var(--rs-blue) 4%,var(--rs-page))}
+.geo-columns {display:grid;grid-template-columns:minmax(230px,34%) minmax(0,1fr);gap:16px}
+.geo-results,.geo-detail {max-height:64vh;overflow:auto;overscroll-behavior:contain;padding:6px}
+.geo-results .geo-hit {display:grid;width:100%;text-align:start;margin:6px 0;overflow-wrap:anywhere}
+.geo-results .geo-hit[aria-pressed=true] {background:color-mix(in srgb,var(--rs-blue) 7%,var(--rs-page))}
+.geo-detail {padding:16px;border:1px solid var(--rs-line);border-radius:10px}
+.geo-detail .geo-row {margin:6px 0}
+@container(max-width:690px){.geo-columns{grid-template-columns:1fr}.geo-results{max-height:26vh}.geo-detail{max-height:none}}

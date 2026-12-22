@@ -79,3 +79,7 @@ npm --prefix app/webui run typecheck
 npm --prefix app/webui test
 npm --prefix app/webui run build:reading-stream
 ```
+
+## 2026-12-22 · Geo 机构与人物档案
+
+基于 Geo 第一版新增个人档案同步、历史版本表、目录检索、双向关系回跳和公开动态。接入方法见 [Geo 文档](docs/GEO.md)。浏览器已验证具名实验室到研究者和企业动态两条路径。后端 58 项与前端 292 项通过，已执行 typecheck、构建和 demo 自检。仍待用户验收。机构和招生覆盖有缺口，目录仅在本机，未写入 Git。

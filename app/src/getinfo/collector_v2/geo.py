@@ -16,6 +16,7 @@ from filelock import FileLock
 from getinfo.utils import utc_now
 
 from .geo_sources import SOURCES, parse
+from .profiles import import_profiles
 from .store import CollectorV2Store
 
 SCHEMA = """
@@ -86,6 +87,9 @@ def import_radar(store, root):
         for category in {r[0] for r in rows}:
             conn.execute("DELETE FROM geo_radar WHERE category=?", (category,))
         conn.executemany("INSERT INTO geo_radar VALUES(?,?,?,?,?,?)", rows)
+    catalog = root / "data/geo_profiles.json"
+    if catalog.is_file():
+        import_profiles(store, catalog)
     return len(rows)
 
 
