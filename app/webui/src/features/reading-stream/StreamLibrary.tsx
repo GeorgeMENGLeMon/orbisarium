@@ -1,3 +1,4 @@
+import GeoBoardView from "./GeoBoardView";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Building2, Check, Compass, FileText, Network, Plus, Radio, RotateCw, Rss, Search, Sparkles, UserRound, X } from "lucide-react";
 import { publicationDay } from "../reader/sourceMarkupPolicy";
@@ -225,7 +226,8 @@ export default function StreamLibrary({data, initialProfileId, initialViewMode =
       <strong>RSS replay</strong><span>Historical posts · simulated failure</span>
     </div>}
     {viewMode === "brief" ? <div className="rs-library-brief-stage">
-      <ObservatoryBriefView />
+      <GeoBoardView />
+      <details><summary>查看历史观察简报</summary><ObservatoryBriefView /></details>
     </div> : viewMode === "graph" ? <div className="rs-library-graph-stage">
       <EntityGraphCanvas
         initialCenterId={graphCenterId}

@@ -18,6 +18,7 @@ from getinfo.collector_v2.contracts import (
     RefreshV2Request,
     SourcesV2Response,
 )
+from getinfo.collector_v2 import geo_routes
 from getinfo.collector_v2.schema import SCHEMA_VERSION
 from getinfo.collector_v2.service import CollectorV2Service
 from getinfo.collector_v2.store import CollectorV2Store, VersionConflictError
@@ -36,6 +37,7 @@ def install_collector_v2_routes(
     service = CollectorV2Service(store, fetcher=fetcher)
     app.state.collector_v2_store = store
     app.state.collector_v2_service = service
+    geo_routes.install(app, store, prefix)
 
     @app.get(prefix + "/sources/v2", response_model=SourcesV2Response)
     def get_sources_v2(kind: str | None = Query(default=None)):

@@ -19,6 +19,7 @@ const clientMocks = vi.hoisted(() => ({
   getEntityGraph: vi.fn(),
 }));
 const observatoryMocks = vi.hoisted(() => ({
+  getGeoBoard: vi.fn().mockResolvedValue({counts:{},scans:[],drafts:[],judgments:[],total:0,items:[]}),
   getObservatoryIssues: vi.fn(),
   searchObservatory: vi.fn(),
   createObservatoryDraft: vi.fn(),
@@ -531,6 +532,8 @@ it("switches between Library profiles and Observatory brief view via Library hea
 
   await screen.findByRole("button", { name: /观察简报/ });
   await user.click(screen.getByRole("button", { name: /观察简报/ }));
+  expect(await screen.findByText("科技趋势与研究机会")).toBeVisible();
+  await user.click(screen.getByText("查看历史观察简报"));
   expect(await screen.findByTestId("observatory-brief-view")).toBeVisible();
 });
 

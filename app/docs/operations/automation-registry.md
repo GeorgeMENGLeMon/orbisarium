@@ -76,3 +76,10 @@ Implementation: [session selector](../../src/getinfo/discovery/sessions.py),
 [runtime gates](../../src/getinfo/discovery/codex_runtime.py),
 [worker](../../src/getinfo/discovery/worker.py).
 Official session semantics: [Codex App Server](https://learn.chatgpt.com/docs/app-server#start-or-resume-a-thread).
+
+## Geo source monitoring · 2026-12-22
+
+Geo uses the external daily task as its only periodic owner for this deployment.
+It invokes the explicit collector command documented in docs/GEO.md. There is no
+application timer or legacy pipeline activation. Configuration is not a receipt
+of a successful run. Keep runtime IDs, snapshots and run receipts out of Git.

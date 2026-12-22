@@ -114,7 +114,7 @@ function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void
 
 function ColleagueWindow({children, onClose}: {children:ReactNode; onClose:()=>void}) {
   return <dialog open id="rs-colleague-window" className="rs-colleague-window"
-    aria-label="Ion 工作窗" data-testid="stream-inspector" onCancel={e=>{e.preventDefault();onClose();}}>{children}</dialog>;
+    aria-label="Geo 工作窗" data-testid="stream-inspector" onCancel={e=>{e.preventDefault();onClose();}}>{children}</dialog>;
 }
 
 export default function ReadingStream() {
@@ -211,7 +211,7 @@ export default function ReadingStream() {
   const listSize = Math.min(sizes.list,listMax);
   const paneStyle = {"--rs-list-width":(listCollapsed ? 0 : listSize)+"px","--rs-list-expanded":listSize+"px","--rs-right-width":rightSize+"px",
     "--rs-reading-size":"16px","--rs-text-width":textWidth+"px","--rs-scale":scale,zoom:scale} as CSSProperties;
-  const rightHandle = <PaneResize label={tab==="agent" ? "Ion 面板宽度" : "阅读面板宽度"}
+  const rightHandle = <PaneResize label={tab==="agent" ? "Geo 面板宽度" : "阅读面板宽度"}
     controls={tab==="agent" ? "rs-colleague-window" : "rs-reading-inspector"}
     value={rightSize} min={paneBounds[rightKind][0]} max={rightMax} edge="left" onChange={value=>changePane(rightKind,value)}/>;
 
@@ -374,7 +374,7 @@ export default function ReadingStream() {
     cancelAnimationFrame(focusRestoreFrame.current);
     focusRestoreFrame.current = requestAnimationFrame(() => {
       const previous = focusReturn.current;
-      // An exact-version lookup can unmount the link that originally opened Ion.
+      // An exact-version lookup can unmount the link that originally opened Geo.
       const target = previous?.isConnected && previous.getClientRects().length ? previous
         : [...document.querySelectorAll<HTMLElement>('[data-testid="stream-agent"]')].find(el => el.getClientRects().length);
       target?.focus({preventScroll:true});
@@ -490,7 +490,7 @@ export default function ReadingStream() {
   </div>;
   const mobileReader = narrow && view === "reader";
   const home = <Tool label="全部文章" testid="nav-stream" pressed={!libraryOpen && !sourcesOpen && filter === "all" && kindFilter==="all" && tab!=="agent"} onClick={() => {openList("all");}}><House /></Tool>;
-  const dockColleague = <Tool label="Ion · 研究同事" pressed={tab==="agent"} testid="stream-agent" disabled={!item}
+  const dockColleague = <Tool label="Geo · 研究同事" pressed={tab==="agent"} testid="stream-agent" disabled={!item}
     shortcut="Meta+k Control+k" onClick={()=>togglePanel("agent")}><ColleagueMark/></Tool>;
   const libraryButton = <Tool label="Library" testid="nav-library" pressed={libraryOpen && libraryViewMode !== "brief"} onClick={()=>{
     if (libraryOpen && libraryViewMode !== "brief") {

@@ -4,7 +4,7 @@ Default mode (Personal Workspace):
 - When `~/.local/share/getinformation/lean-v01/state/data/runtime.sqlite` exists
   (or `--workspace <path>` is passed), mounts the personal archive strictly
   read-only (`mode=ro`) and persists all interactive reading state, UTF-16
-  highlights, Source-Atlas follows, manual RSS refreshes, and Ion audit logs in
+  highlights, Source-Atlas follows, manual RSS refreshes, and Geo audit logs in
   a separate writable overlay (`~/.local/share/orbisarium/overlay` by default).
 - Items marked `privacy_scope="private"` stay 100% readable/searchable offline
   and are hard-blocked (HTTP 403) from outbound paid model calls.
@@ -229,7 +229,7 @@ def create_demo_app(
     external_runtime = _resolve_external_runtime(env_path, proxy_url, external_runtime)
 
     # Mount the full real Reading Stream backend (seeded with the 5 public
-    # sources + Report + Idea + Library + Ion Agents API tools).
+    # sources + Report + Idea + Library + Geo Agents API tools).
     stream = install_portable_reading_stream(app, store, external_runtime=external_runtime)
     app.state.reading_stream = stream
 

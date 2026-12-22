@@ -206,3 +206,22 @@ export function updateLibraryReadingProgress(
     { stepId, completed },
   );
 }
+
+export type GeoItem = {
+  category:string; title:string; publisher:string; body:string; url:string;
+  version:string; published:string; checked:string;
+};
+export type GeoBoard = {
+  modelReady:boolean; counts:Record<string,number>; total:number; items:GeoItem[];
+  scans:{publisher:string;category:string;url:string;status:string;checked:string;total:number;added:number|null;missing:number|null}[];
+  drafts:{id:string;status:string;modelUsed:boolean;model?:string;question:string;analysis:Record<string,string>;
+    refs:{title:string;version:string;url:string;excerpt:string}[]}[];
+  judgments:{topic_key:string;claim_text:string;created_at:string}[];
+};
+export async function getGeoBoard(category:string, q:string, offset:number) {
+  const params = new URLSearchParams({category,q,offset:String(offset)});
+  return await workbenchApi.detail("workbench/reading-stream/geo?"+params) as unknown as GeoBoard;
+}
+export function geoCommand(action:string, body:unknown) {
+  return workbenchCommand("/reading-stream/geo/"+action,"POST",body);
+}

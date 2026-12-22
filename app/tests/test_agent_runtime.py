@@ -314,7 +314,7 @@ def test_closed_loop_blocks_revision_stale_409_and_live_local_graph(tmp_path, mo
 
 
 def test_portable_reading_stream_real_ui_and_ion_agents_api(tmp_path: Path):
-    """End-to-end verification of the real React Reading Stream UIX + portable backend + Agents API Ion tools."""
+    """End-to-end verification of the real React Reading Stream UIX + portable backend + Agents API Geo tools."""
     from fastapi.testclient import TestClient
     from uuid import uuid4
 
@@ -428,7 +428,7 @@ def test_portable_reading_stream_real_ui_and_ion_agents_api(tmp_path: Path):
         )
         assert ed.status_code == 200 and ed.json()["revision"] == 0
 
-        # 4. Ion OpenAI Agents API endpoints: /tools/converse, /tools/synthesize, /tools/agent
+        # 4. Geo OpenAI Agents API endpoints: /tools/converse, /tools/synthesize, /tools/agent
         conv = client.post(
             "/api/v1/workbench/reading-stream/tools/converse",
             headers=headers,
@@ -603,7 +603,7 @@ def test_agent_tools_kernel_scoring_entity_graph_multimodel_and_revision_demo(tm
         assert fast_resp.status_code == 200
         fast_body = fast_resp.json()
         assert fast_body["kind"] == "grounded"
-        assert "Ion · Fast" in fast_body["modelLabel"]
+        assert "Geo · Fast" in fast_body["modelLabel"]
         assert len(fast_body["toolTrace"]) == 2
         assert seen_payloads[0]["agent"]["model"] == "gpt-6-luna"
 
