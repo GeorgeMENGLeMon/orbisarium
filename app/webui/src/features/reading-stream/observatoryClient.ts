@@ -225,3 +225,20 @@ export async function getGeoBoard(category:string, q:string, offset:number) {
 export function geoCommand(action:string, body:unknown) {
   return workbenchCommand("/reading-stream/geo/"+action,"POST",body);
 }
+
+export type DirectoryRow = {
+  id: string; category: string; title: string; context: string; summary: string; state: string;
+};
+export type DirectoryPage = {counts: Record<string, number>; total: number; items: DirectoryRow[]};
+export type GeoProfile = DirectoryRow & {
+  fields: [string, string][]; sources: [string, string][]; checked: string;
+  neighbors: {id:string;title:string;category:string;context:string;relation:string;evidence:string}[];
+  signals: {category:string;title:string;url:string;published:string|null}[];
+};
+export async function getProfiles(category:string,q:string,offset:number){
+  const params=new URLSearchParams({category,q,offset:String(offset)});
+  return await workbenchApi.detail("workbench/reading-stream/geo/profiles?"+params) as unknown as DirectoryPage;
+}
+export async function getProfile(id:string){
+  return await workbenchApi.detail("workbench/reading-stream/geo/profiles/"+encodeURIComponent(id)) as unknown as GeoProfile;
+}

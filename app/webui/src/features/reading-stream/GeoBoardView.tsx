@@ -1,3 +1,4 @@
+import GeoDirectory from "./GeoDirectory";
 import { useEffect, useState } from "react";
 import { geoCommand, getGeoBoard, type GeoBoard } from "./observatoryClient";
 import { publicSourceUrl } from "../reader/sourceMarkupPolicy";
@@ -9,6 +10,7 @@ function Source({url,label}:{url:string;label:string}) {
 }
 
 export default function GeoBoardView(){
+  const [directory,setDirectory]=useState(false);
   const [board,setBoard]=useState<GeoBoard>();
   const [category,setCategory]=useState("");
   const [q,setQuery]=useState("");
@@ -46,6 +48,8 @@ export default function GeoBoardView(){
   const draft=(useModel:boolean)=>run("draft",{versions,question,useModel});
   const disabled=busy||!versions.length||question.trim().length<2;
   return <section className="geo-board" aria-label="Geo 科技观察">
+    <div className="geo-row"><button aria-pressed={!directory} onClick={()=>setDirectory(false)}>研究观察</button><button aria-pressed={directory} onClick={()=>setDirectory(true)}>机构与人物档案</button></div>
+    {directory?<GeoDirectory/>:<>
     <header><div><small>GEO　/　OBSERVATORY</small><h2>科技趋势与研究机会</h2></div>
       <button disabled={busy} onClick={()=>run("refresh",{})}>{busy?"处理中…":"采集公开来源"}</button>
     </header>
@@ -86,6 +90,7 @@ export default function GeoBoardView(){
         <details><summary>{x.title}</summary><p>{x.body}</p><Source url={x.url} label="打开来源"/></details>
         {x.version&&<button disabled={busy||(!selected[x.version]&&versions.length>=8)} aria-pressed={!!selected[x.version]} onClick={()=>toggle(x.version,x.title)}>{selected[x.version]?"已选 ✓":"＋ 选为证据"}</button>}
       </article>)}
+    </>}
     </>}
   </section>;
 }

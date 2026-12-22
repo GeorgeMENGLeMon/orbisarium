@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from getinfo.utils import utc_now
 
+from . import profiles
 from .geo import SCHEMA, refresh
 
 PUBLIC = """FROM geo_items g JOIN document_versions v ON v.id=g.version
@@ -189,6 +190,7 @@ def review(store, pid, request):
 
 
 def install(app, store, prefix):
+    profiles.install(app, store, prefix)
     with store.connection() as c:
         c.executescript(SCHEMA)
     path = prefix + "/geo"
