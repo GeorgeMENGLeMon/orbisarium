@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "humanReviewed": false,
+  "entity": {
+    "id": "concept-example-memory",
+    "kind": "concept",
+    "name": "Agent Memory（合成演示）",
+    "aliases": ["智能体记忆"],
+    "scope": "研究跨会话记忆的保留、更新与遗忘。",
+    "include": "改变后续任务行为的持久记忆与评测。",
+    "exclude": "只扩展单次上下文的工作。",
+    "question": "用户纠正偏好后，旧偏好是否仍会在后续任务中被误用？"
+  },
+  "sources": [
+    {"id":"work","role":"work","url":"https://example.org/papers/memory-test","checked":"2026-12-23","access":"inspected","basis":"合成测试夹具。模拟读到一篇带有偏好修正任务的评测论文，网址仅为占位。"}
+  ],
+  "relations": [
+    {"from":"person-example","to":"concept-example-memory","predicate":"published_on","status":"candidate","evidence":["work"],"note":"合成示例。通过论文关联研究者与方向，未表明其长期研究兴趣。"}
+  ],
+  "signals": [
+    {"summary":"合成示例论文加入偏好修正后的跨会话测试。","reason":"能检查旧偏好是否被错误召回。","published":null,"evidence":["work"]}
+  ],
+  "hooks": [
+    {"source":"work","mode":"manual","match":"检查同一论文的新版本与修正说明。","dedupe":"论文 ID + 版本","enabled":false}
+  ],
+  "gaps": ["完全合成，未访问外部链接，不得导入或作为事实引用。"]
+}

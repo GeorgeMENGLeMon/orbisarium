@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orbisarium 开发导航"
+  short_description: "定位阅读界面、检索排序和研究 Agent 的实现、工具与验证入口"
+  default_prompt: "用 $orbisarium-dev 核查本次 Orbisarium 任务能复用的代码和验证入口。"

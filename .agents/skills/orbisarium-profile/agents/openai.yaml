@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orbisarium 实体建档"
+  short_description: "核实名称、直接信源、出场记录与关系证据，生成可审阅的实体档案草案"
+  default_prompt: "用 $orbisarium-profile 为一个人物、组织或概念准备带证据的待审档案与来源检查方案。"
